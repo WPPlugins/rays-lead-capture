@@ -1,0 +1,62 @@
+/* =====================================================
+   Ray's Lead Capture – Custom Tooltips
+===================================================== */
+
+.rayslead-tooltip {
+	position: fixed;
+	z-index: 9999;
+	pointer-events: none;
+	padding: 6px var(--rayslead-space-2);
+	background: var(--rayslead-color-orange);
+	color: var(--rayslead-color-white);
+	font-family: var(--rayslead-font-family);
+	font-size: 12px;
+	font-weight: var(--rayslead-font-weight-normal);
+	line-height: 1.4;
+	border-radius: var(--rayslead-radius-md);
+	white-space: nowrap;
+	opacity: 0;
+	transform: translateY(4px);
+	transition:
+		opacity 0.15s ease,
+		transform 0.15s ease;
+}
+
+/* =====================================================
+   Visible State
+===================================================== */
+
+.rayslead-tooltip.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* =====================================================
+   Tooltip Arrow
+===================================================== */
+
+.rayslead-tooltip::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: -5px;
+	transform: translateX(-50%);
+	border-width: 5px 5px 0 5px;
+	border-style: solid;
+	border-color:
+		var(--rayslead-color-orange)
+		transparent
+		transparent
+		transparent;
+}
+
+/* =====================================================
+   Reduced Motion
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rayslead-tooltip {
+		transition: none;
+	}
+}

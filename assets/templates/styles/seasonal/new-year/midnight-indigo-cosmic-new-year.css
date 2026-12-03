@@ -1,0 +1,3061 @@
+/**
+ * =====================================================================
+ * RAYSLEAD THEME 16 — MIDNIGHT INDIGO COSMIC NEW YEAR
+ * =====================================================================
+ *
+ * DESIGN DIRECTION
+ * Premium / Futuristic / Dark / Celestial New Year's Eve
+ *
+ * CONCEPT
+ * A private observatory celebration suspended above a luminous city:
+ * constellation coordinates, midnight countdown instruments, cosmic
+ * fireworks, futuristic light installations, starlight invitations,
+ * orbital membership passes and polished astronomical controls.
+ *
+ * PRIMARY PALETTE
+ * Cosmic Indigo          #6651CF
+ * Galactic Periwinkle    #8874EA
+ * Midnight Iris          #4935AA
+ *
+ * ACCENT PALETTE
+ * Cosmic Gold            #F0C45F
+ * Nebula Turquoise       #43D1CF
+ *
+ * BACKGROUND
+ * Indigo Cosmic Midnight #12102C
+ *
+ * SUPPORTING COLORS
+ * Deep Orbit             #09091D
+ * Observatory Navy       #1B1944
+ * Violet Glass           #29245C
+ * Lunar White            #F6F3FF
+ * Starlight Lavender     #DCD5FF
+ * Orbit Silver           #BEB8E8
+ *
+ * TYPOGRAPHY
+ * Display:
+ *   "Avenir Next", "Century Gothic", "Trebuchet MS", sans-serif
+ *
+ * Body:
+ *   "Segoe UI", "Helvetica Neue", Arial, sans-serif
+ *
+ * Coordinates / Micro Details:
+ *   "Lucida Console", "Courier New", monospace
+ *
+ * Offer:
+ *   "Didot", "Bodoni MT", "Times New Roman", serif
+ *
+ * SIGNATURE ELEMENTS
+ * - CSS-only celestial starfield and faint coordinate grid
+ * - Observatory viewport with elliptical orbit tracings
+ * - Turquoise meteor accents and gold constellation nodes
+ * - Thin luminous horizon framing and asymmetrical panel corners
+ * - Coordinate-stamped eyebrow and futuristic editorial headline
+ * - Compact constellation-node feature list
+ * - Observatory-style media viewport with calibrated corners
+ * - Midnight countdown offer with CSS radial orbit instrument
+ * - Detachable cosmic admission-code ticket
+ * - Split-chamber launch CTA with reserved symbol compartments
+ * - Compact luminous fields and full extended form styling
+ * - Responsive layouts and accessible interaction states
+ *
+ * GRAPHICS POLICY
+ * CSS gradients, borders, shadows, transforms, pseudo-elements and
+ * Unicode symbols only. No SVG, external graphics, imports or images.
+ *
+ * SCOPE
+ * .rayslead-campaign
+ * [data-rayslead-style="midnight-indigo-cosmic-new-year"]
+ * =====================================================================
+ */
+
+
+/* =====================================================================
+   01. TOKENS / THEME FOUNDATION
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] {
+    --mic-indigo: #6651CF;
+    --mic-periwinkle: #8874EA;
+    --mic-iris: #4935AA;
+    --mic-gold: #F0C45F;
+    --mic-turquoise: #43D1CF;
+    --mic-midnight: #12102C;
+
+    --mic-deep: #09091D;
+    --mic-navy: #1B1944;
+    --mic-glass: #29245C;
+    --mic-white: #F6F3FF;
+    --mic-lavender: #DCD5FF;
+    --mic-silver: #BEB8E8;
+
+    --mic-display:
+        "Avenir Next",
+        "Century Gothic",
+        "Trebuchet MS",
+        sans-serif;
+
+    --mic-body:
+        "Segoe UI",
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+
+    --mic-mono:
+        "Lucida Console",
+        "Courier New",
+        monospace;
+
+    --mic-offer:
+        "Didot",
+        "Bodoni MT",
+        "Times New Roman",
+        serif;
+
+    --mic-aurora:
+        linear-gradient(
+            108deg,
+            #4935AA 0%,
+            #6651CF 48%,
+            #8874EA 100%
+        );
+
+    --mic-nebula:
+        linear-gradient(
+            120deg,
+            #6651CF 0%,
+            #8874EA 48%,
+            #43D1CF 100%
+        );
+
+    --mic-glow:
+        0 0 20px rgba(136, 116, 234, 0.22),
+        0 0 42px rgba(67, 209, 207, 0.08);
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+    --rayslead-theme-micro-size: 0.5625em;
+
+    --rayslead-theme-bg: #12102C;
+    --rayslead-theme-text: #F6F3FF;
+    --rayslead-theme-primary: #6651CF;
+    --rayslead-theme-accent: #43D1CF;
+    --rayslead-theme-border: rgba(136, 116, 234, 0.65);
+    --rayslead-theme-success: #43D1CF;
+    --rayslead-theme-error: #FF93B4;
+
+    /* Extended form tokens */
+
+    --rayslead-form-label-color: #E8E3FF;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 600;
+    --rayslead-form-help-color: #BEB8E8;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #F0C45F;
+
+    --rayslead-form-field-bg: #201C4B;
+    --rayslead-form-field-text: #F6F3FF;
+    --rayslead-form-field-placeholder: #B5AFE0;
+    --rayslead-form-field-border:
+        1px solid rgba(136, 116, 234, 0.59);
+    --rayslead-form-field-radius: 7px;
+    --rayslead-form-field-shadow:
+        inset 0 1px 3px rgba(4, 4, 18, 0.31),
+        inset 2px 0 0 rgba(67, 209, 207, 0.14);
+
+    --rayslead-form-hover-border: #43D1CF;
+    --rayslead-form-focus-border: #43D1CF;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(67, 209, 207, 0.15),
+        0 0 15px rgba(67, 209, 207, 0.15),
+        inset 2px 0 0 #43D1CF;
+
+    --rayslead-form-choice-bg: #201C4B;
+    --rayslead-form-choice-border:
+        1px solid #8874EA;
+    --rayslead-form-choice-active: #6651CF;
+    --rayslead-form-choice-check: #F6F3FF;
+
+    --rayslead-form-disabled-bg: #24213C;
+    --rayslead-form-disabled-text: #A9A5C5;
+
+    --rayslead-form-error: #FF93B4;
+    --rayslead-form-error-bg: #472139;
+    --rayslead-form-success: #69F2E8;
+    --rayslead-form-success-bg: #153E47;
+    --rayslead-form-warning: #FFE19A;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(
+            105deg,
+            #4935AA,
+            #6651CF 53%,
+            #8874EA
+        );
+    --rayslead-form-submit-text: #FFFFFF;
+    --rayslead-form-submit-border:
+        1px solid #43D1CF;
+    --rayslead-form-submit-radius: 7px;
+    --rayslead-form-submit-shadow:
+        0 8px 20px rgba(7, 6, 28, 0.33),
+        0 0 16px rgba(102, 81, 207, 0.19);
+
+    --rayslead-form-upload-bg: #201C4B;
+    --rayslead-form-upload-border:
+        1px dashed rgba(67, 209, 207, 0.75);
+    --rayslead-form-section-border:
+        rgba(136, 116, 234, 0.45);
+
+    position: relative;
+    color: var(--mic-white);
+    background: var(--mic-midnight);
+
+    font-family: var(--mic-body);
+    font-size: var(--rayslead-theme-font-size);
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] *,
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] *::before,
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* =====================================================================
+   02. COSMIC OBSERVATORY SHELL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+
+    border: 1px solid rgba(136, 116, 234, 0.86);
+    border-radius: 20px 5px 20px 5px;
+
+    background:
+        radial-gradient(
+            circle at 87% 14%,
+            rgba(136, 116, 234, 0.30) 0%,
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 12% 77%,
+            rgba(67, 209, 207, 0.12) 0%,
+            transparent 33%
+        ),
+        radial-gradient(
+            circle at 51% 42%,
+            rgba(102, 81, 207, 0.13) 0%,
+            transparent 43%
+        ),
+        radial-gradient(
+            circle at 9% 11%,
+            #F0C45F 0 1px,
+            transparent 1.7px
+        ),
+        radial-gradient(
+            circle at 34% 26%,
+            #43D1CF 0 1px,
+            transparent 1.8px
+        ),
+        radial-gradient(
+            circle at 68% 9%,
+            #F6F3FF 0 1px,
+            transparent 1.8px
+        ),
+        radial-gradient(
+            circle at 83% 61%,
+            #8874EA 0 1.5px,
+            transparent 2.1px
+        ),
+        radial-gradient(
+            circle at 18% 53%,
+            #F6F3FF 0 1px,
+            transparent 1.7px
+        ),
+        radial-gradient(
+            circle at 56% 85%,
+            #43D1CF 0 1px,
+            transparent 1.8px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 39px,
+            rgba(136, 116, 234, 0.045) 39px 40px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 39px,
+            rgba(136, 116, 234, 0.045) 39px 40px
+        ),
+        linear-gradient(
+            148deg,
+            #242054 0%,
+            #171436 43%,
+            #12102C 73%,
+            #09091D 100%
+        );
+
+    box-shadow:
+        0 28px 75px rgba(5, 4, 19, 0.65),
+        0 0 0 4px #09091D,
+        0 0 0 5px rgba(67, 209, 207, 0.31),
+        inset 0 0 0 4px rgba(9, 9, 29, 0.55),
+        inset 0 0 0 5px rgba(136, 116, 234, 0.19),
+        inset 0 0 48px rgba(9, 9, 29, 0.34);
+}
+
+/* Observatory top horizon */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 7px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 26px,
+            #12102C 26px 28px,
+            transparent 28px 55px
+        ),
+        linear-gradient(
+            90deg,
+            #6651CF,
+            #43D1CF 34%,
+            #F0C45F 61%,
+            #8874EA
+        );
+
+    box-shadow:
+        0 2px 0 rgba(9, 9, 29, 0.77),
+        0 4px 13px rgba(67, 209, 207, 0.13);
+
+    pointer-events: none;
+}
+
+/* Concentric orbital instrument with subtle star markers */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__inner::after {
+    content: "✧";
+
+    position: absolute;
+    z-index: 0;
+
+    top: 78px;
+    right: -90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 315px;
+    height: 315px;
+
+    border: 1px solid rgba(67, 209, 207, 0.28);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 0 17%,
+            rgba(240, 196, 95, 0.30) 17.3% 17.7%,
+            transparent 18% 39%,
+            rgba(136, 116, 234, 0.29) 39.3% 39.7%,
+            transparent 40% 60%,
+            rgba(67, 209, 207, 0.27) 60.3% 60.7%,
+            transparent 61%
+        ),
+        repeating-conic-gradient(
+            from 0deg,
+            rgba(136, 116, 234, 0.40) 0deg 0.6deg,
+            transparent 0.6deg 15deg
+        ),
+        radial-gradient(
+            circle,
+            rgba(102, 81, 207, 0.12),
+            transparent 70%
+        );
+
+    color: rgba(240, 196, 95, 0.73);
+
+    font-family: Georgia, serif;
+    font-size: 2.9375rem;
+    line-height: 1;
+
+    box-shadow:
+        0 0 0 13px rgba(136, 116, 234, 0.025),
+        0 0 0 14px rgba(136, 116, 234, 0.13),
+        inset 0 0 38px rgba(67, 209, 207, 0.06);
+
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+
+/* =====================================================================
+   03. POPUP / INLINE CONTAINERS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 820px);
+    max-height: min(92vh, 960px);
+    margin: 4vh auto;
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+
+/* =====================================================================
+   04. CONTENT LAYERS / OBSERVATORY MASTHEAD
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+:is(
+    .rayslead-campaign__content,
+    .rayslead-campaign__media,
+    .rayslead-campaign__form-area
+) {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+
+    padding: 45px 41px 37px;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__content::before {
+    content: "✧  COSMIC NEW YEAR  /  OBSERVATORY 00:00";
+
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 0 0 10px;
+
+    border-bottom: 1px solid rgba(67, 209, 207, 0.54);
+
+    color: #79E9E3;
+
+    font-family: var(--mic-mono);
+    font-size: 0.5625rem;
+    font-weight: 400;
+    line-height: 1.45;
+
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+
+    text-shadow: 0 0 12px rgba(67, 209, 207, 0.22);
+}
+
+
+/* =====================================================================
+   05. EYEBROW / CELESTIAL ACCESS CREDENTIAL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__eyebrow {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 30px;
+
+    margin: 0;
+    padding: 6px 13px 6px 39px;
+
+    border: 1px solid rgba(67, 209, 207, 0.73);
+    border-radius: 4px 13px 4px 4px;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(73, 53, 170, 0.88),
+            rgba(27, 25, 68, 0.96)
+        );
+
+    color: #F6F3FF;
+
+    font-family: var(--mic-mono);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+
+    box-shadow:
+        inset 0 1px 0 rgba(246, 243, 255, 0.09),
+        0 0 13px rgba(67, 209, 207, 0.10);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__eyebrow::before {
+    content: "✧";
+
+    position: absolute;
+    top: 50%;
+    left: 5px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 23px;
+
+    border: 1px solid rgba(240, 196, 95, 0.87);
+    border-radius: 3px 8px 3px 3px;
+
+    background: #29245C;
+    color: #F0C45F;
+
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+
+/* =====================================================================
+   06. HEADLINE / FUTURISTIC EDITORIAL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 21em;
+    margin: 0;
+    padding: 0 0 21px;
+
+    color: #F6F3FF;
+
+    font-family: var(--mic-display);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.16;
+
+    letter-spacing: -0.048em;
+    text-wrap: balance;
+
+    text-shadow:
+        0 3px 16px rgba(5, 4, 19, 0.32),
+        0 0 23px rgba(136, 116, 234, 0.12);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__headline strong {
+    color: #A99AFB;
+    font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__headline em {
+    color: #73EBE3;
+    font-style: normal;
+    font-weight: 400;
+}
+
+/* Astronomical coordinate ruler */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__headline::after {
+    content: "✦";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: min(264px, 100%);
+    height: 13px;
+
+    padding-right: 1px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(67, 209, 207, 0.63) 0 1px,
+            transparent 1px 14px
+        ) left bottom / calc(100% - 24px) 5px no-repeat,
+        linear-gradient(
+            90deg,
+            #43D1CF,
+            #8874EA
+        ) left center / calc(100% - 24px) 1px no-repeat;
+
+    color: #F0C45F;
+
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+
+/* =====================================================================
+   07. BODY / NEBULA GLASS DESCRIPTION
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__body {
+    max-width: 78ch;
+
+    margin: 0;
+    padding: 12px 15px;
+
+    border: 1px solid rgba(136, 116, 234, 0.39);
+    border-left: 2px solid #43D1CF;
+    border-radius: 3px 12px 12px 3px;
+
+    background:
+        linear-gradient(
+            112deg,
+            rgba(41, 36, 92, 0.86),
+            rgba(18, 16, 44, 0.86)
+        );
+
+    color: #E7E2FF;
+
+    font-family: var(--mic-body);
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.6;
+
+    box-shadow:
+        inset 0 1px 0 rgba(246, 243, 255, 0.055),
+        0 5px 17px rgba(5, 4, 19, 0.13);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__body strong {
+    color: #F0D88F;
+    font-weight: 600;
+}
+
+
+/* =====================================================================
+   08. FEATURES / CONSTELLATION NODE STRIPS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 7px;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__feature {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 38px;
+
+    padding: 5px 10px 5px 5px;
+
+    border: 1px solid rgba(136, 116, 234, 0.47);
+    border-radius: 5px 13px 5px 5px;
+
+    background:
+        linear-gradient(
+            115deg,
+            rgba(41, 36, 92, 0.91),
+            rgba(19, 17, 48, 0.96)
+        );
+
+    color: #F0EDFF;
+
+    font-family: var(--mic-body);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 500;
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        inset 0 1px 0 rgba(246, 243, 255, 0.045),
+        inset 0 -1px 0 rgba(67, 209, 207, 0.11);
+
+    transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+/* Icons remain inside their own fixed compartments. */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__feature::before {
+    content: "✦";
+
+    flex: 0 0 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    border: 1px solid #43D1CF;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #4935AA,
+            #201C4B
+        );
+
+    color: #73EBE3;
+
+    font-family: Georgia, serif;
+    font-size: 0.9375rem;
+    line-height: 1;
+
+    box-shadow: 0 0 9px rgba(67, 209, 207, 0.11);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__feature:nth-child(4n + 2)::before {
+    content: "✧";
+
+    border-color: #F0C45F;
+    color: #F0C45F;
+
+    font-size: 1.25rem;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__feature:nth-child(4n + 3)::before {
+    content: "☄";
+
+    border-color: #8874EA;
+    color: #C4B8FF;
+
+    font-size: 1.125rem;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__feature:nth-child(4n + 4)::before {
+    content: "◈";
+
+    border-color: #43D1CF;
+    color: #73EBE3;
+
+    font-size: 1rem;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-1px);
+
+    border-color: #43D1CF;
+
+    box-shadow:
+        0 5px 14px rgba(5, 4, 19, 0.18),
+        0 0 11px rgba(67, 209, 207, 0.10);
+}
+
+
+/* =====================================================================
+   09. MEDIA / ORBITAL OBSERVATION VIEWPORT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+    overflow: hidden;
+
+    padding: 32px 13px 28px;
+
+    border: 1px solid rgba(67, 209, 207, 0.74);
+    border-radius: 15px 4px 15px 4px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(102, 81, 207, 0.31),
+            transparent 65%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 19px,
+            rgba(136, 116, 234, 0.08) 19px 20px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 19px,
+            rgba(136, 116, 234, 0.08) 19px 20px
+        ),
+        #151333;
+
+    box-shadow:
+        inset 0 0 0 4px #12102C,
+        inset 0 0 0 5px rgba(136, 116, 234, 0.48),
+        0 13px 27px rgba(5, 4, 19, 0.30),
+        0 0 17px rgba(67, 209, 207, 0.08);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__media::before {
+    content: "◉  CELESTIAL VIEWPORT  /  LIVE OBSERVATION";
+
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+
+    color: #73EBE3;
+
+    font-family: var(--mic-mono);
+    font-size: 0.5rem;
+    line-height: 1.4;
+
+    letter-spacing: 0.035em;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__media::after {
+    content: "✦  00:00  /  NEW YEAR TRANSMISSION  ✦";
+
+    position: absolute;
+    bottom: 9px;
+    left: 10px;
+    right: 10px;
+
+    color: #F0C45F;
+
+    font-family: var(--mic-mono);
+    font-size: 0.5rem;
+    line-height: 1.4;
+
+    letter-spacing: 0.025em;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid rgba(136, 116, 234, 0.90);
+    border-radius: 9px 2px 9px 2px;
+
+    box-shadow:
+        0 0 0 3px #12102C,
+        0 0 0 4px rgba(67, 209, 207, 0.43),
+        0 9px 22px rgba(5, 4, 19, 0.38);
+}
+
+
+/* =====================================================================
+   10. OFFER / MIDNIGHT COUNTDOWN INSTRUMENT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 17px 18px;
+	overflow: hidden;
+	border: 1px solid rgba(136, 116, 234, 0.86);
+	border-radius: 14px 4px 14px 4px;
+	background: radial-gradient(
+            ellipse at 88% 50%,
+            rgba(67, 209, 207, 0.9),
+            transparent 43%
+        ),
+        linear-gradient(
+            112deg,
+            rgba(73, 53, 170, 0.9),
+            rgba(27, 25, 68, 0.96) 72%
+        );
+	box-shadow: inset 0 0 0 3px rgba(9, 9, 29, 0.58),
+        inset 0 0 0 4px rgba(67, 209, 207, 0.19),
+        0 11px 25px rgba(5, 4, 19, 0.25),
+        0 0 18px rgba(136, 116, 234, 0.12);
+}
+
+/* Orbital countdown medallion */
+
+
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	max-width: 100%;
+	color: #F6F3FF;
+	font-family: var(--mic-offer);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.13;
+	letter-spacing: -0.035em;
+	overflow-wrap: normal;
+	text-shadow: 0 2px 14px rgba(5, 4, 19, 0.25);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__offer-value strong {
+    color: #F0D88F;
+    font-weight: 500;
+}
+
+
+/* =====================================================================
+   11. COUPON / COSMIC ADMISSION PASS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: flex;
+    align-items: stretch;
+
+    min-height: 51px;
+    overflow: hidden;
+
+    border: 1px dashed rgba(67, 209, 207, 0.85);
+    border-radius: 6px 15px 6px 6px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 17px,
+            rgba(136, 116, 234, 0.9) 17px 18px,
+            transparent 18px 35px
+        ),
+        linear-gradient(
+            110deg,
+            #29245C,
+            #171436
+        );
+
+    box-shadow:
+        inset 0 0 0 3px rgba(67, 209, 207, 0.045),
+        0 5px 15px rgba(5, 4, 19, 0.19);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__coupon::before {
+    content: "✦";
+
+    flex: 0 0 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+
+    border-right: 1px dashed rgba(9, 9, 29, 0.64);
+
+    background:
+        linear-gradient(
+            145deg,
+            #43D1CF,
+            #8874EA
+        );
+
+    color: #12102C;
+
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__coupon::after {
+    content: "STAR PASS";
+
+    position: absolute;
+    top: 50%;
+    right: 12px;
+
+    transform: translateY(-50%);
+
+    color: #F0C45F;
+
+    font-family: var(--mic-mono);
+    font-size: 0.5625rem;
+    line-height: 1;
+
+    letter-spacing: 0.02em;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 9px 103px 9px 13px;
+
+    color: #F6F3FF;
+
+    font-family: var(--mic-mono);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 600;
+    line-height: 1.35;
+
+    letter-spacing: 0.055em;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================================
+   12. FORM AREA / WRAPPERS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 3px 0;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    form,
+    .rays-contact-form,
+    .rays-contact-form-form,
+    .rcf-form,
+    .rcf-form-wrapper,
+    .form-container,
+    .form-wrapper
+) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+    color: #F6F3FF;
+
+    box-shadow: none;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .form-field,
+    .field,
+    .form-group,
+    .rays-form-field,
+    .rcf-field,
+    .rays-contact-form-field
+) {
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 8px;
+}
+
+
+/* =====================================================================
+   13. FORM LABELS / REQUIRED MARKERS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    label,
+    .form-label,
+    .field-label,
+    .rcf-label
+) {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color);
+
+    font-family: var(--mic-body);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.35;
+
+    letter-spacing: 0.025em;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .required,
+    .is-required
+) {
+    color: #F0C45F;
+}
+
+
+/* =====================================================================
+   14. ALL STANDARD INPUTS / VIOLET GLASS FIELDS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    select,
+    textarea
+) {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 38px;
+
+    padding: 8px 11px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: var(--rayslead-form-field-radius);
+
+    background:
+        linear-gradient(
+            112deg,
+            #201C4B,
+            #29245C
+        );
+
+    color: var(--rayslead-form-field-text);
+
+    font-family: var(--mic-body);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.3;
+
+    caret-color: #43D1CF;
+    color-scheme: dark;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color 170ms ease,
+        background-color 170ms ease,
+        box-shadow 170ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="search"],
+    input[type="password"],
+    input[type="number"]
+) {
+    border: var(--rayslead-form-field-border);
+    border-radius: var(--rayslead-form-field-radius);
+    color: var(--rayslead-form-field-text);
+    box-shadow: var(--rayslead-form-field-shadow);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    input,
+    textarea
+)::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area textarea {
+    min-height: 68px;
+    resize: vertical;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area select option {
+    background: #201C4B;
+    color: #F6F3FF;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 96px;
+    padding: 6px;
+}
+
+
+/* =====================================================================
+   15. FIELD HOVER / FOCUS / KEYBOARD STATES
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    select,
+    textarea
+):hover:not(:disabled) {
+    border-color: #43D1CF;
+
+    box-shadow:
+        inset 2px 0 0 rgba(67, 209, 207, 0.48),
+        0 0 0 2px rgba(67, 209, 207, 0.055);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    select,
+    textarea
+):focus {
+    outline: none;
+
+    border-color: #43D1CF;
+    background: #29245C;
+
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    input,
+    select,
+    textarea,
+    button
+):focus-visible {
+    outline: 2px solid #43D1CF;
+    outline-offset: 2px;
+}
+
+
+/* =====================================================================
+   16. CHECKBOX / COSMIC CHECK NODE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 5px 2px 5px 2px;
+
+    background: var(--rayslead-form-choice-bg);
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #43D1CF;
+    background: #6651CF;
+
+    box-shadow: 0 0 10px rgba(67, 209, 207, 0.17);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #F6F3FF;
+
+    font-family: Arial, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* =====================================================================
+   17. RADIO / ORBIT SELECTION NODE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 50%;
+
+    background: #201C4B;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #43D1CF;
+    background: #43D1CF;
+
+    box-shadow:
+        inset 0 0 0 4px #201C4B,
+        0 0 10px rgba(67, 209, 207, 0.22);
+}
+
+
+/* =====================================================================
+   18. CHOICE ROWS / CONSENT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .checkbox-option,
+    .radio-option,
+    .choice-option,
+    .consent-field,
+    .terms-field
+) {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    color: #E7E2FF;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    input[type="checkbox"] + label,
+    input[type="radio"] + label
+) {
+    display: inline;
+    margin: 0;
+    cursor: pointer;
+}
+
+
+/* =====================================================================
+   19. TOGGLE / ORBITAL SWITCH
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 44px;
+    height: 23px;
+
+    padding: 2px;
+
+    border: 1px solid #8874EA;
+    border-radius: 15px;
+
+    background: #201C4B;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    width: 17px;
+    height: 17px;
+
+    border: 1px solid #8874EA;
+    border-radius: 50%;
+
+    background: #DCD5FF;
+
+    box-shadow: 0 1px 5px rgba(5, 4, 19, 0.29);
+
+    transition: transform 170ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .rayslead-form-toggle:is(
+    .is-active,
+    [aria-checked="true"]
+) {
+    border-color: #43D1CF;
+    background: #6651CF;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .rayslead-form-toggle:is(
+    .is-active,
+    [aria-checked="true"]
+)::after {
+    transform: translateX(20px);
+    border-color: #43D1CF;
+    background: #43D1CF;
+}
+
+
+/* =====================================================================
+   20. FILE UPLOAD / COSMIC DATA TRANSFER
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 5px 7px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 7px;
+
+    background: #201C4B;
+    color: #E7E2FF;
+
+    font-family: var(--mic-body);
+    font-size: 0.625rem;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 11px;
+
+    border: 1px solid #43D1CF;
+    border-radius: 5px;
+
+    background: #4935AA;
+    color: #F6F3FF;
+
+    font-family: var(--mic-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 13px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 7px 15px 7px 7px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 23px,
+            rgba(136, 116, 234, 0.9) 23px 24px
+        ),
+        #201C4B;
+
+    color: #E7E2FF;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .file-drop-zone:is(
+    .is-drag-active,
+    .is-dragover
+) {
+    border-color: #43D1CF;
+    background: #29245C;
+
+    box-shadow: 0 0 0 3px rgba(67, 209, 207, 0.13);
+}
+
+
+/* =====================================================================
+   21. RANGE / COSMIC SIGNAL SLIDER
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    height: 22px;
+    margin: 0;
+
+    background: transparent;
+
+    accent-color: #43D1CF;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+
+    border: 1px solid rgba(136, 116, 234, 0.78);
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4935AA,
+            #8874EA 55%,
+            #43D1CF
+        );
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 16px;
+    height: 16px;
+
+    margin-top: -6px;
+
+    border: 2px solid #43D1CF;
+    border-radius: 50%;
+
+    background: #F6F3FF;
+
+    box-shadow: 0 0 9px rgba(67, 209, 207, 0.24);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+    height: 6px;
+
+    border: 1px solid rgba(136, 116, 234, 0.78);
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4935AA,
+            #8874EA 55%,
+            #43D1CF
+        );
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+
+    border: 2px solid #43D1CF;
+    border-radius: 50%;
+
+    background: #F6F3FF;
+}
+
+
+/* =====================================================================
+   22. COLOR / DATE / TIME
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 46px;
+    height: 34px;
+
+    padding: 3px;
+
+    border: 1px solid #8874EA;
+    border-radius: 7px;
+
+    background: #201C4B;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    input[type="month"],
+    input[type="week"]
+) {
+    color-scheme: dark;
+}
+
+
+/* =====================================================================
+   23. READONLY / DISABLED / AUTOFILL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    input[readonly],
+    textarea[readonly]
+) {
+    background: #24213C;
+    color: #C7C2E0;
+    cursor: default;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    input,
+    select,
+    textarea,
+    button
+):disabled {
+    background: var(--rayslead-form-disabled-bg);
+    color: var(--rayslead-form-disabled-text);
+
+    cursor: not-allowed;
+    opacity: 0.70;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #F6F3FF;
+
+    caret-color: #43D1CF;
+
+    -webkit-box-shadow: 0 0 0 1000px #201C4B inset;
+
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+
+/* =====================================================================
+   24. HELP / PREFIX / SUFFIX
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .field-description,
+    .help-text,
+    .form-description
+) {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-family: var(--mic-body);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .input-prefix,
+    .input-suffix
+) {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 0 10px;
+
+    border: 1px solid rgba(136, 116, 234, 0.75);
+    border-radius: 6px;
+
+    background: #29245C;
+    color: #7CECE5;
+
+    font-family: var(--mic-mono);
+    font-size: 0.625rem;
+}
+
+
+/* =====================================================================
+   25. FIELDSET / LEGEND / FORM GRIDS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 11px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 5px;
+    padding: 0 11px 0 0;
+
+    color: #DCD5FF;
+
+    font-family: var(--mic-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+
+    letter-spacing: -0.015em;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* =====================================================================
+   26. BUTTON / IMAGE / ICON CHOICES
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(136, 116, 234, 0.71);
+    border-radius: 7px 12px 7px 7px;
+
+    background: #29245C;
+    color: #F6F3FF;
+
+    font-family: var(--mic-body);
+    font-size: 0.625rem;
+    font-weight: 500;
+    line-height: 1.3;
+
+    cursor: pointer;
+
+    transition:
+        transform 170ms ease,
+        border-color 170ms ease,
+        background-color 170ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice
+):hover {
+    transform: translateY(-1px);
+    border-color: #43D1CF;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice
+).is-selected {
+    border-color: #43D1CF;
+
+    background: #4935AA;
+    color: #FFFFFF;
+
+    box-shadow:
+        inset 0 -2px 0 #43D1CF,
+        0 0 12px rgba(67, 209, 207, 0.11);
+}
+
+
+/* =====================================================================
+   27. FORM SUBMIT / COSMIC TRANSMISSION BUTTON
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 42px;
+
+    padding: 9px 21px;
+
+    border: var(--rayslead-form-submit-border);
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg);
+    color: var(--rayslead-form-submit-text);
+
+    font-family: var(--mic-display);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 600;
+    line-height: 1.2;
+
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform 170ms ease,
+        filter 170ms ease,
+        box-shadow 170ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+):hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.10);
+
+    box-shadow:
+        0 11px 24px rgba(5, 4, 19, 0.35),
+        0 0 18px rgba(67, 209, 207, 0.16);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+):active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+):focus-visible {
+    outline: 2px solid #43D1CF;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================================
+   28. RESET / REPEATER ACTIONS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    button[type="reset"],
+    input[type="reset"],
+    .repeater-add,
+    .repeater-remove
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(136, 116, 234, 0.77);
+    border-radius: 6px;
+
+    background: #29245C;
+    color: #DCD5FF;
+
+    font-family: var(--mic-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================================
+   29. VALIDATION / FIELD STATES
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    input.is-invalid,
+    select.is-invalid,
+    textarea.is-invalid,
+    input[aria-invalid="true"],
+    select[aria-invalid="true"],
+    textarea[aria-invalid="true"]
+) {
+    border-color: #FF93B4;
+
+    box-shadow:
+        0 0 0 2px rgba(255, 147, 180, 0.13),
+        inset 2px 0 0 #FF93B4;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    input.is-valid,
+    select.is-valid,
+    textarea.is-valid
+) {
+    border-color: #69F2E8;
+
+    box-shadow:
+        0 0 0 2px rgba(105, 242, 232, 0.10),
+        inset 2px 0 0 #69F2E8;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .field-error,
+    .error-message
+) {
+    margin-top: 3px;
+
+    color: #FFABC5;
+
+    font-family: var(--mic-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .field-success,
+    .success-message
+) {
+    margin-top: 3px;
+
+    color: #69F2E8;
+
+    font-family: var(--mic-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+/* =====================================================================
+   30. FORM STATUS PANELS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .form-success,
+    .form-error,
+    .form-warning
+) {
+    padding: 10px 12px;
+
+    border-radius: 7px;
+
+    font-family: var(--mic-body);
+    font-size: 0.65625rem;
+    line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid #69F2E8;
+    border-left: 3px solid #69F2E8;
+
+    background: #153E47;
+    color: #E3FFFD;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid #FF93B4;
+    border-left: 3px solid #FFB4CB;
+
+    background: #472139;
+    color: #FFE1EC;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid #FFE19A;
+    border-left: 3px solid #F0C45F;
+
+    background: #423524;
+    color: #FFF3D4;
+}
+
+
+/* =====================================================================
+   31. LOADING / RATINGS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+)[aria-busy="true"] {
+    cursor: wait;
+    filter: saturate(0.75);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .rating,
+    .rating-stars
+) {
+    color: #F0C45F;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .rating,
+    .rating-stars
+) .is-inactive {
+    color: #777195;
+}
+
+
+/* =====================================================================
+   32. SIGNATURE / CAPTCHA / CONDITIONAL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 100px;
+
+    border: 1px solid rgba(136, 116, 234, 0.77);
+    border-radius: 7px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 23px,
+            rgba(136, 116, 234, 0.9) 23px 24px,
+            transparent 24px 48px
+        ),
+        #201C4B;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 5px 0;
+    overflow: hidden;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    [hidden],
+    .is-conditionally-hidden
+) {
+    display: none !important;
+}
+
+
+/* =====================================================================
+   33. REPEATERS / SCALES / UPLOAD FEEDBACK
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 9px;
+
+    border: 1px solid rgba(136, 116, 234, 0.48);
+    border-radius: 7px;
+
+    background: #201C4B;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .numeric-scale,
+    .likert
+) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area :is(
+    .file-name,
+    .upload-status
+) {
+    color: #BEB8E8;
+
+    font-family: var(--mic-body);
+    font-size: 0.625rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 8px;
+
+    border: 1px solid #FF93B4;
+    border-radius: 5px;
+
+    background: #472139;
+    color: #FFE1EC;
+
+    font-family: var(--mic-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================================
+   34. INPUT GROUPS / OTP
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .input-group > :is(
+    input,
+    select
+) {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 5px;
+    max-width: 294px;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 3px;
+    padding-left: 3px;
+
+    font-family: var(--mic-mono);
+    font-weight: 600;
+    text-align: center;
+}
+
+
+/* =====================================================================
+   35. CAMPAIGN CTA / LAUNCH INTO MIDNIGHT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 53px;
+
+    padding: 10px 61px;
+
+    font-family: var(--mic-display);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 600;
+    line-height: 1.25;
+
+    letter-spacing: 0.065em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform 180ms ease,
+        filter 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid #43D1CF;
+    border-radius: 12px 4px 12px 4px;
+
+    background:
+        linear-gradient(
+            108deg,
+            #4935AA 0%,
+            #6651CF 48%,
+            #8874EA 100%
+        );
+
+    color: #FFFFFF;
+
+    text-shadow: 0 1px 3px rgba(9, 9, 29, 0.24);
+
+    box-shadow:
+        0 11px 27px rgba(5, 4, 19, 0.38),
+        0 0 0 3px rgba(67, 209, 207, 0.065),
+        0 0 19px rgba(136, 116, 234, 0.21),
+        inset 0 1px 0 rgba(246, 243, 255, 0.25),
+        inset 0 -3px 0 rgba(9, 9, 29, 0.19);
+}
+
+/* Reserved left launch-symbol compartment */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__cta--primary::before {
+    content: "✦";
+
+    position: absolute;
+    top: 50%;
+    left: 7px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 37px;
+    height: 37px;
+
+    border: 1px solid rgba(240, 196, 95, 0.85);
+    border-radius: 9px 3px 9px 3px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #29245C,
+            #12102C
+        );
+
+    color: #F0C45F;
+
+    font-family: Georgia, serif;
+    font-size: 1.3125rem;
+    line-height: 1;
+
+    box-shadow:
+        inset 0 0 0 2px rgba(240, 196, 95, 0.07),
+        0 0 10px rgba(240, 196, 95, 0.11);
+}
+
+/* Reserved right turquoise arrow compartment */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__cta--primary::after {
+    content: "↗";
+
+    position: absolute;
+    top: 50%;
+    right: 7px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 37px;
+    height: 37px;
+
+    border: 1px solid #84F5ED;
+    border-radius: 9px 3px 9px 3px;
+
+    background:
+        linear-gradient(
+            140deg,
+            #43D1CF,
+            #8CECE7
+        );
+
+    color: #12102C;
+
+    font-family: var(--mic-body);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1;
+
+    transition: transform 180ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__cta:hover {
+    transform: translateY(-2px);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__cta--primary:hover {
+    filter: brightness(1.10);
+
+    box-shadow:
+        0 15px 30px rgba(5, 4, 19, 0.43),
+        0 0 25px rgba(67, 209, 207, 0.19),
+        0 0 0 3px rgba(67, 209, 207, 0.11);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__cta--primary:hover::after {
+    transform: translate(2px, -52%);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__cta:active {
+    transform: translateY(1px);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__cta:focus-visible {
+    outline: 2px solid #43D1CF;
+    outline-offset: 4px;
+}
+
+
+/* =====================================================================
+   36. FINE PRINT / OBSERVATORY FOOTNOTE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 5px 0 0 16px;
+
+    color: #BEB8E8;
+
+    font-family: var(--mic-body);
+    font-size: var(--rayslead-theme-fine-print-size);
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__fine-print::before {
+    content: "✧";
+
+    position: absolute;
+    top: 5px;
+    left: 0;
+
+    color: #43D1CF;
+
+    font-family: Georgia, serif;
+    font-size: 0.8125rem;
+    line-height: 1;
+}
+
+
+/* =====================================================================
+   37. CLOSE / OBSERVATORY CONTROL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 19px;
+    right: 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    padding: 0;
+
+    border: 1px solid #43D1CF;
+    border-radius: 9px 3px 9px 3px;
+
+    background:
+        linear-gradient(
+            140deg,
+            #29245C,
+            #12102C
+        );
+
+    color: #DCD5FF;
+
+    font-family: var(--mic-body);
+    font-size: 1.1875rem;
+    font-weight: 400;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 0 0 2px rgba(67, 209, 207, 0.075),
+        0 3px 10px rgba(5, 4, 19, 0.28);
+
+    transition:
+        transform 170ms ease,
+        background-color 170ms ease,
+        box-shadow 170ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__close:hover {
+    transform: rotate(90deg);
+
+    background: #4935AA;
+    color: #FFFFFF;
+
+    box-shadow: 0 0 14px rgba(67, 209, 207, 0.21);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid #43D1CF;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================================
+   38. CAMPAIGN SUCCESS / ERROR
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+:is(
+    .rayslead-success,
+    .rayslead-error
+) {
+    padding: 11px 13px;
+
+    border-radius: 7px;
+
+    font-family: var(--mic-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-success {
+    border: 1px solid #69F2E8;
+    border-left: 4px solid #69F2E8;
+
+    background: #153E47;
+    color: #E3FFFD;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-error {
+    border: 1px solid #FF93B4;
+    border-left: 4px solid #FFB4CB;
+
+    background: #472139;
+    color: #FFE1EC;
+}
+
+
+/* =====================================================================
+   39. TYPOGRAPHY NORMALIZATION
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__content :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6
+) {
+    font-family: var(--mic-display);
+    letter-spacing: -0.035em;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__headline:is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6
+) {
+    margin: 0;
+    padding-bottom: 21px;
+
+    color: #F6F3FF;
+
+    font-family: var(--mic-display);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.16;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__content p {
+    max-width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+:is(
+    .rayslead-campaign__content,
+    .rayslead-campaign__form-area
+) small {
+    font-size: var(--rayslead-theme-fine-print-size);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__content strong {
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__headline strong,
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__offer-value strong {
+    font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+.rayslead-campaign__content a:not(.rayslead-campaign__cta) {
+    color: #73EBE3;
+    text-underline-offset: 3px;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+:is(
+    .rayslead-campaign__content,
+    .rayslead-campaign__form-area
+) button {
+    font-family: var(--mic-body);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================================================
+   40. RESPONSIVE — TABLET / 782PX
+   ===================================================================== */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] {
+        --rayslead-theme-headline-size: 2.1875rem;
+        --rayslead-theme-offer-size: 2.0625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__content {
+        gap: 12px;
+        padding: 42px 29px 33px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__inner::after {
+        right: -125px;
+        opacity: 0.46;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* =====================================================================
+   41. RESPONSIVE — FORM GRIDS / 560PX
+   ===================================================================== */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__form-area :is(
+        .form-row,
+        .form-row--3
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 210px;
+    }
+}
+
+
+/* =====================================================================
+   42. RESPONSIVE — MOBILE / 480PX
+   ===================================================================== */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] {
+        --rayslead-theme-font-size: 0.75rem;
+        --rayslead-theme-eyebrow-size: 0.53125em;
+        --rayslead-theme-headline-size: 1.875rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.65625em;
+        --rayslead-theme-offer-size: 1.75rem;
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-field-size: 0.75em;
+        --rayslead-theme-cta-size: 0.6875em;
+        --rayslead-theme-fine-print-size: 0.5625em;
+        --rayslead-theme-micro-size: 0.5em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__content {
+        gap: 10px;
+        padding: 38px 17px 27px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__content::before {
+        font-size: 0.5rem;
+        letter-spacing: 0;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__inner::after {
+        top: 70px;
+        right: -168px;
+
+        transform: scale(0.78);
+        transform-origin: top right;
+
+        opacity: 0.29;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__eyebrow {
+        min-height: 27px;
+        padding: 5px 10px 5px 34px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__eyebrow::before {
+        width: 22px;
+        height: 21px;
+
+        font-size: 1.0625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__headline,
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__headline:is(
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6
+    ) {
+        max-width: 100%;
+        padding-bottom: 19px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__body {
+        padding: 9px 10px;
+        line-height: 1.55;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__features {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__feature {
+        min-height: 34px;
+        padding: 4px 8px 4px 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__feature::before {
+        flex-basis: 25px;
+
+        width: 25px;
+        height: 25px;
+
+        font-size: 0.9375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__media {
+        padding: 28px 9px 26px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__media::before,
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__media::after {
+        font-size: 0.46875rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__offer {
+	padding: 13px 12px;
+}
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__offer-value {
+	max-width: 100%;
+}
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__coupon {
+        min-height: 44px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 42px;
+        width: 42px;
+
+        font-size: 1.3125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__coupon::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__coupon-code {
+        padding: 8px 11px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__form-area :is(
+        input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+        select
+    ) {
+        min-height: 36px;
+        padding: 7px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 64px;
+        padding: 7px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__cta {
+        min-height: 48px;
+        padding: 8px 46px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__cta--primary::before,
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__cta--primary::after {
+        width: 31px;
+        height: 31px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__cta--primary::before {
+        left: 5px;
+        font-size: 1.125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__cta--primary::after {
+        right: 5px;
+        font-size: 1.1875rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__close {
+        top: 16px;
+        right: 13px;
+
+        width: 26px;
+        height: 26px;
+    }
+}
+
+
+/* =====================================================================
+   43. RESPONSIVE — SMALL MOBILE / 360PX
+   ===================================================================== */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] {
+        --rayslead-theme-headline-size: 1.6875rem;
+        --rayslead-theme-offer-size: 1.5625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__content {
+        gap: 9px;
+        padding: 36px 12px 24px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__content::before {
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__feature {
+        min-height: 32px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__offer {
+	padding: 11px 10px;
+}
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__cta {
+        min-height: 44px;
+        padding: 8px 42px;
+    }
+}
+
+
+/* =====================================================================
+   44. HIGH-CONTRAST ACCESSIBILITY
+   ===================================================================== */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__inner {
+        border-width: 2px;
+        border-color: #43D1CF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    :is(
+        .rayslead-campaign__headline,
+        .rayslead-campaign__body,
+        .rayslead-campaign__feature
+    ) {
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__fine-print {
+        color: #F6F3FF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    :is(
+        .rayslead-campaign__feature,
+        .rayslead-campaign__media,
+        .rayslead-campaign__coupon
+    ) {
+        border-color: #43D1CF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__form-area :is(
+        input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+        select,
+        textarea
+    ) {
+        border-width: 2px;
+        border-color: #43D1CF;
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    .rayslead-campaign__cta--primary {
+        border-width: 2px;
+        border-color: #43D1CF;
+    }
+}
+
+
+/* =====================================================================
+   45. REDUCED MOTION
+   ===================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] *,
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] *::before,
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"]
+    :is(
+        .rayslead-campaign__feature,
+        .rayslead-campaign__cta,
+        .rayslead-campaign__close
+    ):hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] input,
+	.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] select,
+	.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] textarea,
+	.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="midnight-indigo-cosmic-new-year"] .rayslead-campaign__form-area {
+	background-color: rgba(41, 36, 92, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

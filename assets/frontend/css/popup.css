@@ -1,0 +1,227 @@
+/**
+ * Popup campaigns.
+ *
+ * @package RaysLead
+ */
+
+/* =====================================================
+   Popup Wrapper
+===================================================== */
+
+.rayslead-popup {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+/* =====================================================
+   Visible State
+===================================================== */
+
+.rayslead-popup.rayslead-popup-active {
+	display: block;
+}
+
+/* =====================================================
+   Overlay
+===================================================== */
+
+.rayslead-popup-overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.65);
+	backdrop-filter: blur(2px);
+}
+
+/* =====================================================
+   Popup Container
+===================================================== */
+
+.rayslead-popup-container {
+	position: relative;
+	z-index: 2;
+	width: 90%;
+	max-width: 650px;
+	margin: 8vh auto;
+	padding: var(--rayslead-space-6);
+	background: var(--rayslead-color-white);
+	border-radius: var(--rayslead-radius-lg);
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+	box-sizing: border-box;
+	animation: raysleadPopupFadeIn 0.25s ease;
+}
+
+/* =====================================================
+   Popup Content
+===================================================== */
+
+.rayslead-popup-content {
+	color: var(--rayslead-color-text);
+	font-family: var(--rayslead-font-family);
+	font-size: var(--rayslead-font-size-base);
+	line-height: var(--rayslead-line-height-base);
+}
+
+/*
+ * The real frontend popup scrolls at the popup-wrapper level.
+ * Let the themed campaign shell grow to the full content height so decorative
+ * borders and inset pseudo-elements reach the actual bottom of the template.
+ */
+.rayslead-popup
+.rayslead-campaign--popup
+.rayslead-campaign__inner {
+	height: auto !important;
+	min-height: 0 !important;
+	max-height: none !important;
+
+	overflow: visible !important;
+	overflow-x: visible !important;
+	overflow-y: visible !important;
+
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+}
+
+
+/* =====================================================
+   Popup Content Typography
+===================================================== */
+
+.rayslead-popup-content h1,
+.rayslead-popup-content h2,
+.rayslead-popup-content h3,
+.rayslead-popup-content h4,
+.rayslead-popup-content h5,
+.rayslead-popup-content h6 {
+	color: var(--rayslead-color-text);
+	font-family: var(--rayslead-font-family);
+}
+
+.rayslead-popup-content p {
+	color: var(--rayslead-color-text);
+	font-family: var(--rayslead-font-family);
+}
+
+/* =====================================================
+   Close Button
+===================================================== */
+
+.rayslead-popup-close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 20;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid rgba(3, 14, 39, 0.12);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.92);
+	color: var(--rayslead-color-text-muted);
+	font-family: var(--rayslead-font-family);
+	font-size: 28px;
+	font-weight: var(--rayslead-font-weight-normal);
+	line-height: 1;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgba(3, 14, 39, 0.10);
+	transition:
+		color 0.2s ease,
+		background-color 0.2s ease,
+		border-color 0.2s ease;
+}
+
+.rayslead-popup-close:hover,
+.rayslead-popup-close:focus {
+	border-color: rgba(253, 93, 20, 0.35);
+	background: var(--rayslead-color-white);
+	color: var(--rayslead-color-orange);
+	outline: none;
+}
+
+.rayslead-popup-close:focus-visible {
+	outline: 2px solid var(--rayslead-color-orange);
+	outline-offset: 2px;
+}
+
+/* =====================================================
+   Popup Links
+===================================================== */
+
+.rayslead-popup-content a {
+	color: var(--rayslead-link-color);
+	text-decoration: underline;
+}
+
+.rayslead-popup-content a:hover,
+.rayslead-popup-content a:focus {
+	color: var(--rayslead-link-hover);
+}
+
+/* =====================================================
+   Animation
+===================================================== */
+
+@keyframes raysleadPopupFadeIn {
+
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* =====================================================
+   Mobile
+===================================================== */
+
+@media (max-width: 767px) {
+
+	.rayslead-popup-container {
+		width: calc(100% - 32px);
+		margin: 20px auto;
+		padding: var(--rayslead-space-5);
+	}
+
+	.rayslead-popup-content {
+		font-size: 15px;
+	}
+
+	.rayslead-popup-close {
+		top: 8px;
+		right: 8px;
+	}
+}
+
+/* =====================================================
+   Reduced Motion
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rayslead-popup-container {
+		animation: none;
+	}
+
+	.rayslead-popup-close {
+		transition: none;
+	}
+}
+
+/* =====================================================
+   Prevent Page Scrolling
+===================================================== */
+
+.rayslead-popup-open {
+	overflow: hidden;
+}

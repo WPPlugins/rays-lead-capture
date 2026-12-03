@@ -1,0 +1,2891 @@
+/* ==========================================================
+   1. THEME TOKENS
+   COPPER APPRENTICESHIP HALL — Heritage / Warm / Dark
+
+   Craft-focused educational styling inspired by apprenticeship
+   benches, hand-bound workshop manuals, stamped competency
+   cards, joinery marks, tool cabinets and practical instruction.
+
+   This theme deliberately avoids the factory / heavy-machinery
+   visual language of prior industrial themes. Its identity uses
+   craft marks, dovetail-like corners, lesson tabs, warm copper,
+   lively brass and ember accents.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+	--rayslead-theme-font: "Candara", "Trebuchet MS", Calibri, sans-serif;
+	--rayslead-theme-heading-font: "Perpetua", "Palatino Linotype", Georgia, serif;
+	--rayslead-theme-display-font: "Copperplate", "Copperplate Gothic Light", "Trebuchet MS", sans-serif;
+	--rayslead-theme-ui-font: "Tahoma", "Verdana", "Segoe UI", sans-serif;
+	--rayslead-theme-mono-font: "Consolas", "Lucida Console", monospace;
+
+	--rayslead-theme-font-size: 1rem;
+	--rayslead-theme-eyebrow-size: 0.75em;
+	--rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+	--rayslead-theme-body-size: 1em;
+	--rayslead-theme-feature-size: 0.8125em;
+	--rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+	--rayslead-theme-coupon-size: 0.875em;
+	--rayslead-theme-field-size: 1em;
+	--rayslead-theme-cta-size: 0.875em;
+	--rayslead-theme-fine-print-size: 0.75em;
+
+	/* Core palette */
+	--apprenticeship-copper: #C66939;
+	--apprenticeship-copper-bright: #E17B43;
+	--apprenticeship-copper-deep: #934829;
+	--training-rust: #AD4E38;
+	--training-rust-bright: #D45F40;
+	--training-rust-deep: #7D362A;
+	--craft-chestnut: #87503B;
+	--craft-chestnut-bright: #A96849;
+	--craft-chestnut-deep: #603829;
+	--skill-brass: #E5A73B;
+	--skill-brass-bright: #F4C052;
+	--ember-orange: #F17A36;
+	--apprenticeship-walnut: #30231F;
+
+	/* Supporting workshop colors */
+	--hall-night: #201714;
+	--hall-deep: #281C19;
+	--hall-panel: #3B2923;
+	--hall-panel-raised: #493028;
+	--hall-copper-ink: #FFD8A6;
+	--hall-cream: #FFE8BD;
+	--hall-sawdust: #DDBB83;
+	--hall-muted: #C6A08A;
+	--hall-line: rgba(229, 167, 59, 0.25);
+
+	--rayslead-theme-bg: var(--apprenticeship-walnut);
+	--rayslead-theme-text: var(--hall-cream);
+	--rayslead-theme-border: rgba(229, 167, 59, 0.31);
+	--rayslead-theme-primary: var(--apprenticeship-copper);
+	--rayslead-theme-accent: var(--skill-brass);
+	--rayslead-theme-success: #72D486;
+	--rayslead-theme-error: #FF6F5D;
+
+	/* Bench-board texture, measuring ticks and warm craft glow. */
+	--rayslead-theme-shell-background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 47px,
+			rgba(229, 167, 59, 0.045) 47px 48px,
+			transparent 48px 95px
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 22px,
+			rgba(198, 105, 57, 0.035) 22px 23px
+		),
+		linear-gradient(
+			117deg,
+			transparent 0 48%,
+			rgba(241, 122, 54, 0.045) 48% 49%,
+			transparent 49% 100%
+		),
+		radial-gradient(
+			circle at 87% 13%,
+			rgba(229, 167, 59, 0.16),
+			transparent 23%
+		),
+		radial-gradient(
+			circle at 8% 86%,
+			rgba(198, 105, 57, 0.20),
+			transparent 27%
+		),
+		linear-gradient(
+			145deg,
+			#3B2923 0%,
+			#30231F 48%,
+			#251916 100%
+		);
+
+	--rayslead-theme-field-background:
+		linear-gradient(180deg, #463028 0%, #38251F 100%);
+	--rayslead-theme-field-border: 1px solid rgba(229, 167, 59, 0.28);
+	--rayslead-theme-field-text: #FFE5B8;
+
+	--rayslead-theme-cta-background:
+		linear-gradient(
+			102deg,
+			#AD4E38 0%,
+			#C66939 50%,
+			#F17A36 100%
+		);
+	--rayslead-theme-cta-text: #FFF1CB;
+
+	/* Extended form tokens */
+	--rayslead-form-label-color: #F2C36D;
+	--rayslead-form-label-size: 0.8125em;
+	--rayslead-form-label-weight: 600;
+	--rayslead-form-help-color: #C8A18A;
+	--rayslead-form-help-size: 0.75em;
+	--rayslead-form-required-color: #FF765E;
+
+	--rayslead-form-field-bg: #3D2923;
+	--rayslead-form-field-alt-bg: #34231E;
+	--rayslead-form-field-text: #FFE5B8;
+	--rayslead-form-field-placeholder: #B88C78;
+	--rayslead-form-field-border-color: rgba(229, 167, 59, 0.27);
+	--rayslead-form-field-border: 1px solid var(--rayslead-form-field-border-color);
+	--rayslead-form-field-radius: 2px 9px 2px 9px;
+	--rayslead-form-field-height: 39px;
+	--rayslead-form-field-padding-x: 13px;
+	--rayslead-form-field-padding-y: 7px;
+	--rayslead-form-field-shadow:
+		inset 0 1px 0 rgba(255, 232, 189, 0.04),
+		inset 0 -2px 0 rgba(24, 13, 10, 0.25),
+		0 4px 10px rgba(20, 10, 7, 0.10);
+
+	--rayslead-form-hover-border: var(--apprenticeship-copper-bright);
+	--rayslead-form-focus-border: var(--skill-brass);
+	--rayslead-form-focus-ring: 0 0 0 3px rgba(229, 167, 59, 0.13);
+
+	--rayslead-form-choice-bg: #3D2923;
+	--rayslead-form-choice-border: 1px solid rgba(229, 167, 59, 0.42);
+	--rayslead-form-choice-active: var(--apprenticeship-copper);
+	--rayslead-form-choice-check: #FFF0C5;
+
+	--rayslead-form-disabled-bg: #332521;
+	--rayslead-form-disabled-text: #897069;
+
+	--rayslead-form-error: #FF6F5D;
+	--rayslead-form-error-bg: rgba(255, 111, 93, 0.10);
+	--rayslead-form-success: #72D486;
+	--rayslead-form-success-bg: rgba(114, 212, 134, 0.10);
+	--rayslead-form-warning: #F3BE4D;
+	--rayslead-form-warning-bg: rgba(243, 190, 77, 0.10);
+
+	--rayslead-form-submit-bg:
+		linear-gradient(
+			105deg,
+			#AD4E38 0%,
+			#C66939 48%,
+			#F17A36 100%
+		);
+	--rayslead-form-submit-text: #FFF0C8;
+	--rayslead-form-submit-border: 1px solid rgba(229, 167, 59, 0.52);
+	--rayslead-form-submit-radius: 2px 13px 2px 13px;
+	--rayslead-form-submit-shadow:
+		0 9px 18px rgba(18, 8, 5, 0.26),
+		4px 4px 0 rgba(229, 167, 59, 0.15);
+
+	--rayslead-form-upload-bg: #37251F;
+	--rayslead-form-upload-border: 1px dashed rgba(229, 167, 59, 0.45);
+	--rayslead-form-section-border: rgba(229, 167, 59, 0.19);
+
+	box-sizing: border-box;
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-font-size);
+	color: var(--rayslead-theme-text);
+}
+
+
+/* ==========================================================
+   2. UNIVERSAL BOX SIZING
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] *,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] *::before,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] *::after {
+	box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   3. CAMPAIGN SHELL
+   Joinery-inspired offset corners and measuring-rule details.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__inner {
+	position: relative;
+	isolation: isolate;
+	width: 100%;
+	overflow: hidden;
+	border: 1px solid rgba(229, 167, 59, 0.31);
+	border-radius: 18px 3px 18px 3px;
+	background-color: var(--apprenticeship-walnut);
+	background-image: var(--rayslead-theme-shell-background);
+	color: var(--hall-cream);
+	box-shadow:
+		inset 0 0 0 5px rgba(135, 80, 59, 0.15),
+		inset 0 0 0 6px rgba(229, 167, 59, 0.07),
+		0 30px 65px rgba(18, 8, 5, 0.34);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__inner::before {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	inset: 11px;
+	border-top: 1px solid rgba(229, 167, 59, 0.19);
+	border-bottom: 1px solid rgba(198, 105, 57, 0.20);
+	background:
+		repeating-linear-gradient(
+			90deg,
+			var(--skill-brass) 0 2px,
+			transparent 2px 9px
+		) left top / 176px 5px no-repeat,
+		repeating-linear-gradient(
+			90deg,
+			var(--ember-orange) 0 13px,
+			transparent 13px 17px
+		) right bottom / 144px 3px no-repeat;
+	pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__inner::after {
+	content: "CA";
+	position: absolute;
+	z-index: 1;
+	left: 20px;
+	top: 19px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 43px;
+	height: 36px;
+	border: 1px solid rgba(229, 167, 59, 0.48);
+	border-radius: 2px 12px 2px 12px;
+	background:
+		linear-gradient(
+			135deg,
+			var(--training-rust) 0 45%,
+			var(--apprenticeship-copper) 45% 78%,
+			var(--craft-chestnut) 78%
+		);
+	color: #FFF0C8;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.625rem;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.08em;
+	box-shadow:
+		inset 0 -3px 0 rgba(229, 167, 59, 0.16),
+		4px 4px 0 rgba(18, 8, 5, 0.14);
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   4. POPUP / INLINE MODIFIERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+	width: min(94vw, 760px);
+	max-height: min(92vh, 960px);
+	margin: 4vh auto;
+	overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+	max-width: 100%;
+	margin: 0;
+}
+
+
+/* ==========================================================
+   5. CONTENT LAYERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* ==========================================================
+   6. CONTENT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__content {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 65px 43px 39px;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__content::before {
+	content: "";
+	position: absolute;
+	top: 29px;
+	right: 48px;
+	width: 222px;
+	height: 14px;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			var(--skill-brass) 0 2px,
+			transparent 2px 11px
+		) top / 100% 3px no-repeat,
+		linear-gradient(
+			90deg,
+			var(--training-rust) 0 18%,
+			transparent 18% 21%,
+			var(--apprenticeship-copper) 21% 52%,
+			transparent 52% 55%,
+			var(--ember-orange) 55% 74%,
+			transparent 74% 77%,
+			var(--skill-brass) 77%
+		) bottom / 100% 3px no-repeat;
+	pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__content::after {
+	content: "APPRENTICESHIP HALL · PRACTICAL STUDIES";
+	position: absolute;
+	top: 49px;
+	right: 48px;
+	color: var(--skill-brass);
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.375rem;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   7. EYEBROW
+   Compact workshop lesson tab.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__eyebrow {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	width: fit-content;
+	max-width: 100%;
+	min-height: 25px;
+	margin: 0;
+	padding: 5px 14px 5px 43px;
+	border: 1px solid rgba(229, 167, 59, 0.26);
+	border-left: 0;
+	border-radius: 2px 13px 2px 13px;
+	background:
+		linear-gradient(
+			90deg,
+			rgba(173, 78, 56, 0.9),
+			rgba(135, 80, 59, 0.9)
+		);
+	color: #F4C569;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-eyebrow-size);
+	font-weight: 600;
+	line-height: 1.1;
+	letter-spacing: 0.11em;
+	text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__eyebrow::before {
+	content: "⌁";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 31px;
+	height: 25px;
+	transform: translateY(-50%);
+	border-right: 1px solid rgba(229, 167, 59, 0.34);
+	border-radius: 2px 8px 2px 8px;
+	background: var(--training-rust);
+	color: #FFF0C6;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.75rem;
+	font-weight: 400;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   8. HEADLINE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__headline {
+	position: relative;
+	max-width: 15em;
+	margin: 0;
+	padding: 0 0 23px;
+	color: #FFE8BD;
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-headline-size);
+	font-weight: 400;
+	line-height: 1.07;
+	letter-spacing: -0.016em;
+	text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__headline::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 5px;
+	width: min(458px, 96%);
+	height: 12px;
+	background:
+		linear-gradient(
+			90deg,
+			var(--apprenticeship-copper) 0 24%,
+			transparent 24% 27%,
+			var(--skill-brass) 27% 39%,
+			transparent 39% 42%,
+			var(--training-rust-bright) 42% 66%,
+			transparent 66% 69%,
+			var(--ember-orange) 69% 87%,
+			transparent 87%
+		) top / 100% 3px no-repeat,
+		repeating-linear-gradient(
+			90deg,
+			rgba(229, 167, 59, 0.56) 0 1px,
+			transparent 1px 8px
+		) bottom / 100% 4px no-repeat;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__headline strong {
+	color: var(--skill-brass-bright);
+	font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__headline em {
+	color: #F49354;
+	font-style: normal;
+	font-weight: 400;
+}
+
+
+/* ==========================================================
+   9. BODY COPY
+   Workshop-note panel with fixed joinery motif.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__body {
+	position: relative;
+	max-width: 68ch;
+	margin: 0;
+	padding: 10px 14px 10px 53px;
+	border-top: 1px solid rgba(229, 167, 59, 0.16);
+	border-bottom: 1px solid rgba(229, 167, 59, 0.12);
+	border-radius: 2px 10px 2px 10px;
+	background:
+		linear-gradient(
+			90deg,
+			rgba(198, 105, 57, 0.9),
+			rgba(135, 80, 59, 0.9) 57%,
+			transparent
+		);
+	color: #DAB9A2;
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-body-size);
+	font-weight: 400;
+	line-height: 1.5;
+	box-shadow: inset 3px 0 0 var(--apprenticeship-copper);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__body::before {
+	content: "⌘";
+	position: absolute;
+	left: 10px;
+	top: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 29px;
+	height: 27px;
+	transform: translateY(-50%);
+	border: 1px solid rgba(229, 167, 59, 0.34);
+	border-radius: 3px 10px 3px 10px;
+	background: #503229;
+	color: var(--skill-brass);
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__body strong {
+	color: #F6C86C;
+	font-weight: 600;
+}
+
+
+/* ==========================================================
+   10. FEATURES
+   Compact competency-card rows.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__features {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 5px 7px;
+	width: 100%;
+	margin: 0;
+	padding: 12px 0 0;
+	border-top: 1px solid rgba(229, 167, 59, 0.15);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__features::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: -3px;
+	width: 182px;
+	height: 6px;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			var(--apprenticeship-copper) 0 15px,
+			transparent 15px 18px,
+			var(--skill-brass) 18px 21px,
+			transparent 21px 27px
+		);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__feature {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	min-height: 33px;
+	padding: 3px 10px 3px 4px;
+	border: 1px solid rgba(229, 167, 59, 0.17);
+	border-radius: 2px 11px 2px 11px;
+	background:
+		linear-gradient(
+			90deg,
+			rgba(198, 105, 57, 0.9),
+			rgba(59, 41, 35, 0.92) 39%,
+			rgba(48, 35, 31, 0.94)
+		);
+	color: #DFC1AA;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-feature-size);
+	font-weight: 500;
+	line-height: 1.2;
+	box-shadow: inset 0 -2px 0 rgba(229, 167, 59, 0.05);
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		background 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__feature::before {
+	flex: 0 0 28px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 26px;
+	border-right: 1px solid rgba(229, 167, 59, 0.30);
+	border-radius: 2px 8px 2px 8px;
+	background: rgba(173, 78, 56, 0.31);
+	color: var(--skill-brass-bright);
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.625rem;
+	font-weight: 500;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__feature:nth-child(1)::before {
+	content: "01";
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__feature:nth-child(2)::before {
+	content: "02";
+	color: #F18B4B;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__feature:nth-child(3)::before {
+	content: "03";
+	color: #F4C75F;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__feature:nth-child(4)::before {
+	content: "04";
+	color: #E57A58;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__feature:hover {
+	transform: translateX(2px);
+	border-color: rgba(241, 122, 54, 0.56);
+	background:
+		linear-gradient(
+			90deg,
+			rgba(241, 122, 54, 0.25),
+			rgba(70, 44, 36, 0.96)
+		);
+}
+
+
+/* ==========================================================
+   11. MEDIA
+   Practical demonstration-card framing.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__media {
+	position: relative;
+	width: 100%;
+	padding: 7px;
+	overflow: hidden;
+	border: 1px solid rgba(229, 167, 59, 0.29);
+	border-radius: 14px 2px 14px 2px;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			var(--skill-brass) 0 2px,
+			transparent 2px 10px
+		) top / 100% 3px no-repeat,
+		linear-gradient(
+			90deg,
+			var(--training-rust) 0 23%,
+			var(--apprenticeship-copper) 23% 56%,
+			var(--ember-orange) 56% 78%,
+			var(--skill-brass) 78%
+		) bottom / 100% 3px no-repeat,
+		#251916;
+	box-shadow:
+		0 12px 24px rgba(17, 7, 4, 0.24),
+		5px 5px 0 rgba(198, 105, 57, 0.11);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__media::before {
+	content: "PRACTICAL DEMONSTRATION · 01";
+	position: absolute;
+	z-index: 2;
+	left: 14px;
+	bottom: 14px;
+	display: flex;
+	align-items: center;
+	min-height: 23px;
+	padding: 4px 10px 4px 39px;
+	border: 1px solid rgba(229, 167, 59, 0.37);
+	border-radius: 2px 9px 2px 9px;
+	background:
+		linear-gradient(
+			90deg,
+			var(--apprenticeship-copper) 0 29px,
+			rgba(48, 35, 31, 0.94) 29px
+		);
+	color: #F5CC7B;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.375rem;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.11em;
+	text-transform: uppercase;
+	box-shadow: 0 4px 10px rgba(15, 6, 3, 0.22);
+	pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__image {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	border-radius: 9px 2px 9px 2px;
+	filter: saturate(1.08) contrast(1.035) sepia(0.035);
+}
+
+
+/* ==========================================================
+   12. OFFER
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 8px 13px;
+	border-top: 1px solid rgba(229, 167, 59, 0.19);
+	border-bottom: 1px solid rgba(229, 167, 59, 0.13);
+	background: linear-gradient(
+			90deg,
+			rgba(198, 105, 57, 0.9),
+			rgba(135, 80, 59, 0.9) 56%,
+			transparent
+		);
+}
+
+
+/* ==========================================================
+   13. OFFER VALUE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: #F4C45D;
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.012em;
+	overflow-wrap: normal;
+}
+
+
+/* ==========================================================
+   14. COUPON
+   Competency-card / apprenticeship record treatment.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__coupon {
+	position: relative;
+	display: flex;
+	align-items: stretch;
+	min-height: 52px;
+	overflow: hidden;
+	border: 1px solid rgba(229, 167, 59, 0.40);
+	border-radius: 11px 2px 11px 2px;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 18px,
+			rgba(135, 80, 59, 0.9) 18px 19px
+		),
+		linear-gradient(
+			100deg,
+			#FFE7B7,
+			#EFC57C
+		);
+	box-shadow:
+		0 8px 18px rgba(16, 6, 3, 0.21),
+		4px 4px 0 rgba(198, 105, 57, 0.17);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__coupon::before {
+	content: "✓";
+	flex: 0 0 57px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 57px;
+	border-right: 1px dashed rgba(255, 231, 183, 0.54);
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 8px,
+			rgba(255, 240, 199, 0.07) 8px 9px
+		),
+		linear-gradient(
+			145deg,
+			#AD4E38,
+			#C66939 58%,
+			#87503B
+		);
+	color: #FFF0C7;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	line-height: 1;
+	box-shadow: inset -3px 0 0 rgba(229, 167, 59, 0.18);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__coupon::after {
+	content: "APPRENTICESHIP SKILL PASS";
+	position: absolute;
+	right: 13px;
+	top: 7px;
+	color: #87422F;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.375rem;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__coupon-code {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 18px 171px 8px 14px;
+	color: #563127;
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-theme-coupon-size);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   15. FORM AREA — EXTENDED FORM CONTRACT V1
+   Compact competency-record fields with copper corner marks.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	width: 100%;
+	min-width: 0;
+	padding: 4px 0;
+}
+
+
+/* Form shell normalization */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+	color: inherit !important;
+	box-shadow: none !important;
+}
+
+
+/* Field wrappers */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+	width: 100%;
+	min-width: 0;
+	margin: 0 0 5px;
+	padding: 0;
+}
+
+
+/* Labels */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rcf-label {
+	display: block;
+	margin: 0 0 3px;
+	color: var(--rayslead-form-label-color) !important;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-label-size);
+	font-weight: var(--rayslead-form-label-weight);
+	line-height: 1.15;
+	letter-spacing: 0.075em;
+	text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .is-required {
+	color: var(--rayslead-form-required-color);
+}
+
+
+/* Standard text controls */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area textarea {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: var(--rayslead-form-field-height);
+	padding: var(--rayslead-form-field-padding-y) var(--rayslead-form-field-padding-x);
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius) !important;
+	background:
+		linear-gradient(
+			135deg,
+			var(--apprenticeship-copper) 0 6px,
+			transparent 6px
+		) top left / 12px 12px no-repeat,
+		linear-gradient(
+			315deg,
+			rgba(229, 167, 59, 0.9) 0 5px,
+			transparent 5px
+		) bottom right / 11px 11px no-repeat,
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 26px,
+			rgba(229, 167, 59, 0.9) 26px 27px
+		),
+		var(--rayslead-theme-field-background) !important;
+	color: var(--rayslead-form-field-text) !important;
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-field-size);
+	font-weight: 400;
+	line-height: 1.25;
+	box-shadow: var(--rayslead-form-field-shadow);
+	transition:
+		border-color 130ms ease,
+		box-shadow 130ms ease,
+		background 130ms ease;
+}
+
+
+/* Explicit text-like input types */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="text"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="email"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="tel"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="url"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="search"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="password"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="number"] {
+	height: var(--rayslead-form-field-height);
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+}
+
+
+/* Placeholder */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area textarea::placeholder {
+	color: var(--rayslead-form-field-placeholder);
+	opacity: 0.92;
+}
+
+
+/* Textarea */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area textarea {
+	min-height: 74px;
+	resize: vertical;
+}
+
+
+/* Select and multi-select */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area select {
+	appearance: auto;
+	-webkit-appearance: menulist;
+	height: var(--rayslead-form-field-height);
+	color-scheme: dark;
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area select[multiple] {
+	height: auto;
+	min-height: 80px;
+	padding: 6px 10px;
+}
+
+
+/* Hover */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area select:hover,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area textarea:hover {
+	border-color: var(--rayslead-form-hover-border) !important;
+}
+
+
+/* Focus */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area textarea:focus {
+	outline: none;
+	border-color: var(--rayslead-form-focus-border) !important;
+	background:
+		linear-gradient(
+			135deg,
+			var(--ember-orange) 0 7px,
+			transparent 7px
+		) top left / 13px 13px no-repeat,
+		linear-gradient(
+			315deg,
+			var(--skill-brass) 0 6px,
+			transparent 6px
+		) bottom right / 12px 12px no-repeat,
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 26px,
+			rgba(229, 167, 59, 0.035) 26px 27px
+		),
+		linear-gradient(
+			180deg,
+			#4D3229,
+			#3C2821
+		) !important;
+	box-shadow:
+		var(--rayslead-form-focus-ring),
+		inset 3px 0 0 rgba(241, 122, 54, 0.38) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area :focus-visible {
+	outline: none;
+}
+
+
+/* Checkbox */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+	position: relative;
+	flex: 0 0 17px;
+	width: 17px;
+	height: 17px;
+	margin: 0;
+	border: var(--rayslead-form-choice-border);
+	border-radius: 2px 6px 2px 6px;
+	background: var(--rayslead-form-choice-bg);
+	cursor: pointer;
+	vertical-align: middle;
+	box-shadow: inset 0 -2px 0 rgba(229, 167, 59, 0.07);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+	border-color: var(--skill-brass);
+	background:
+		linear-gradient(
+			135deg,
+			var(--training-rust),
+			var(--apprenticeship-copper) 65%,
+			var(--ember-orange)
+		);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+	content: "✓";
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--rayslead-form-choice-check);
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+/* Radio */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+	flex: 0 0 17px;
+	width: 17px;
+	height: 17px;
+	margin: 0;
+	border: 1px solid rgba(229, 167, 59, 0.46);
+	border-radius: 50%;
+	background: #3D2923;
+	cursor: pointer;
+	vertical-align: middle;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+	border-color: var(--skill-brass);
+	background: var(--ember-orange);
+	box-shadow:
+		inset 0 0 0 4px #3D2923,
+		inset 0 0 0 7px var(--skill-brass);
+}
+
+
+/* Choice rows */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .terms-field {
+	display: flex;
+	align-items: flex-start;
+	gap: 7px;
+	min-width: 0;
+	color: #CEAA94;
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.625rem;
+	line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+	display: inline;
+	min-width: 0;
+	margin: 0;
+	color: #CEAA94 !important;
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.625rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="checkbox"]:focus-visible,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="radio"]:focus-visible {
+	box-shadow: 0 0 0 3px rgba(229, 167, 59, 0.18);
+}
+
+
+/* Toggle */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	flex: 0 0 39px;
+	width: 39px;
+	height: 20px;
+	padding: 2px;
+	border: 1px solid rgba(229, 167, 59, 0.38);
+	border-radius: 3px 10px 3px 10px;
+	background:
+		linear-gradient(
+			180deg,
+			#4A3028,
+			#34231E
+		);
+	cursor: pointer;
+	box-shadow: inset 0 1px 3px rgba(16, 6, 3, 0.33);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+	content: "";
+	width: 14px;
+	height: 14px;
+	border-radius: 2px 6px 2px 6px;
+	background: var(--skill-brass);
+	box-shadow: 0 2px 4px rgba(16, 6, 3, 0.30);
+	transition:
+		transform 130ms ease,
+		background 130ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+	border-color: var(--skill-brass);
+	background:
+		linear-gradient(
+			90deg,
+			var(--training-rust),
+			var(--apprenticeship-copper)
+		);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+	transform: translateX(18px);
+	background: #FFF0C5;
+}
+
+
+/* File upload */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+	min-height: 38px;
+	padding: 5px 7px;
+	border: var(--rayslead-form-upload-border);
+	border-radius: 3px 11px 3px 11px;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 23px,
+			rgba(229, 167, 59, 0.9) 23px 24px
+		),
+		var(--rayslead-form-upload-bg);
+	color: #C6A08A;
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.5625rem;
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+	margin-right: 8px;
+	padding: 6px 11px;
+	border: 1px solid rgba(229, 167, 59, 0.41);
+	border-radius: 2px 8px 2px 8px;
+	background:
+		linear-gradient(
+			135deg,
+			var(--training-rust),
+			var(--apprenticeship-copper)
+		);
+	color: #FFF0C6;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	box-shadow: inset 0 -2px 0 rgba(229, 167, 59, 0.17);
+}
+
+
+/* File drop */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .file-drop-zone {
+	position: relative;
+	padding: 8px 12px 8px 52px;
+	border: var(--rayslead-form-upload-border);
+	border-radius: 3px 12px 3px 12px;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 24px,
+			rgba(229, 167, 59, 0.9) 24px 25px
+		),
+		#37251F;
+	color: #C9A28A;
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.5625rem;
+	line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .file-drop-zone::before {
+	content: "＋";
+	position: absolute;
+	left: 10px;
+	top: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 29px;
+	height: 25px;
+	transform: translateY(-50%);
+	border: 1px solid rgba(229, 167, 59, 0.41);
+	border-radius: 2px 9px 2px 9px;
+	background:
+		linear-gradient(
+			135deg,
+			#5A3529,
+			#473027
+		);
+	color: var(--skill-brass);
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+	border-color: var(--ember-orange);
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 24px,
+			rgba(241, 122, 54, 0.9) 24px 25px
+		),
+		#432A22;
+	box-shadow: 0 0 0 3px rgba(241, 122, 54, 0.11);
+}
+
+
+/* Range */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="range"] {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 100%;
+	height: 22px;
+	margin: 0;
+	background: transparent;
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+	height: 5px;
+	border-radius: 0;
+	background:
+		linear-gradient(
+			90deg,
+			var(--craft-chestnut-deep),
+			var(--training-rust) 25%,
+			var(--apprenticeship-copper) 49%,
+			var(--ember-orange) 72%,
+			var(--skill-brass)
+		);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 14px;
+	height: 14px;
+	margin-top: -5px;
+	border: 2px solid var(--apprenticeship-walnut);
+	border-radius: 2px 6px 2px 6px;
+	background: var(--skill-brass-bright);
+	box-shadow:
+		0 0 0 1px rgba(241, 122, 54, 0.58),
+		0 2px 4px rgba(15, 5, 2, 0.27);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+	height: 5px;
+	border: 0;
+	border-radius: 0;
+	background:
+		linear-gradient(
+			90deg,
+			var(--craft-chestnut-deep),
+			var(--training-rust) 25%,
+			var(--apprenticeship-copper) 49%,
+			var(--ember-orange) 72%,
+			var(--skill-brass)
+		);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+	width: 11px;
+	height: 11px;
+	border: 2px solid var(--apprenticeship-walnut);
+	border-radius: 2px 6px 2px 6px;
+	background: var(--skill-brass-bright);
+	box-shadow:
+		0 0 0 1px rgba(241, 122, 54, 0.58),
+		0 2px 4px rgba(15, 5, 2, 0.27);
+}
+
+
+/* Color */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="color"] {
+	width: 43px;
+	height: 31px;
+	padding: 3px;
+	border: 1px solid rgba(229, 167, 59, 0.40);
+	border-radius: 2px 8px 2px 8px;
+	background: #3D2923;
+	cursor: pointer;
+}
+
+
+/* Date / time family */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="date"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="time"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="month"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="week"] {
+	height: var(--rayslead-form-field-height);
+	color: var(--rayslead-form-field-text) !important;
+	color-scheme: dark;
+	font-family: var(--rayslead-theme-ui-font);
+	font-variant-numeric: tabular-nums;
+}
+
+
+/* Readonly / disabled */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area textarea[readonly] {
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(229, 167, 59, 0.9) 0 2px,
+			transparent 2px 9px
+		),
+		var(--rayslead-form-field-alt-bg) !important;
+	color: #A88373 !important;
+	cursor: default;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area :disabled {
+	background: var(--rayslead-form-disabled-bg) !important;
+	color: var(--rayslead-form-disabled-text) !important;
+	cursor: not-allowed;
+	opacity: 0.72;
+}
+
+
+/* Autofill *
+
+
+/* Help text */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-description {
+	margin: 2px 0 0;
+	color: var(--rayslead-form-help-color);
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.25;
+}
+
+
+/* Prefix / suffix */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .input-suffix {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	min-width: 35px;
+	padding: 0 8px;
+	border: 1px solid rgba(229, 167, 59, 0.31);
+	background:
+		linear-gradient(
+			135deg,
+			#563429,
+			#412A23
+		);
+	color: var(--skill-brass);
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+/* Fieldset / legend */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area fieldset {
+	min-width: 0;
+	margin: 4px 0 0;
+	padding: 10px 0 0;
+	border: 0;
+	border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area legend {
+	margin: 0 0 6px;
+	padding: 0 12px 0 0;
+	color: #F2C46C;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5625rem;
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+
+/* Form rows */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* Button / image / icon choices */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .icon-choice {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	min-height: 32px;
+	padding: 5px 10px;
+	border: 1px solid rgba(229, 167, 59, 0.26);
+	border-radius: 2px 9px 2px 9px;
+	background:
+		linear-gradient(
+			135deg,
+			#493028,
+			#35231E
+		);
+	color: #D7B39A;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5rem;
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: 0.04em;
+	cursor: pointer;
+	box-shadow: inset 0 -2px 0 rgba(229, 167, 59, 0.06);
+	transition:
+		transform 130ms ease,
+		border-color 130ms ease,
+		background 130ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .button-choice:hover,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .image-choice:hover,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .icon-choice:hover {
+	transform: translateY(-1px);
+	border-color: var(--ember-orange);
+	background:
+		linear-gradient(
+			135deg,
+			#5A352A,
+			#412820
+		);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+	border-color: var(--skill-brass);
+	background:
+		linear-gradient(
+			105deg,
+			var(--training-rust),
+			var(--apprenticeship-copper),
+			var(--ember-orange)
+		);
+	color: #FFF0C8;
+	box-shadow: inset 0 -3px 0 rgba(229, 167, 59, 0.19);
+}
+
+
+/* Submit */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: auto;
+	max-width: 100%;
+	min-height: 40px;
+	padding: 7px 22px;
+	border: var(--rayslead-form-submit-border) !important;
+	border-radius: var(--rayslead-form-submit-radius);
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 28px,
+			rgba(255, 240, 200, 0.9) 28px 29px
+		),
+		var(--rayslead-form-submit-bg) !important;
+	color: var(--rayslead-form-submit-text) !important;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+	cursor: pointer;
+	box-shadow: var(--rayslead-form-submit-shadow);
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+	transform: translateY(-1px);
+	filter: saturate(1.12) brightness(1.07);
+	box-shadow:
+		0 13px 23px rgba(18, 7, 4, 0.30),
+		5px 5px 0 rgba(229, 167, 59, 0.19);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+	box-shadow:
+		var(--rayslead-form-submit-shadow),
+		0 0 0 3px rgba(241, 122, 54, 0.23);
+}
+
+
+/* Generic buttons */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area button[type="button"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="button"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .repeater-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: auto;
+	max-width: 100%;
+	min-height: 30px;
+	padding: 5px 10px;
+	border: 1px solid rgba(229, 167, 59, 0.29);
+	border-radius: 2px 8px 2px 8px;
+	background:
+		linear-gradient(
+			135deg,
+			#4C3027,
+			#35231D
+		);
+	color: #F0BF65;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5rem;
+	font-weight: 600;
+	line-height: 1.15;
+	cursor: pointer;
+	box-shadow: inset 0 -2px 0 rgba(229, 167, 59, 0.08);
+}
+
+
+/* Validation */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+	border-color: var(--rayslead-form-error) !important;
+	box-shadow: 0 0 0 3px var(--rayslead-form-error-bg) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .is-valid {
+	border-color: var(--rayslead-form-success) !important;
+	box-shadow: 0 0 0 3px var(--rayslead-form-success-bg) !important;
+}
+
+
+/* Field validation messages */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .error-message {
+	margin: 2px 0 0;
+	color: var(--rayslead-form-error);
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .success-message {
+	margin: 2px 0 0;
+	color: var(--rayslead-form-success);
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+
+/* Form status panels */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-warning {
+	position: relative;
+	padding: 7px 10px 7px 41px;
+	border-radius: 2px 9px 2px 9px;
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.5625rem;
+	line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-success {
+	border: 1px solid rgba(114, 212, 134, 0.31);
+	background: var(--rayslead-form-success-bg);
+	color: #8CE3A0;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-error {
+	border: 1px solid rgba(255, 111, 93, 0.33);
+	background: var(--rayslead-form-error-bg);
+	color: #FF8B7B;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-warning {
+	border: 1px solid rgba(243, 190, 77, 0.34);
+	background: var(--rayslead-form-warning-bg);
+	color: #F5CB6C;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-success::before {
+	content: "✓";
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-error::before {
+	content: "!";
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-warning::before {
+	content: "△";
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-success::before,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-error::before,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .form-warning::before {
+	position: absolute;
+	left: 9px;
+	top: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 21px;
+	height: 19px;
+	transform: translateY(-50%);
+	border: 1px solid currentColor;
+	border-radius: 2px 7px 2px 7px;
+	background: rgba(48, 35, 31, 0.72);
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+/* Loading / busy */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .is-loading,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area [aria-busy="true"] {
+	opacity: 0.58;
+	cursor: wait;
+	pointer-events: none;
+}
+
+
+/* Rating */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rating-stars {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--skill-brass-bright);
+	font-size: 0.8125rem;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+	color: rgba(229, 167, 59, 0.23);
+}
+
+
+/* Signature pad */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .signature-pad {
+	position: relative;
+	min-height: 80px;
+	border: 1px solid rgba(229, 167, 59, 0.31);
+	border-radius: 3px 12px 3px 12px;
+	background:
+		linear-gradient(
+			0deg,
+			transparent 0 25px,
+			rgba(229, 167, 59, 0.9) 25px 26px,
+			transparent 26px
+		),
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 28px,
+			rgba(198, 105, 57, 0.9) 28px 29px
+		),
+		#3D2923;
+	box-shadow:
+		inset 3px 0 0 var(--apprenticeship-copper),
+		0 5px 12px rgba(15, 5, 2, 0.13);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .signature-pad::after {
+	content: "APPRENTICE APPROVAL";
+	position: absolute;
+	right: 12px;
+	bottom: 6px;
+	color: var(--skill-brass);
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.375rem;
+	font-weight: 600;
+	letter-spacing: 0.13em;
+	pointer-events: none;
+}
+
+
+/* CAPTCHA */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .captcha-wrapper {
+	margin: 4px 0;
+	max-width: 100%;
+	overflow: hidden;
+}
+
+
+/* Conditional fields */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+	display: none !important;
+}
+
+
+/* Repeater rows */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .repeater-row {
+	padding: 7px;
+	border: 1px solid var(--rayslead-form-section-border);
+	border-radius: 3px 10px 3px 10px;
+	background:
+		linear-gradient(
+			135deg,
+			var(--apprenticeship-copper) 0 7px,
+			transparent 7px
+		) top left / 14px 14px no-repeat,
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 26px,
+			rgba(229, 167, 59, 0.9) 26px 27px
+		),
+		#37251F;
+	box-shadow: inset 0 -2px 0 rgba(229, 167, 59, 0.06);
+}
+
+
+/* Numeric scale / Likert */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .likert {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+
+/* Upload metadata */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .upload-status {
+	color: var(--rayslead-form-help-color);
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.25;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .file-remove {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 8px;
+	border: 1px solid rgba(255, 111, 93, 0.32);
+	border-radius: 2px 7px 2px 7px;
+	background: rgba(255, 111, 93, 0.9);
+	color: #FF8B7B;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+
+/* Input group */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .input-group {
+	display: flex;
+	width: 100%;
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .input-group > select {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+
+/* OTP */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .otp-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 4px;
+	width: 100%;
+	max-width: 300px;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__form-area .otp-fields input {
+	min-width: 0;
+	padding-right: 3px;
+	padding-left: 3px;
+	border-color: rgba(229, 167, 59, 0.38) !important;
+	border-radius: 2px 7px 2px 7px !important;
+	background:
+		linear-gradient(
+			180deg,
+			#493028,
+			#35231E
+		) !important;
+	text-align: center;
+	font-family: var(--rayslead-theme-mono-font);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	box-shadow: inset 0 -3px 0 rgba(198, 105, 57, 0.28);
+}
+
+
+/* ==========================================================
+   FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================== */
+
+@media (max-width: 560px) {
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area textarea {
+		font-size: 1rem;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area .form-row,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area .form-row--3 {
+		grid-template-columns: 1fr;
+		gap: 4px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area .otp-fields {
+		max-width: 100%;
+		gap: 3px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area button[type="submit"],
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area input[type="submit"] {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   16. CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__cta {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 8px 66px;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: 0.115em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+
+/* ==========================================================
+   17. PRIMARY CTA
+   Joinery-style opposing end blocks form a distinctive action.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__cta--primary {
+	overflow: hidden;
+	border: 1px solid rgba(229, 167, 59, 0.54);
+	border-radius: 14px 2px 14px 2px;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 31px,
+			rgba(255, 240, 199, 0.9) 31px 32px
+		),
+		linear-gradient(
+			102deg,
+			#AD4E38 0%,
+			#C66939 49%,
+			#F17A36 100%
+		);
+	color: #FFF1C9;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 237, 197, 0.14),
+		inset 0 -3px 0 rgba(229, 167, 59, 0.16),
+		0 12px 24px rgba(17, 6, 3, 0.29),
+		5px 5px 0 rgba(229, 167, 59, 0.14);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__cta--primary::before {
+	content: "✓";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 47px;
+	border-right: 1px dashed rgba(255, 240, 199, 0.32);
+	background: rgba(48, 35, 31, 0.28);
+	color: #F7CE72;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__cta--primary::after {
+	content: "→";
+	position: absolute;
+	right: 0;
+	top: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	border-left: 1px solid rgba(255, 240, 199, 0.26);
+	background: rgba(229, 167, 59, 0.12);
+	color: #FFF0C6;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.8125rem;
+	font-weight: 400;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__cta--primary:hover {
+	transform: translateY(-2px);
+	filter: saturate(1.13) brightness(1.07);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 237, 197, 0.16),
+		inset 0 -3px 0 rgba(229, 167, 59, 0.18),
+		0 16px 30px rgba(17, 6, 3, 0.32),
+		6px 6px 0 rgba(229, 167, 59, 0.18);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__cta--primary:active {
+	transform: translateY(1px);
+	box-shadow:
+		inset 0 2px 5px rgba(17, 6, 3, 0.26),
+		0 5px 11px rgba(17, 6, 3, 0.20);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__cta--primary:focus-visible {
+	outline: 2px solid var(--skill-brass-bright);
+	outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   18. FINE PRINT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__fine-print {
+	position: relative;
+	margin: 0;
+	padding: 7px 0 0 31px;
+	border-top: 1px solid rgba(229, 167, 59, 0.14);
+	color: #B99582;
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-fine-print-size);
+	font-weight: 400;
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__fine-print::before {
+	content: "⌁";
+	position: absolute;
+	left: 2px;
+	top: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 21px;
+	height: 18px;
+	border-bottom: 1px solid rgba(229, 167, 59, 0.42);
+	color: var(--skill-brass);
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.625rem;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   19. CLOSE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__close {
+	position: absolute;
+	z-index: 5;
+	top: 16px;
+	right: 16px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 1px solid rgba(229, 167, 59, 0.35);
+	border-radius: 3px 10px 3px 10px;
+	background:
+		linear-gradient(
+			135deg,
+			#4A3028,
+			#35231E
+		);
+	color: #F0BD5E;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 500;
+	cursor: pointer;
+	box-shadow:
+		inset 0 -3px 0 rgba(198, 105, 57, 0.27),
+		3px 3px 0 rgba(229, 167, 59, 0.07);
+	transition:
+		transform 130ms ease,
+		background 130ms ease,
+		color 130ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__close:hover {
+	transform: translateY(-1px);
+	background:
+		linear-gradient(
+			135deg,
+			var(--training-rust),
+			var(--apprenticeship-copper)
+		);
+	color: #FFF1C9;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__close:focus-visible {
+	outline: 2px solid var(--skill-brass);
+	outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   20. SUCCESS / ERROR
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-error {
+	position: relative;
+	padding: 8px 11px 8px 41px;
+	border-radius: 2px 9px 2px 9px;
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.625rem;
+	font-weight: 500;
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-success {
+	border: 1px solid rgba(114, 212, 134, 0.30);
+	background: rgba(114, 212, 134, 0.09);
+	color: #8CE3A0;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-error {
+	border: 1px solid rgba(255, 111, 93, 0.32);
+	background: rgba(255, 111, 93, 0.09);
+	color: #FF8D7D;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-success::before,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-error::before {
+	position: absolute;
+	left: 9px;
+	top: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 21px;
+	height: 19px;
+	transform: translateY(-50%);
+	border: 1px solid currentColor;
+	border-radius: 2px 7px 2px 7px;
+	background: rgba(48, 35, 31, 0.72);
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-success::before {
+	content: "✓";
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-error::before {
+	content: "!";
+}
+
+
+/* ==========================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__body p {
+	color: inherit;
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__body p:first-child {
+	margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+.rayslead-campaign__body p:last-child {
+	margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+[hidden] {
+	display: none !important;
+}
+
+
+/* ==========================================================
+   22. TABLET — MAX 782PX
+   ========================================================== */
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] {
+		--rayslead-theme-font-size: 0.9375rem;
+		--rayslead-theme-headline-size: clamp(1.875rem, 5vw, 2.375rem);
+		--rayslead-theme-body-size: 0.875em;
+		--rayslead-theme-feature-size: 0.625em;
+		--rayslead-theme-offer-size: clamp(1.625rem, 4vw, 2.0625rem);
+		--rayslead-theme-coupon-size: 0.625em;
+		--rayslead-theme-field-size: 0.75em;
+		--rayslead-theme-cta-size: 0.625em;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__content {
+		gap: 9px;
+		padding: 59px 28px 31px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__content::before,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__content::after {
+		opacity: 0.58;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__cta {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   23. MOBILE — MAX 480PX
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] {
+		--rayslead-theme-font-size: 0.9375rem;
+		--rayslead-theme-headline-size: clamp(1.75rem, 7vw, 2.125rem);
+		--rayslead-theme-body-size: 0.8125em;
+		--rayslead-theme-feature-size: 0.625em;
+		--rayslead-theme-offer-size: clamp(1.5rem, 6vw, 1.875rem);
+		--rayslead-theme-coupon-size: 0.5625em;
+		--rayslead-theme-field-size: 0.75em;
+		--rayslead-theme-cta-size: 0.5625em;
+		--rayslead-theme-fine-print-size: 0.5625em;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__inner {
+		border-radius: 13px 3px 13px 3px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__content {
+		gap: 8px;
+		padding: 52px 14px 21px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__content::before,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__content::after {
+		display: none;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__features {
+		grid-template-columns: 1fr;
+		gap: 4px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__feature {
+		min-height: 32px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__feature::before {
+		flex-basis: 26px;
+		width: 26px;
+		height: 25px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__body {
+		padding: 9px 9px 9px 46px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__body::before {
+		left: 8px;
+		width: 25px;
+		height: 25px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__offer {
+	padding: 8px 9px;
+}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 47px;
+		width: 47px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__coupon-code {
+		padding-right: 10px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__coupon::after {
+		display: none;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__cta {
+		width: 100%;
+		min-height: 42px;
+		padding: 8px 52px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__close {
+		top: 13px;
+		right: 13px;
+		width: 28px;
+		height: 28px;
+	}
+}
+
+
+/* ==========================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ========================================================== */
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] {
+		--rayslead-theme-headline-size: clamp(1.625rem, 7vw, 1.875rem);
+		--rayslead-theme-body-size: 0.8125em;
+		--rayslead-theme-feature-size: 0.625em;
+		--rayslead-theme-offer-size: clamp(1.4375rem, 6vw, 1.75rem);
+		--rayslead-theme-coupon-size: 0.5625em;
+		--rayslead-theme-cta-size: 0.5625em;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__content {
+		padding: 49px 10px 18px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area .otp-fields {
+		gap: 2px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area .otp-fields input {
+		padding-right: 1px;
+		padding-left: 1px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__cta {
+		min-height: 40px;
+		padding: 8px 44px;
+	}
+}
+
+
+/* ==========================================================
+   25. HIGH CONTRAST
+   ========================================================== */
+
+@media (prefers-contrast: more) {
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__inner {
+		border-width: 2px;
+		border-color: var(--skill-brass-bright);
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__headline {
+		color: #FFF4D8;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__body {
+		color: #F1D2BB;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area textarea {
+		border-width: 2px !important;
+		border-color: var(--skill-brass) !important;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area input[type="checkbox"],
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area input[type="radio"] {
+		border-width: 2px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__cta--primary {
+		border-width: 2px;
+		border-color: var(--skill-brass-bright);
+	}
+}
+
+
+/* ==========================================================
+   26. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] *,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] *::before,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__feature:hover,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__close:hover,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__cta--primary:hover,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area .button-choice:hover,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area .image-choice:hover,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area .icon-choice:hover,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area button[type="submit"]:hover,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"]
+	.rayslead-campaign__form-area input[type="submit"]:hover {
+		transform: none;
+	}
+}
+
+/* ==========================================================
+   RAYSLEAD FORM STYLING CONTRACT — COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayscontact-form {
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text);
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayscontact-field {
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayscontact-control {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayscontact-control:focus {
+	outline-offset: 2px;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayscontact-control:disabled {
+	cursor: not-allowed;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayscontact-control:read-only {
+	cursor: default;
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   Enforces semantic readability limits while preserving each
+   theme's existing font families and in-range visual character.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayscontact-control::placeholder {
+	font-size: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+}
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="copper-apprenticeship-hall"] .rayslead-campaign__form-area {
+	background-color: rgba(198, 105, 57, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

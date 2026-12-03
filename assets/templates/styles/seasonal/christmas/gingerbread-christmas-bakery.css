@@ -1,0 +1,2546 @@
+
+/*
+===============================================================================
+RAYSLEAD THEME 07 — GINGERBREAD CHRISTMAS BAKERY
+===============================================================================
+Theme slug: gingerbread-christmas-bakery
+Occasion: Christmas / Holiday Bakery / Festive Offers
+Design: Classic / Warm / Light
+
+PALETTE
+Gingerbread Caramel   #C9783D
+Christmas Toffee      #EAA05D
+Cinnamon Spice        #A65A2E
+Cranberry Frosting    #D84D72
+Christmas Tree Green  #28A77D
+Gingerbread Vanilla   #FFF2DF
+
+TYPOGRAPHY
+Display: Georgia, Cambria, serif
+Headings: Palatino Linotype, Book Antiqua, serif
+Body: Trebuchet MS, Candara, sans-serif
+Interface: Verdana, Geneva, sans-serif
+Monospace: Consolas, Courier New, monospace
+
+VISUAL DIRECTION
+Warm vanilla bakery stationery, caramel-glazed borders,
+icing-piped scallops, cinnamon-speckled paper, Christmas
+bakery labels, compact cookie-stamp features, a golden
+bakery-window offer, perforated gingerbread coupons and
+cranberry-and-evergreen ordering controls.
+
+All decorations use CSS, gradients, borders, shadows and
+Unicode characters. No SVG, imported fonts or external graphics.
+===============================================================================
+*/
+
+
+/* ============================================================================
+   01 — THEME TOKENS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] {
+	--rayslead-theme-micro-size: 0.5625em;
+    --gb-caramel: #C9783D;
+    --gb-toffee: #EAA05D;
+    --gb-cinnamon: #A65A2E;
+    --gb-cranberry: #D84D72;
+    --gb-evergreen: #28A77D;
+    --gb-vanilla: #FFF2DF;
+
+    --gb-cream: #FFF9EE;
+    --gb-white: #FFFFFF;
+    --gb-cookie: #F6D3A5;
+    --gb-honey: #F4BF69;
+    --gb-dark: #542D1C;
+    --gb-brown: #70402B;
+    --gb-muted: #85604C;
+    --gb-line: rgba(166, 90, 46, 0.28);
+    --gb-shadow: rgba(116, 58, 28, 0.15);
+
+    --rayslead-theme-font:
+        "Trebuchet MS", "Candara", sans-serif;
+    --rayslead-theme-heading-font:
+        "Palatino Linotype", "Book Antiqua", serif;
+    --rayslead-theme-display-font:
+        "Georgia", "Cambria", serif;
+    --rayslead-theme-ui-font:
+        "Verdana", "Geneva", sans-serif;
+    --rayslead-theme-mono-font:
+        "Consolas", "Courier New", monospace;
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-bg: #FFF2DF;
+    --rayslead-theme-text: #542D1C;
+    --rayslead-theme-border: rgba(166, 90, 46, 0.35);
+    --rayslead-theme-primary: #C9783D;
+    --rayslead-theme-accent: #D84D72;
+    --rayslead-theme-success: #188260;
+    --rayslead-theme-error: #B92F55;
+
+    --rayslead-theme-shell-background:
+        radial-gradient(
+            circle at 12% 17%,
+            rgba(166, 90, 46, 0.11) 0 1.5px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 74% 29%,
+            rgba(201, 120, 61, 0.12) 0 1px,
+            transparent 1.5px
+        ),
+        radial-gradient(
+            circle at 39% 77%,
+            rgba(166, 90, 46, 0.10) 0 1px,
+            transparent 1.5px
+        ),
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(234, 160, 93, 0.23),
+            transparent 39%
+        ),
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(216, 77, 114, 0.11),
+            transparent 37%
+        ),
+        linear-gradient(
+            145deg,
+            #FFFCF5,
+            #FFF2DF 59%,
+            #FFE8CB
+        );
+
+    --rayslead-theme-field-background: #FFFCF6;
+    --rayslead-theme-field-border:
+        1px solid rgba(166, 90, 46, 0.40);
+    --rayslead-theme-field-text: #542D1C;
+
+    --rayslead-theme-cta-background:
+        linear-gradient(
+            115deg,
+            #E45B7C,
+            #D84D72 48%,
+            #BA355D
+        );
+    --rayslead-theme-cta-text: #FFFFFF;
+
+    --rayslead-form-label-color: #70402B;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 700;
+    --rayslead-form-help-color: #85604C;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #C3335B;
+
+    --rayslead-form-field-bg: #FFFCF6;
+    --rayslead-form-field-text: #542D1C;
+    --rayslead-form-field-placeholder: #A0836C;
+    --rayslead-form-field-border:
+        1px solid rgba(166, 90, 46, 0.40);
+    --rayslead-form-field-radius: 9px 9px 5px 5px;
+    --rayslead-form-field-shadow:
+        inset 0 2px 0 rgba(234, 160, 93, 0.12),
+        0 2px 5px rgba(116, 58, 28, 0.04);
+
+    --rayslead-form-hover-border: #C9783D;
+    --rayslead-form-focus-border: #A65A2E;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(234, 160, 93, 0.25);
+
+    --rayslead-form-choice-bg: #FFFCF6;
+    --rayslead-form-choice-border:
+        1px solid #C9783D;
+    --rayslead-form-choice-active: #28A77D;
+    --rayslead-form-choice-check: #FFFFFF;
+
+    --rayslead-form-disabled-bg: #EEDFCB;
+    --rayslead-form-disabled-text: #9D8573;
+
+    --rayslead-form-error: #B92F55;
+    --rayslead-form-error-bg: #FFF0F3;
+    --rayslead-form-success: #188260;
+    --rayslead-form-success-bg: #E9FFF3;
+    --rayslead-form-warning: #93601D;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(115deg, #34B58A, #28A77D 52%, #168464);
+    --rayslead-form-submit-text: #FFFFFF;
+    --rayslead-form-submit-border: 1px solid #168464;
+    --rayslead-form-submit-radius: 11px 11px 6px 6px;
+    --rayslead-form-submit-shadow:
+        0 4px 0 rgba(22, 132, 100, 0.20),
+        0 9px 17px rgba(22, 132, 100, 0.15);
+
+    --rayslead-form-upload-bg:
+        linear-gradient(135deg, #FFFCF6, #FFE9D0);
+    --rayslead-form-upload-border:
+        1px dashed rgba(166, 90, 46, 0.60);
+    --rayslead-form-section-border:
+        rgba(166, 90, 46, 0.28);
+
+    box-sizing: border-box;
+
+    background: var(--gb-vanilla);
+    color: var(--gb-dark);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-font-size);
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] *,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] *::before,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================================
+   02 — VANILLA BAKERY SHELL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+
+    border: 2px solid var(--gb-cinnamon);
+    border-radius: 20px 20px 13px 13px;
+
+    background-color: var(--gb-vanilla);
+    background-image: var(--rayslead-theme-shell-background);
+
+    color: var(--gb-dark);
+
+    box-shadow:
+        inset 0 0 0 5px #FFF9EE,
+        inset 0 0 0 7px rgba(201, 120, 61, 0.34),
+        0 18px 45px rgba(116, 58, 28, 0.17);
+}
+
+/* Piped icing border along the bakery roofline. */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__inner::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+
+    top: 10px;
+    left: 13px;
+    right: 13px;
+
+    height: 15px;
+
+    background:
+        radial-gradient(
+            circle at 8px 1px,
+            #FFFFFF 0 6px,
+            transparent 6.5px
+        ) 0 7px / 16px 14px repeat-x,
+        linear-gradient(
+            90deg,
+            #D84D72,
+            #EAA05D 38%,
+            #28A77D 72%,
+            #D84D72
+        ) top / 100% 4px no-repeat;
+
+    pointer-events: none;
+}
+
+/* Cinnamon-cookie crumbs, safely outside content flow. */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__inner::after {
+    content: "✦";
+    position: absolute;
+    z-index: 0;
+
+    top: 48px;
+    right: 34px;
+
+    color: var(--gb-cranberry);
+    font-family: Georgia, serif;
+    font-size: 1.375rem;
+    line-height: 1;
+
+    text-shadow:
+        -25px 24px 0 rgba(40, 167, 125, 0.60),
+        18px 43px 0 rgba(201, 120, 61, 0.45);
+
+    pointer-events: none;
+}
+
+
+/* ============================================================================
+   03 — POPUP AND INLINE MODES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 820px);
+    max-height: min(92vh, 950px);
+    margin: 4vh auto;
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+
+/* ============================================================================
+   04 — CAMPAIGN REGIONS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    padding: 49px 36px 31px;
+}
+
+/* Candy-striped separator with a central star. */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__content::after {
+    content: "✳";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 20px;
+    margin-top: 2px;
+
+    background:
+        repeating-linear-gradient(
+            110deg,
+            #D84D72 0 5px,
+            #FFF9EE 5px 10px,
+            #28A77D 10px 15px,
+            #FFF9EE 15px 20px
+        ) left center / 42% 4px no-repeat,
+        repeating-linear-gradient(
+            110deg,
+            #D84D72 0 5px,
+            #FFF9EE 5px 10px,
+            #28A77D 10px 15px,
+            #FFF9EE 15px 20px
+        ) right center / 42% 4px no-repeat;
+
+    color: var(--gb-cinnamon);
+    font-family: Georgia, serif;
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+
+
+/* ============================================================================
+   05 — EYEBROW: FRESH FROM THE CHRISTMAS OVEN
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__eyebrow {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 29px;
+
+    margin: 0;
+    padding: 6px 14px 6px 36px;
+
+    border: 1px solid var(--gb-cinnamon);
+    border-radius: 5px 14px 5px 14px;
+
+    background: var(--gb-cream);
+    color: var(--gb-cinnamon);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+
+    box-shadow: 3px 3px 0 rgba(201, 120, 61, 0.17);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__eyebrow::before {
+    content: "✳";
+    position: absolute;
+
+    top: -1px;
+    bottom: -1px;
+    left: -1px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+
+    border-radius: 5px 0 0 12px;
+
+    background: var(--gb-cranberry);
+    color: #FFFFFF;
+
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+
+/* ============================================================================
+   06 — HEADLINE: CHRISTMAS BAKERY SIGNAGE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 19em;
+    margin: 0;
+    padding-bottom: 17px;
+
+    color: var(--gb-dark);
+
+    font-family: var(--rayslead-theme-heading-font);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.13;
+    letter-spacing: -0.026em;
+    text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__headline strong {
+    color: var(--gb-cinnamon);
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__headline em {
+    color: var(--gb-cranberry);
+    font-weight: 400;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__headline::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: min(194px, 68%);
+    height: 8px;
+
+    background:
+        radial-gradient(
+            circle,
+            #D84D72 0 3px,
+            transparent 3.5px
+        ) left center / 17px 8px repeat-x,
+        linear-gradient(
+            90deg,
+            #C9783D,
+            #EAA05D,
+            transparent
+        ) left bottom / 100% 2px no-repeat;
+}
+
+
+/* ============================================================================
+   07 — BODY: WARM BAKERY NOTE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__body {
+    position: relative;
+
+    margin: 0;
+    padding: 11px 15px;
+
+    border: 1px solid rgba(201, 120, 61, 0.34);
+    border-left: 4px solid var(--gb-evergreen);
+    border-radius: 5px 12px 5px 12px;
+
+    background: linear-gradient(
+        110deg,
+        #FFFCF6,
+        #FFEAD0
+    );
+
+    color: var(--gb-brown);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-body-size);
+    line-height: 1.62;
+
+    box-shadow: 0 4px 11px rgba(116, 58, 28, 0.05);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__body strong {
+    color: var(--gb-cinnamon);
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__body p {
+    color: inherit;
+    font: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================================
+   08 — FEATURES: COMPACT COOKIE-STAMP ROWS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 11px;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__feature {
+    display: grid;
+    grid-template-columns: 23px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 34px;
+
+    padding: 5px 8px 5px 5px;
+
+    border: 1px solid rgba(166, 90, 46, 0.29);
+    border-radius: 10px 10px 5px 5px;
+
+    background: rgba(255, 252, 246, 0.92);
+    color: var(--gb-dark);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+
+    box-shadow: inset 0 -2px 0 rgba(234, 160, 93, 0.16);
+
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        background-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__feature::before {
+    content: "✳";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 23px;
+    height: 23px;
+
+    border: 2px dotted rgba(166, 90, 46, 0.65);
+    border-radius: 50%;
+
+    background: #F6D3A5;
+    color: var(--gb-cinnamon);
+
+    font-family: Georgia, serif;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__feature:nth-child(3n + 2)::before {
+    content: "♥";
+    border-color: rgba(216, 77, 114, 0.64);
+    background: #FFE6EC;
+    color: var(--gb-cranberry);
+    font-size: 0.75rem;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__feature:nth-child(3n)::before {
+    content: "✦";
+    border-color: rgba(40, 167, 125, 0.70);
+    background: #E4FAEE;
+    color: #168464;
+    font-size: 0.8125rem;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-1px);
+    border-color: var(--gb-caramel);
+    background: #FFFFFF;
+}
+
+
+/* ============================================================================
+   09 — MEDIA: FROSTED BAKERY DISPLAY WINDOW
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__media {
+    padding: 9px;
+
+    border: 2px solid var(--gb-caramel);
+    border-radius: 21px 21px 9px 9px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #C9783D 0 11px,
+            #EAA05D 11px 22px
+        ) top / 100% 7px no-repeat,
+        linear-gradient(
+            135deg,
+            #FFF9EE,
+            #F6D3A5,
+            #FFE6CA
+        );
+
+    box-shadow:
+        inset 0 0 0 3px rgba(255, 255, 255, 0.75),
+        0 9px 23px rgba(116, 58, 28, 0.14);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__media::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+
+    inset: 15px;
+
+    border: 2px solid rgba(255, 255, 255, 0.90);
+    border-radius: 13px 13px 4px 4px;
+
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__media::after {
+    content: "✳  HOLIDAY BAKESHOP";
+
+    position: absolute;
+    z-index: 3;
+
+    right: 12px;
+    bottom: 12px;
+
+    padding: 8px 10px;
+
+    border: 1px solid #A65A2E;
+    border-radius: 8px 8px 4px 4px;
+
+    background: rgba(255, 249, 238, 0.95);
+    color: var(--gb-cinnamon);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.055em;
+
+    box-shadow: 2px 3px 0 rgba(166, 90, 46, 0.17);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border-radius: 13px 13px 4px 4px;
+}
+
+
+/* ============================================================================
+   10 — OFFER: GOLDEN BAKERY-WINDOW PLAQUE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 14px 16px;
+	border: 2px solid var(--gb-cinnamon);
+	border-radius: 18px 18px 8px 8px;
+	background: radial-gradient(
+            circle at 94% 10%,
+            rgba(255, 255, 255, 0.9) 0 3px,
+            transparent 4px
+        ),
+        linear-gradient(
+            120deg,
+            #FFE5B5,
+            #F6C980 53%,
+            #FFE7BF
+        );
+	box-shadow: inset 0 0 0 4px rgba(255, 249, 238, 0.60),
+        0 5px 0 rgba(166, 90, 46, 0.17),
+        0 12px 19px rgba(116, 58, 28, 0.12);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: var(--gb-cinnamon);
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.06;
+	letter-spacing: -0.035em;
+	overflow-wrap: normal;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__offer-value strong {
+    color: #B93459;
+    font-weight: 500;
+}
+
+
+/* ============================================================================
+   11 — COUPON: PERFORATED CHRISTMAS BAKERY VOUCHER
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    align-items: stretch;
+
+    min-height: 47px;
+    overflow: hidden;
+
+    border: 1px solid var(--gb-cinnamon);
+    border-radius: 9px 9px 5px 5px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(201, 120, 61, 0.9) 0 6px,
+            transparent 6px 12px
+        ),
+        #FFFCF6;
+
+    box-shadow: 0 4px 12px rgba(116, 58, 28, 0.07);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__coupon::before {
+    content: "BAKE";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-right: 2px dashed rgba(255, 249, 238, 0.95);
+
+    background: linear-gradient(
+        145deg,
+        #C9783D,
+        #A65A2E
+    );
+
+    color: #FFFFFF;
+
+    font-family: var(--rayslead-theme-display-font);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.04em;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__coupon::after {
+    content: "✳";
+
+    position: absolute;
+    top: 50%;
+    right: 13px;
+
+    transform: translateY(-50%);
+
+    color: var(--gb-evergreen);
+    font-family: Georgia, serif;
+    font-size: 1.1875rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    padding: 8px 37px 8px 14px;
+
+    color: var(--gb-dark);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================================
+   12 — FORM AREA AND WRAPPER RESET
+   ============================================================================ */
+
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    width: 100%;
+    padding: 3px 0;
+
+    color: var(--gb-dark);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    background-image: none !important;
+
+    color: var(--gb-dark) !important;
+    box-shadow: none !important;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+
+    background: transparent;
+    box-shadow: none;
+}
+
+
+/* ============================================================================
+   13 — FORM LABELS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+    margin: 0 0 3px;
+
+    color: var(--rayslead-form-label-color);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.3;
+    letter-spacing: 0.015em;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* ============================================================================
+   14 — VANILLA-GLAZED FORM CONTROLS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 38px;
+
+    padding: 7px 12px;
+
+    border: var(--rayslead-form-field-border);
+    border-bottom-width: 2px;
+    border-radius: var(--rayslead-form-field-radius);
+
+    background: var(--rayslead-form-field-bg);
+    color: var(--rayslead-form-field-text);
+    -webkit-text-fill-color: var(--rayslead-form-field-text);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input:is(
+    [type="text"],
+    [type="email"],
+    [type="tel"],
+    [type="url"],
+    [type="search"],
+    [type="password"],
+    [type="number"]
+) {
+    caret-color: var(--gb-cranberry);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area select option {
+    background: #FFFCF6;
+    color: var(--gb-dark);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 96px;
+    padding: 6px 9px;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area select:hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area textarea:hover:not(:disabled) {
+    border-color: var(--rayslead-form-hover-border);
+    background-color: #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):focus,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: var(--rayslead-form-focus-border);
+    background-color: #FFFFFF;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(216, 77, 114, 0.27),
+        var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid var(--gb-cinnamon);
+    outline-offset: 2px;
+}
+
+
+/* ============================================================================
+   15 — COOKIE-STAMP CHECKBOXES AND RADIOS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+    flex: 0 0 17px;
+
+    width: 17px;
+    height: 17px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 5px;
+
+    background: var(--rayslead-form-choice-bg);
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="checkbox"]:hover {
+    border-color: var(--gb-evergreen);
+    background: #E9FFF3;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #168464;
+    background: var(--gb-evergreen);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 17px;
+
+    width: 17px;
+    height: 17px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 50%;
+
+    background: #FFFCF6;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="radio"]:hover {
+    border-color: var(--gb-evergreen);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #168464;
+    background: var(--gb-evergreen);
+    box-shadow: inset 0 0 0 4px #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input:is(
+    [type="checkbox"],
+    [type="radio"]
+):focus-visible {
+    outline: none;
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--gb-dark);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+    margin: 0;
+    cursor: pointer;
+}
+
+
+/* ============================================================================
+   16 — CHRISTMAS TREE GREEN TOGGLE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 46px;
+    height: 24px;
+    padding: 2px;
+
+    border: 1px solid var(--gb-caramel);
+    border-radius: 100px;
+
+    background: #EAD1B4;
+    cursor: pointer;
+
+    transition:
+        background 160ms ease,
+        border-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    width: 18px;
+    height: 18px;
+
+    border: 1px solid rgba(166, 90, 46, 0.25);
+    border-radius: 50%;
+
+    background: #FFF9EE;
+    box-shadow: 0 1px 4px rgba(116, 58, 28, 0.17);
+
+    transition: transform 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rayslead-form-toggle:hover {
+    border-color: #168464;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"] {
+    border-color: #168464;
+    background: var(--gb-evergreen);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"]::after {
+    transform: translateX(22px);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rayslead-form-toggle:focus-visible {
+    outline: none;
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* ============================================================================
+   17 — FILE INPUTS AND UPLOAD ZONES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 6px 8px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 10px 10px 5px 5px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: var(--gb-dark);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 11px;
+
+    border: 1px solid var(--gb-caramel);
+    border-radius: 8px 8px 4px 4px;
+
+    background: #FFE2BC;
+    color: var(--gb-cinnamon);
+
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="file"]:hover {
+    border-color: var(--gb-cinnamon);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 12px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 12px 12px 6px 6px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(201, 120, 61, 0.9) 0 7px,
+            transparent 7px 14px
+        ),
+        #FFFCF6;
+
+    color: var(--gb-brown);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    text-align: center;
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .file-drop-zone:hover,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: var(--gb-evergreen);
+    background-color: #E9FFF3;
+    box-shadow: 0 0 0 3px rgba(40, 167, 125, 0.14);
+}
+
+
+/* ============================================================================
+   18 — RANGE, COLOR AND DATE/TIME
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    height: 18px;
+    margin: 4px 0;
+
+    background: transparent;
+    accent-color: var(--gb-cranberry);
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 100px;
+
+    background: linear-gradient(
+        90deg,
+        #EAA05D,
+        #C9783D 55%,
+        #D84D72
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 17px;
+    height: 17px;
+    margin-top: -5.5px;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    background: var(--gb-cranberry);
+    box-shadow: 0 0 0 1px var(--gb-cranberry);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 100px;
+
+    background: linear-gradient(
+        90deg,
+        #EAA05D,
+        #C9783D 55%,
+        #D84D72
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+    width: 11px;
+    height: 11px;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    background: var(--gb-cranberry);
+    box-shadow: 0 0 0 1px var(--gb-cranberry);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 47px;
+    height: 35px;
+    padding: 2px;
+
+    border: 1px solid var(--gb-caramel);
+    border-radius: 9px 9px 5px 5px;
+
+    background: #FFFCF6;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input:is(
+    [type="date"],
+    [type="time"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"]
+) {
+    color-scheme: light;
+}
+
+
+/* ============================================================================
+   19 — READONLY, DISABLED AND AUTOFILL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #F3E6D4;
+    cursor: default;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area :disabled {
+    color: var(--rayslead-form-disabled-text);
+    -webkit-text-fill-color: var(--rayslead-form-disabled-text);
+    cursor: not-allowed;
+    opacity: 0.72;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input:disabled:not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area select:disabled,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area textarea:disabled {
+    background: var(--rayslead-form-disabled-bg);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--gb-dark);
+    caret-color: var(--gb-cranberry);
+    -webkit-box-shadow: 0 0 0 1000px #FFFCF6 inset;
+}
+
+
+/* ============================================================================
+   20 — HELP TEXT AND INPUT ADDONS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-help-color);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 10px;
+
+    border: 1px solid rgba(166, 90, 46, 0.43);
+
+    background: #FFE3BF;
+    color: var(--gb-cinnamon);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .input-group > .input-prefix:first-child {
+    border-radius: 9px 0 0 5px;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .input-group > .input-suffix:last-child {
+    border-radius: 0 9px 5px 0;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .input-group > .input-prefix + input,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .input-group > .input-prefix + select {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .input-group > input:not(:last-child),
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .input-group > select:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+
+/* ============================================================================
+   21 — FIELDSETS AND COMPACT GRIDS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 9px 0;
+
+    border: 0;
+    border-top: 1px dashed var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 6px;
+    padding: 0 11px 0 0;
+
+    color: var(--gb-cinnamon);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ============================================================================
+   22 — BUTTON, IMAGE AND ICON CHOICES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+    padding: 6px 12px;
+
+    border: 1px solid rgba(166, 90, 46, 0.42);
+    border-radius: 10px 10px 5px 5px;
+
+    background: #FFFCF6;
+    color: var(--gb-dark);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.3;
+
+    cursor: pointer;
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .button-choice:hover,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .image-choice:hover,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .icon-choice:hover {
+    border-color: var(--gb-evergreen);
+    background: #E9FFF3;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: #168464;
+    background: var(--gb-evergreen);
+    color: #FFFFFF;
+
+    box-shadow: 0 3px 0 rgba(22, 132, 100, 0.16);
+}
+
+
+/* ============================================================================
+   23 — SUBMIT, RESET AND REPEATER BUTTONS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 41px;
+    padding: 9px 22px;
+
+    border: var(--rayslead-form-submit-border);
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg);
+    color: var(--rayslead-form-submit-text);
+    -webkit-text-fill-color: var(--rayslead-form-submit-text);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area button[type="submit"]:hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="submit"]:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+
+    box-shadow:
+        0 5px 0 rgba(22, 132, 100, 0.18),
+        0 12px 20px rgba(22, 132, 100, 0.17);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area button[type="submit"]:active:not(:disabled),
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="submit"]:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(22, 132, 100, 0.17);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(166, 90, 46, 0.44);
+    border-radius: 8px 8px 4px 4px;
+
+    background: #FFE3BF;
+    color: var(--gb-cinnamon);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    cursor: pointer;
+}
+
+
+/* ============================================================================
+   24 — VALIDATION STATES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(185, 47, 85, 0.38),
+        0 0 0 2px rgba(185, 47, 85, 0.12) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(24, 130, 96, 0.38),
+        0 0 0 2px rgba(24, 130, 96, 0.12) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-error);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-success);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+
+/* ============================================================================
+   25 — FORM MESSAGES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 9px 12px;
+
+    border-radius: 10px 10px 5px 5px;
+
+    font-size: 0.6875rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid rgba(24, 130, 96, 0.40);
+    border-left: 4px solid #188260;
+
+    background: var(--rayslead-form-success-bg);
+    color: #188260;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid rgba(185, 47, 85, 0.40);
+    border-left: 4px solid #B92F55;
+
+    background: var(--rayslead-form-error-bg);
+    color: #B92F55;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid rgba(147, 96, 29, 0.40);
+    border-left: 4px solid #C9783D;
+
+    background: #FFF5D9;
+    color: #93601D;
+}
+
+
+/* ============================================================================
+   26 — LOADING, RATINGS, SIGNATURE AND CAPTCHA
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area [aria-busy="true"] {
+    cursor: wait;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rating-stars {
+    color: var(--gb-cranberry);
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #D8BFA8;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 100px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: 11px 11px 5px 5px;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent 78%,
+            rgba(201, 120, 61, 0.9) 78% 79%,
+            transparent 79%
+        ),
+        #FFFCF6;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 4px 0;
+    overflow: hidden;
+}
+
+
+/* ============================================================================
+   27 — CONDITIONAL FIELDS, REPEATERS, SCALES AND OTP
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 8px;
+
+    border: 1px dashed var(--rayslead-form-section-border);
+    border-radius: 10px 10px 5px 5px;
+
+    background: linear-gradient(
+        115deg,
+        #FFFCF6,
+        #FFEAD0
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    padding: 4px 8px;
+
+    border: 1px solid rgba(185, 47, 85, 0.36);
+    border-radius: 7px;
+
+    background: #FFF0F3;
+    color: #B92F55;
+
+    font-size: 0.625rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    max-width: 320px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+    padding-right: 3px;
+    padding-left: 3px;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-weight: 700;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__form-area input[type="hidden"] {
+    display: none !important;
+}
+
+
+/* ============================================================================
+   28 — PRIMARY CTA: CRANBERRY BAKERY ORDER BUTTON
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    padding: 11px 64px;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.075em;
+
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 2px solid #A92F54;
+    border-radius: 14px 14px 7px 7px;
+
+    background:
+        repeating-linear-gradient(
+            115deg,
+            transparent 0 16px,
+            rgba(255, 255, 255, 0.9) 16px 22px,
+            transparent 22px 38px
+        ),
+        var(--rayslead-theme-cta-background);
+
+    color: var(--rayslead-theme-cta-text);
+
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.27),
+        0 4px 0 rgba(166, 42, 80, 0.19),
+        0 11px 20px rgba(166, 42, 80, 0.16);
+}
+
+/* Iced Christmas cookie seal, in its own compartment. */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__cta--primary::before {
+    content: "✳";
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+
+    border-right: 2px dashed rgba(255, 255, 255, 0.72);
+
+    background: linear-gradient(
+        145deg,
+        #EAA05D,
+        #C9783D
+    );
+
+    color: #FFFFFF;
+
+    font-family: Georgia, serif;
+    font-size: 1.3125rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+/* Evergreen checkout compartment. */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__cta--primary::after {
+    content: "→";
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+
+    border-left: 2px dashed rgba(255, 255, 255, 0.72);
+
+    background: var(--gb-evergreen);
+    color: #FFFFFF;
+
+    font-family: Georgia, serif;
+    font-size: 1.4375rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__cta:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__cta:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(166, 42, 80, 0.18);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__cta:focus-visible {
+    outline: 3px solid var(--gb-cinnamon);
+    outline-offset: 4px;
+}
+
+
+/* ============================================================================
+   29 — FINE PRINT AND CLOSE BUTTON
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 3px 0 0 16px;
+
+    color: var(--gb-muted);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__fine-print::before {
+    content: "✦";
+    position: absolute;
+
+    top: 4px;
+    left: 0;
+
+    color: var(--gb-cranberry);
+    font-family: Georgia, serif;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 29px;
+    right: 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    border: 1px solid var(--gb-cinnamon);
+    border-radius: 10px 10px 5px 5px;
+
+    background: rgba(255, 249, 238, 0.97);
+    color: var(--gb-cinnamon);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow: 3px 3px 0 rgba(201, 120, 61, 0.18);
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__close:hover {
+    border-color: var(--gb-cranberry);
+    background: #FFE6EC;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-campaign__close:focus-visible {
+    outline: 3px solid var(--gb-cinnamon);
+    outline-offset: 3px;
+}
+
+
+/* ============================================================================
+   30 — CAMPAIGN SUCCESS AND ERROR
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-error {
+    padding: 11px 13px;
+
+    border-radius: 11px 11px 5px 5px;
+
+    font-family: var(--rayslead-theme-font);
+    font-size: 0.75rem;
+    line-height: 1.45;
+
+    box-shadow: 0 4px 12px rgba(116, 58, 28, 0.06);
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-success {
+    border: 1px solid rgba(24, 130, 96, 0.42);
+    border-left: 4px solid #188260;
+
+    background: #E9FFF3;
+    color: #188260;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+.rayslead-error {
+    border: 1px solid rgba(185, 47, 85, 0.42);
+    border-left: 4px solid #B92F55;
+
+    background: #FFF0F3;
+    color: #B92F55;
+}
+
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* ============================================================================
+   31 — TABLET
+   ============================================================================ */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] {
+        --rayslead-theme-headline-size: clamp(1.6875rem, 5vw, 2.4375rem);
+        --rayslead-theme-offer-size: clamp(1.75rem, 4.8vw, 2.4375rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__content {
+        gap: 11px;
+        padding: 48px 26px 26px;
+    }
+}
+
+
+/* ============================================================================
+   32 — SMALL TABLET
+   ============================================================================ */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 70px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__form-area .file-drop-zone {
+        padding: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__form-area .otp-fields {
+        gap: 3px;
+    }
+}
+
+
+/* ============================================================================
+   33 — MOBILE
+   ============================================================================ */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] {
+        --rayslead-theme-headline-size: clamp(1.5625rem, 7vw, 2.1875rem);
+        --rayslead-theme-body-size: 0.71875em;
+        --rayslead-theme-feature-size: 0.625em;
+        --rayslead-theme-offer-size: clamp(1.5625rem, 6vw, 2.1875rem);
+        --rayslead-theme-coupon-size: 0.65625em;
+        --rayslead-theme-cta-size: 0.65625em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__inner {
+        border-radius: 14px 14px 8px 8px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__inner::after {
+        right: 13px;
+        opacity: 0.47;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__content {
+        gap: 10px;
+        padding: 48px 17px 22px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__headline {
+        padding-bottom: 15px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__body {
+        padding: 10px 12px;
+        line-height: 1.55;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__features {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__feature {
+        min-height: 31px;
+        padding: 4px 8px 4px 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 11px;
+}
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__coupon {
+        grid-template-columns: 54px minmax(0, 1fr);
+        min-height: 43px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__coupon::before {
+        font-size: 0.75rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__coupon-code {
+        padding: 7px 31px 7px 10px;
+        letter-spacing: 0.025em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__cta {
+        width: 100%;
+        min-height: 48px;
+        padding: 9px 54px;
+        letter-spacing: 0.035em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__cta--primary::before,
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__cta--primary::after {
+        width: 42px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__close {
+        top: 29px;
+        right: 12px;
+        width: 29px;
+        height: 29px;
+    }
+}
+
+
+/* ============================================================================
+   34 — EXTRA-SMALL MOBILE
+   ============================================================================ */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] {
+        --rayslead-theme-headline-size: clamp(1.4375rem, 7vw, 1.875rem);
+        --rayslead-theme-offer-size: clamp(1.375rem, 6.1vw, 1.8125rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__content {
+        padding: 46px 12px 19px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__feature {
+        grid-template-columns: 21px minmax(0, 1fr);
+        gap: 7px;
+        min-height: 30px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__feature::before {
+        width: 21px;
+        height: 21px;
+        font-size: 0.75rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__coupon-code {
+        font-size: 0.625rem;
+        letter-spacing: 0.01em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__cta {
+        min-height: 46px;
+        padding: 8px 47px;
+        font-size: 0.625rem;
+    }
+}
+
+
+/* ============================================================================
+   35 — HIGH CONTRAST
+   ============================================================================ */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__inner {
+        border-width: 3px;
+        border-color: var(--gb-dark);
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__feature {
+        border-color: var(--gb-dark);
+        color: var(--gb-dark);
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__form-area textarea {
+        border-width: 2px;
+        border-color: var(--gb-dark);
+        color: var(--gb-dark);
+        -webkit-text-fill-color: var(--gb-dark);
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__form-area input[type="checkbox"],
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__form-area input[type="radio"],
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__form-area .rayslead-form-toggle {
+        border-width: 2px;
+        border-color: var(--gb-dark);
+    }
+}
+
+
+/* ============================================================================
+   36 — REDUCED MOTION
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] *,
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] *::before,
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__cta:hover,
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+    .rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] input,
+	.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] select,
+	.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] textarea,
+	.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="gingerbread-christmas-bakery"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 252, 246, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

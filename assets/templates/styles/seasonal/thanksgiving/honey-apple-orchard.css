@@ -1,0 +1,2524 @@
+
+/*
+===============================================================================
+RAYSLEAD THEME 07 — HONEY APPLE ORCHARD
+===============================================================================
+Theme slug: honey-apple-orchard
+Design direction: Premium / Warm / Light
+Occasion: Thanksgiving / Harvest / Farmhouse Celebrations
+
+PALETTE
+  Orchard Apple Green      #81BE35
+  Harvest Granny Smith     #A8D84A
+  Honey Orchard Leaf       #58A13D
+  Caramel Amber            #E69B35
+  Orchard Berry            #CD477A
+  Apple Orchard Cream      #F8FCE9
+
+VISUAL CONCEPT
+  An elevated farmhouse harvest aesthetic with sunlit orchard greens,
+  warm caramel accents, berry-colored details, and creamy ivory surfaces.
+
+  Motifs:
+  - Stylized orchard leaves created with elliptical CSS shapes
+  - Honeycomb-inspired hexagonal geometry via clipped CSS surfaces
+  - Delicate orchard-row striping and autumn fruit-colored punctuation
+  - Fine dotted harvest dividers and apple blossom Unicode symbols
+  - Small decorative fruit medallions and honey-gold edge highlights
+
+TYPOGRAPHY
+  Headings: Palatino Linotype / Book Antiqua / Georgia
+  Display:  Baskerville / Palatino Linotype
+  Body:     Candara / Calibri / Arial
+  UI:       Verdana / Geneva
+  Mono:     Courier New
+
+COMPONENT CHARACTER
+  - Editorial serif headline, graceful rather than heavy
+  - Honey-glazed pill eyebrow with a small orchard-leaf medallion
+  - Compact orchard-label feature rows with separate icon columns
+  - Framed harvest image with a corner seal
+  - Cream-and-caramel offer presentation
+  - Perforated market-tag coupon
+  - Apple-green primary CTA with berry-colored end compartment
+  - Compact form controls, detailed interaction and validation states
+  - Responsive and accessibility-aware
+
+GRAPHIC RESTRICTIONS
+  CSS gradients, borders, shadows, pseudo-elements, clip-path,
+  and Unicode symbols only. No SVG, external images, external fonts,
+  or externally loaded decorative assets.
+===============================================================================
+*/
+
+
+/* ============================================================================
+   01. THEME TOKENS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"] {
+	--rayslead-theme-micro-size: 0.5625em;
+    --rayslead-theme-font:
+        Candara, Calibri, "Trebuchet MS", Arial, sans-serif;
+    --rayslead-theme-heading-font:
+        "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    --rayslead-theme-display-font:
+        Baskerville, "Palatino Linotype", Georgia, serif;
+    --rayslead-theme-ui-font:
+        Verdana, Geneva, sans-serif;
+    --rayslead-theme-mono-font:
+        "Courier New", Courier, monospace;
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --orchard-apple: #81BE35;
+    --orchard-granny: #A8D84A;
+    --orchard-leaf: #58A13D;
+    --orchard-caramel: #E69B35;
+    --orchard-berry: #CD477A;
+    --orchard-cream: #F8FCE9;
+
+    --orchard-forest: #315B21;
+    --orchard-ink: #334A26;
+    --orchard-muted: #65764E;
+    --orchard-deep: #3D812B;
+    --orchard-honey-ink: #7A450F;
+    --orchard-berry-ink: #932650;
+    --orchard-paper: #FFFFFF;
+    --orchard-border: rgba(88, 161, 61, 0.32);
+
+    --orchard-leaf-gradient:
+        linear-gradient(125deg, #58A13D 0%, #81BE35 62%, #A8D84A 100%);
+
+    --orchard-honey-gradient:
+        linear-gradient(115deg, #E69B35, #F4C15F);
+
+    --orchard-berry-gradient:
+        linear-gradient(125deg, #B52F66, #CD477A);
+
+    --orchard-surface:
+        radial-gradient(
+            ellipse at 96% 7%,
+            rgba(230, 155, 53, 0.18),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 2% 95%,
+            rgba(168, 216, 74, 0.24),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #FFFFFF 0%,
+            #F8FCE9 60%,
+            #EDF8D4 100%
+        );
+
+    --rayslead-theme-bg: #F8FCE9;
+    --rayslead-theme-text: #334A26;
+    --rayslead-theme-border: rgba(88, 161, 61, 0.32);
+    --rayslead-theme-primary: #58A13D;
+    --rayslead-theme-accent: #E69B35;
+    --rayslead-theme-success: #3D812B;
+    --rayslead-theme-error: #B52F66;
+
+    --rayslead-theme-shell-background: var(--orchard-surface);
+    --rayslead-theme-field-background: #FFFFFF;
+    --rayslead-theme-field-border: 1px solid rgba(88, 161, 61, 0.38);
+    --rayslead-theme-field-text: #334A26;
+    --rayslead-theme-cta-background: var(--orchard-leaf-gradient);
+    --rayslead-theme-cta-text: #FFFFFF;
+
+    --rayslead-form-label-color: #3C702D;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 700;
+    --rayslead-form-help-color: #65764E;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #B52F66;
+
+    --rayslead-form-field-bg: #FFFFFF;
+    --rayslead-form-field-text: #334A26;
+    --rayslead-form-field-placeholder: #8D9D7A;
+    --rayslead-form-field-border: 1px solid rgba(88, 161, 61, 0.38);
+    --rayslead-form-field-radius: 8px;
+    --rayslead-form-field-shadow:
+        inset 0 -2px 0 rgba(168, 216, 74, 0.15),
+        0 2px 7px rgba(49, 91, 33, 0.035);
+
+    --rayslead-form-hover-border: #58A13D;
+    --rayslead-form-focus-border: #3D812B;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(230, 155, 53, 0.25);
+
+    --rayslead-form-choice-bg: #FFFFFF;
+    --rayslead-form-choice-border: 1px solid #58A13D;
+    --rayslead-form-choice-active: #58A13D;
+    --rayslead-form-choice-check: #FFFFFF;
+
+    --rayslead-form-disabled-bg: #E9EFDD;
+    --rayslead-form-disabled-text: #89947C;
+
+    --rayslead-form-error: #B52F66;
+    --rayslead-form-error-bg: #FFF0F5;
+    --rayslead-form-success: #3D812B;
+    --rayslead-form-success-bg: #F0F9DB;
+    --rayslead-form-warning: #87500E;
+
+    --rayslead-form-submit-bg: var(--orchard-leaf-gradient);
+    --rayslead-form-submit-text: #FFFFFF;
+    --rayslead-form-submit-border: 1px solid #3D812B;
+    --rayslead-form-submit-radius: 8px;
+    --rayslead-form-submit-shadow:
+        0 3px 0 #3D812B,
+        0 9px 17px rgba(49, 91, 33, 0.15);
+
+    --rayslead-form-upload-bg:
+        linear-gradient(130deg, #FFFFFF, #F2F9DF);
+    --rayslead-form-upload-border:
+        1px dashed rgba(88, 161, 61, 0.64);
+    --rayslead-form-section-border:
+        rgba(88, 161, 61, 0.24);
+
+    box-sizing: border-box;
+    background: var(--orchard-cream);
+    color: var(--orchard-ink);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-font-size);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"] *,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"] *::before,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================================
+   02. ORCHARD SHELL — CREAM PAPER AND HONEYCOMB BORDER
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    overflow: hidden;
+
+    border: 1px solid rgba(88, 161, 61, 0.42);
+    border-radius: 16px 28px 16px 28px;
+
+    background: var(--rayslead-theme-shell-background);
+    color: var(--orchard-ink);
+
+    box-shadow:
+        0 0 0 5px rgba(255, 255, 255, 0.83),
+        0 0 0 6px rgba(88, 161, 61, 0.13),
+        0 23px 48px rgba(67, 111, 35, 0.15);
+}
+
+/* Slim orchard-market ribbon */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__inner::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    height: 8px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #58A13D 0 42px,
+            #81BE35 42px 74px,
+            #A8D84A 74px 94px,
+            #E69B35 94px 106px,
+            #CD477A 106px 112px
+        );
+
+    pointer-events: none;
+}
+
+/* Sunlit orchard dots and slanted harvest rays */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__inner::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 16px;
+    right: -18px;
+
+    width: min(43%, 290px);
+    height: 230px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(230, 155, 53, 0.18) 0 24px,
+            transparent 25px
+        ) 85% 18% / 90px 90px no-repeat,
+        radial-gradient(
+            circle,
+            rgba(205, 71, 122, 0.22) 0 3px,
+            transparent 4px
+        ) 15% 24% / 80px 75px no-repeat,
+        radial-gradient(
+            circle,
+            rgba(88, 161, 61, 0.25) 0 3px,
+            transparent 4px
+        ) 62% 77% / 90px 80px no-repeat,
+        repeating-linear-gradient(
+            115deg,
+            transparent 0 22px,
+            rgba(129, 190, 53, 0.10) 22px 24px,
+            transparent 24px 43px
+        );
+
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 770px);
+    max-height: min(92vh, 960px);
+    margin: 4vh auto;
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+
+/* ============================================================================
+   03. CONTENT STRUCTURE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 50px 39px 35px;
+}
+
+/* Orchard blossom detail */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__content::before {
+    content: "✿  ✦  ✿";
+    position: absolute;
+    top: 19px;
+    right: 28px;
+
+    color: var(--orchard-berry);
+    font-size: 0.8125rem;
+    letter-spacing: 5px;
+    opacity: 0.83;
+    pointer-events: none;
+}
+
+/* Harvest-palette dotted separator */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__content::after {
+    content: "";
+    align-self: stretch;
+    height: 6px;
+    margin-top: 4px;
+
+    background:
+        radial-gradient(
+            circle,
+            #58A13D 0 2px,
+            transparent 2.5px
+        ) left center / 15px 5px repeat-x,
+        linear-gradient(
+            90deg,
+            transparent 0 67%,
+            #E69B35 67% 84%,
+            #CD477A 84% 100%
+        ) right center / 70px 2px no-repeat;
+
+    pointer-events: none;
+}
+
+
+/* ============================================================================
+   04. EYEBROW — HONEY HARVEST LABEL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__eyebrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 29px;
+
+    margin: 0;
+    padding: 6px 14px 6px 36px;
+
+    border: 1px solid rgba(230, 155, 53, 0.56);
+    border-radius: 6px 18px 6px 18px;
+
+    background:
+        linear-gradient(110deg, #FFE7B6, #FFF6DA);
+
+    color: var(--orchard-honey-ink);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+
+    box-shadow: 3px 3px 0 rgba(168, 216, 74, 0.33);
+}
+
+/* Leaf-shaped symbol with its own reserved space */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__eyebrow::before {
+    content: "✦";
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    transform: translateY(-50%) rotate(-25deg);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 21px;
+    height: 21px;
+
+    border-radius: 2px 13px 2px 13px;
+    background: var(--orchard-leaf-gradient);
+    color: #FFFFFF;
+
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+
+/* ============================================================================
+   05. HEADLINE — ORCHARD EDITORIAL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__headline {
+    position: relative;
+    max-width: 18em;
+
+    margin: 0;
+    padding-bottom: 16px;
+
+    color: var(--orchard-forest);
+
+    font-family: var(--rayslead-theme-heading-font);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__headline strong {
+    color: var(--orchard-deep);
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__headline em {
+    color: var(--orchard-berry-ink);
+    font-weight: 400;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__headline::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: min(230px, 85%);
+    height: 9px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #58A13D 0 44%,
+            #A8D84A 44% 65%,
+            #E69B35 65% 84%,
+            #CD477A 84% 100%
+        ) left top / 100% 3px no-repeat,
+        linear-gradient(
+            90deg,
+            rgba(88, 161, 61, 0.24),
+            transparent
+        ) left bottom / 100% 1px no-repeat;
+
+    border-radius: 5px;
+}
+
+
+/* ============================================================================
+   06. BODY — FARMHOUSE NOTE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__body {
+    position: relative;
+
+    margin: 0;
+    padding: 11px 15px;
+
+    border: 1px solid rgba(88, 161, 61, 0.23);
+    border-left: 4px solid var(--orchard-caramel);
+    border-radius: 4px 12px 12px 4px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(230, 155, 53, 0.9),
+            rgba(255, 255, 255, 0.94) 45%,
+            rgba(168, 216, 74, 0.9)
+        );
+
+    color: var(--orchard-ink);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.56;
+
+    box-shadow: 0 5px 13px rgba(67, 111, 35, 0.04);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__body strong {
+    color: var(--orchard-forest);
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__body p {
+    color: inherit;
+    font: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================================
+   07. FEATURES — COMPACT ORCHARD HARVEST LABELS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__feature {
+    display: grid;
+    grid-template-columns: 25px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 35px;
+    padding: 5px 9px 5px 5px;
+
+    border: 1px solid rgba(88, 161, 61, 0.27);
+    border-radius: 4px 12px 4px 12px;
+
+    background: linear-gradient(
+        115deg,
+        #FFFFFF,
+        #F1F9DC
+    );
+
+    color: var(--orchard-ink);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(168, 216, 74, 0.16),
+        0 3px 7px rgba(49, 91, 33, 0.03);
+
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease;
+}
+
+/* Dedicated icon column; no overlap with feature copy. */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__feature::before {
+    content: "✓";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+
+    border-radius: 3px 13px 3px 13px;
+
+    background: var(--orchard-leaf-gradient);
+    color: #FFFFFF;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__feature:nth-child(3n + 2)::before {
+    content: "✿";
+    background: var(--orchard-berry-gradient);
+    font-size: 0.8125rem;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__feature:nth-child(3n)::before {
+    content: "✦";
+    background: var(--orchard-honey-gradient);
+    color: var(--orchard-honey-ink);
+    font-size: 0.875rem;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-2px);
+    border-color: var(--orchard-leaf);
+}
+
+
+/* ============================================================================
+   08. MEDIA — HARVEST POSTCARD
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__media {
+    padding: 8px;
+
+    border: 1px solid rgba(88, 161, 61, 0.42);
+    border-radius: 12px 25px 12px 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #A8D84A,
+            #F3DB9C 48%,
+            #E69B35 76%,
+            #CD477A
+        );
+
+    box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.78),
+        0 13px 25px rgba(67, 111, 35, 0.14);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__media::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 13px;
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 7px 19px 7px 19px;
+
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__media::after {
+    content: "✿  ORCHARD FRESH";
+    position: absolute;
+    z-index: 3;
+    right: 13px;
+    bottom: -10px;
+
+    padding: 7px 11px;
+
+    border: 1px solid var(--orchard-deep);
+    border-radius: 3px 12px 3px 12px;
+
+    background: var(--orchard-leaf-gradient);
+    color: #FFFFFF;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.025em;
+
+    box-shadow: 3px 3px 0 var(--orchard-caramel);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border-radius: 8px 20px 8px 20px;
+}
+
+
+/* ============================================================================
+   09. OFFER — CARAMEL HARVEST PLAQUE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__offer {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 11px 14px 11px 10px;
+	border: 1px solid rgba(230, 155, 53, 0.48);
+	border-radius: 5px 18px 5px 18px;
+	background: linear-gradient(
+            115deg,
+            #FFE8B8,
+            #FFF7DF 58%,
+            #F0F9D9
+        );
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 6px 14px rgba(122, 69, 15, 0.08);
+}
+
+/* CSS-only honey medallion */
+
+
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: var(--orchard-forest);
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.13;
+	letter-spacing: -0.035em;
+	overflow-wrap: normal;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__offer-value strong {
+    color: var(--orchard-deep);
+    font-weight: 500;
+}
+
+
+/* ============================================================================
+   10. COUPON — FARMERS' MARKET TAG
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__coupon {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+
+    min-height: 46px;
+    overflow: hidden;
+
+    border: 1px dashed rgba(88, 161, 61, 0.67);
+    border-radius: 5px 13px 5px 13px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(168, 216, 74, 0.9) 0 8px,
+            transparent 8px 16px
+        ),
+        #FFFFFF;
+
+    box-shadow: 0 4px 10px rgba(67, 111, 35, 0.045);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__coupon::before {
+    content: "✿";
+    display: flex;
+    flex: 0 0 45px;
+    align-items: center;
+    justify-content: center;
+
+    border-right: 1px dashed rgba(88, 161, 61, 0.48);
+
+    background: var(--orchard-honey-gradient);
+    color: var(--orchard-honey-ink);
+
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__coupon::after {
+    content: "✦";
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    color: var(--orchard-berry);
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    padding: 8px 32px 8px 13px;
+
+    color: var(--orchard-forest);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================================
+   11. FORM AREA — WRAPPER NORMALIZATION
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    width: 100%;
+    padding: 3px 0;
+
+    color: var(--orchard-ink);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    background-image: none !important;
+
+    color: var(--orchard-ink) !important;
+    box-shadow: none !important;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+
+    background: transparent;
+    box-shadow: none;
+}
+
+
+/* ============================================================================
+   12. FORM LABELS AND REQUIRED MARKERS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+    margin: 0 0 3px;
+
+    color: var(--rayslead-form-label-color);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.3;
+    letter-spacing: 0.008em;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* ============================================================================
+   13. COMPACT INPUTS, SELECTS AND TEXTAREAS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 39px;
+
+    padding: 7px 11px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: var(--rayslead-form-field-radius);
+
+    background: var(--rayslead-form-field-bg);
+    color: var(--rayslead-form-field-text);
+    -webkit-text-fill-color: var(--rayslead-form-field-text);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease,
+        background-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input:is(
+    [type="text"],
+    [type="email"],
+    [type="tel"],
+    [type="url"],
+    [type="search"],
+    [type="password"],
+    [type="number"]
+) {
+    caret-color: var(--orchard-leaf);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area select option {
+    background: #FFFFFF;
+    color: var(--orchard-ink);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 88px;
+    padding: 6px 9px;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area select:hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area textarea:hover:not(:disabled) {
+    border-color: var(--rayslead-form-hover-border);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):focus,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+    border-color: var(--rayslead-form-focus-border);
+
+    background-color: #FFFFFF;
+
+    box-shadow:
+        inset 0 -3px 0 rgba(168, 216, 74, 0.66),
+        var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid var(--orchard-deep);
+    outline-offset: 2px;
+}
+
+
+/* ============================================================================
+   14. CHECKBOXES AND RADIO BUTTONS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+    flex: 0 0 17px;
+
+    width: 17px;
+    height: 17px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 4px;
+
+    background: var(--rayslead-form-choice-bg);
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="checkbox"]:hover {
+    border-color: var(--orchard-deep);
+    background: #F2F9DF;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: var(--orchard-deep);
+    background: var(--orchard-leaf-gradient);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFFFFF;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 50%;
+
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="radio"]:hover {
+    border-color: var(--orchard-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: var(--orchard-deep);
+    background: var(--orchard-leaf);
+    box-shadow: inset 0 0 0 4px #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input:is(
+    [type="checkbox"],
+    [type="radio"]
+):focus-visible {
+    outline: none;
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+
+    color: var(--orchard-ink);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+    margin: 0;
+    cursor: pointer;
+}
+
+
+/* ============================================================================
+   15. FORM TOGGLES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    width: 44px;
+    height: 23px;
+    padding: 2px;
+
+    border: 1px solid rgba(88, 161, 61, 0.50);
+    border-radius: 14px;
+
+    background: #DCE8C7;
+    cursor: pointer;
+
+    transition:
+        background 160ms ease,
+        border-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+    width: 17px;
+    height: 17px;
+
+    border-radius: 50%;
+    background: #FFFFFF;
+
+    box-shadow: 0 2px 5px rgba(49, 91, 33, 0.20);
+    transition: transform 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rayslead-form-toggle:hover {
+    border-color: var(--orchard-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"] {
+    border-color: var(--orchard-deep);
+    background: var(--orchard-leaf-gradient);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"]::after {
+    transform: translateX(21px);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rayslead-form-toggle:focus-visible {
+    outline: none;
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* ============================================================================
+   16. FILE UPLOAD
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 6px 8px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 8px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: var(--orchard-ink);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 10px;
+
+    border: 1px solid var(--orchard-deep);
+    border-radius: 4px 9px 4px 9px;
+
+    background: var(--orchard-leaf-gradient);
+    color: #FFFFFF;
+
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button:hover {
+    background: var(--orchard-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="file"]:hover {
+    border-color: var(--orchard-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 12px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 9px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(168, 216, 74, 0.9) 0 9px,
+            transparent 9px 18px
+        ),
+        #FCFFF5;
+
+    color: var(--orchard-ink);
+
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    text-align: center;
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .file-drop-zone:hover,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: var(--orchard-deep);
+    background: #EFF9D5;
+    box-shadow: 0 0 0 3px rgba(230, 155, 53, 0.20);
+}
+
+
+/* ============================================================================
+   17. RANGE, COLOR AND DATE INPUTS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    height: 18px;
+    margin: 4px 0;
+
+    background: transparent;
+    accent-color: var(--orchard-leaf);
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 6px;
+
+    background: linear-gradient(
+        90deg,
+        #58A13D,
+        #A8D84A 65%,
+        #E69B35
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 16px;
+    height: 16px;
+    margin-top: -5px;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    background: var(--orchard-deep);
+    box-shadow: 0 0 0 1px var(--orchard-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 6px;
+
+    background: linear-gradient(
+        90deg,
+        #58A13D,
+        #A8D84A 65%,
+        #E69B35
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    background: var(--orchard-deep);
+    box-shadow: 0 0 0 1px var(--orchard-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 45px;
+    height: 34px;
+    padding: 2px;
+
+    border: 1px solid rgba(88, 161, 61, 0.43);
+    border-radius: 8px;
+
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input:is(
+    [type="date"],
+    [type="time"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"]
+) {
+    color-scheme: light;
+}
+
+
+/* ============================================================================
+   18. READONLY / DISABLED / AUTOFILL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #EFF3E5;
+    cursor: default;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg);
+    color: var(--rayslead-form-disabled-text);
+    -webkit-text-fill-color: var(--rayslead-form-disabled-text);
+
+    cursor: not-allowed;
+    opacity: 0.76;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--orchard-ink);
+    caret-color: var(--orchard-leaf);
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset;
+}
+
+
+/* ============================================================================
+   19. HELP TEXT / PREFIX / SUFFIX / INPUT GROUPS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-help-color);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 10px;
+
+    border: 1px solid rgba(88, 161, 61, 0.38);
+
+    background: #E9F5D2;
+    color: var(--orchard-forest);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .input-group > .input-prefix:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .input-group > .input-suffix:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .input-group > .input-prefix + input,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .input-group > .input-prefix + select {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .input-group > input:not(:last-child),
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .input-group > select:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+
+/* ============================================================================
+   20. FIELDSETS AND FORM ROWS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 9px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 6px;
+    padding: 0 10px 0 0;
+
+    color: var(--orchard-forest);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 8px;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ============================================================================
+   21. BUTTON / IMAGE / ICON CHOICES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(88, 161, 61, 0.39);
+    border-radius: 4px 10px 4px 10px;
+
+    background: linear-gradient(115deg, #FFFFFF, #F0F9DA);
+    color: var(--orchard-forest);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    cursor: pointer;
+
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        background 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .button-choice:hover,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .image-choice:hover,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .icon-choice:hover {
+    transform: translateY(-1px);
+    border-color: var(--orchard-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: var(--orchard-deep);
+    background: var(--orchard-leaf-gradient);
+    color: #FFFFFF;
+
+    box-shadow: 3px 3px 0 rgba(230, 155, 53, 0.48);
+}
+
+
+/* ============================================================================
+   22. FORM SUBMIT / RESET / REPEATER CONTROLS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 41px;
+
+    padding: 9px 21px;
+
+    border: var(--rayslead-form-submit-border);
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg);
+    color: var(--rayslead-form-submit-text);
+    -webkit-text-fill-color: var(--rayslead-form-submit-text);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area button[type="submit"]:hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="submit"]:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+
+    box-shadow:
+        0 4px 0 #3D812B,
+        0 12px 21px rgba(49, 91, 33, 0.22);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area button[type="submit"]:active:not(:disabled),
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="submit"]:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #3D812B;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 10px;
+
+    border: 1px solid rgba(88, 161, 61, 0.40);
+    border-radius: 7px;
+
+    background: #EAF5D5;
+    color: var(--orchard-forest);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    cursor: pointer;
+}
+
+
+/* ============================================================================
+   23. VALIDATION AND FEEDBACK
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        inset 0 -3px 0 rgba(205, 71, 122, 0.58),
+        0 0 0 2px rgba(205, 71, 122, 0.13) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        inset 0 -3px 0 rgba(168, 216, 74, 0.77),
+        0 0 0 2px rgba(168, 216, 74, 0.23) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-error);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-success);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 9px 11px;
+
+    border-radius: 4px 11px 4px 11px;
+
+    font-size: 0.6875rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid rgba(61, 129, 43, 0.40);
+    background: var(--rayslead-form-success-bg);
+    color: #315B21;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid rgba(181, 47, 102, 0.40);
+    background: var(--rayslead-form-error-bg);
+    color: #932650;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid rgba(135, 80, 14, 0.38);
+    background: #FFF2D9;
+    color: #7A450F;
+}
+
+
+/* ============================================================================
+   24. LOADING, RATING, SIGNATURE AND CAPTCHA
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: 0.63;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area [aria-busy="true"] {
+    cursor: wait;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rating-stars {
+    color: #B36B16;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #D7E1C5;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 100px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent 78%,
+            rgba(88, 161, 61, 0.9) 78% 79%,
+            transparent 79%
+        ),
+        #FFFFFF;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 4px 0;
+    overflow: hidden;
+}
+
+
+/* ============================================================================
+   25. CONDITIONAL, REPEATER, SCALES, OTP AND UPLOAD STATUS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 8px;
+
+    border: 1px dashed var(--rayslead-form-section-border);
+    border-radius: 8px;
+
+    background: linear-gradient(115deg, #FFFFFF, #F1F9DE);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    padding: 4px 7px;
+
+    border: 1px solid rgba(181, 47, 102, 0.34);
+    border-radius: 6px;
+
+    background: #FFF0F5;
+    color: #932650;
+
+    font-size: 0.625rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+
+    max-width: 320px;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+    padding-right: 3px;
+    padding-left: 3px;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-weight: 700;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__form-area input[type="hidden"] {
+    display: none !important;
+}
+
+
+/* ============================================================================
+   26. PRIMARY CTA — ORCHARD HARVEST BUTTON
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 51px;
+    padding: 10px 62px;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.025em;
+
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid #3D812B;
+    border-radius: 5px 15px 5px 15px;
+
+    background: var(--rayslead-theme-cta-background);
+    color: var(--rayslead-theme-cta-text);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.31),
+        0 4px 0 #3D812B,
+        0 12px 22px rgba(49, 91, 33, 0.21);
+}
+
+/* Left harvest symbol: reserved padding prevents collisions. */
+
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__cta--primary::before {
+    content: "✿";
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    border: 1px solid rgba(255, 255, 255, 0.61);
+    border-radius: 3px 13px 3px 13px;
+
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+
+    font-size: 0.875rem;
+    line-height: 1;
+}
+
+/* Berry-colored arrow end cap */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__cta--primary::after {
+    content: "→";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 47px;
+
+    border-left: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: 0 14px 4px 0;
+
+    background: var(--orchard-berry-gradient);
+    color: #FFFFFF;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__cta:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.055);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__cta--primary:hover {
+    box-shadow:
+        0 5px 0 #3D812B,
+        0 15px 26px rgba(49, 91, 33, 0.27);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__cta:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #3D812B;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__cta:focus-visible {
+    outline: 3px solid #A96411;
+    outline-offset: 4px;
+}
+
+
+/* ============================================================================
+   27. FINE PRINT AND CLOSE CONTROL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 3px 0 0 18px;
+
+    color: var(--orchard-muted);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__fine-print::before {
+    content: "✿";
+    position: absolute;
+    top: 3px;
+    left: 0;
+
+    color: var(--orchard-berry);
+    font-size: 0.8125rem;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+    top: 17px;
+    right: 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    padding: 0;
+
+    border: 1px solid rgba(88, 161, 61, 0.46);
+    border-radius: 4px 13px 4px 13px;
+
+    background: #FFFFFF;
+    color: var(--orchard-forest);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow: 3px 3px 0 rgba(230, 155, 53, 0.39);
+
+    transition:
+        background 160ms ease,
+        border-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__close:hover {
+    border-color: var(--orchard-deep);
+    background: #F0F9DC;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-campaign__close:focus-visible {
+    outline: 3px solid #A96411;
+    outline-offset: 3px;
+}
+
+
+/* ============================================================================
+   28. CAMPAIGN SUCCESS AND ERROR
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-error {
+    padding: 11px 13px;
+
+    border-radius: 5px 13px 5px 13px;
+
+    font-family: var(--rayslead-theme-font);
+    font-size: 0.75rem;
+    line-height: 1.45;
+
+    box-shadow: 0 5px 12px rgba(67, 111, 35, 0.055);
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-success {
+    border: 1px solid rgba(61, 129, 43, 0.43);
+    border-left: 4px solid #81BE35;
+
+    background: #F0F9DB;
+    color: #315B21;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+.rayslead-error {
+    border: 1px solid rgba(181, 47, 102, 0.43);
+    border-left: 4px solid #CD477A;
+
+    background: #FFF0F5;
+    color: #932650;
+}
+
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* ============================================================================
+   29. TABLET
+   ============================================================================ */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"] {
+        --rayslead-theme-headline-size: clamp(1.6875rem, 5vw, 2.375rem);
+        --rayslead-theme-offer-size: clamp(1.5625rem, 4.5vw, 2.1875rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__content {
+        gap: 11px;
+        padding: 48px 27px 31px;
+    }
+}
+
+
+/* ============================================================================
+   30. COMPACT MOBILE FORM CONTROLS
+   ============================================================================ */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 69px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area .file-drop-zone {
+        padding: 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area .otp-fields {
+        gap: 3px;
+    }
+}
+
+
+/* ============================================================================
+   31. MOBILE CAMPAIGN LAYOUT
+   ============================================================================ */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"] {
+        --rayslead-theme-eyebrow-size: 0.5625em;
+        --rayslead-theme-headline-size: clamp(1.5625rem, 7vw, 2.125rem);
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.6875em;
+        --rayslead-theme-offer-size: clamp(1.4375rem, 6vw, 1.9375rem);
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-cta-size: 0.6875em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__inner {
+        border-radius: 12px 21px 12px 21px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__inner::before {
+        height: 7px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__inner::after {
+        width: 54%;
+        opacity: 0.48;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__content {
+        gap: 10px;
+        padding: 49px 18px 24px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__content::before {
+        top: 17px;
+        right: 14px;
+        font-size: 0.6875rem;
+        letter-spacing: 3px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__headline {
+        padding-bottom: 13px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__body {
+        padding: 10px 11px;
+        line-height: 1.52;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__features {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__feature {
+        min-height: 32px;
+        padding: 4px 8px 4px 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 9px;
+}
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__coupon {
+        min-height: 42px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 41px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__coupon-code {
+        padding: 7px 29px 7px 10px;
+        letter-spacing: 0.025em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__cta {
+        width: 100%;
+        min-height: 48px;
+        padding: 9px 50px;
+        letter-spacing: 0.018em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__cta--primary::before {
+        left: 9px;
+        width: 24px;
+        height: 24px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__cta--primary::after {
+        width: 40px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__close {
+        top: 13px;
+        right: 12px;
+        width: 30px;
+        height: 30px;
+    }
+}
+
+
+/* ============================================================================
+   32. EXTRA SMALL DEVICES
+   ============================================================================ */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"] {
+        --rayslead-theme-headline-size: clamp(1.4375rem, 7.2vw, 1.8125rem);
+        --rayslead-theme-offer-size: clamp(1.3125rem, 6.2vw, 1.6875rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__content {
+        padding: 47px 12px 21px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__feature {
+        grid-template-columns: 21px minmax(0, 1fr);
+        gap: 7px;
+        min-height: 31px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__feature::before {
+        width: 21px;
+        height: 21px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__coupon-code {
+        font-size: 0.625rem;
+        letter-spacing: 0.015em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__cta {
+        min-height: 46px;
+        padding: 8px 44px;
+        font-size: 0.625rem;
+    }
+}
+
+
+/* ============================================================================
+   33. HIGH CONTRAST
+   ============================================================================ */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__inner {
+        border-width: 2px;
+        border-color: var(--orchard-forest);
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__feature {
+        border-color: var(--orchard-forest);
+        color: #243A19;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area textarea {
+        border-width: 2px;
+        border-color: var(--orchard-forest);
+        color: #243A19;
+        -webkit-text-fill-color: #243A19;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area input[type="checkbox"],
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area input[type="radio"],
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area .rayslead-form-toggle {
+        border-width: 2px;
+        border-color: var(--orchard-forest);
+    }
+}
+
+
+/* ============================================================================
+   34. REDUCED MOTION
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"] *,
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"] *::before,
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__cta:hover,
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area .button-choice:hover,
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area .image-choice:hover,
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area .icon-choice:hover,
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+    .rayslead-campaign[data-rayslead-style="honey-apple-orchard"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="honey-apple-orchard"] input,
+	.rayslead-campaign[data-rayslead-style="honey-apple-orchard"] select,
+	.rayslead-campaign[data-rayslead-style="honey-apple-orchard"] textarea,
+	.rayslead-campaign[data-rayslead-style="honey-apple-orchard"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="honey-apple-orchard"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 255, 255, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

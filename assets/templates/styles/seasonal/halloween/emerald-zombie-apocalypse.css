@@ -1,0 +1,3046 @@
+/*
+===============================================================================
+RAYSLEAD THEME 12 — EMERALD ZOMBIE APOCALYPSE
+===============================================================================
+
+Theme Slug:
+  emerald-zombie-apocalypse
+
+Design Direction:
+  Modern / Cool / Dark
+
+Concept:
+  A cinematic Halloween survival experience inspired by abandoned research
+  laboratories, quarantine checkpoints, zombie invasions, radioactive fog,
+  biohazard containment systems and immersive horror attractions.
+
+Primary Palette:
+  Zombie Emerald          #24B56B
+  Undead Green            #45D582
+  Apocalypse Forest       #16894D
+
+Accent Palette:
+  Zombie Acid Yellow      #D1EF43
+  Horror Magenta          #EF478E
+
+Background:
+  Zombie Apocalypse Night #0C2118
+
+Typography:
+  Headline: Trebuchet MS / Segoe UI
+  Body:     Segoe UI / Verdana
+  Utility:  Consolas / Lucida Console
+
+Visual Identity:
+  - Reinforced containment-panel shell
+  - Fluorescent green laboratory atmosphere
+  - Quarantine identification strips
+  - Industrial hazard markers
+  - Digital scanning lines and toxic mist
+  - Compact survival-status feature cards
+  - Specimen-container offer treatment
+  - Quarantine access-code coupon
+  - Laboratory-console form controls
+  - Emergency extraction CTA
+  - Responsive containment layouts
+
+Implementation:
+  Extended RAYSLEAD CSS Contract
+  Standard Form Contract v1
+  Fully scoped CSS selectors
+  CSS gradients, borders, shadows, patterns and Unicode motifs only
+  No SVG, external graphics, images or imported fonts
+
+===============================================================================
+*/
+
+
+/* ============================================================================
+   01. ROOT VARIABLES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] {
+	--rayslead-theme-micro-size: 0.5625em;
+    --eza-emerald: #24B56B;
+    --eza-undead: #45D582;
+    --eza-forest: #16894D;
+    --eza-acid: #D1EF43;
+    --eza-magenta: #EF478E;
+    --eza-night: #0C2118;
+
+    --eza-black: #06140F;
+    --eza-deep: #0A1B14;
+    --eza-panel: #112F22;
+    --eza-panel-raised: #173C2B;
+    --eza-panel-light: #20503A;
+    --eza-glass: #103122;
+    --eza-mist: #D8FFE7;
+    --eza-white: #F0FFF4;
+    --eza-muted: #B7E5CA;
+    --eza-soft-acid: #EDFF9E;
+    --eza-soft-pink: #FFC0DC;
+
+    --eza-font-heading:
+        "Trebuchet MS",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    --eza-font-body:
+        "Segoe UI",
+        Verdana,
+        Arial,
+        sans-serif;
+
+    --eza-font-mono:
+        Consolas,
+        "Lucida Console",
+        monospace;
+
+    --rayslead-theme-font: var(--eza-font-body);
+    --rayslead-theme-heading-font: var(--eza-font-heading);
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-bg: #0C2118;
+    --rayslead-theme-text: #F0FFF4;
+    --rayslead-theme-border: rgba(69, 213, 130, .59);
+
+    --rayslead-theme-primary: #24B56B;
+    --rayslead-theme-accent: #D1EF43;
+    --rayslead-theme-success: #45D582;
+    --rayslead-theme-error: #FF7CAD;
+
+    --rayslead-theme-shell-background:
+        radial-gradient(
+            ellipse 65% 45% at 88% 12%,
+            rgba(69, 213, 130, .20),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 58% 42% at 10% 91%,
+            rgba(209, 239, 67, .10),
+            transparent 77%
+        ),
+        radial-gradient(
+            ellipse 36% 40% at 67% 64%,
+            rgba(239, 71, 142, .075),
+            transparent 76%
+        ),
+        linear-gradient(
+            148deg,
+            #173A29 0%,
+            #0C2118 53%,
+            #06140F 100%
+        );
+
+    --rayslead-theme-field-background: #103122;
+    --rayslead-theme-field-border:
+        1px solid rgba(69, 213, 130, .48);
+    --rayslead-theme-field-text: #F0FFF4;
+
+    --rayslead-theme-cta-background:
+        linear-gradient(105deg, #16894D, #24B56B, #45D582);
+    --rayslead-theme-cta-text: #F0FFF4;
+
+    /*
+     * Standard Form Contract v1
+     */
+
+    --rayslead-form-label-color: #D8FFE7;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 650;
+
+    --rayslead-form-help-color: #B7E5CA;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #D1EF43;
+
+    --rayslead-form-field-bg: #103122;
+    --rayslead-form-field-text: #F0FFF4;
+    --rayslead-form-field-placeholder: #A0CBB1;
+    --rayslead-form-field-border:
+        1px solid rgba(69, 213, 130, .48);
+    --rayslead-form-field-radius: 4px;
+    --rayslead-form-field-shadow:
+        inset 0 2px 5px rgba(2, 10, 6, .30),
+        inset 3px 0 0 rgba(36, 181, 107, .16);
+
+    --rayslead-form-hover-border: #67EBA0;
+    --rayslead-form-focus-border: #D1EF43;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(209, 239, 67, .15);
+
+    --rayslead-form-choice-bg: #173C2B;
+    --rayslead-form-choice-border:
+        1px solid rgba(69, 213, 130, .75);
+    --rayslead-form-choice-active: #D1EF43;
+    --rayslead-form-choice-check: #0C2118;
+
+    --rayslead-form-disabled-bg: #1B3026;
+    --rayslead-form-disabled-text: #9DB5A5;
+
+    --rayslead-form-error: #FF93BC;
+    --rayslead-form-error-bg: #452035;
+    --rayslead-form-success: #A5F8BF;
+    --rayslead-form-success-bg: #173F29;
+    --rayslead-form-warning: #F0F87B;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(105deg, #16894D, #24B56B, #45D582);
+    --rayslead-form-submit-text: #F0FFF4;
+    --rayslead-form-submit-border:
+        1px solid rgba(209, 239, 67, .73);
+    --rayslead-form-submit-radius: 4px;
+    --rayslead-form-submit-shadow:
+        0 10px 24px rgba(9, 76, 38, .43),
+        inset 0 1px 0 rgba(230, 255, 238, .25);
+
+    --rayslead-form-upload-bg: #103122;
+    --rayslead-form-upload-border:
+        1px dashed rgba(209, 239, 67, .66);
+    --rayslead-form-section-border:
+        rgba(69, 213, 130, .36);
+
+    position: relative;
+
+    background: var(--eza-night);
+    color: var(--eza-white);
+
+    font-family: var(--eza-font-body);
+    font-size: var(--rayslead-theme-font-size);
+    line-height: 1.55;
+
+    color-scheme: dark;
+}
+
+
+/* ============================================================================
+   02. UNIVERSAL BOX SIZING
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] *,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] *::before,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================================
+   03. QUARANTINE CONTAINMENT SHELL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(69, 213, 130, .72);
+    border-radius: 5px 19px 5px 19px;
+
+    background: var(--rayslead-theme-shell-background);
+
+    box-shadow:
+        0 32px 85px rgba(1, 9, 5, .77),
+        0 0 0 4px rgba(36, 181, 107, .07),
+        inset 0 1px 0 rgba(209, 239, 67, .18);
+}
+
+/*
+ * Environmental scan grid, drifting toxic glow and containment markings.
+ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 29px,
+            rgba(69, 213, 130, .045) 30px,
+            transparent 31px 60px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 59px,
+            rgba(69, 213, 130, .037) 60px,
+            transparent 61px 120px
+        ),
+        radial-gradient(
+            circle at 88% 19%,
+            rgba(209, 239, 67, .50) 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 23% 79%,
+            rgba(69, 213, 130, .49) 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 72% 88%,
+            rgba(239, 71, 142, .48) 0 1px,
+            transparent 2px
+        );
+
+    pointer-events: none;
+}
+
+/*
+ * Secondary reinforced panel border.
+ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__inner::after {
+    content: "";
+
+    position: absolute;
+    z-index: 1;
+
+    inset: 7px;
+
+    border: 1px solid rgba(209, 239, 67, .24);
+    border-radius: 2px 13px 2px 13px;
+
+    background:
+        linear-gradient(#D1EF43, #D1EF43) left top / 19px 2px no-repeat,
+        linear-gradient(#D1EF43, #D1EF43) left top / 2px 19px no-repeat,
+        linear-gradient(#D1EF43, #D1EF43) right bottom / 19px 2px no-repeat,
+        linear-gradient(#D1EF43, #D1EF43) right bottom / 2px 19px no-repeat;
+
+    opacity: .65;
+
+    pointer-events: none;
+}
+
+
+/* ============================================================================
+   04. POPUP / INLINE MODES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 940px);
+    max-height: min(92vh, 1000px);
+
+    margin: 4vh auto;
+
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+}
+
+
+/* ============================================================================
+   05. FOREGROUND LAYERS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+}
+
+
+/* ============================================================================
+   06. CONTENT — EMERGENCY BROADCAST CONSOLE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    padding: 93px 42px 43px;
+}
+
+/*
+ * Quarantine identification strip.
+ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__content::before {
+    content: "☣  QUARANTINE ZONE  /  SURVIVAL PROTOCOL ACTIVE";
+
+    position: absolute;
+
+    top: 29px;
+    left: 42px;
+    right: 42px;
+
+    min-height: 38px;
+    padding: 10px 15px;
+
+    border: 1px solid rgba(209, 239, 67, .73);
+    border-left: 5px solid #D1EF43;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(209, 239, 67, .13) 0 7px,
+            transparent 7px 17px
+        ),
+        linear-gradient(
+            90deg,
+            #204A2C,
+            #103122 75%
+        );
+
+    color: #EDFF9E;
+
+    font-family: var(--eza-font-mono);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: .035em;
+    text-align: center;
+
+    box-shadow:
+        0 5px 17px rgba(0, 0, 0, .26),
+        inset 0 1px 0 rgba(209, 239, 67, .12);
+}
+
+/*
+ * Blinking containment status indicator.
+ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__content::after {
+    content: "●";
+
+    position: absolute;
+
+    top: 69px;
+    right: 53px;
+
+    display: grid;
+    place-items: center;
+
+    width: 22px;
+    height: 22px;
+
+    border: 1px solid rgba(239, 71, 142, .75);
+    border-radius: 50%;
+
+    background: #35192A;
+    color: #EF478E;
+
+    font-size: 0.625rem;
+    line-height: 1;
+
+    box-shadow:
+        0 0 0 3px rgba(239, 71, 142, .07),
+        0 0 15px rgba(239, 71, 142, .30);
+
+    animation: eza-warning-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes eza-warning-pulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 0 3px rgba(239, 71, 142, .07);
+    }
+
+    50% {
+        opacity: .65;
+        box-shadow: 0 0 0 6px rgba(239, 71, 142, .025);
+    }
+}
+
+
+/* ============================================================================
+   07. EYEBROW — EMERGENCY ACCESS TAG
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__eyebrow {
+    display: inline-grid;
+    grid-template-columns: 27px minmax(0, 1fr);
+    align-items: center;
+
+    gap: 8px;
+
+    align-self: flex-start;
+
+    min-height: 29px;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 2px 11px 2px 2px;
+
+    border: 1px solid rgba(239, 71, 142, .71);
+    border-radius: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(239, 71, 142, 0.9),
+            rgba(16, 49, 34, .82)
+        );
+
+    color: #FFC0DC;
+
+    font-family: var(--eza-font-mono);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__eyebrow::before {
+    content: "!";
+
+    display: grid;
+    place-items: center;
+
+    width: 25px;
+    height: 25px;
+
+    border-radius: 2px;
+
+    background: #EF478E;
+    color: #0C2118;
+
+    font-family: var(--eza-font-heading);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+
+/* ============================================================================
+   08. HEADLINE — CINEMATIC SURVIVAL DISPLAY
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 21em;
+
+    margin: 0;
+    padding-bottom: 23px;
+
+    color: #F0FFF4;
+
+    font-family: var(--eza-font-heading);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 500;
+    line-height: 1.13;
+    letter-spacing: -.043em;
+
+    text-wrap: balance;
+
+    text-shadow:
+        0 3px 19px rgba(36, 181, 107, .15);
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__headline strong {
+    color: #66F19D;
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__headline em {
+    color: #EDFF9E;
+
+    font-style: normal;
+    font-weight: 500;
+
+    text-shadow: 0 0 17px rgba(209, 239, 67, .23);
+}
+
+/*
+ * Laboratory scanning-line divider.
+ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__headline::after {
+    content: "▰ ▰ ▰   01 / BIOHAZARD";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+
+    width: min(100%, 285px);
+    height: 18px;
+
+    padding-left: 8px;
+
+    border-bottom: 1px solid rgba(209, 239, 67, .74);
+
+    color: #D1EF43;
+
+    font-family: var(--eza-font-mono);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .045em;
+}
+
+
+/* ============================================================================
+   09. BODY — RECOVERED LABORATORY REPORT
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__body {
+    position: relative;
+
+    max-width: 78ch;
+
+    margin: 0;
+    padding: 15px 18px;
+
+    border: 1px solid rgba(69, 213, 130, .43);
+    border-left: 3px solid #D1EF43;
+    border-radius: 3px 11px 3px 11px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(69, 213, 130, 0.9) 0 1px,
+            transparent 1px 15px
+        ),
+        linear-gradient(
+            110deg,
+            rgba(23, 60, 43, .97),
+            rgba(10, 27, 20, .83)
+        );
+
+    color: #D8FFE7;
+
+    font-family: var(--eza-font-body);
+    font-size: var(--rayslead-theme-body-size);
+    line-height: 1.75;
+
+    box-shadow:
+        inset 0 1px 0 rgba(69, 213, 130, .10),
+        0 8px 23px rgba(0, 8, 3, .25);
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__body::before {
+    content: "RECOVERED DATA";
+
+    position: absolute;
+
+    top: -10px;
+    right: 13px;
+
+    padding: 3px 7px;
+
+    border: 1px solid rgba(209, 239, 67, .65);
+    border-radius: 2px;
+
+    background: #173C2B;
+    color: #D1EF43;
+
+    font-family: var(--eza-font-mono);
+    font-size: 0.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .03em;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__body strong {
+    color: #EDFF9E;
+    font-weight: 700;
+}
+
+
+/* ============================================================================
+   10. FEATURES — SURVIVAL CHECKPOINT STATUS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__features {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin: 5px 0 0;
+    padding: 22px 0 0;
+
+    border-top: 1px solid rgba(69, 213, 130, .48);
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__features::before {
+    content: "▸  SURVIVAL SYSTEMS ONLINE";
+
+    position: absolute;
+
+    top: -9px;
+    left: 0;
+
+    padding-right: 12px;
+
+    background: #10291D;
+    color: #D1EF43;
+
+    font-family: var(--eza-font-mono);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 17px;
+    letter-spacing: .035em;
+}
+
+/*
+ * Icon column is completely separate from feature text.
+ * 29px icon | flexible text | 8px status indicator.
+ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__feature {
+    display: grid;
+    grid-template-columns: 29px minmax(0, 1fr) 8px;
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 5px 9px 5px 5px;
+
+    border: 1px solid rgba(69, 213, 130, .42);
+    border-radius: 3px 9px 3px 9px;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(36, 181, 107, 0.9),
+            rgba(16, 49, 34, .90)
+        );
+
+    color: #E8FFF0;
+
+    font-family: var(--eza-font-body);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 650;
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+
+    transition:
+        border-color .18s ease,
+        background .18s ease,
+        transform .18s ease,
+        box-shadow .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__feature::before {
+    content: "☣";
+
+    display: grid;
+    place-items: center;
+
+    width: 29px;
+    height: 29px;
+
+    border: 1px solid rgba(209, 239, 67, .57);
+    border-radius: 3px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(209, 239, 67, .18),
+            rgba(22, 137, 77, .22)
+        );
+
+    color: #D1EF43;
+
+    font-family: "Segoe UI Symbol", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__feature::after {
+    content: "";
+
+    justify-self: center;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #D1EF43;
+
+    box-shadow: 0 0 9px rgba(209, 239, 67, .57);
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__feature:nth-child(1)::before {
+    content: "☣";
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__feature:nth-child(2)::before {
+    content: "⚗";
+    color: #A5F8BF;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__feature:nth-child(3)::before {
+    content: "⚡";
+    color: #EDFF9E;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__feature:nth-child(4)::before {
+    content: "✚";
+    color: #FF92BC;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-2px);
+
+    border-color: rgba(209, 239, 67, .78);
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(36, 181, 107, .32),
+            rgba(23, 60, 43, .96)
+        );
+
+    box-shadow: 0 8px 19px rgba(4, 42, 20, .29);
+}
+
+
+/* ============================================================================
+   11. MEDIA — QUARANTINED SPECIMEN WINDOW
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+    padding: 8px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(69, 213, 130, .75);
+    border-radius: 4px 28px 4px 28px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(209, 239, 67, .12) 0 7px,
+            rgba(12, 33, 24, .15) 7px 15px
+        ),
+        #173C2B;
+
+    box-shadow:
+        0 17px 38px rgba(0, 9, 4, .47),
+        inset 0 0 0 4px rgba(69, 213, 130, .10);
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__media::before {
+    content: "☣  CONTAINMENT BREACH  /  LEVEL 04";
+
+    position: absolute;
+    z-index: 2;
+
+    top: 17px;
+    left: 17px;
+
+    max-width: calc(100% - 34px);
+
+    padding: 7px 10px;
+
+    border: 1px solid rgba(209, 239, 67, .79);
+    border-left: 3px solid #EF478E;
+    border-radius: 2px;
+
+    background: rgba(6, 20, 15, .94);
+    color: #EDFF9E;
+
+    font-family: var(--eza-font-mono);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: .025em;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .36);
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid rgba(69, 213, 130, .39);
+    border-radius: 2px 21px 2px 21px;
+
+    background: #173C2B;
+
+    filter:
+        saturate(1.16)
+        contrast(1.08);
+}
+
+
+/* ============================================================================
+   12. OFFER — RESTRICTED SPECIMEN CONTAINER
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 17px 20px;
+	overflow: hidden;
+	border: 1px solid rgba(209, 239, 67, .77);
+	border-radius: 4px 19px 4px 19px;
+	background: radial-gradient(
+            ellipse at 84% 50%,
+            rgba(209, 239, 67, 0.9),
+            transparent 44%
+        ),
+        radial-gradient(
+            ellipse at 12% 12%,
+            rgba(239, 71, 142, 0.9),
+            transparent 61%
+        ),
+        linear-gradient(
+            115deg,
+            #1C5836,
+            #123A29 54%,
+            #0C2419
+        );
+	box-shadow: 0 14px 32px rgba(1, 18, 8, .44),
+        inset 0 0 0 4px rgba(209, 239, 67, .05);
+}
+
+/*
+ * Biohazard containment insignia.
+ */
+
+
+
+
+/* ============================================================================
+   13. OFFER VALUE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	color: #F0FFF4;
+	font-family: var(--eza-font-heading);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 500;
+	line-height: 1.13;
+	letter-spacing: -.042em;
+	overflow-wrap: normal;
+	text-shadow: 0 3px 17px rgba(36, 181, 107, .25);
+}
+
+
+/* ============================================================================
+   14. COUPON — QUARANTINE ACCESS PASS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 51px minmax(0, 1fr);
+    align-items: stretch;
+
+    min-height: 54px;
+
+    overflow: hidden;
+
+    border: 1px dashed rgba(209, 239, 67, .70);
+    border-radius: 3px 12px 3px 12px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(69, 213, 130, 0.9) 0 2px,
+            transparent 2px 12px
+        ),
+        #103122;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__coupon::before {
+    content: "☣";
+
+    display: grid;
+    place-items: center;
+
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 51px;
+
+    border-right: 1px solid rgba(12, 33, 24, .47);
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(12, 33, 24, .12) 0 5px,
+            transparent 5px 12px
+        ),
+        #D1EF43;
+
+    color: #0C2118;
+
+    font-family: "Segoe UI Symbol", Arial, sans-serif;
+    font-size: 1.75rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__coupon::after {
+    content: "ACCESS GRANTED";
+
+    position: absolute;
+
+    top: 50%;
+    right: 11px;
+
+    transform: translateY(-50%);
+
+    padding: 5px 8px;
+
+    border: 1px solid rgba(69, 213, 130, .75);
+    border-radius: 2px;
+
+    background: rgba(36, 181, 107, .16);
+    color: #A5F8BF;
+
+    font-family: var(--eza-font-mono);
+    font-size: 0.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .015em;
+    white-space: nowrap;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+
+    padding: 9px 123px 9px 15px;
+
+    color: #F0FFF4;
+
+    font-family: var(--eza-font-mono);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================================
+   15. STANDARD FORM CONTRACT V1
+   ============================================================================ */
+
+
+/* --------------------------------------------------------------------------
+   Form area
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 7px 0;
+
+    color: #F0FFF4;
+}
+
+
+/* --------------------------------------------------------------------------
+   Embedded form containers
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    color: #F0FFF4 !important;
+
+    box-shadow: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Field wrappers
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+
+    margin-bottom: 9px;
+
+    background: transparent !important;
+    color: inherit;
+
+    box-shadow: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   Labels
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color) !important;
+
+    font-family: var(--eza-font-body);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.35;
+    letter-spacing: .035em;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* --------------------------------------------------------------------------
+   Text controls
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 38px;
+
+    margin: 0;
+    padding: 8px 12px;
+
+    border: var(--rayslead-form-field-border) !important;
+    border-radius: var(--rayslead-form-field-radius);
+
+    background: var(--rayslead-form-field-bg) !important;
+    color: var(--rayslead-form-field-text) !important;
+
+    font-family: var(--eza-font-body);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    caret-color: #D1EF43;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color .18s ease,
+        box-shadow .18s ease,
+        background .18s ease;
+}
+
+
+/* --------------------------------------------------------------------------
+   Explicit text input types
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="text"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="email"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="tel"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="url"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="search"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="password"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="number"] {
+    color: #F0FFF4 !important;
+    -webkit-text-fill-color: #F0FFF4;
+}
+
+
+/* --------------------------------------------------------------------------
+   Placeholders
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   Textarea
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area textarea {
+    min-height: 76px;
+
+    resize: vertical;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(69, 213, 130, 0.9) 0 1px,
+            transparent 1px 19px
+        ),
+        #103122 !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Select
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: dark;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area select option {
+    background: #103122;
+    color: #F0FFF4;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 104px;
+    padding: 7px 10px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Hover
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):hover,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area select:hover,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area textarea:hover {
+    border-color: var(--rayslead-form-hover-border) !important;
+
+    box-shadow:
+        inset 3px 0 0 rgba(69, 213, 130, .52),
+        0 0 0 1px rgba(69, 213, 130, .12);
+}
+
+
+/* --------------------------------------------------------------------------
+   Focus
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):focus,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: var(--rayslead-form-focus-border) !important;
+
+    box-shadow:
+        inset 3px 0 0 #D1EF43,
+        var(--rayslead-form-focus-ring) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid #D1EF43;
+    outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Checkbox
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 2px;
+
+    background: var(--rayslead-form-choice-bg);
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #D1EF43;
+
+    background: var(--rayslead-form-choice-active);
+
+    box-shadow: 0 0 0 2px rgba(209, 239, 67, .13);
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--rayslead-form-choice-check);
+
+    font-family: Arial, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   Radio
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: 1px solid rgba(69, 213, 130, .80);
+    border-radius: 50%;
+
+    background: #173C2B;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #D1EF43;
+
+    background: #D1EF43;
+
+    box-shadow:
+        inset 0 0 0 4px #103122,
+        0 0 0 2px rgba(209, 239, 67, .17);
+}
+
+
+/* --------------------------------------------------------------------------
+   Choice rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: #D8FFE7 !important;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+
+    margin: 0;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Toggle
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 52px;
+    height: 25px;
+    padding: 3px;
+
+    border: 1px solid rgba(69, 213, 130, .74);
+    border-radius: 15px;
+
+    background: #173C2B;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    display: block;
+
+    width: 17px;
+    height: 17px;
+
+    border-radius: 50%;
+
+    background: #A7CDB6;
+
+    transition: transform .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+    border-color: #D1EF43;
+
+    background: #16894D;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+    transform: translateX(27px);
+
+    background: #D1EF43;
+}
+
+
+/* --------------------------------------------------------------------------
+   File input
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 5px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 4px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: #B7E5CA;
+
+    font-family: var(--eza-font-body);
+    font-size: 0.625rem;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(69, 213, 130, .75);
+    border-radius: 3px;
+
+    background: #20503A;
+    color: #D8FFE7;
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   File drop zone
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 15px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 5px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(209, 239, 67, 0.9) 0 11px,
+            transparent 11px 22px
+        ),
+        #103122;
+
+    color: #B7E5CA;
+
+    font-size: 0.6875rem;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: #D1EF43;
+
+    background-color: #20503A;
+
+    box-shadow: inset 0 0 0 2px rgba(209, 239, 67, .15);
+}
+
+
+/* --------------------------------------------------------------------------
+   Range
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="range"] {
+    width: 100%;
+
+    accent-color: #D1EF43;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Color
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 44px;
+    height: 34px;
+
+    padding: 2px;
+
+    border: 1px solid rgba(69, 213, 130, .69);
+    border-radius: 4px;
+
+    background: #103122;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Date / time
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="date"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="time"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="month"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="week"] {
+    color: #F0FFF4 !important;
+    color-scheme: dark;
+}
+
+
+/* --------------------------------------------------------------------------
+   Readonly
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #1B3026 !important;
+    color: #BDD8C7 !important;
+
+    cursor: default;
+}
+
+
+/* --------------------------------------------------------------------------
+   Disabled
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg) !important;
+    color: var(--rayslead-form-disabled-text) !important;
+
+    cursor: not-allowed;
+    opacity: .73;
+}
+
+
+/* --------------------------------------------------------------------------
+   Autofill
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #F0FFF4;
+
+    caret-color: #D1EF43;
+
+    -webkit-box-shadow: 0 0 0 1000px #103122 inset;
+}
+
+
+/* --------------------------------------------------------------------------
+   Help text
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.45;
+}
+
+
+/* --------------------------------------------------------------------------
+   Prefix / suffix
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    min-width: 36px;
+    padding: 0 9px;
+
+    border: 1px solid rgba(69, 213, 130, .66);
+    border-radius: 3px;
+
+    background: #20503A;
+    color: #D1EF43;
+
+    font-family: var(--eza-font-mono);
+    font-size: 0.625rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   Fieldset / legend
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 12px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 7px;
+    padding: 0 12px 0 0;
+
+    color: #D1EF43;
+
+    font-family: var(--eza-font-mono);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+}
+
+
+/* --------------------------------------------------------------------------
+   Form rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* --------------------------------------------------------------------------
+   Button / image / icon choices
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 33px;
+    padding: 6px 12px;
+
+    border: 1px solid rgba(69, 213, 130, .58);
+    border-radius: 3px 8px 3px 8px;
+
+    background: #173C2B;
+    color: #D8FFE7;
+
+    font-family: var(--eza-font-body);
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: #D1EF43;
+
+    background: #20503A;
+    color: #EDFF9E;
+
+    box-shadow: 0 0 0 2px rgba(209, 239, 67, .13);
+}
+
+
+/* --------------------------------------------------------------------------
+   Submit
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 43px;
+
+    padding: 10px 23px;
+
+    border: var(--rayslead-form-submit-border) !important;
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg) !important;
+    color: var(--rayslead-form-submit-text) !important;
+
+    font-family: var(--eza-font-body);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: .055em;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform .18s ease,
+        filter .18s ease,
+        box-shadow .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.10);
+
+    box-shadow:
+        0 14px 28px rgba(9, 76, 38, .49),
+        0 0 0 3px rgba(209, 239, 67, .10);
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+    outline: 2px solid #D1EF43;
+    outline-offset: 3px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Reset / repeater controls
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 12px;
+
+    border: 1px solid rgba(69, 213, 130, .68);
+    border-radius: 4px;
+
+    background: #20503A;
+    color: #D8FFE7;
+
+    font-family: var(--eza-font-body);
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Validation
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        inset 3px 0 0 #FF93BC,
+        0 0 0 2px rgba(255, 147, 188, .14) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        inset 3px 0 0 #A5F8BF,
+        0 0 0 2px rgba(165, 248, 191, .14) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Field messages
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-error);
+
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-success);
+
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+
+/* --------------------------------------------------------------------------
+   Form notices
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 11px 13px;
+
+    border: 1px solid rgba(69, 213, 130, .39);
+    border-left-width: 3px;
+    border-radius: 5px;
+
+    font-size: 0.6875rem;
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-success {
+    border-left-color: #A5F8BF;
+
+    background: #173F29;
+    color: #D8FFE7;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-error {
+    border-left-color: #FF93BC;
+
+    background: #452035;
+    color: #FFD3E5;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .form-warning {
+    border-left-color: #F0F87B;
+
+    background: #343D1F;
+    color: #F0F8B3;
+}
+
+
+/* --------------------------------------------------------------------------
+   Loading
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: .56;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+    cursor: wait;
+    filter: saturate(.65);
+}
+
+
+/* --------------------------------------------------------------------------
+   Rating
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rating-stars {
+    color: #D1EF43;
+
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #658A73;
+}
+
+
+/* --------------------------------------------------------------------------
+   Signature pad
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 100px;
+
+    border: 1px solid rgba(69, 213, 130, .59);
+    border-bottom: 2px solid #D1EF43;
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            rgba(69, 213, 130, 0.9) 1px,
+            transparent 1px
+        ),
+        #103122;
+
+    background-size: 100% 23px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Captcha
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 5px 0;
+
+    overflow: hidden;
+}
+
+
+/* --------------------------------------------------------------------------
+   Conditional visibility
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Repeater rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 11px;
+
+    border: 1px solid rgba(69, 213, 130, .44);
+    border-left: 3px solid #EF478E;
+    border-radius: 4px;
+
+    background: #173C2B;
+}
+
+
+/* --------------------------------------------------------------------------
+   Numeric scale / Likert
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Upload metadata
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 9px;
+
+    border: 1px solid rgba(239, 71, 142, .74);
+    border-radius: 3px;
+
+    background: rgba(239, 71, 142, 0.9);
+    color: #FFC0DC;
+
+    font-size: 0.625rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Input group
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   OTP fields
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 6px;
+    max-width: 320px;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 2px;
+    padding-left: 2px;
+
+    font-family: var(--eza-font-mono);
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* ============================================================================
+   FORM RESPONSIVE — MAX 560PX
+   ============================================================================ */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area textarea {
+        width: 100%;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 195px;
+    }
+}
+
+
+/* ============================================================================
+   16. CTA BASE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr) 55px;
+    align-items: center;
+
+    min-height: 54px;
+
+    padding: 0 0 0 18px;
+
+    font-family: var(--eza-font-body);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: .07em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform .18s ease,
+        filter .18s ease,
+        box-shadow .18s ease;
+}
+
+
+/* ============================================================================
+   17. PRIMARY CTA — EMERGENCY EXTRACTION BUTTON
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid rgba(209, 239, 67, .83);
+    border-radius: 4px 14px 4px 14px;
+
+    background:
+        linear-gradient(
+            105deg,
+            #16894D 0%,
+            #24B56B 48%,
+            #45D582 calc(100% - 55px),
+            #D1EF43 calc(100% - 55px) 100%
+        );
+
+    color: #F0FFF4;
+
+    box-shadow:
+        0 13px 28px rgba(5, 76, 32, .45),
+        0 0 0 3px rgba(209, 239, 67, .065),
+        inset 0 1px 0 rgba(240, 255, 244, .23);
+}
+
+/*
+ * Emergency activation rail.
+ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__cta--primary::before {
+    content: "";
+
+    position: absolute;
+
+    top: 10px;
+    bottom: 10px;
+    left: 9px;
+
+    width: 3px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #D1EF43 0 5px,
+            transparent 5px 9px
+        );
+}
+
+/*
+ * Dedicated extraction arrow compartment.
+ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__cta--primary::after {
+    content: "➜";
+
+    grid-column: 2;
+
+    display: grid;
+    place-items: center;
+
+    width: 55px;
+    height: 100%;
+
+    border-left: 1px solid rgba(12, 33, 24, .25);
+
+    color: #0C2118;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+
+    transition:
+        background .18s ease,
+        color .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__cta--primary:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.08);
+
+    box-shadow:
+        0 18px 35px rgba(5, 76, 32, .54),
+        0 0 0 3px rgba(209, 239, 67, .13);
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__cta--primary:hover::after {
+    background: #EDFF9E;
+    color: #0C2118;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__cta--primary:active {
+    transform: translateY(1px);
+
+    box-shadow: 0 6px 15px rgba(5, 76, 32, .31);
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__cta--primary:focus-visible {
+    outline: 2px solid #D1EF43;
+    outline-offset: 4px;
+}
+
+
+/* ============================================================================
+   18. FINE PRINT — SURVIVOR ADVISORY
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 5px 0 0 23px;
+
+    color: #B7E5CA;
+
+    font-family: var(--eza-font-body);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.65;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__fine-print::before {
+    content: "!";
+
+    position: absolute;
+
+    top: 5px;
+    left: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 16px;
+    height: 16px;
+
+    border: 1px solid rgba(209, 239, 67, .76);
+    border-radius: 2px;
+
+    background: rgba(209, 239, 67, .12);
+    color: #D1EF43;
+
+    font-family: var(--eza-font-mono);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* ============================================================================
+   19. CLOSE — CONTAINMENT SHUTDOWN
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 17px;
+    right: 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    border: 1px solid rgba(69, 213, 130, .74);
+    border-radius: 3px;
+
+    background: #173C2B;
+    color: #D8FFE7;
+
+    font-family: var(--eza-font-body);
+    font-size: 1.0625rem;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition:
+        border-color .18s ease,
+        background .18s ease,
+        color .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__close:hover {
+    border-color: #EF478E;
+
+    background: #EF478E;
+    color: #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid #D1EF43;
+    outline-offset: 3px;
+}
+
+
+/* ============================================================================
+   20. SUCCESS / ERROR
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-error {
+    padding: 12px 14px;
+
+    border: 1px solid rgba(69, 213, 130, .41);
+    border-left-width: 3px;
+    border-radius: 4px;
+
+    background: #103122;
+    color: #F0FFF4;
+
+    font-size: 0.6875rem;
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-success {
+    border-left-color: #A5F8BF;
+    background: #173F29;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-error {
+    border-left-color: #FF93BC;
+    background: #452035;
+}
+
+
+/* ============================================================================
+   21. COMPATIBILITY / VISIBILITY
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+[hidden],
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+input[type="hidden"] {
+    display: none !important;
+}
+
+
+/* ============================================================================
+   22. TABLET — MAX 782PX
+   ============================================================================ */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] {
+        --rayslead-theme-headline-size: clamp(1.875rem, 5vw, 2.5rem);
+        --rayslead-theme-offer-size: clamp(1.75rem, 4vw, 2.375rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__content {
+        gap: 14px;
+        padding: 89px 28px 36px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__content::before {
+        top: 29px;
+        left: 28px;
+        right: 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__content::after {
+        top: 69px;
+        right: 39px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* ============================================================================
+   23. MOBILE — MAX 480PX
+   ============================================================================ */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] {
+        --rayslead-theme-headline-size: 1.875rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.625em;
+        --rayslead-theme-offer-size: 1.75rem;
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-field-size: 0.75em;
+        --rayslead-theme-cta-size: 0.6875em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__inner {
+        border-radius: 4px 13px 4px 13px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__inner::after {
+        inset: 5px;
+        border-radius: 2px 9px 2px 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__content {
+        gap: 12px;
+        padding: 81px 17px 29px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__content::before {
+        top: 27px;
+        left: 17px;
+        right: 17px;
+
+        min-height: 35px;
+        padding: 8px 5px;
+
+        font-size: 0.5rem;
+        letter-spacing: 0;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__content::after {
+        top: 63px;
+        right: 25px;
+
+        width: 18px;
+        height: 18px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__eyebrow {
+        font-size: 0.5625rem;
+        letter-spacing: .025em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__headline {
+        max-width: 100%;
+        padding-bottom: 21px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__body {
+        padding: 14px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__features {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 6px;
+        padding-top: 21px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__feature {
+        min-height: 39px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__media {
+        padding: 6px;
+        border-radius: 3px 19px 3px 19px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__image {
+        border-radius: 2px 13px 2px 13px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__media::before {
+        top: 12px;
+        left: 12px;
+
+        max-width: calc(100% - 24px);
+
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__offer {
+	padding: 14px;
+	border-radius: 3px 13px 3px 13px;
+}
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__coupon {
+        grid-template-columns: 40px minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__coupon::before {
+        width: 40px;
+        font-size: 1.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__coupon::after {
+        right: 7px;
+
+        padding: 4px 5px;
+
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 112px;
+        padding-left: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 36px;
+        padding: 7px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 70px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__cta {
+        grid-template-columns: minmax(0, 1fr) 43px;
+
+        width: 100%;
+        min-height: 47px;
+
+        padding-left: 13px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                105deg,
+                #16894D 0%,
+                #24B56B 48%,
+                #45D582 calc(100% - 43px),
+                #D1EF43 calc(100% - 43px) 100%
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__cta--primary::after {
+        width: 43px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__close {
+        top: 12px;
+        right: 12px;
+
+        width: 26px;
+        height: 26px;
+    }
+}
+
+
+/* ============================================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ============================================================================ */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] {
+        --rayslead-theme-headline-size: 1.6875rem;
+        --rayslead-theme-offer-size: 1.5625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__content {
+        padding: 78px 13px 25px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__content::before {
+        left: 13px;
+        right: 13px;
+
+        font-size: 0.4375rem;
+        letter-spacing: 0;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__offer {
+        padding-right: 61px;
+        padding-left: 11px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__coupon::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__cta {
+        grid-template-columns: minmax(0, 1fr) 36px;
+
+        min-height: 44px;
+        padding-left: 11px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                105deg,
+                #16894D 0%,
+                #24B56B 48%,
+                #45D582 calc(100% - 36px),
+                #D1EF43 calc(100% - 36px) 100%
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__cta--primary::after {
+        width: 36px;
+        font-size: 1.3125rem;
+    }
+}
+
+
+/* ============================================================================
+   25. HIGH CONTRAST
+   ============================================================================ */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__inner {
+        border: 2px solid #A5F8BF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__headline {
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__feature {
+        border-color: #67EBA0;
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area textarea {
+        border: 2px solid #A5F8BF !important;
+        color: #FFFFFF !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area input[type="checkbox"],
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area input[type="radio"] {
+        border: 2px solid #D1EF43;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__cta--primary {
+        border: 2px solid #D1EF43;
+    }
+}
+
+
+/* ============================================================================
+   26. REDUCED MOTION
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] *,
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] *::before,
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__cta--primary:hover,
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+    .rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none;
+    }
+}
+
+/*
+===============================================================================
+END — EMERALD ZOMBIE APOCALYPSE
+===============================================================================
+*/
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] input,
+	.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] select,
+	.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] textarea,
+	.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="emerald-zombie-apocalypse"] .rayslead-campaign__form-area {
+	background-color: rgba(36, 181, 107, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

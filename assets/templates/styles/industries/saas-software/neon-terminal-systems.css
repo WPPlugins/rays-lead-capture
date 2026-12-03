@@ -1,0 +1,3066 @@
+
+/* ==========================================================================
+   RAYSLEAD THEME 14 — NEON TERMINAL SYSTEMS
+   ==========================================================================
+
+   Industry:
+   Developer Productivity / CLI Tools / Database Platforms
+   Infrastructure Monitoring / Cloud-Native Engineering / DevOps SaaS
+
+   Direction:
+   Futuristic / Cold / Dark
+
+   Primary Palette:
+   Terminal Electric Green  #35D46A
+   System Neon Jade         #16B978
+   Runtime Emerald          #19A78C
+
+   Accent Palette:
+   Terminal Chartreuse      #C5FA3B
+   Diagnostic Cyan          #40E7DB
+
+   Background:
+   Terminal Graphite        #091F1C
+
+   Visual Language:
+   Precision terminal windows, phosphor-green signal rails, grid coordinates,
+   command prompts, diagnostic status LEDs, compact system-log feature rows,
+   luminous chartreuse actions, circuit-like borders and telemetry panels.
+
+   Typography:
+   Headline: "Trebuchet MS", "Avenir Next", sans-serif
+   Body:     "Segoe UI", "Helvetica Neue", Arial, sans-serif
+   UI:       "Bahnschrift", "Arial Narrow", sans-serif
+   Terminal: "Cascadia Code", "Consolas", "Lucida Console", monospace
+   Values:   "Palatino Linotype", Georgia, serif
+
+   Implementation:
+   CSS-only gradients, patterns, pseudo-elements and Unicode motifs.
+   No SVG, image assets, icon libraries, external fonts or external URLs.
+
+   Scope:
+   .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. THEME TOKENS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+    --nts-green: #35D46A;
+    --nts-jade: #16B978;
+    --nts-emerald: #19A78C;
+    --nts-chartreuse: #C5FA3B;
+    --nts-cyan: #40E7DB;
+
+    --nts-graphite: #091F1C;
+    --nts-deep: #061713;
+    --nts-panel: #102C25;
+    --nts-panel-raised: #17382D;
+    --nts-panel-bright: #1C4534;
+
+    --nts-white: #FFFFFF;
+    --nts-heading: #F2FFE9;
+    --nts-text: #DCF6E8;
+    --nts-muted: #A9D4C2;
+    --nts-subtle: #88BBA6;
+
+    --nts-field: #123127;
+    --nts-field-text: #F0FFEF;
+    --nts-placeholder: #93C1A9;
+    --nts-field-border: #357E60;
+
+    --nts-error: #FF748B;
+    --nts-success: #35D46A;
+    --nts-warning: #FFE17B;
+
+    --nts-line: rgba(53, 212, 106, 0.26);
+    --nts-line-bright: rgba(197, 250, 59, 0.52);
+
+    --nts-font-heading:
+        "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
+
+    --nts-font-body:
+        "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+    --nts-font-ui:
+        "Bahnschrift", "Arial Narrow", "Segoe UI", sans-serif;
+
+    --nts-font-terminal:
+        "Cascadia Code", "Consolas", "Lucida Console", monospace;
+
+    --nts-font-value:
+        "Palatino Linotype", "Book Antiqua", Georgia, serif;
+
+    --rayslead-theme-font: var(--nts-font-body);
+    --rayslead-theme-heading-font: var(--nts-font-heading);
+    --rayslead-theme-display-font: var(--nts-font-ui);
+    --rayslead-theme-mono-font: var(--nts-font-terminal);
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-bg: var(--nts-graphite);
+    --rayslead-theme-text: var(--nts-text);
+    --rayslead-theme-primary: var(--nts-green);
+    --rayslead-theme-accent: var(--nts-chartreuse);
+    --rayslead-theme-error: var(--nts-error);
+    --rayslead-theme-success: var(--nts-success);
+
+    --rayslead-theme-field-background: var(--nts-field);
+    --rayslead-theme-field-text: var(--nts-field-text);
+    --rayslead-theme-field-border: var(--nts-field-border);
+
+    --rayslead-theme-cta-background:
+        linear-gradient(105deg, #C5FA3B 0%, #77EE51 52%, #35D46A 100%);
+
+    --rayslead-theme-cta-text: #062019;
+
+    /* Extended RAYSLEAD form contract */
+
+    --rayslead-form-label-color: var(--nts-text);
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 600;
+
+    --rayslead-form-help-color: var(--nts-muted);
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: var(--nts-error);
+
+    --rayslead-form-field-bg: var(--nts-field);
+    --rayslead-form-field-text: var(--nts-field-text);
+    --rayslead-form-field-placeholder: var(--nts-placeholder);
+    --rayslead-form-field-border: 1px solid var(--nts-field-border);
+    --rayslead-form-field-radius: 5px;
+
+    --rayslead-form-field-shadow:
+        inset 3px 0 0 rgba(53, 212, 106, 0.13),
+        inset 0 1px 3px rgba(0, 8, 5, 0.27);
+
+    --rayslead-form-hover-border: var(--nts-green);
+    --rayslead-form-focus-border: var(--nts-cyan);
+
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(64, 231, 219, 0.17);
+
+    --rayslead-form-choice-bg: #16382B;
+    --rayslead-form-choice-border: #458B66;
+    --rayslead-form-choice-active: var(--nts-green);
+    --rayslead-form-choice-check: #062019;
+
+    --rayslead-form-disabled-bg: #1C342C;
+    --rayslead-form-disabled-text: #88AD9A;
+
+    --rayslead-form-error: var(--nts-error);
+    --rayslead-form-error-bg: rgba(255, 116, 139, 0.12);
+
+    --rayslead-form-success: var(--nts-success);
+    --rayslead-form-success-bg: rgba(53, 212, 106, 0.12);
+
+    --rayslead-form-warning: var(--nts-warning);
+
+    --rayslead-form-submit-bg:
+        linear-gradient(105deg, #C5FA3B, #77EE51 55%, #35D46A);
+
+    --rayslead-form-submit-text: #062019;
+    --rayslead-form-submit-border: 1px solid #E0FF87;
+    --rayslead-form-submit-radius: 5px;
+
+    --rayslead-form-submit-shadow:
+        0 8px 22px rgba(53, 212, 106, 0.19),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+
+    --rayslead-form-upload-bg: #102D25;
+    --rayslead-form-upload-border: 1px dashed #55C992;
+
+    --rayslead-form-section-border:
+        rgba(64, 231, 219, 0.27);
+
+    color: var(--nts-text);
+    background: var(--nts-graphite);
+
+    font-family: var(--nts-font-body);
+    font-size: var(--rayslead-theme-font-size);
+
+    color-scheme: dark;
+}
+
+
+/* ==========================================================================
+   02. UNIVERSAL BOX SIZING
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] *,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] *::before,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================================
+   03. CAMPAIGN SHELL — TERMINAL CONSOLE
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(53, 212, 106, 0.53);
+    border-radius: 10px;
+
+    background:
+        radial-gradient(
+            ellipse at 92% 15%,
+            rgba(53, 212, 106, 0.15),
+            transparent 39%
+        ),
+        radial-gradient(
+            ellipse at 5% 95%,
+            rgba(64, 231, 219, 0.11),
+            transparent 40%
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 31px,
+            rgba(53, 212, 106, 0.045) 31px 32px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 31px,
+            rgba(53, 212, 106, 0.045) 31px 32px
+        ),
+        linear-gradient(
+            140deg,
+            #10342A 0%,
+            #091F1C 55%,
+            #0D2922 100%
+        );
+
+    box-shadow:
+        0 26px 65px rgba(0, 12, 8, 0.57),
+        0 0 0 4px rgba(53, 212, 106, 0.055),
+        inset 0 1px 0 rgba(197, 250, 59, 0.15);
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    right: -65px;
+    top: 100px;
+
+    width: 350px;
+    height: 350px;
+
+    background:
+        radial-gradient(
+            circle at 20% 22%,
+            var(--nts-chartreuse) 0 3px,
+            transparent 4px
+        ),
+        radial-gradient(
+            circle at 75% 19%,
+            var(--nts-cyan) 0 3px,
+            transparent 4px
+        ),
+        radial-gradient(
+            circle at 54% 52%,
+            var(--nts-green) 0 5px,
+            transparent 6px
+        ),
+        radial-gradient(
+            circle at 18% 79%,
+            var(--nts-green) 0 3px,
+            transparent 4px
+        ),
+        radial-gradient(
+            circle at 84% 77%,
+            var(--nts-chartreuse) 0 3px,
+            transparent 4px
+        ),
+        linear-gradient(
+            90deg,
+            transparent 0 19%,
+            rgba(53, 212, 106, 0.25) 19% 19.4%,
+            transparent 19.4% 54%,
+            rgba(64, 231, 219, 0.23) 54% 54.4%,
+            transparent 54.4% 75%,
+            rgba(53, 212, 106, 0.21) 75% 75.4%,
+            transparent 75.4%
+        ),
+        linear-gradient(
+            0deg,
+            transparent 0 22%,
+            rgba(53, 212, 106, 0.24) 22% 22.4%,
+            transparent 22.4% 52%,
+            rgba(64, 231, 219, 0.23) 52% 52.4%,
+            transparent 52.4% 79%,
+            rgba(53, 212, 106, 0.23) 79% 79.4%,
+            transparent 79.4%
+        );
+
+    opacity: 0.57;
+
+    mask-image:
+        radial-gradient(circle, #000 12%, transparent 73%);
+
+    pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__inner::after {
+    content: "";
+
+    position: absolute;
+    z-index: 1;
+
+    inset: 0 0 auto;
+
+    height: 34px;
+
+    border-bottom: 1px solid rgba(53, 212, 106, 0.25);
+
+    background:
+        radial-gradient(circle, #FF7280 0 3px, transparent 4px)
+        16px center / 9px 9px no-repeat,
+        radial-gradient(circle, #F5D86E 0 3px, transparent 4px)
+        31px center / 9px 9px no-repeat,
+        radial-gradient(circle, #35D46A 0 3px, transparent 4px)
+        46px center / 9px 9px no-repeat,
+        repeating-linear-gradient(
+            90deg,
+            rgba(197, 250, 59, 0.55) 0 2px,
+            transparent 2px 8px
+        )
+        right 18px center / 50px 7px no-repeat,
+        linear-gradient(
+            90deg,
+            #173A2D,
+            #0C2721
+        );
+
+    box-shadow:
+        0 4px 17px rgba(0, 11, 7, 0.20);
+
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   04. POPUP / INLINE MODIFIERS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 850px);
+    max-height: min(92vh, 960px);
+
+    margin: 4vh auto;
+
+    overflow-y: auto;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+}
+
+
+/* ==========================================================================
+   05. CONTENT LAYERS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__cta {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ==========================================================================
+   06. CONTENT
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 62px 49px 43px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__content::before {
+    content: "SYS  /  READY";
+
+    display: inline-flex;
+    align-items: center;
+
+    align-self: flex-start;
+
+    min-height: 22px;
+
+    padding: 3px 9px;
+
+    border-left: 2px solid var(--nts-chartreuse);
+
+    background: rgba(53, 212, 106, 0.09);
+
+    color: var(--nts-chartreuse);
+
+    font-family: var(--nts-font-terminal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: 0.13em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__content::after {
+    content: none;
+    display: none;
+}
+
+
+/* ==========================================================================
+   07. EYEBROW — LIVE COMMAND PROMPT
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    align-self: flex-start;
+
+    max-width: 100%;
+
+    margin: 0;
+    padding: 7px 11px;
+
+    border: 1px solid rgba(53, 212, 106, 0.43);
+    border-radius: 4px;
+
+    background: rgba(15, 55, 38, 0.88);
+
+    color: var(--nts-chartreuse);
+
+    font-family: var(--nts-font-terminal);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 650;
+    line-height: 1.3;
+
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__eyebrow::before {
+    content: ">_";
+
+    color: var(--nts-cyan);
+
+    font-family: var(--nts-font-terminal);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__eyebrow::after {
+    content: "";
+
+    flex: 0 0 6px;
+
+    width: 6px;
+    height: 11px;
+
+    background: var(--nts-green);
+
+    box-shadow: 0 0 9px rgba(53, 212, 106, 0.65);
+
+    animation: nts-cursor-blink 1.3s steps(1, end) infinite;
+}
+
+
+/* ==========================================================================
+   08. HEADLINE
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 17em;
+
+    margin: 0;
+    padding-bottom: 17px;
+
+    color: var(--nts-heading);
+
+    font-family: var(--nts-font-heading);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 450;
+    line-height: 1.14;
+
+    letter-spacing: -0.043em;
+
+    text-wrap: balance;
+
+    text-shadow: 0 2px 16px rgba(53, 212, 106, 0.12);
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__headline strong {
+    color: var(--nts-chartreuse);
+
+    font-weight: 600;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__headline em {
+    color: var(--nts-cyan);
+
+    font-style: normal;
+    font-weight: 450;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__headline::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 1px;
+
+    width: min(245px, 100%);
+    height: 8px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            var(--nts-green) 0 13px,
+            transparent 13px 17px,
+            var(--nts-cyan) 17px 20px,
+            transparent 20px 25px
+        )
+        left center / 100% 3px no-repeat;
+
+    opacity: 0.95;
+
+    filter: drop-shadow(0 0 5px rgba(53, 212, 106, 0.38));
+}
+
+
+/* ==========================================================================
+   09. BODY COPY — SYSTEM MESSAGE
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__body {
+    max-width: 68ch;
+
+    margin: 0;
+    padding: 12px 16px;
+
+    border: 1px solid rgba(53, 212, 106, 0.22);
+    border-left: 3px solid var(--nts-cyan);
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(20, 57, 43, 0.93),
+            rgba(10, 38, 31, 0.89)
+        );
+
+    color: var(--nts-text);
+
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.55;
+
+    box-shadow:
+        inset 0 1px 0 rgba(197, 250, 59, 0.06),
+        0 5px 15px rgba(0, 9, 5, 0.12);
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__body strong {
+    color: var(--nts-chartreuse);
+
+    font-weight: 650;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__body a {
+    color: var(--nts-cyan);
+
+    text-decoration-color: var(--nts-green);
+    text-underline-offset: 3px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__body p {
+    margin: 0 0 0.75em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================================
+   10. FEATURES — COMPACT SYSTEM LOG ENTRIES
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 6px;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    counter-reset: nts-features;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__feature {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 39px;
+
+    margin: 0;
+    padding: 6px 9px;
+
+    border: 1px solid rgba(53, 212, 106, 0.27);
+    border-left: 2px solid var(--nts-green);
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(25, 66, 46, 0.95),
+            rgba(13, 43, 33, 0.97)
+        );
+
+    color: var(--nts-heading);
+
+    font-family: var(--nts-font-body);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 550;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+
+    counter-increment: nts-features;
+
+    transition:
+        border-color 150ms ease,
+        background 150ms ease,
+        transform 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__feature::before {
+    content: counter(nts-features, decimal-leading-zero);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 29px;
+
+    width: 29px;
+    height: 25px;
+
+    border: 1px solid rgba(197, 250, 59, 0.37);
+    border-radius: 3px;
+
+    background: rgba(197, 250, 59, 0.10);
+
+    color: var(--nts-chartreuse);
+
+    font-family: var(--nts-font-terminal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__feature::after {
+    content: "●";
+
+    flex: 0 0 auto;
+
+    margin-left: auto;
+
+    color: var(--nts-green);
+
+    font-size: 0.5625rem;
+
+    text-shadow: 0 0 7px rgba(53, 212, 106, 0.78);
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__feature:hover {
+    transform: translateX(2px);
+
+    border-color: rgba(197, 250, 59, 0.62);
+
+    background: #1B4833;
+}
+
+
+/* ==========================================================================
+   11. MEDIA — MONITOR VIEWPORT
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+
+    padding: 6px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(64, 231, 219, 0.48);
+    border-radius: 7px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1B6043,
+            #0A2A21 45%,
+            #176154
+        );
+
+    box-shadow:
+        0 12px 28px rgba(0, 10, 6, 0.30),
+        0 0 0 3px rgba(53, 212, 106, 0.055),
+        inset 0 0 16px rgba(53, 212, 106, 0.12);
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__media::before {
+    content: "●  LIVE";
+
+    position: absolute;
+    z-index: 2;
+
+    left: 14px;
+    top: 14px;
+
+    padding: 7px 10px;
+
+    border: 1px solid rgba(197, 250, 59, 0.55);
+    border-radius: 3px;
+
+    background: rgba(7, 29, 23, 0.91);
+
+    color: var(--nts-chartreuse);
+
+    font-family: var(--nts-font-terminal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: 0.07em;
+
+    box-shadow: 0 0 12px rgba(53, 212, 106, 0.14);
+
+    pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__media::after {
+    content: "";
+
+    position: absolute;
+    z-index: 2;
+
+    right: 14px;
+    bottom: 14px;
+
+    width: 88px;
+    height: 26px;
+
+    border-right: 2px solid var(--nts-cyan);
+    border-bottom: 2px solid var(--nts-chartreuse);
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            var(--nts-green) 0 3px,
+            transparent 3px 9px
+        )
+        left top / 100% 6px no-repeat;
+
+    pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border-radius: 3px;
+
+    filter: saturate(1.10) contrast(1.035);
+}
+
+
+/* ==========================================================================
+   12. OFFER — RUNTIME REWARD PANEL
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__offer {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 8px 13px 8px 8px;
+	border: 1px solid rgba(197, 250, 59, 0.48);
+	border-left: 3px solid var(--nts-chartreuse);
+	border-radius: 5px;
+	background: repeating-linear-gradient(
+            90deg,
+            transparent 0 24px,
+            rgba(197, 250, 59, 0.9) 24px 25px
+        ),
+        linear-gradient(
+            108deg,
+            #1B4932,
+            #10372B 70%,
+            #174739
+        );
+	box-shadow: 0 8px 20px rgba(0, 10, 6, 0.20),
+        inset 0 1px 0 rgba(197, 250, 59, 0.12);
+}
+
+
+/* ==========================================================================
+   13. OFFER VALUE
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: var(--nts-chartreuse);
+	font-family: var(--nts-font-value);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.14;
+	letter-spacing: -0.03em;
+	font-variant-numeric: lining-nums tabular-nums;
+	text-shadow: 0 0 17px rgba(197, 250, 59, 0.18);
+	overflow-wrap: normal;
+}
+
+
+/* ==========================================================================
+   14. COUPON — COMMAND ACCESS KEY
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__coupon {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+
+    min-height: 44px;
+
+    overflow: hidden;
+
+    border: 1px dashed rgba(64, 231, 219, 0.58);
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(53, 212, 106, 0.9),
+            rgba(64, 231, 219, 0.9)
+        );
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__coupon::before {
+    content: "$_";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+
+    border-right: 1px solid rgba(64, 231, 219, 0.28);
+
+    background: rgba(64, 231, 219, 0.10);
+
+    color: var(--nts-cyan);
+
+    font-family: var(--nts-font-terminal);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 9px 13px;
+
+    color: var(--nts-heading);
+
+    font-family: var(--nts-font-terminal);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 650;
+    line-height: 1.3;
+
+    letter-spacing: 0.07em;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================================
+   15. FORM AREA — EXTENDED RAYSLEAD CONTRACT
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 8px 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.1 Form shell normalization
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    box-shadow: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.2 Field wrappers
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 5px;
+
+    background: transparent !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.3 Labels
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color) !important;
+
+    font-family: var(--nts-font-ui);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.3;
+
+    letter-spacing: 0.035em;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.4 Required indicators
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--nts-error);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.5 Standard controls
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 9px 13px;
+
+    border: var(--rayslead-form-field-border) !important;
+    border-radius: var(--rayslead-form-field-radius) !important;
+
+    background: var(--rayslead-form-field-bg) !important;
+
+    color: var(--rayslead-form-field-text) !important;
+    -webkit-text-fill-color: var(--rayslead-form-field-text);
+
+    font-family: var(--nts-font-body);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    caret-color: var(--nts-chartreuse);
+
+    box-shadow: var(--rayslead-form-field-shadow) !important;
+
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease,
+        background 150ms ease;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.6 Explicit typed inputs
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="number"] {
+    background: var(--nts-field) !important;
+
+    color: var(--nts-field-text) !important;
+    -webkit-text-fill-color: var(--nts-field-text);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.7 Placeholders
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--nts-placeholder);
+
+    opacity: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.8 Textarea
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area textarea {
+    min-height: 92px;
+
+    resize: vertical;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.9 Select
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: dark;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area select option {
+    background: #123127;
+
+    color: #F0FFEF;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 108px;
+
+    padding: 8px 10px;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.10 Hover
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area textarea:hover {
+    border-color: var(--nts-green) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.11 Focus
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: var(--nts-cyan) !important;
+
+    background: #173B2F !important;
+
+    box-shadow:
+        0 0 0 3px rgba(64, 231, 219, 0.16),
+        inset 3px 0 0 var(--nts-chartreuse),
+        0 0 13px rgba(64, 231, 219, 0.07) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid var(--nts-cyan);
+    outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.12 Checkbox
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 20px;
+
+    width: 20px;
+    height: 20px;
+
+    margin: 0;
+
+    border: 1px solid #58AD7A;
+    border-radius: 3px;
+
+    background: #15382A;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: var(--nts-chartreuse);
+
+    background: var(--nts-green);
+
+    box-shadow: 0 0 0 2px rgba(197, 250, 59, 0.12);
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #062019;
+
+    font-size: 0.875rem;
+    font-weight: 800;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.13 Radio
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 20px;
+
+    width: 20px;
+    height: 20px;
+
+    margin: 0;
+
+    border: 1px solid #58AD7A;
+    border-radius: 50%;
+
+    background: #15382A;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: var(--nts-chartreuse);
+
+    background: var(--nts-chartreuse);
+
+    box-shadow:
+        inset 0 0 0 5px #123127,
+        0 0 0 2px rgba(197, 250, 59, 0.12);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.14 Choice rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: var(--nts-text);
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .checkbox-option label,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .radio-option label,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .consent-field label,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .terms-field label {
+    margin-bottom: 0;
+
+    line-height: 1.4;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.15 Toggle
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 46px;
+    height: 26px;
+
+    padding: 2px;
+
+    border: 1px solid #448665;
+    border-radius: 5px;
+
+    background: #1B3D2E;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 3px;
+
+    background: #B9D9C7;
+
+    box-shadow: 0 2px 5px rgba(0, 10, 6, 0.3);
+
+    transition: transform 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+    border-color: var(--nts-chartreuse);
+
+    background: var(--nts-green);
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+    transform: translateX(20px);
+
+    background: var(--nts-chartreuse);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.16 File input
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 9px 10px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 5px;
+
+    background: var(--nts-field);
+
+    color: var(--nts-text);
+
+    font-family: var(--nts-font-body);
+    font-size: 0.8125rem;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 10px;
+
+    padding: 7px 13px;
+
+    border: 1px solid var(--nts-chartreuse);
+    border-radius: 3px;
+
+    background: var(--nts-green);
+
+    color: #062019;
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.17 File drop zone
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 17px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 5px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 23px,
+            rgba(53, 212, 106, 0.9) 23px 24px
+        ),
+        #102D25;
+
+    color: var(--nts-muted);
+
+    text-align: center;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: var(--nts-chartreuse);
+
+    background: #1A4831;
+
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.18 Range
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="range"] {
+    width: 100%;
+
+    accent-color: var(--nts-chartreuse);
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.19 Color input
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 50px;
+    height: 40px;
+
+    padding: 3px;
+
+    border: 1px solid var(--nts-field-border);
+    border-radius: 4px;
+
+    background: var(--nts-field);
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.20 Date and time
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="time"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="week"] {
+    color-scheme: dark;
+
+    color: var(--nts-field-text) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.21 Readonly
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area textarea[readonly] {
+    border-style: dashed !important;
+
+    background: #1B342B !important;
+
+    cursor: default;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.22 Disabled
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg) !important;
+
+    color: var(--rayslead-form-disabled-text) !important;
+    -webkit-text-fill-color: var(--rayslead-form-disabled-text) !important;
+
+    cursor: not-allowed;
+
+    opacity: 0.78;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.23 Autofill
+   -------------------------------------------------------------------------- *
+
+
+/* --------------------------------------------------------------------------
+   15.24 Help text
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 3px;
+
+    color: var(--nts-muted);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.35;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.25 Prefix and suffix
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+
+    padding: 0 10px;
+
+    border: 1px solid var(--nts-field-border);
+    border-radius: 4px;
+
+    background: #1C4534;
+
+    color: var(--nts-chartreuse);
+
+    font-family: var(--nts-font-terminal);
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.26 Fieldset and legend
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 13px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 7px;
+    padding: 0 12px 0 0;
+
+    color: var(--nts-chartreuse);
+
+    font-family: var(--nts-font-heading);
+    font-size: 1.125rem;
+    font-weight: 550;
+    line-height: 1.3;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.27 Form rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 7px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* --------------------------------------------------------------------------
+   15.28 Choice buttons
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 36px;
+
+    padding: 7px 13px;
+
+    border: 1px solid rgba(53, 212, 106, 0.45);
+    border-radius: 4px;
+
+    background: #16382B;
+
+    color: var(--nts-text);
+
+    font-family: var(--nts-font-ui);
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: var(--nts-chartreuse);
+
+    background:
+        linear-gradient(
+            110deg,
+            var(--nts-green),
+            var(--nts-jade)
+        );
+
+    color: #062019;
+
+    box-shadow: 0 0 0 2px rgba(197, 250, 59, 0.12);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.29 Submit
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 46px;
+
+    padding: 10px 26px;
+
+    border: var(--rayslead-form-submit-border) !important;
+    border-radius: var(--rayslead-form-submit-radius) !important;
+
+    background: var(--rayslead-form-submit-bg) !important;
+
+    color: var(--rayslead-form-submit-text) !important;
+    -webkit-text-fill-color: var(--rayslead-form-submit-text) !important;
+
+    font-family: var(--nts-font-ui);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: 0.035em;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform 150ms ease,
+        filter 150ms ease,
+        box-shadow 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.07);
+
+    box-shadow:
+        0 12px 27px rgba(53, 212, 106, 0.28),
+        0 0 0 3px rgba(197, 250, 59, 0.12);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.30 Reset and repeater buttons
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+
+    padding: 7px 14px;
+
+    border: 1px solid rgba(53, 212, 106, 0.47);
+    border-radius: 4px;
+
+    background: #183C2E;
+
+    color: var(--nts-chartreuse);
+
+    font-family: var(--nts-font-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.31 Validation
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--nts-error) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 116, 139, 0.14) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--nts-green) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(53, 212, 106, 0.13) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.32 Field messages
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 3px;
+
+    color: var(--nts-error);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 3px;
+
+    color: var(--nts-green);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.33 Form messages
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 10px 12px;
+
+    border-radius: 5px;
+
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid rgba(53, 212, 106, 0.45);
+
+    background: rgba(53, 212, 106, 0.9);
+
+    color: #A4FFC1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid rgba(255, 116, 139, 0.43);
+
+    background: rgba(255, 116, 139, 0.9);
+
+    color: #FFACBC;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid rgba(255, 225, 123, 0.43);
+
+    background: rgba(255, 225, 123, 0.9);
+
+    color: #FFEBA8;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.34 Loading
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: 0.62;
+
+    pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+    cursor: wait;
+
+    filter: saturate(0.65);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.35 Rating
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rating-stars {
+    color: var(--nts-chartreuse);
+
+    font-size: 1.4375rem;
+    line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rating .is-inactive,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #527965;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.36 Signature pad
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 130px;
+
+    border: 1px solid var(--nts-field-border);
+    border-radius: 5px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #123127 0 30px,
+            #24503B 30px 31px
+        );
+}
+
+
+/* --------------------------------------------------------------------------
+   15.37 CAPTCHA
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+
+    margin: 5px 0;
+
+    overflow: hidden;
+
+    border: 1px solid var(--nts-field-border);
+    border-radius: 5px;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.38 Hidden / conditional
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.39 Repeater rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 10px;
+
+    border: 1px solid rgba(53, 212, 106, 0.35);
+    border-left: 2px solid var(--nts-cyan);
+    border-radius: 5px;
+
+    background: #143529;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.40 Numeric and Likert scales
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.41 File status
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .file-name,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--nts-muted);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 10px;
+
+    border: 1px solid rgba(255, 116, 139, 0.45);
+    border-radius: 4px;
+
+    background: rgba(255, 116, 139, 0.9);
+
+    color: #FFACBC;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.42 Input groups
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+
+    min-width: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.43 OTP
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 6px;
+
+    max-width: 370px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 4px;
+    padding-left: 4px;
+
+    text-align: center;
+
+    font-family: var(--nts-font-terminal);
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================================
+   16. CTA BASE
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 49px;
+
+    padding: 11px 34px;
+
+    font-family: var(--nts-font-ui);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: 0.03em;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 150ms ease,
+        box-shadow 150ms ease,
+        filter 150ms ease;
+}
+
+
+/* ==========================================================================
+   17. PRIMARY CTA — EXECUTE COMMAND
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__cta--primary {
+    position: relative;
+
+    padding-right: 49px;
+    padding-left: 49px;
+
+    border: 1px solid #E0FF87;
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            105deg,
+            #C5FA3B 0%,
+            #77EE51 52%,
+            #35D46A 100%
+        );
+
+    color: #062019;
+
+    box-shadow:
+        0 10px 25px rgba(53, 212, 106, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -3px 0 rgba(7, 81, 38, 0.13);
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__cta--primary::before {
+    content: ">_";
+
+    position: absolute;
+
+    left: 12px;
+    top: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    border: 1px solid rgba(6, 32, 25, 0.36);
+    border-radius: 3px;
+
+    background: rgba(6, 32, 25, 0.12);
+
+    color: #062019;
+
+    font-family: var(--nts-font-terminal);
+    font-size: 0.8125rem;
+    font-weight: 800;
+
+    transform: translateY(-50%);
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__cta--primary::after {
+    content: "↗";
+
+    position: absolute;
+
+    right: 15px;
+    top: 50%;
+
+    color: #062019;
+
+    font-size: 1.3125rem;
+    font-weight: 700;
+
+    transform: translateY(-50%);
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__cta--primary:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.065);
+
+    box-shadow:
+        0 14px 32px rgba(53, 212, 106, 0.32),
+        0 0 0 4px rgba(197, 250, 59, 0.11),
+        0 0 24px rgba(197, 250, 59, 0.16);
+}
+
+
+/* ==========================================================================
+   18. SECONDARY CTA
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__cta--secondary {
+    min-height: 43px;
+
+    padding: 9px 23px;
+
+    border: 1px solid rgba(64, 231, 219, 0.57);
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(64, 231, 219, 0.9),
+            rgba(53, 212, 106, 0.9)
+        );
+
+    color: var(--nts-cyan);
+
+    box-shadow: 0 4px 13px rgba(0, 10, 6, 0.17);
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__cta--secondary:hover {
+    transform: translateY(-1px);
+
+    border-color: var(--nts-chartreuse);
+
+    background: rgba(53, 212, 106, 0.17);
+}
+
+
+/* ==========================================================================
+   19. CLOSE BUTTON — TERMINAL DISMISS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 10;
+
+    right: 12px;
+    top: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    border: 1px solid rgba(53, 212, 106, 0.45);
+    border-radius: 4px;
+
+    background: rgba(12, 42, 32, 0.96);
+
+    color: var(--nts-chartreuse);
+
+    font-family: var(--nts-font-ui);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 12px rgba(0, 9, 5, 0.20);
+
+    transition:
+        transform 150ms ease,
+        border-color 150ms ease,
+        background 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__close:hover {
+    transform: scale(1.06);
+
+    border-color: var(--nts-chartreuse);
+
+    background: var(--nts-green);
+
+    color: #062019;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid var(--nts-cyan);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   20. FINE PRINT
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 2px 0 0;
+
+    padding: 12px 0 0;
+
+    border-top: 1px solid rgba(53, 212, 106, 0.31);
+
+    color: var(--nts-muted);
+
+    font-size: var(--rayslead-theme-fine-print-size);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__fine-print::before {
+    content: "✓  SECURE";
+
+    position: absolute;
+
+    right: 0;
+    top: -9px;
+
+    padding: 0 7px;
+
+    background: var(--nts-graphite);
+
+    color: var(--nts-green);
+
+    font-family: var(--nts-font-terminal);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    letter-spacing: 0.04em;
+}
+
+
+/* ==========================================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__content > * {
+    min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__headline,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__body,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__offer-value,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__coupon-code,
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+.rayslead-campaign__fine-print {
+	overflow-wrap: normal;
+}
+
+
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] [hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================================================
+   22. FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================================== */
+
+@media (max-width: 560px) {
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area select,
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area textarea {
+        width: 100%;
+
+        font-size: 1rem;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area .form-row,
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: 1fr;
+
+        gap: 4px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 5px;
+
+        max-width: 225px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area .file-drop-zone {
+        padding: 14px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area .numeric-scale,
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area .likert {
+        gap: 5px;
+    }
+}
+
+
+/* ==========================================================================
+   23. TABLET RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 760px) {
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"] {
+        --rayslead-theme-headline-size:
+            clamp(2.125rem, 7.3vw, 2.75rem);
+
+        --rayslead-theme-body-size: 1.0625em;
+        --rayslead-theme-feature-size: 0.9375em;
+
+        --rayslead-theme-offer-size:
+            clamp(1.875rem, 6.7vw, 2.4375rem);
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__content {
+        gap: 9px;
+
+        padding: 55px 31px 36px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__features {
+        grid-template-columns: 1fr;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__cta {
+        min-height: 47px;
+
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__inner::before {
+        right: -115px;
+
+        opacity: 0.38;
+    }
+}
+
+
+/* ==========================================================================
+   24. MOBILE / EXTRA-SMALL RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 560px) {
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"] {
+        --rayslead-theme-font-size: 1rem;
+        --rayslead-theme-eyebrow-size: 0.6875em;
+
+        --rayslead-theme-headline-size:
+            clamp(1.875rem, 9vw, 2.3125rem);
+
+        --rayslead-theme-body-size: 1em;
+        --rayslead-theme-feature-size: 0.875em;
+
+        --rayslead-theme-offer-size:
+            clamp(1.6875rem, 8vw, 2.125rem);
+
+        --rayslead-theme-coupon-size: 0.875em;
+        --rayslead-theme-cta-size: 1em;
+        --rayslead-theme-fine-print-size: 0.75em;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__content {
+        gap: 8px;
+
+        padding: 53px 19px 29px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__headline {
+        padding-bottom: 17px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__body {
+        padding: 10px 12px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__feature {
+        min-height: 37px;
+
+        padding: 5px 8px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 6px 8px;
+}
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__coupon {
+        grid-template-columns: 39px minmax(0, 1fr);
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__coupon::before {
+        width: 39px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__cta {
+        min-height: 45px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__cta--primary {
+        padding-right: 45px;
+        padding-left: 45px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__cta--primary::before {
+        left: 9px;
+
+        width: 24px;
+        height: 24px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__cta--primary::after {
+        right: 11px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__close {
+        right: 9px;
+        top: 40px;
+
+        width: 29px;
+        height: 29px;
+
+        font-size: 0.875rem;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__inner::before {
+        right: -155px;
+
+        opacity: 0.27;
+    }
+}
+
+
+@media (max-width: 390px) {
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"] {
+        --rayslead-theme-headline-size: 1.8125rem;
+        --rayslead-theme-body-size: 1em;
+        --rayslead-theme-feature-size: 0.8125em;
+        --rayslead-theme-offer-size: 1.6875rem;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__content {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__feature {
+        gap: 7px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__feature::before {
+        flex-basis: 27px;
+
+        width: 27px;
+        height: 23px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area .otp-fields {
+        max-width: 216px;
+    }
+}
+
+
+/* ==========================================================================
+   25. HIGH CONTRAST
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__inner {
+        border-width: 2px;
+
+        border-color: var(--nts-chartreuse);
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__headline {
+        color: #FFFFFF;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__body,
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__feature,
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__fine-print {
+        color: #F0FFF4;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__feature,
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__media,
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__coupon {
+        border-color: var(--nts-chartreuse);
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area select,
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__form-area textarea {
+        border-width: 2px !important;
+
+        border-color: var(--nts-chartreuse) !important;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"]
+    .rayslead-campaign__cta--primary {
+        border-width: 2px;
+
+        border-color: #F1FFB9;
+    }
+}
+
+
+/* ==========================================================================
+   26. MOTION SYSTEM
+   ========================================================================== */
+
+@keyframes nts-cursor-blink {
+    0%,
+    49% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 0.25;
+    }
+}
+
+
+/* ==========================================================================
+   27. REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"] *,
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"] *::before,
+    .rayslead-campaign[data-rayslead-style="neon-terminal-systems"] *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* RAYSLEAD FORM + TYPOGRAPHY CONTRACT COMPATIBILITY */
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayscontact-form {
+	display: grid;
+	gap: 5px;
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text, inherit);
+}
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayscontact-field { min-width: 0; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayscontact-control,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area textarea {
+	box-sizing: border-box;
+	max-width: 100%;
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area input[type="checkbox"],
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area input[type="radio"],
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area input[type="range"] {
+	accent-color: var(--rayslead-theme-primary, currentColor);
+}
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area input[type="file"],
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area input[type="color"] { max-width: 100%; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayscontact-control:focus,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area input:focus,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area textarea:focus { outline-offset: 2px; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayscontact-control:disabled,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area input:disabled,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area select:disabled,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area textarea:disabled { cursor: not-allowed; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayscontact-control:read-only,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area textarea[readonly] { cursor: default; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayscontact-control::placeholder { font-size: inherit; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] { font-size: var(--rayslead-theme-font-size, 1rem); line-height: 1.5; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__eyebrow { font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em); line-height: 1.3; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__headline { font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem); line-height: 1.1; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__body p { font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em); line-height: 1.55; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__feature { font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em); line-height: 1.45; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem); line-height: 1.05; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__coupon-code { font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em); line-height: 1.35; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__fine-print { font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em); line-height: 1.45; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayscontact-field > legend { font-size: clamp(0.75em, 0.8125em, 0.875em); line-height: 1.35; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area input[type="submit"],
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__cta {
+	width: auto;
+	max-width: 100%;
+	min-height: 42px;
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	font-weight: 650;
+}
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__headline { font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem); }
+	.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem); }
+}
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__headline { font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem); }
+	.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__offer-value { font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem); }
+	.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayscontact-control,
+	.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area textarea { font-size: 1rem; }
+}
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__headline { font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem); }
+	.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem); }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="neon-terminal-systems"] .rayslead-campaign__form-area {
+	background-color: rgba(25, 66, 46, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

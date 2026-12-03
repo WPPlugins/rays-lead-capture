@@ -1,0 +1,2837 @@
+/**
+ * =====================================================================
+ * RAYSLEAD THEME 06 — VELVET RUBY WEDDING SOIRÉE
+ * =====================================================================
+ *
+ * Design direction: Luxury / Warm / Dark
+ *
+ * Inspired by:
+ *   Ruby bridal jewelry, red rose petals, candlelit receptions,
+ *   velvet banquet settings, engraved invitations and gilded rings.
+ *
+ * PALETTE
+ *   Wedding Ruby          #C63258
+ *   Velvet Garnet         #A92A4B
+ *   Ceremonial Crimson    #DF4560
+ *   Ruby Champagne Gold   #F3C66A
+ *   Midnight Rose Quartz  #EF92AC
+ *   Ruby Velvet Night     #250F1C
+ *
+ * Visual language:
+ *   - Deep burgundy velvet with fine champagne-metallic engraving
+ *   - Art Deco-inspired corner detailing and jewelry-like facets
+ *   - CSS-only rose-petal motifs, candlelight and double-ring accents
+ *   - Elegant serif headings, restrained weight and compact spacing
+ *   - Slim invitation-style feature rows
+ *   - Engraved ruby offer plaque and detachable RSVP coupon
+ *   - Champagne-bordered ruby CTA
+ *   - Complete compact RAYSLEAD form styling
+ *
+ * Fonts:
+ *   Display: Baskerville / Libre Baskerville / Georgia
+ *   Body:    Gill Sans / Calibri / Segoe UI
+ *   Detail:  Century Gothic / Trebuchet MS
+ *
+ * No external assets, SVG, images, icon libraries or imported fonts.
+ *
+ * Scope:
+ * .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+ * =====================================================================
+ */
+
+
+/* =====================================================================
+   01. THEME VARIABLES
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] {
+    --vrw-ruby: #C63258;
+    --vrw-garnet: #A92A4B;
+    --vrw-crimson: #DF4560;
+    --vrw-gold: #F3C66A;
+    --vrw-rose-quartz: #EF92AC;
+    --vrw-night: #250F1C;
+
+    --vrw-ink: #1A0A13;
+    --vrw-deep: #321322;
+    --vrw-plum: #41192D;
+    --vrw-velvet: #511C35;
+    --vrw-light: #FFF1EE;
+    --vrw-muted: #DAB7C4;
+    --vrw-gold-light: #FFE6A9;
+    --vrw-gold-deep: #C7953B;
+    --vrw-line: rgba(243, 198, 106, 0.36);
+
+    --vrw-display:
+        Baskerville,
+        "Libre Baskerville",
+        "Times New Roman",
+        Georgia,
+        serif;
+
+    --vrw-body:
+        "Gill Sans",
+        "Gill Sans MT",
+        Calibri,
+        "Segoe UI",
+        sans-serif;
+
+    --vrw-detail:
+        "Century Gothic",
+        "Trebuchet MS",
+        Arial,
+        sans-serif;
+
+    --vrw-ruby-gradient:
+        linear-gradient(
+            115deg,
+            #8F2445 0%,
+            #C63258 52%,
+            #DF4560 100%
+        );
+
+    --vrw-gold-gradient:
+        linear-gradient(
+            110deg,
+            #C7953B 0%,
+            #F3C66A 43%,
+            #FFE6A9 62%,
+            #D7A64E 100%
+        );
+
+    --vrw-velvet-gradient:
+        linear-gradient(
+            145deg,
+            #341322,
+            #250F1C 52%,
+            #3A1528
+        );
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+    --rayslead-theme-micro-size: 0.5625em;
+
+    --rayslead-theme-bg: #250F1C;
+    --rayslead-theme-text: #FFF1EE;
+    --rayslead-theme-primary: #C63258;
+    --rayslead-theme-accent: #F3C66A;
+    --rayslead-theme-border: rgba(243, 198, 106, 0.36);
+    --rayslead-theme-success: #91DBB2;
+    --rayslead-theme-error: #FF8A9B;
+
+    --rayslead-form-label-color: #F6D9DD;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 600;
+    --rayslead-form-help-color: #D4ACBC;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #F3C66A;
+
+    --rayslead-form-field-bg: #321522;
+    --rayslead-form-field-text: #FFF1EE;
+    --rayslead-form-field-placeholder: #BD91A2;
+    --rayslead-form-field-border: 1px solid #80516A;
+    --rayslead-form-field-radius: 5px;
+    --rayslead-form-field-shadow:
+        inset 0 1px 5px rgba(0, 0, 0, 0.20);
+
+    --rayslead-form-hover-border: #EF92AC;
+    --rayslead-form-focus-border: #F3C66A;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(243, 198, 106, 0.15);
+
+    --rayslead-form-choice-bg: #321522;
+    --rayslead-form-choice-border: 1px solid #C18A9E;
+    --rayslead-form-choice-active: #C63258;
+    --rayslead-form-choice-check: #FFF1EE;
+
+    --rayslead-form-disabled-bg: #34232D;
+    --rayslead-form-disabled-text: #967985;
+
+    --rayslead-form-error: #FF91A1;
+    --rayslead-form-error-bg: #4E1C30;
+    --rayslead-form-success: #91DBB2;
+    --rayslead-form-success-bg: #183B32;
+    --rayslead-form-warning: #F3C66A;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(110deg, #A92A4B, #C63258 55%, #DF4560);
+    --rayslead-form-submit-text: #FFF6F0;
+    --rayslead-form-submit-border: 1px solid #F3C66A;
+    --rayslead-form-submit-radius: 5px;
+    --rayslead-form-submit-shadow:
+        0 7px 19px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.13);
+
+    --rayslead-form-upload-bg: #321522;
+    --rayslead-form-upload-border: 1px dashed #AC7C86;
+    --rayslead-form-section-border: rgba(243, 198, 106, 0.28);
+
+    background: var(--vrw-night);
+    color: var(--vrw-light);
+
+    font-family: var(--vrw-body);
+    font-size: var(--rayslead-theme-font-size);
+
+    -webkit-font-smoothing: antialiased;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] *,
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] *::before,
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* =====================================================================
+   02. VELVET BANQUET SHELL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid #9D6B65;
+    border-radius: 7px;
+
+    background:
+        radial-gradient(
+            ellipse at 88% 10%,
+            rgba(198, 50, 88, 0.23),
+            transparent 36%
+        ),
+        radial-gradient(
+            ellipse at 12% 91%,
+            rgba(243, 198, 106, 0.11),
+            transparent 38%
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 46px,
+            rgba(255, 255, 255, 0.008) 46px 47px,
+            transparent 47px 94px
+        ),
+        var(--vrw-velvet-gradient);
+
+    color: var(--vrw-light);
+
+    box-shadow:
+        0 25px 65px rgba(20, 5, 13, 0.47),
+        0 7px 21px rgba(0, 0, 0, 0.20),
+        inset 0 0 0 4px rgba(243, 198, 106, 0.055),
+        inset 0 1px 0 rgba(255, 230, 169, 0.18);
+}
+
+/* Delicate gold engraving at the top of the invitation. */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    top: 0;
+    right: 0;
+    left: 0;
+
+    height: 13px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #F3C66A 14%,
+            #FFE6A9 50%,
+            #F3C66A 86%,
+            transparent
+        ) center 0 / 100% 2px no-repeat,
+        radial-gradient(
+            circle,
+            #F3C66A 0 2px,
+            transparent 2.5px
+        ) center 7px / 22px 9px repeat-x;
+
+    opacity: 0.82;
+    pointer-events: none;
+}
+
+/* CSS-only ornamental ruby facet in the upper right. */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__inner::after {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    top: 42px;
+    right: -65px;
+
+    width: 240px;
+    height: 240px;
+
+    border: 1px solid rgba(243, 198, 106, 0.14);
+    border-radius: 50%;
+
+    background:
+        conic-gradient(
+            from 22deg,
+            transparent 0deg 30deg,
+            rgba(223, 69, 96, 0.14) 30deg 64deg,
+            transparent 64deg 91deg,
+            rgba(243, 198, 106, 0.11) 91deg 120deg,
+            transparent 120deg 180deg,
+            rgba(198, 50, 88, 0.17) 180deg 224deg,
+            transparent 224deg 360deg
+        ),
+        radial-gradient(
+            circle,
+            transparent 0 39%,
+            rgba(243, 198, 106, 0.10) 39.5% 40%,
+            transparent 40.5%
+        );
+
+    transform: rotate(-18deg);
+
+    pointer-events: none;
+}
+
+
+/* =====================================================================
+   03. POPUP AND INLINE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 760px);
+    max-height: min(92vh, 960px);
+
+    margin: 4vh auto;
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+}
+
+
+/* =====================================================================
+   04. CONTENT LAYOUT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+:is(
+    .rayslead-campaign__content,
+    .rayslead-campaign__media,
+    .rayslead-campaign__form-area
+) {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+
+    padding: 43px 40px 36px;
+}
+
+/* Two wedding rings, constructed entirely with CSS borders. */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__content::before {
+    content: "";
+
+    display: block;
+
+    width: 70px;
+    height: 23px;
+
+    margin-bottom: 1px;
+
+    background:
+        radial-gradient(
+            circle at 20px 11px,
+            transparent 0 8px,
+            #F3C66A 8.5px 10px,
+            transparent 10.5px
+        ),
+        radial-gradient(
+            circle at 35px 11px,
+            transparent 0 8px,
+            #F3C66A 8.5px 10px,
+            transparent 10.5px
+        ),
+        radial-gradient(
+            circle at 27px 2px,
+            #EF92AC 0 2px,
+            transparent 2.5px
+        );
+}
+
+
+/* =====================================================================
+   05. EYEBROW — ENGRAVED INVITATION LABEL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__eyebrow {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 26px;
+
+    margin: 0;
+    padding: 5px 13px 5px 30px;
+
+    border: 1px solid rgba(243, 198, 106, 0.49);
+    border-radius: 2px;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(243, 198, 106, 0.9),
+            rgba(198, 50, 88, 0.9)
+        );
+
+    color: #FFE0A1;
+
+    font-family: var(--vrw-detail);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.3;
+
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__eyebrow::before {
+    content: "◆";
+
+    position: absolute;
+
+    top: 50%;
+    left: 10px;
+
+    transform: translateY(-50%);
+
+    color: #F3C66A;
+
+    font-size: 0.625rem;
+    line-height: 1;
+}
+
+
+/* =====================================================================
+   06. HEADLINE — CANDLELIT BRIDAL EDITORIAL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 20em;
+
+    margin: 0;
+    padding: 0 0 23px;
+
+    color: #FFF0EA;
+
+    font-family: var(--vrw-display);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.18;
+
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+
+    text-shadow: 0 2px 15px rgba(198, 50, 88, 0.12);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__headline strong {
+    color: #F3C66A;
+    font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__headline em {
+    color: #EF92AC;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* Engraved divider: gold line, central ruby, fine gold line. */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__headline::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: min(220px, 100%);
+    height: 12px;
+
+    background:
+        linear-gradient(
+            45deg,
+            #C63258,
+            #EF92AC
+        ) 50% 50% / 9px 9px no-repeat,
+        linear-gradient(
+            90deg,
+            #F3C66A,
+            rgba(243, 198, 106, 0.20)
+        ) left center / calc(50% - 10px) 1px no-repeat,
+        linear-gradient(
+            90deg,
+            rgba(243, 198, 106, 0.20),
+            #F3C66A
+        ) right center / calc(50% - 10px) 1px no-repeat;
+
+    clip-path: none;
+}
+
+
+/* =====================================================================
+   07. BODY — VELVET NOTE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__body {
+    max-width: 76ch;
+
+    margin: 0;
+    padding: 10px 14px;
+
+    border: 1px solid rgba(243, 198, 106, 0.22);
+    border-left: 2px solid #F3C66A;
+    border-radius: 0 6px 6px 0;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(91, 32, 53, 0.9),
+            rgba(39, 15, 28, 0.9)
+        );
+
+    color: #E9CBD3;
+
+    font-family: var(--vrw-body);
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__body strong {
+    color: #FFE0A1;
+    font-weight: 600;
+}
+
+
+/* =====================================================================
+   08. FEATURES — SLIM JEWELRY INVITATION ROWS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 7px;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__feature {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 39px;
+
+    padding: 5px 9px 5px 5px;
+
+    border: 1px solid rgba(243, 198, 106, 0.29);
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(102, 37, 61, 0.9),
+            rgba(45, 17, 32, 0.92)
+        );
+
+    color: #F8DFE4;
+
+    font-family: var(--vrw-body);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 550;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 230, 169, 0.07),
+        0 3px 10px rgba(0, 0, 0, 0.11);
+
+    transition:
+        border-color 170ms ease,
+        background-color 170ms ease,
+        transform 170ms ease;
+}
+
+/* Icons occupy their own fixed cell; text never overlaps. */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__feature::before {
+    content: "◆";
+
+    flex: 0 0 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    border: 1px solid rgba(243, 198, 106, 0.53);
+    border-radius: 3px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #62243E,
+            #8D294B
+        );
+
+    color: #F3C66A;
+
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__feature:nth-child(4n + 2)::before {
+    content: "✦";
+
+    background: #542034;
+    color: #EF92AC;
+
+    font-size: 1.0625rem;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__feature:nth-child(4n + 3)::before {
+    content: "❦";
+
+    background: #642238;
+    color: #F3C66A;
+
+    font-size: 1.125rem;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__feature:nth-child(4n + 4)::before {
+    content: "✧";
+
+    background: #4A1A30;
+    color: #FFDFA0;
+
+    font-size: 1.25rem;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-2px);
+
+    border-color: #F3C66A;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(130, 40, 73, 0.75),
+            rgba(58, 21, 40, 0.95)
+        );
+}
+
+
+/* =====================================================================
+   09. MEDIA — GILDED WEDDING PORTRAIT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+
+    padding: 8px 8px 26px;
+
+    overflow: hidden;
+
+    border: 1px solid #B88A55;
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(243, 198, 106, 0.20),
+            transparent 27%,
+            transparent 73%,
+            rgba(243, 198, 106, 0.14)
+        ),
+        #3D192B;
+
+    box-shadow:
+        inset 0 0 0 3px rgba(243, 198, 106, 0.08),
+        0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__media::before {
+    content: "FOREVER BEGINS HERE";
+
+    position: absolute;
+    z-index: 2;
+
+    right: 10px;
+    bottom: 8px;
+    left: 10px;
+
+    color: #F3C66A;
+
+    font-family: var(--vrw-detail);
+    font-size: 0.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: 0.14em;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__media::after {
+    content: "✦";
+
+    position: absolute;
+    z-index: 3;
+
+    top: 14px;
+    right: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    border: 1px solid #F3C66A;
+    border-radius: 50%;
+
+    background: #8D294B;
+    color: #FFE6A9;
+
+    font-size: 1rem;
+    line-height: 1;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid rgba(243, 198, 106, 0.46);
+    border-radius: 2px;
+}
+
+
+/* =====================================================================
+   10. OFFER — ENGRAVED RUBY JEWEL PLAQUE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 17px 20px;
+	overflow: hidden;
+	border: 1px solid #D9A95B;
+	border-radius: 3px;
+	background: linear-gradient(
+            135deg,
+            rgba(255, 230, 169, 0.9),
+            transparent 27%
+        ),
+        radial-gradient(
+            circle at 93% 78%,
+            rgba(223, 69, 96, 0.9),
+            transparent 35%
+        ),
+        linear-gradient(
+            115deg,
+            #61213B,
+            #862646 50%,
+            #4B1B31
+        );
+	box-shadow: inset 0 0 0 4px rgba(243, 198, 106, 0.065),
+        inset 0 1px 0 rgba(255, 230, 169, 0.15),
+        0 8px 22px rgba(0, 0, 0, 0.20);
+}
+
+/* A ruby facet stays to the right as decoration. */
+
+
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	max-width: 100%;
+	min-width: 0;
+	color: #FFE0A1;
+	font-family: var(--vrw-display);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.13;
+	letter-spacing: -0.02em;
+	overflow-wrap: normal;
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.19);
+}
+
+
+/* =====================================================================
+   11. COUPON — DETACHABLE RSVP CARD
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: flex;
+    align-items: stretch;
+
+    min-height: 49px;
+
+    overflow: hidden;
+
+    border: 1px dashed #D8AA6B;
+    border-radius: 3px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(243, 198, 106, 0.9) 0 8px,
+            transparent 8px 16px
+        ),
+        #351622;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__coupon::before {
+    content: "✉";
+
+    flex: 0 0 47px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 47px;
+
+    border-right: 1px dashed #D8AA6B;
+
+    background: #67253C;
+    color: #F3C66A;
+
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__coupon::after {
+    content: "RSVP ACCESS";
+
+    position: absolute;
+
+    top: 50%;
+    right: 12px;
+
+    transform: translateY(-50%);
+
+    color: #EF92AC;
+
+    font-family: var(--vrw-detail);
+    font-size: 0.5rem;
+    font-weight: 700;
+    line-height: 1;
+
+    letter-spacing: 0.07em;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 8px 100px 8px 12px;
+
+    color: #FFE2AB;
+
+    font-family: var(--vrw-detail);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.3;
+
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================================
+   12. FORM AREA / FORM RESET
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 4px 0;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    form,
+    .rays-contact-form,
+    .rays-contact-form-form,
+    .rcf-form,
+    .rcf-form-wrapper,
+    .form-container,
+    .form-wrapper
+) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+    color: var(--vrw-light);
+
+    box-shadow: none;
+}
+
+
+/* =====================================================================
+   13. FIELD WRAPPERS AND LABELS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .form-field,
+    .field,
+    .form-group,
+    .rays-form-field,
+    .rcf-field,
+    .rays-contact-form-field
+) {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 7px;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    label,
+    .form-label,
+    .field-label,
+    .rcf-label
+) {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color);
+
+    font-family: var(--vrw-body);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .required,
+    .is-required
+) {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* =====================================================================
+   14. INPUTS / SELECT / TEXTAREA
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    select,
+    textarea
+) {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 38px;
+
+    padding: 7px 11px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: var(--rayslead-form-field-radius);
+
+    background:
+        linear-gradient(
+            115deg,
+            #321522,
+            #3C182A
+        );
+
+    color: var(--rayslead-form-field-text);
+
+    font-family: var(--vrw-body);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.3;
+
+    caret-color: #F3C66A;
+    color-scheme: dark;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="search"],
+    input[type="password"],
+    input[type="number"]
+) {
+    border: var(--rayslead-form-field-border);
+    border-radius: var(--rayslead-form-field-radius);
+
+    color: var(--rayslead-form-field-text);
+    box-shadow: var(--rayslead-form-field-shadow);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    input,
+    textarea
+)::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area textarea {
+    min-height: 67px;
+    resize: vertical;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area select option {
+    background: #321522;
+    color: #FFF1EE;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 95px;
+    padding: 5px;
+}
+
+
+/* =====================================================================
+   15. INPUT HOVER / FOCUS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    select,
+    textarea
+):hover:not(:disabled) {
+    border-color: var(--rayslead-form-hover-border);
+
+    box-shadow:
+        0 0 0 2px rgba(239, 146, 172, 0.09),
+        inset 0 1px 5px rgba(0, 0, 0, 0.20);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    select,
+    textarea
+):focus {
+    outline: none;
+
+    border-color: var(--rayslead-form-focus-border);
+
+    background: #3C182A;
+
+    box-shadow:
+        inset 2px 0 0 #F3C66A,
+        var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    input,
+    select,
+    textarea,
+    button
+):focus-visible {
+    outline: 2px solid #F3C66A;
+    outline-offset: 2px;
+}
+
+
+/* =====================================================================
+   16. CUSTOM CHECKBOX AND RADIO
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 3px;
+
+    background: var(--rayslead-form-choice-bg);
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #F3C66A;
+    background: #A92A4B;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFE6A9;
+
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 50%;
+
+    background: #321522;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #F3C66A;
+    background: #F3C66A;
+
+    box-shadow: inset 0 0 0 4px #321522;
+}
+
+
+/* =====================================================================
+   17. CHOICE ROWS / CONSENT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .checkbox-option,
+    .radio-option,
+    .choice-option,
+    .consent-field,
+    .terms-field
+) {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: #E9CBD3;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    input[type="checkbox"] + label,
+    input[type="radio"] + label
+) {
+    display: inline;
+
+    margin: 0;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================================
+   18. VELVET TOGGLE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 42px;
+    height: 22px;
+
+    padding: 2px;
+
+    border: 1px solid #936176;
+    border-radius: 12px;
+
+    background: #4A2738;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    width: 16px;
+    height: 16px;
+
+    border-radius: 50%;
+
+    background: #E4B6C5;
+
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.23);
+
+    transition: transform 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .rayslead-form-toggle:is(
+    .is-active,
+    [aria-checked="true"]
+) {
+    border-color: #F3C66A;
+    background: #A92A4B;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .rayslead-form-toggle:is(
+    .is-active,
+    [aria-checked="true"]
+)::after {
+    transform: translateX(19px);
+    background: #FFE6A9;
+}
+
+
+/* =====================================================================
+   19. FILE UPLOAD / DROP ZONE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 5px 7px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 5px;
+
+    background: var(--rayslead-form-upload-bg);
+
+    color: #D4ACBC;
+
+    font-family: var(--vrw-body);
+    font-size: 0.625rem;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 11px;
+
+    border: 1px solid #D1A56A;
+    border-radius: 3px;
+
+    background: #61213B;
+    color: #FFE0A1;
+
+    font-family: var(--vrw-body);
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 12px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 5px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            #321522 0 11px,
+            #391727 11px 22px
+        );
+
+    color: #D4ACBC;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .file-drop-zone:is(
+    .is-drag-active,
+    .is-dragover
+) {
+    border-color: #F3C66A;
+
+    background: #4A2738;
+
+    box-shadow: 0 0 0 3px rgba(243, 198, 106, 0.14);
+}
+
+
+/* =====================================================================
+   20. RANGE / COLOR / DATE / TIME
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input[type="range"] {
+    width: 100%;
+    accent-color: #F3C66A;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+    height: 5px;
+
+    border-radius: 4px;
+    background: linear-gradient(90deg, #A92A4B, #F3C66A);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+    accent-color: #F3C66A;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+    height: 5px;
+
+    border-radius: 4px;
+    background: linear-gradient(90deg, #A92A4B, #F3C66A);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 46px;
+    height: 34px;
+
+    padding: 3px;
+
+    border: 1px solid #936176;
+    border-radius: 4px;
+
+    background: #321522;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    input[type="month"],
+    input[type="week"]
+) {
+    color-scheme: dark;
+}
+
+
+/* =====================================================================
+   21. READONLY / DISABLED / AUTOFILL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    input[readonly],
+    textarea[readonly]
+) {
+    background: #34232D;
+    color: #C3A4B0;
+
+    cursor: default;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    input,
+    select,
+    textarea,
+    button
+):disabled {
+    background: var(--rayslead-form-disabled-bg);
+    color: var(--rayslead-form-disabled-text);
+
+    cursor: not-allowed;
+    opacity: 0.72;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #FFF1EE;
+
+    caret-color: #F3C66A;
+
+    -webkit-box-shadow: 0 0 0 1000px #321522 inset;
+
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+
+/* =====================================================================
+   22. HELP TEXT / INPUT PREFIX / SUFFIX
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .field-description,
+    .help-text,
+    .form-description
+) {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-family: var(--vrw-body);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .input-prefix,
+    .input-suffix
+) {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 0 9px;
+
+    border: 1px solid #80516A;
+
+    background: #542036;
+    color: #F3C66A;
+
+    font-family: var(--vrw-detail);
+    font-size: 0.625rem;
+    font-weight: 700;
+}
+
+
+/* =====================================================================
+   23. FIELDSET / LEGEND / ROWS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 10px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 5px;
+    padding: 0 10px 0 0;
+
+    color: #F3C66A;
+
+    font-family: var(--vrw-display);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* =====================================================================
+   24. BUTTON / IMAGE / ICON CHOICES
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 33px;
+
+    padding: 6px 11px;
+
+    border: 1px solid #80516A;
+    border-radius: 4px;
+
+    background: #391727;
+    color: #E9CBD3;
+
+    font-family: var(--vrw-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.25;
+
+    cursor: pointer;
+
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        background-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice
+):hover {
+    transform: translateY(-1px);
+    border-color: #F3C66A;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice
+).is-selected {
+    border-color: #F3C66A;
+
+    background: #642238;
+    color: #FFE6A9;
+
+    box-shadow: inset 0 -2px 0 #F3C66A;
+}
+
+
+/* =====================================================================
+   25. FORM SUBMIT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 41px;
+
+    padding: 9px 19px;
+
+    border: var(--rayslead-form-submit-border);
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg);
+    color: var(--rayslead-form-submit-text);
+
+    font-family: var(--vrw-body);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+):hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.10);
+
+    box-shadow:
+        0 11px 24px rgba(0, 0, 0, 0.30),
+        0 0 0 3px rgba(243, 198, 106, 0.12);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+):active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+
+/* =====================================================================
+   26. RESET / REPEATER BUTTONS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    button[type="reset"],
+    input[type="reset"],
+    .repeater-add,
+    .repeater-remove
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+
+    padding: 6px 11px;
+
+    border: 1px solid #936176;
+    border-radius: 4px;
+
+    background: #421B2D;
+    color: #F1D1D9;
+
+    font-family: var(--vrw-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================================
+   27. VALIDATION
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    input.is-invalid,
+    select.is-invalid,
+    textarea.is-invalid,
+    input[aria-invalid="true"],
+    select[aria-invalid="true"],
+    textarea[aria-invalid="true"]
+) {
+    border-color: #FF91A1;
+
+    box-shadow:
+        inset 2px 0 0 #FF91A1,
+        0 0 0 2px rgba(255, 145, 161, 0.12);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    input.is-valid,
+    select.is-valid,
+    textarea.is-valid
+) {
+    border-color: #91DBB2;
+
+    box-shadow:
+        inset 2px 0 0 #91DBB2,
+        0 0 0 2px rgba(145, 219, 178, 0.12);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .field-error,
+    .error-message
+) {
+    margin-top: 3px;
+
+    color: #FF91A1;
+
+    font-family: var(--vrw-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .field-success,
+    .success-message
+) {
+    margin-top: 3px;
+
+    color: #91DBB2;
+
+    font-family: var(--vrw-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+
+/* =====================================================================
+   28. FORM FEEDBACK
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .form-success,
+    .form-error,
+    .form-warning
+) {
+    padding: 9px 11px;
+
+    border-radius: 5px;
+
+    font-family: var(--vrw-body);
+    font-size: 0.625rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid #478D70;
+    border-left: 3px solid #91DBB2;
+
+    background: #183B32;
+    color: #B6F3D1;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid #B65A75;
+    border-left: 3px solid #FF91A1;
+
+    background: #4E1C30;
+    color: #FFD2DA;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid #B28A4D;
+    border-left: 3px solid #F3C66A;
+
+    background: #46321E;
+    color: #FFE6A9;
+}
+
+
+/* =====================================================================
+   29. LOADING / RATING
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: 0.60;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+)[aria-busy="true"] {
+    cursor: wait;
+    filter: saturate(0.6);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .rating,
+    .rating-stars
+) {
+    color: #F3C66A;
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .rating,
+    .rating-stars
+) .is-inactive {
+    color: #80516A;
+}
+
+
+/* =====================================================================
+   30. SIGNATURE / CAPTCHA / CONDITIONAL FIELDS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 100px;
+
+    border: 1px solid #80516A;
+    border-radius: 5px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 24px,
+            rgba(243, 198, 106, 0.9) 24px 25px
+        ),
+        #321522;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+
+    margin: 5px 0;
+    overflow: hidden;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    [hidden],
+    .is-conditionally-hidden
+) {
+    display: none !important;
+}
+
+
+/* =====================================================================
+   31. REPEATERS / SCALES / UPLOAD METADATA
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 9px;
+
+    border: 1px solid #80516A;
+    border-radius: 5px;
+
+    background: #321522;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .numeric-scale,
+    .likert
+) {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 5px;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area :is(
+    .file-name,
+    .upload-status
+) {
+    color: #D4ACBC;
+
+    font-family: var(--vrw-body);
+    font-size: 0.625rem;
+    line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 8px;
+
+    border: 1px solid #B65A75;
+    border-radius: 3px;
+
+    background: #4E1C30;
+    color: #FFD2DA;
+
+    font-family: var(--vrw-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================================
+   32. INPUT GROUPS / OTP
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .input-group > :is(
+    input,
+    select
+) {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 5px;
+    max-width: 294px;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 3px;
+    padding-left: 3px;
+
+    font-family: var(--vrw-detail);
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* =====================================================================
+   33. PRIMARY CTA — RUBY CEREMONY SEAL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+
+    padding: 10px 54px;
+
+    font-family: var(--vrw-detail);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: 0.09em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform 170ms ease,
+        filter 170ms ease,
+        box-shadow 170ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid #F3C66A;
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #942546,
+            #C63258 55%,
+            #DF4560
+        );
+
+    color: #FFF5EC;
+
+    box-shadow:
+        0 11px 26px rgba(0, 0, 0, 0.27),
+        inset 0 0 0 3px rgba(243, 198, 106, 0.10),
+        inset 0 1px 0 rgba(255, 230, 169, 0.15);
+}
+
+/* Decorative left compartment, outside the text's padding. */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__cta--primary::before {
+    content: "❦";
+
+    position: absolute;
+
+    top: 50%;
+    left: 6px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid rgba(243, 198, 106, 0.60);
+    border-radius: 2px;
+
+    background: rgba(37, 15, 28, 0.25);
+    color: #FFE6A9;
+
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+/* Gold arrow compartment on the right. */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__cta--primary::after {
+    content: "→";
+
+    position: absolute;
+
+    top: 50%;
+    right: 6px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 36px;
+
+    border: 1px solid #FFE6A9;
+    border-radius: 2px;
+
+    background: var(--vrw-gold-gradient);
+    color: #51202D;
+
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1;
+
+    transition: transform 170ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__cta:hover {
+    transform: translateY(-2px);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__cta--primary:hover {
+    filter: brightness(1.08);
+
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.35),
+        0 0 0 3px rgba(243, 198, 106, 0.13);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__cta--primary:hover::after {
+    transform: translate(2px, -50%);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__cta:active {
+    transform: translateY(1px);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__cta:focus-visible {
+    outline: 2px solid #FFE6A9;
+    outline-offset: 4px;
+}
+
+
+/* =====================================================================
+   34. FINE PRINT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 4px 0 0 17px;
+
+    color: #CBA8B5;
+
+    font-family: var(--vrw-body);
+    font-size: var(--rayslead-theme-fine-print-size);
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__fine-print::before {
+    content: "✧";
+
+    position: absolute;
+
+    top: 4px;
+    left: 0;
+
+    color: #F3C66A;
+
+    font-size: 0.8125rem;
+    line-height: 1;
+}
+
+
+/* =====================================================================
+   35. CLOSE CONTROL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 18px;
+    right: 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    padding: 0;
+
+    border: 1px solid rgba(243, 198, 106, 0.53);
+    border-radius: 3px;
+
+    background: #4B1B31;
+    color: #FFE6A9;
+
+    font-family: var(--vrw-body);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        background-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__close:hover {
+    transform: rotate(90deg);
+
+    border-color: #F3C66A;
+
+    background: #A92A4B;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid #FFE6A9;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================================
+   36. CAMPAIGN SUCCESS / ERROR
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+:is(
+    .rayslead-success,
+    .rayslead-error
+) {
+    padding: 11px 13px;
+
+    border-radius: 5px;
+
+    font-family: var(--vrw-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-success {
+    border: 1px solid #478D70;
+    border-left: 4px solid #91DBB2;
+
+    background: #183B32;
+    color: #B6F3D1;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-error {
+    border: 1px solid #B65A75;
+    border-left: 4px solid #FF91A1;
+
+    background: #4E1C30;
+    color: #FFD2DA;
+}
+
+
+/* =====================================================================
+   37. TYPOGRAPHY AND CONTENT NORMALIZATION
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__content :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6
+) {
+    font-family: var(--vrw-display);
+    letter-spacing: -0.025em;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__headline:is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6
+) {
+    margin: 0;
+    padding-bottom: 23px;
+
+    color: #FFF0EA;
+
+    font-family: var(--vrw-display);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.18;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__content p {
+    max-width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+:is(
+    .rayslead-campaign__content,
+    .rayslead-campaign__form-area
+) small {
+    font-size: var(--rayslead-theme-fine-print-size);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__content strong {
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__headline strong,
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__offer-value strong {
+    font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+.rayslead-campaign__content a:not(.rayslead-campaign__cta) {
+    color: #F3C66A;
+    text-underline-offset: 3px;
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+:is(
+    .rayslead-campaign__content,
+    .rayslead-campaign__form-area
+) button {
+    font-family: var(--vrw-body);
+}
+
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================================================
+   38. TABLET — 782PX
+   ===================================================================== */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] {
+        --rayslead-theme-headline-size: 2.1875rem;
+        --rayslead-theme-offer-size: 2.0625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__content {
+        gap: 12px;
+        padding: 37px 28px 30px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__inner::after {
+        top: 35px;
+        right: -78px;
+
+        width: 205px;
+        height: 205px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* =====================================================================
+   39. COMPACT FORM STACKING — 560PX
+   ===================================================================== */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__form-area :is(
+        .form-row,
+        .form-row--3
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 210px;
+    }
+}
+
+
+/* =====================================================================
+   40. MOBILE — 480PX
+   ===================================================================== */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] {
+        --rayslead-theme-font-size: 0.75rem;
+        --rayslead-theme-eyebrow-size: 0.5625em;
+        --rayslead-theme-headline-size: 1.8125rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.625em;
+        --rayslead-theme-offer-size: 1.75rem;
+        --rayslead-theme-coupon-size: 0.625em;
+        --rayslead-theme-field-size: 0.75em;
+        --rayslead-theme-cta-size: 0.625em;
+        --rayslead-theme-fine-print-size: 0.5625em;
+        --rayslead-theme-micro-size: 0.5em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__content {
+        gap: 11px;
+        padding: 32px 17px 26px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__inner::after {
+        top: 28px;
+        right: -77px;
+
+        width: 180px;
+        height: 180px;
+
+        opacity: 0.62;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__content::before {
+        margin-bottom: 0;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__eyebrow {
+        min-height: 25px;
+        padding: 4px 9px 4px 27px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__eyebrow::before {
+        left: 9px;
+        font-size: 0.5625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__headline,
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__headline:is(
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6
+    ) {
+        max-width: 100%;
+
+        padding-bottom: 19px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__body {
+        padding: 9px 11px;
+        line-height: 1.55;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__features {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__feature {
+        min-height: 34px;
+        padding: 4px 8px 4px 4px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__feature::before {
+        flex-basis: 25px;
+
+        width: 25px;
+        height: 25px;
+
+        font-size: 0.8125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__media {
+        padding: 6px 6px 24px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__media::before {
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__media::after {
+        top: 11px;
+        right: 11px;
+
+        width: 24px;
+        height: 24px;
+
+        font-size: 0.875rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__offer {
+	padding: 12px;
+}
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__coupon {
+        min-height: 43px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 41px;
+        width: 41px;
+
+        font-size: 1.125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__coupon::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__coupon-code {
+        padding: 7px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__form-area :is(
+        input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+        select
+    ) {
+        min-height: 35px;
+        padding: 6px 8px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 62px;
+        padding: 6px 8px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__cta {
+        min-height: 45px;
+        padding: 8px 45px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__cta--primary::before {
+        left: 5px;
+
+        width: 31px;
+        height: 31px;
+
+        font-size: 1.125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__cta--primary::after {
+        right: 5px;
+
+        width: 31px;
+        height: 31px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__close {
+        top: 13px;
+        right: 12px;
+
+        width: 26px;
+        height: 26px;
+    }
+}
+
+
+/* =====================================================================
+   41. SMALL MOBILE — 360PX
+   ===================================================================== */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] {
+        --rayslead-theme-headline-size: 1.625rem;
+        --rayslead-theme-offer-size: 1.5625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__content {
+        gap: 10px;
+        padding: 29px 13px 23px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__feature {
+        min-height: 32px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__offer {
+	padding: 10px;
+}
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__cta {
+        min-height: 43px;
+        padding: 7px 42px;
+    }
+}
+
+
+/* =====================================================================
+   42. HIGH CONTRAST
+   ===================================================================== */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__inner {
+        border-width: 2px;
+        border-color: #F3C66A;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    :is(
+        .rayslead-campaign__headline,
+        .rayslead-campaign__body,
+        .rayslead-campaign__feature
+    ) {
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__fine-print {
+        color: #F1D1D9;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    :is(
+        .rayslead-campaign__feature,
+        .rayslead-campaign__media,
+        .rayslead-campaign__coupon
+    ) {
+        border-color: #F3C66A;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__form-area :is(
+        input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+        select,
+        textarea
+    ) {
+        border-width: 2px;
+        border-color: #F3C66A;
+
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    .rayslead-campaign__cta--primary {
+        border-width: 2px;
+        border-color: #FFE6A9;
+    }
+}
+
+
+/* =====================================================================
+   43. REDUCED MOTION
+   ===================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] *,
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] *::before,
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"]
+    :is(
+        .rayslead-campaign__feature,
+        .rayslead-campaign__cta,
+        .rayslead-campaign__close
+    ):hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] input,
+	.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] select,
+	.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] textarea,
+	.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="velvet-ruby-wedding-soiree"] .rayslead-campaign__form-area {
+	background-color: rgba(102, 37, 61, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

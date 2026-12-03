@@ -1,0 +1,3368 @@
+/**
+ * Ray's Lead Capture — Style: Summer Break Academy
+ * RAYSLEAD Style CSS Contract: v1
+ * Extended Form Styling Contract
+ */
+
+
+/* ==========================================================
+   1. THEME TOKENS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] {
+	--rayslead-theme-font:
+		"Trebuchet MS",
+		"Segoe UI",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-heading-font:
+		"Century Schoolbook",
+		"Bookman Old Style",
+		Georgia,
+		serif;
+
+	--rayslead-theme-display-font:
+		"Franklin Gothic Medium",
+		"Arial Narrow",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-ui-font:
+		"Verdana",
+		"Segoe UI",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-mono-font:
+		"Lucida Console",
+		Monaco,
+		monospace;
+
+	--rayslead-theme-font-size: 1rem;
+	--rayslead-theme-eyebrow-size: 0.75em;
+	--rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+	--rayslead-theme-body-size: 1em;
+	--rayslead-theme-feature-size: 0.8125em;
+	--rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+	--rayslead-theme-coupon-size: 0.875em;
+	--rayslead-theme-field-size: 1em;
+	--rayslead-theme-cta-size: 0.875em;
+	--rayslead-theme-fine-print-size: 0.75em;
+
+	--holiday-sky: #5B91B0;
+	--holiday-sky-light: #75A7C2;
+	--holiday-sky-pale: #A7C9D8;
+	--holiday-sky-dark: #447A99;
+
+	--campus-green: #668B67;
+	--campus-green-light: #82A483;
+	--campus-green-pale: #AEC3A6;
+	--campus-green-dark: #4E7050;
+
+	--yearbook-blue: #3F6680;
+	--yearbook-blue-light: #527B95;
+	--yearbook-blue-soft: #365970;
+	--yearbook-blue-dark: #2E4D62;
+	--yearbook-blue-deep: #233C4E;
+
+	--summer-yellow: #E3B95B;
+	--summer-yellow-light: #EDCB7A;
+	--summer-yellow-pale: #F4DFA5;
+	--summer-yellow-dark: #BC8E35;
+
+	--canvas-cream: #F0E4CA;
+	--canvas-cream-light: #F8F0DF;
+	--canvas-cream-soft: #E2D2B3;
+	--canvas-cream-dark: #C7B28D;
+
+	--notebook-ink: #294352;
+	--pencil-gray: #7C8583;
+	--lawn-shadow: #365F48;
+
+	--rayslead-theme-bg: var(--yearbook-blue);
+	--rayslead-theme-text: var(--canvas-cream);
+	--rayslead-theme-border: rgba(240, 228, 202, 0.22);
+	--rayslead-theme-primary: var(--holiday-sky);
+	--rayslead-theme-accent: var(--summer-yellow);
+	--rayslead-theme-success: #9BC58C;
+	--rayslead-theme-error: #D97E69;
+
+	--rayslead-theme-shell-background:
+		linear-gradient(
+			0deg,
+			transparent 0 31px,
+			rgba(240, 228, 202, 0.035) 31px 32px
+		)
+		0 0 / 100% 32px,
+		linear-gradient(
+			90deg,
+			transparent 0 58px,
+			rgba(227, 185, 91, 0.045) 58px 59px
+		)
+		0 0 / 59px 100%,
+		radial-gradient(
+			circle at 88% 9%,
+			rgba(227, 185, 91, 0.24) 0 2px,
+			rgba(227, 185, 91, 0.11) 3px 22px,
+			transparent 48px
+		),
+		radial-gradient(
+			ellipse at 12% 92%,
+			rgba(102, 139, 103, 0.29),
+			transparent 34%
+		),
+		linear-gradient(
+			145deg,
+			#4B7894 0%,
+			#3F6680 48%,
+			#355A72 100%
+		);
+
+	--rayslead-theme-field-background:
+		linear-gradient(
+			180deg,
+			rgba(248, 240, 223, 0.98),
+			rgba(240, 228, 202, 0.97)
+		);
+
+	--rayslead-theme-field-border:
+		1px solid rgba(35, 60, 78, 0.22);
+
+	--rayslead-theme-field-text:
+		var(--notebook-ink);
+
+	--rayslead-theme-cta-background:
+		linear-gradient(
+			90deg,
+			#E3B95B 0%,
+			#F0CD79 52%,
+			#D9AA48 100%
+		);
+
+	--rayslead-theme-cta-text:
+		var(--notebook-ink);
+
+
+	/* FORM STYLING CONTRACT V1 */
+
+	--rayslead-form-label-color: var(--canvas-cream-light);
+	--rayslead-form-label-size: 0.8125em;
+	--rayslead-form-label-weight: 600;
+
+	--rayslead-form-help-color: var(--canvas-cream-soft);
+	--rayslead-form-help-size: 0.75em;
+
+	--rayslead-form-required-color: var(--summer-yellow-light);
+
+	--rayslead-form-field-bg: var(--rayslead-theme-field-background);
+	--rayslead-form-field-text: var(--rayslead-theme-field-text);
+	--rayslead-form-field-placeholder: #7B8A8D;
+	--rayslead-form-field-border: var(--rayslead-theme-field-border);
+	--rayslead-form-field-radius: 5px 5px 5px 1px;
+
+	--rayslead-form-field-shadow:
+		inset 3px 0 0 rgba(91, 145, 176, 0.14),
+		0 3px 0 rgba(35, 60, 78, 0.13);
+
+	--rayslead-form-hover-border: rgba(227, 185, 91, 0.74);
+	--rayslead-form-focus-border: var(--summer-yellow);
+
+	--rayslead-form-focus-ring:
+		0 0 0 2px rgba(227, 185, 91, 0.17),
+		0 5px 13px rgba(28, 56, 72, 0.16);
+
+	--rayslead-form-choice-bg: var(--canvas-cream-light);
+	--rayslead-form-choice-border: 1px solid rgba(35, 60, 78, 0.28);
+	--rayslead-form-choice-active: var(--campus-green);
+	--rayslead-form-choice-check: var(--canvas-cream-light);
+
+	--rayslead-form-disabled-bg: #D3D2C5;
+	--rayslead-form-disabled-text: #7B7E79;
+
+	--rayslead-form-error: #C95F4D;
+	--rayslead-form-error-bg: rgba(201, 95, 77, 0.10);
+
+	--rayslead-form-success: #527B55;
+	--rayslead-form-success-bg: rgba(82, 123, 85, 0.10);
+
+	--rayslead-form-warning: #B77E21;
+
+	--rayslead-form-submit-bg: var(--rayslead-theme-cta-background);
+	--rayslead-form-submit-text: var(--rayslead-theme-cta-text);
+	--rayslead-form-submit-border: 1px solid rgba(35, 60, 78, 0.25);
+	--rayslead-form-submit-radius: 6px 6px 6px 2px;
+
+	--rayslead-form-submit-shadow:
+		4px 4px 0 var(--campus-green-dark),
+		0 10px 19px rgba(28, 54, 69, 0.20);
+
+	--rayslead-form-upload-bg: rgba(240, 228, 202, 0.09);
+	--rayslead-form-upload-border: 1px dashed rgba(227, 185, 91, 0.60);
+	--rayslead-form-section-border: rgba(240, 228, 202, 0.17);
+
+	box-sizing: border-box;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-font-size);
+
+	color: var(--rayslead-theme-text);
+}
+
+
+/* ==========================================================
+   2. UNIVERSAL BOX SIZING
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] *,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] *::before,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] *::after {
+	box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   3. CAMPAIGN SHELL
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__inner {
+	position: relative;
+	isolation: isolate;
+
+	width: 100%;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(240, 228, 202, 0.28);
+	border-radius: 12px 3px 12px 3px;
+
+	background-color: var(--yearbook-blue);
+	background-image: var(--rayslead-theme-shell-background);
+
+	color: var(--canvas-cream);
+
+	box-shadow:
+		0 0 0 4px rgba(63, 102, 128, 0.82),
+		0 0 0 5px rgba(240, 228, 202, 0.18),
+		8px 9px 0 rgba(102, 139, 103, 0.62),
+		0 28px 64px rgba(28, 53, 68, 0.38);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__inner::before {
+	content: "";
+
+	position: absolute;
+	z-index: 0;
+
+	inset: 12px;
+
+	border: 1px dashed rgba(240, 228, 202, 0.13);
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--summer-yellow) 0 30px,
+			transparent 30px
+		)
+		left top / 66px 2px no-repeat,
+		linear-gradient(
+			180deg,
+			var(--summer-yellow) 0 30px,
+			transparent 30px
+		)
+		left top / 2px 66px no-repeat,
+		linear-gradient(
+			270deg,
+			var(--campus-green-light) 0 30px,
+			transparent 30px
+		)
+		right bottom / 66px 2px no-repeat,
+		linear-gradient(
+			0deg,
+			var(--campus-green-light) 0 30px,
+			transparent 30px
+		)
+		right bottom / 2px 66px no-repeat;
+
+	opacity: 0.58;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__inner::after {
+	content: "FINAL BELL  •  SUMMER TERM";
+
+	position: absolute;
+	z-index: 4;
+
+	left: 28px;
+	top: 23px;
+
+	padding: 6px 12px 6px 33px;
+
+	border: 1px solid rgba(35, 60, 78, 0.18);
+	border-radius: 4px 4px 4px 1px;
+
+	background:
+		radial-gradient(
+			circle at 15px 50%,
+			var(--summer-yellow) 0 3px,
+			transparent 3.5px
+		),
+		var(--canvas-cream);
+
+	color: var(--yearbook-blue-dark);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.4375rem;
+	font-weight: 600;
+	line-height: 1;
+
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+
+	box-shadow:
+		3px 3px 0 var(--campus-green-dark);
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   4. POPUP / INLINE MODIFIERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+	width: min(94vw, 760px);
+	max-height: min(92vh, 960px);
+
+	margin: 4vh auto;
+
+	overflow-y: auto;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+	max-width: 100%;
+
+	margin: 0;
+}
+
+
+/* ==========================================================
+   5. CONTENT LAYERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* ==========================================================
+   6. CONTENT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__content {
+	position: relative;
+
+	display: flex;
+	flex-direction: column;
+
+	gap: 15px;
+
+	padding: 69px 54px 49px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__content::before {
+	content: "✓\A SUMMER\A SIGNED";
+
+	position: absolute;
+	z-index: -1;
+
+	right: 28px;
+	top: 74px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 118px;
+	height: 118px;
+
+	border: 2px solid rgba(227, 185, 91, 0.13);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			rgba(227, 185, 91, 0.08) 0 42%,
+			transparent 43%
+		);
+
+	color: rgba(240, 228, 202, 0.12);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.625rem;
+	font-weight: 600;
+	line-height: 1.65;
+
+	letter-spacing: 0.12em;
+	text-align: center;
+	white-space: pre;
+
+	transform: rotate(-8deg);
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__content::after {
+	content: "RETURNED • CLEARED • 15:30";
+
+	position: absolute;
+	z-index: -1;
+
+	right: 27px;
+	top: 215px;
+
+	color: rgba(240, 228, 202, 0.24);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+
+	letter-spacing: 0.12em;
+
+	writing-mode: vertical-rl;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   7. EYEBROW
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__eyebrow {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: fit-content;
+	max-width: 100%;
+
+	margin: 0;
+
+	padding: 7px 15px 7px 41px;
+
+	border: 1px solid rgba(35, 60, 78, 0.17);
+	border-radius: 16px 5px 16px 5px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--canvas-cream),
+			var(--canvas-cream-light)
+		);
+
+	color: var(--yearbook-blue-dark);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-eyebrow-size);
+	font-weight: 600;
+	line-height: 1.2;
+
+	letter-spacing: 0.13em;
+	text-transform: uppercase;
+
+	box-shadow:
+		3px 3px 0 rgba(102, 139, 103, 0.75);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__eyebrow::before {
+	content: "✓";
+
+	position: absolute;
+
+	left: 10px;
+	top: 50%;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 21px;
+	height: 21px;
+
+	transform: translateY(-50%) rotate(-5deg);
+
+	border: 1px solid rgba(63, 102, 128, 0.25);
+	border-radius: 50%;
+
+	background: var(--summer-yellow);
+
+	color: var(--yearbook-blue-deep);
+
+	font-size: 0.625rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   8. HEADLINE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__headline {
+	position: relative;
+
+	max-width: 14em;
+
+	margin: 0;
+
+	padding: 0 0 36px;
+
+	color: var(--canvas-cream-light);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-headline-size);
+	font-weight: 400;
+	line-height: 1.07;
+
+	letter-spacing: -0.015em;
+
+	text-wrap: balance;
+
+	text-shadow:
+		0 3px 11px rgba(28, 53, 68, 0.24);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__headline::after {
+	content: "LAST PERIOD  •  BOOKS IN  •  SUMMER OUT";
+
+	position: absolute;
+
+	left: 0;
+	bottom: 2px;
+
+	width: min(450px, 100%);
+
+	padding: 7px 0 6px;
+
+	border-top: 1px dashed rgba(240, 228, 202, 0.43);
+
+	color: var(--summer-yellow-light);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.375rem;
+	font-weight: 600;
+	line-height: 1.2;
+
+	letter-spacing: 0.14em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__headline strong {
+	color: var(--summer-yellow-pale);
+
+	font-weight: 500;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__headline em {
+	color: var(--canvas-cream);
+
+	font-style: italic;
+	font-weight: 400;
+}
+
+
+/* ==========================================================
+   9. BODY COPY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__body {
+	position: relative;
+
+	max-width: 66ch;
+
+	margin: 0;
+
+	padding: 15px 22px 15px 34px;
+
+	border: 1px solid rgba(35, 60, 78, 0.15);
+	border-radius: 3px;
+
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 22px,
+			rgba(91, 145, 176, 0.9) 22px 23px
+		),
+		linear-gradient(
+			90deg,
+			var(--canvas-cream-light),
+			var(--canvas-cream)
+		);
+
+	color: var(--notebook-ink);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-body-size);
+	font-weight: 400;
+	line-height: 1.55;
+
+	box-shadow:
+		inset 4px 0 0 var(--summer-yellow),
+		4px 5px 0 rgba(102, 139, 103, 0.48);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__body::before {
+	content: "✎";
+
+	position: absolute;
+
+	left: 10px;
+	top: 14px;
+
+	color: var(--campus-green-dark);
+
+	font-family: Georgia, serif;
+	font-size: 0.75rem;
+	line-height: 1;
+
+	transform: rotate(-10deg);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__body::after {
+	content: "";
+
+	position: absolute;
+
+	left: 28px;
+	top: 0;
+	bottom: 0;
+
+	width: 1px;
+
+	background: rgba(201, 95, 77, 0.17);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__body strong {
+	color: var(--yearbook-blue-dark);
+
+	font-weight: 700;
+}
+
+
+/* ==========================================================
+   10. FEATURES
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__features {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px;
+
+	width: 100%;
+
+	margin: 2px 0 0;
+	padding: 21px 0 0;
+
+	border-top: 1px dashed rgba(240, 228, 202, 0.25);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__features::before {
+	content: "SUMMER CHECKLIST / 04";
+
+	position: absolute;
+
+	left: 0;
+	top: -6px;
+
+	padding-right: 11px;
+
+	background: var(--yearbook-blue);
+
+	color: var(--canvas-cream-soft);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	line-height: 12px;
+
+	letter-spacing: 0.13em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__feature {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr);
+	align-items: center;
+
+	column-gap: 8px;
+
+	min-width: 0;
+	min-height: 38px;
+
+	padding: 5px 9px 5px 5px;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(240, 228, 202, 0.12);
+	border-radius: 4px 1px 4px 1px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(240, 228, 202, 0.9),
+			rgba(63, 102, 128, 0.9)
+		);
+
+	color: var(--canvas-cream-light);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-feature-size);
+	font-weight: 400;
+	line-height: 1.3;
+
+	overflow-wrap: anywhere;
+
+	transition:
+		transform 150ms ease,
+		border-color 150ms ease,
+		background 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__feature::before {
+	grid-column: 1;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 26px;
+	height: 26px;
+
+	border-radius: 50%;
+
+	background: var(--canvas-cream);
+
+	color: var(--yearbook-blue-dark);
+
+	font-family: Georgia, serif;
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1;
+
+	box-shadow:
+		inset 0 0 0 1px rgba(35, 60, 78, 0.17);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__feature:nth-child(1)::before {
+	content: "✓";
+	background: var(--summer-yellow);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__feature:nth-child(2)::before {
+	content: "↗";
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__feature:nth-child(3)::before {
+	content: "☀";
+	background: var(--summer-yellow-pale);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__feature:nth-child(4)::before {
+	content: "✎";
+	background: var(--campus-green-light);
+	color: var(--canvas-cream-light);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__feature::after {
+	content: "";
+
+	position: absolute;
+
+	right: 7px;
+	top: 7px;
+
+	width: 11px;
+	height: 2px;
+
+	background: var(--summer-yellow);
+
+	opacity: 0.65;
+
+	transform: rotate(-7deg);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__feature:hover {
+	transform: translateY(-1px);
+
+	border-color: rgba(227, 185, 91, 0.48);
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(240, 228, 202, 0.15),
+			rgba(102, 139, 103, 0.22)
+		);
+}
+
+
+/* ==========================================================
+   11. MEDIA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__media {
+	position: relative;
+
+	width: 100%;
+
+	padding: 7px 7px 28px;
+
+	border: 1px solid rgba(35, 60, 78, 0.20);
+	border-radius: 5px 2px 5px 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--canvas-cream) 0 5px,
+			transparent 5px calc(100% - 5px),
+			var(--canvas-cream) calc(100% - 5px)
+		),
+		linear-gradient(
+			145deg,
+			var(--campus-green),
+			var(--campus-green-dark)
+		);
+
+	box-shadow:
+		5px 5px 0 var(--summer-yellow-dark),
+		0 14px 28px rgba(28, 53, 68, 0.24);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__media::before {
+	content: "YEARBOOK / LAST DAY / CAMPUS";
+
+	position: absolute;
+	z-index: 2;
+
+	left: 13px;
+	bottom: 9px;
+
+	color: var(--canvas-cream-light);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+
+	letter-spacing: 0.12em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__media::after {
+	content: "✓";
+
+	position: absolute;
+	z-index: 2;
+
+	right: 14px;
+	bottom: 6px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 17px;
+	height: 17px;
+
+	border-radius: 50%;
+
+	background: var(--summer-yellow);
+
+	color: var(--yearbook-blue-deep);
+
+	font-size: 0.5625rem;
+	font-weight: 800;
+	line-height: 1;
+
+	transform: rotate(-7deg);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__image {
+	display: block;
+
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+
+	border: 1px solid rgba(240, 228, 202, 0.15);
+
+	filter:
+		saturate(0.90)
+		contrast(1.02)
+		brightness(0.96);
+}
+
+
+/* ==========================================================
+   12. OFFER
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 13px 16px;
+	overflow: hidden;
+	border: 1px dashed rgba(240, 228, 202, 0.27);
+	border-radius: 5px 1px 5px 1px;
+	background: linear-gradient(
+			90deg,
+			rgba(102, 139, 103, 0.9),
+			rgba(63, 102, 128, 0.9)
+		);
+	box-shadow: 4px 4px 0 rgba(227, 185, 91, 0.42);
+}
+
+
+/* ==========================================================
+   13. OFFER VALUE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__offer-value {
+	grid-column: 1;
+	min-width: 0;
+	color: var(--canvas-cream-light);
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.01em;
+	overflow-wrap: normal;
+	text-shadow: 0 3px 10px rgba(28, 53, 68, 0.22);
+}
+
+
+/* ==========================================================
+   14. COUPON
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__coupon {
+	position: relative;
+
+	display: flex;
+	align-items: stretch;
+
+	min-height: 49px;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(35, 60, 78, 0.20);
+	border-radius: 5px 2px 5px 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--campus-green) 0 49px,
+			var(--canvas-cream) 49px 100%
+		);
+
+	box-shadow:
+		4px 4px 0 rgba(227, 185, 91, 0.52);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__coupon::before {
+	content: "✎";
+
+	flex: 0 0 49px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 49px;
+
+	border-right: 1px dashed rgba(240, 228, 202, 0.38);
+
+	color: var(--canvas-cream-light);
+
+	font-family: Georgia, serif;
+	font-size: 0.875rem;
+
+	transform: rotate(-5deg);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__coupon::after {
+	content: "YEARBOOK NOTE";
+
+	position: absolute;
+
+	right: 12px;
+	top: 50%;
+
+	transform: translateY(-50%);
+
+	color: rgba(41, 67, 82, 0.61);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+
+	letter-spacing: 0.12em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__coupon-code {
+	position: relative;
+	z-index: 1;
+
+	display: flex;
+	align-items: center;
+
+	min-width: 0;
+
+	padding: 10px 82px 10px 14px;
+
+	color: var(--notebook-ink);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-theme-coupon-size);
+	font-weight: 700;
+	line-height: 1.3;
+
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+
+	overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   15. FORM AREA — EXTENDED FORM CONTRACT v1
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area {
+	display: flex;
+	flex-direction: column;
+
+	gap: 5px;
+
+	width: 100%;
+	min-width: 0;
+
+	padding: 5px 0;
+}
+
+
+/* Embedded form shell normalization */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	border: 0 !important;
+	border-radius: 0 !important;
+
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+
+	color: var(--rayslead-theme-text) !important;
+
+	box-shadow: none !important;
+}
+
+
+/* Field wrappers */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+	width: 100%;
+	min-width: 0;
+
+	margin: 0 0 5px;
+
+	background: transparent !important;
+
+	color: inherit;
+
+	box-shadow: none;
+}
+
+
+/* Labels / required */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rcf-label {
+	display: block;
+
+	margin: 0 0 4px;
+
+	color: var(--rayslead-form-label-color) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-form-label-size);
+	font-weight: var(--rayslead-form-label-weight);
+	line-height: 1.3;
+
+	letter-spacing: 0.055em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .is-required {
+	color: var(--rayslead-form-required-color);
+}
+
+
+/* Standard controls */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area textarea {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 38px;
+
+	padding: 8px 11px;
+
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius);
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-field-size);
+	font-weight: 400;
+	line-height: 1.35;
+
+	box-shadow: var(--rayslead-form-field-shadow);
+
+	transition:
+		border-color 150ms ease,
+		box-shadow 150ms ease,
+		background 150ms ease;
+}
+
+
+/* Explicit typed-input compatibility */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="number"] {
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius) !important;
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	box-shadow: var(--rayslead-form-field-shadow) !important;
+
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+}
+
+
+/* Placeholder */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area textarea::placeholder {
+	color: var(--rayslead-form-field-placeholder);
+
+	opacity: 0.83;
+}
+
+
+/* Textarea */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area textarea {
+	min-height: 70px;
+
+	resize: vertical;
+
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 21px,
+			rgba(91, 145, 176, 0.9) 21px 22px
+		),
+		var(--rayslead-theme-field-background) !important;
+}
+
+
+/* Select / multi-select */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area select {
+	appearance: auto;
+	-webkit-appearance: menulist;
+
+	cursor: pointer;
+
+	color-scheme: light;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area select[multiple] {
+	min-height: 94px;
+
+	padding: 7px 9px;
+}
+
+
+/* Hover / focus */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area textarea:hover {
+	border-color: var(--rayslead-form-hover-border) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area textarea:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border) !important;
+
+	background-color: var(--canvas-cream-light) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--campus-green),
+		var(--rayslead-form-focus-ring) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area :focus-visible {
+	outline: none;
+}
+
+
+/* Checkbox */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	flex: 0 0 16px;
+
+	width: 16px;
+	height: 16px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 3px 3px 3px 1px;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+	border-color: var(--campus-green-dark);
+
+	background: var(--campus-green);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+	content: "✓";
+
+	position: absolute;
+	inset: 0;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	color: var(--canvas-cream-light);
+
+	font-size: 0.625rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+
+/* Radio */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	flex: 0 0 16px;
+
+	width: 16px;
+	height: 16px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 50%;
+
+	background: var(--canvas-cream-light);
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+	border-color: var(--yearbook-blue);
+
+	background: var(--summer-yellow);
+
+	box-shadow:
+		inset 0 0 0 4px var(--canvas-cream-light);
+}
+
+
+/* Choice rows */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .terms-field {
+	display: flex;
+	align-items: flex-start;
+
+	gap: 7px;
+
+	color: var(--rayslead-form-label-color) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+	display: inline;
+
+	margin: 0;
+
+	color: var(--canvas-cream-light) !important;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.75rem;
+	font-weight: 400;
+	line-height: 1.4;
+
+	letter-spacing: 0;
+	text-transform: none;
+
+	cursor: pointer;
+}
+
+
+/* Toggle */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: 43px;
+	height: 20px;
+
+	padding: 2px;
+
+	border: 1px solid rgba(240, 228, 202, 0.28);
+	border-radius: 10px;
+
+	background: var(--yearbook-blue-dark);
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+	content: "";
+
+	width: 14px;
+	height: 14px;
+
+	border-radius: 50%;
+
+	background: var(--canvas-cream);
+
+	transition:
+		transform 150ms ease,
+		background 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+	border-color: var(--summer-yellow);
+
+	background: var(--campus-green);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+	transform: translateX(21px);
+
+	background: var(--summer-yellow-light);
+}
+
+
+/* File upload */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+
+	padding: 6px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 4px;
+
+	background: var(--rayslead-form-upload-bg);
+
+	color: var(--canvas-cream-light);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+	margin-right: 8px;
+
+	padding: 6px 10px;
+
+	border: 1px solid rgba(35, 60, 78, 0.20);
+	border-radius: 4px 4px 4px 1px;
+
+	background: var(--canvas-cream);
+
+	color: var(--yearbook-blue-dark);
+
+	font: inherit;
+	font-weight: 600;
+
+	cursor: pointer;
+}
+
+
+/* Drag and drop */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .file-drop-zone {
+	position: relative;
+
+	padding: 13px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 5px 2px 5px 2px;
+
+	background:
+		repeating-linear-gradient(
+			-8deg,
+			transparent 0 17px,
+			rgba(240, 228, 202, 0.9) 17px 18px
+		),
+		rgba(91, 145, 176, 0.9);
+
+	color: var(--canvas-cream-light);
+
+	text-align: center;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+	border-color: var(--summer-yellow);
+
+	background-color: rgba(227, 185, 91, 0.9);
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* Range */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="range"] {
+	width: 100%;
+
+	accent-color: var(--campus-green);
+
+	cursor: pointer;
+}
+
+
+/* Color */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="color"] {
+	width: 45px;
+	height: 34px;
+
+	padding: 3px;
+
+	border: var(--rayslead-form-field-border);
+	border-radius: 4px;
+
+	background: var(--canvas-cream);
+
+	cursor: pointer;
+}
+
+
+/* Native date / time */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="time"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="week"] {
+	color: var(--rayslead-form-field-text) !important;
+
+	color-scheme: light;
+}
+
+
+/* Readonly / disabled */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area textarea[readonly] {
+	opacity: 0.78;
+
+	cursor: default;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area :disabled {
+	background: var(--rayslead-form-disabled-bg);
+
+	color: var(--rayslead-form-disabled-text);
+
+	cursor: not-allowed;
+
+	opacity: 0.68;
+}
+
+
+/* Help text */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-description {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-help-color);
+
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+/* Prefix / suffix */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .input-suffix {
+	display: flex;
+	align-items: center;
+
+	padding: 0 9px;
+
+	border: 1px solid rgba(35, 60, 78, 0.19);
+
+	background: var(--campus-green);
+
+	color: var(--canvas-cream-light);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+}
+
+
+/* Fieldsets / legends */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area fieldset {
+	min-width: 0;
+
+	margin: 0;
+	padding: 10px 0;
+
+	border: 0;
+	border-top: 1px dashed var(--rayslead-form-section-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area legend {
+	margin: 0 0 7px;
+	padding: 0 10px 0 0;
+
+	color: var(--canvas-cream-light);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+
+/* Multi-column rows */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 6px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* Button / image / icon choices */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .icon-choice {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 33px;
+
+	padding: 6px 10px;
+
+	border: 1px solid rgba(240, 228, 202, 0.22);
+	border-radius: 5px 2px 5px 2px;
+
+	background: rgba(240, 228, 202, 0.9);
+
+	color: var(--canvas-cream-light);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+
+	cursor: pointer;
+
+	transition:
+		border-color 150ms ease,
+		background 150ms ease,
+		color 150ms ease,
+		transform 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+	border-color: var(--summer-yellow);
+
+	background: var(--canvas-cream);
+
+	color: var(--yearbook-blue-dark);
+
+	box-shadow:
+		3px 3px 0 var(--campus-green-dark);
+}
+
+
+/* Submit */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	max-width: 100%;
+	min-height: 39px;
+
+	padding: 8px 21px;
+
+	border: var(--rayslead-form-submit-border) !important;
+	border-radius: var(--rayslead-form-submit-radius);
+
+	background: var(--rayslead-form-submit-bg) !important;
+
+	color: var(--rayslead-form-submit-text) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 600;
+	line-height: 1.2;
+
+	letter-spacing: 0.085em;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	box-shadow: var(--rayslead-form-submit-shadow);
+
+	transition:
+		transform 150ms ease,
+		box-shadow 150ms ease,
+		filter 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+	transform: translate(-1px, -1px);
+
+	filter: brightness(1.04);
+
+	box-shadow:
+		6px 6px 0 var(--campus-green-dark),
+		0 13px 23px rgba(28, 54, 69, 0.22);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+	box-shadow:
+		var(--rayslead-form-submit-shadow),
+		var(--rayslead-form-focus-ring);
+}
+
+
+/* Reset / secondary / repeater controls */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .repeater-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	min-height: 31px;
+
+	padding: 6px 10px;
+
+	border: 1px solid rgba(240, 228, 202, 0.24);
+	border-radius: 4px 2px 4px 2px;
+
+	background: var(--yearbook-blue-dark);
+
+	color: var(--canvas-cream-light);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 600;
+
+	cursor: pointer;
+}
+
+
+/* Validation */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+	border-color: var(--rayslead-form-error) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--rayslead-form-error),
+		0 0 0 2px var(--rayslead-form-error-bg) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .is-valid {
+	border-color: var(--rayslead-form-success) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--rayslead-form-success),
+		0 0 0 2px var(--rayslead-form-success-bg) !important;
+}
+
+
+/* Field messages */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .error-message {
+	margin-top: 3px;
+
+	color: #FFD2C9;
+
+	font-size: 0.625rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .success-message {
+	margin-top: 3px;
+
+	color: #D5E8C8;
+
+	font-size: 0.625rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+
+/* Form messages */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-warning {
+	padding: 8px 10px;
+
+	border-radius: 4px 2px 4px 2px;
+
+	font-size: 0.6875rem;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-success {
+	border: 1px solid #9BC58C;
+	border-left-width: 4px;
+
+	background: rgba(82, 123, 85, 0.9);
+
+	color: #E2F0D7;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-error {
+	border: 1px solid #E78B76;
+	border-left-width: 4px;
+
+	background: rgba(201, 95, 77, 0.9);
+
+	color: #FFE0D9;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .form-warning {
+	border: 1px solid var(--summer-yellow);
+	border-left-width: 4px;
+
+	background: rgba(227, 185, 91, 0.9);
+
+	color: var(--summer-yellow-pale);
+}
+
+
+/* Loading */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .is-loading {
+	opacity: 0.60;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+	cursor: wait;
+}
+
+
+/* Rating */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rating-stars {
+	color: var(--summer-yellow-light);
+
+	font-size: 1.125rem;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rating .is-inactive,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+	color: rgba(240, 228, 202, 0.20);
+}
+
+
+/* Signature */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .signature-pad {
+	min-height: 110px;
+
+	border: var(--rayslead-form-field-border);
+	border-radius: 5px 2px 5px 2px;
+
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 21px,
+			rgba(91, 145, 176, 0.9) 21px 22px
+		),
+		linear-gradient(
+			90deg,
+			transparent 0 27px,
+			rgba(201, 95, 77, 0.9) 27px 28px,
+			transparent 28px
+		),
+		var(--canvas-cream-light);
+
+	box-shadow: var(--rayslead-form-field-shadow);
+}
+
+
+/* CAPTCHA */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .captcha-wrapper {
+	max-width: 100%;
+
+	margin: 6px 0;
+
+	overflow: hidden;
+
+	border-radius: 4px;
+
+	filter:
+		saturate(0.88)
+		brightness(0.98);
+}
+
+
+/* Conditional visibility */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+	display: none !important;
+}
+
+
+/* Repeater */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .repeater-row {
+	padding: 8px;
+
+	border: 1px dashed var(--rayslead-form-section-border);
+	border-radius: 4px 1px 4px 1px;
+
+	background: rgba(240, 228, 202, 0.9);
+}
+
+
+/* Numeric / Likert */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .likert {
+	display: flex;
+	flex-wrap: wrap;
+
+	gap: 5px;
+}
+
+
+/* File information */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .file-name,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .upload-status {
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .file-remove {
+	display: inline-flex;
+
+	padding: 5px 8px;
+
+	border: 1px solid #E78B76;
+	border-radius: 4px 2px 4px 2px;
+
+	background: rgba(201, 95, 77, 0.9);
+
+	color: #FFE0D9;
+
+	font-size: 0.625rem;
+	font-weight: 600;
+
+	cursor: pointer;
+}
+
+
+/* Composite input groups */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .input-group {
+	display: flex;
+
+	width: 100%;
+	min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .input-group > select {
+	flex: 1 1 auto;
+
+	min-width: 0;
+}
+
+
+/* OTP */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .otp-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+
+	gap: 5px;
+
+	max-width: 340px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__form-area .otp-fields input {
+	min-width: 0;
+
+	padding-right: 4px;
+	padding-left: 4px;
+
+	text-align: center;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-weight: 700;
+}
+
+
+/* ==========================================================
+   16. CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__cta {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 45px;
+
+	padding: 10px 53px 10px 53px;
+
+	overflow: hidden;
+
+	border-radius: 7px 7px 7px 2px;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 600;
+	line-height: 1.2;
+
+	letter-spacing: 0.09em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	transition:
+		transform 160ms ease,
+		box-shadow 160ms ease,
+		filter 160ms ease;
+}
+
+
+/* ==========================================================
+   17. PRIMARY CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__cta--primary {
+	border: 1px solid rgba(35, 60, 78, 0.25);
+
+	background:
+		linear-gradient(
+			90deg,
+			#E0B251 0%,
+			#F0CF7E 50%,
+			#DDAE4C 100%
+		);
+
+	color: var(--notebook-ink);
+
+	box-shadow:
+		5px 5px 0 var(--campus-green-dark),
+		0 13px 25px rgba(28, 53, 68, 0.23);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__cta--primary::before {
+	content: "☀";
+
+	position: absolute;
+
+	left: 15px;
+	top: 50%;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 25px;
+	height: 25px;
+
+	transform: translateY(-50%);
+
+	border: 1px solid rgba(35, 60, 78, 0.20);
+	border-radius: 50%;
+
+	background: var(--canvas-cream-light);
+
+	color: var(--yearbook-blue);
+
+	font-family: Georgia, serif;
+	font-size: 0.6875rem;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__cta--primary::after {
+	content: "↗";
+
+	position: absolute;
+
+	right: 17px;
+	top: 50%;
+
+	transform: translateY(-52%);
+
+	color: var(--yearbook-blue-deep);
+
+	font-size: 0.875rem;
+	font-weight: 700;
+	line-height: 1;
+
+	transition: transform 160ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__cta--primary:hover {
+	transform: translate(-1px, -1px);
+
+	filter: brightness(1.04);
+
+	box-shadow:
+		7px 7px 0 var(--campus-green-dark),
+		0 16px 28px rgba(28, 53, 68, 0.26);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__cta--primary:hover::after {
+	transform: translate(3px, -52%);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__cta:focus-visible {
+	outline: 2px solid var(--canvas-cream-light);
+	outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   18. FINE PRINT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__fine-print {
+	position: relative;
+
+	margin: 0;
+
+	padding: 6px 0 0 20px;
+
+	color: var(--canvas-cream-soft);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-fine-print-size);
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__fine-print::before {
+	content: "✓";
+
+	position: absolute;
+
+	left: 2px;
+	top: 7px;
+
+	color: var(--summer-yellow-light);
+
+	font-size: 0.5rem;
+	font-weight: 700;
+}
+
+
+/* ==========================================================
+   19. CLOSE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__close {
+	position: absolute;
+	z-index: 5;
+
+	top: 18px;
+	right: 18px;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 33px;
+	height: 33px;
+
+	padding: 0;
+
+	border: 1px solid rgba(35, 60, 78, 0.20);
+	border-radius: 50%;
+
+	background: var(--canvas-cream);
+
+	color: var(--yearbook-blue);
+
+	cursor: pointer;
+
+	box-shadow:
+		3px 3px 0 var(--summer-yellow-dark);
+
+	transition:
+		transform 160ms ease,
+		box-shadow 160ms ease,
+		background 160ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__close::before,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__close::after {
+	content: "";
+
+	position: absolute;
+
+	width: 11px;
+	height: 2px;
+
+	background: var(--yearbook-blue-dark);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__close::before {
+	transform: rotate(45deg);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__close::after {
+	transform: rotate(-45deg);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__close:hover {
+	transform: rotate(5deg) translateY(-1px);
+
+	background: var(--summer-yellow-pale);
+
+	box-shadow:
+		4px 4px 0 var(--campus-green-dark);
+}
+
+
+/* ==========================================================
+   20. SUCCESS / ERROR
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-success,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-error {
+	position: relative;
+
+	padding: 8px 11px 8px 31px;
+
+	border: 1px solid rgba(240, 228, 202, 0.18);
+	border-radius: 4px 1px 4px 1px;
+
+	background: var(--yearbook-blue-dark);
+
+	color: var(--canvas-cream-light);
+
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-success {
+	border-left: 4px solid var(--rayslead-theme-success);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-error {
+	border-left: 4px solid var(--rayslead-theme-error);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-success::before {
+	content: "✓";
+
+	position: absolute;
+
+	left: 10px;
+	top: 8px;
+
+	color: #CDE7C0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-error::before {
+	content: "!";
+
+	position: absolute;
+
+	left: 11px;
+	top: 8px;
+
+	color: #FFB6A6;
+}
+
+
+/* ==========================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__body p {
+	color: inherit;
+
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__body p:first-child {
+	margin-top: 0;
+}
+
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayslead-campaign__body p:last-child {
+	margin-bottom: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+[hidden] {
+	display: none !important;
+}
+
+
+/* Canonical Rays Contact Form selectors */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayscontact-form {
+	font: inherit;
+
+	color: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayscontact-field {
+	min-width: 0;
+
+	margin: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayscontact-control {
+	box-sizing: border-box;
+
+	max-width: 100%;
+	min-height: 38px;
+
+	padding: 8px 11px;
+
+	border: var(--rayslead-form-field-border);
+	border-radius: var(--rayslead-form-field-radius);
+
+	background: var(--rayslead-form-field-bg);
+
+	color: var(--rayslead-form-field-text);
+
+	font: inherit;
+
+	box-shadow: var(--rayslead-form-field-shadow);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayscontact-control:hover {
+	border-color: var(--rayslead-form-hover-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayscontact-control:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border);
+
+	box-shadow:
+		inset 4px 0 0 var(--campus-green),
+		var(--rayslead-form-focus-ring);
+}
+
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayscontact-control:disabled,
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+.rayscontact-control[readonly] {
+	cursor: not-allowed;
+
+	opacity: 0.67;
+}
+
+
+/* ==========================================================
+   22. TABLET — MAX 782PX
+   ========================================================== */
+
+@media (max-width: 782px) {
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] {
+		--rayslead-theme-headline-size: clamp(29px, 5vw, 37px);
+		--rayslead-theme-offer-size: clamp(26px, 4.4vw, 32px);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"].rayslead-campaign--popup
+	.rayslead-campaign__inner {
+		width: calc(100vw - 24px);
+		max-height: calc(100vh - 24px);
+
+		margin: 12px auto;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__content {
+		gap: 14px;
+
+		padding: 64px 34px 39px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__content::before {
+		right: -16px;
+
+		opacity: 0.65;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__cta {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   23. FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================== */
+
+@media (max-width: 560px) {
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area textarea {
+		max-width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area .form-row,
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area .form-row--3 {
+		grid-template-columns: 1fr;
+
+		gap: 5px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area .otp-fields {
+		max-width: 100%;
+
+		gap: 4px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area .input-group {
+		max-width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area .file-drop-zone {
+		padding: 11px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area button[type="submit"],
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area input[type="submit"] {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   24. MOBILE — MAX 480PX
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] {
+		--rayslead-theme-font-size: 15px;
+		--rayslead-theme-eyebrow-size: 8px;
+		--rayslead-theme-headline-size: clamp(27px, 7vw, 32px);
+		--rayslead-theme-body-size: 14px;
+		--rayslead-theme-feature-size: 12px;
+		--rayslead-theme-offer-size: clamp(24px, 6.2vw, 29px);
+		--rayslead-theme-coupon-size: 11px;
+		--rayslead-theme-field-size: 13px;
+		--rayslead-theme-cta-size: 10px;
+		--rayslead-theme-fine-print-size: 10px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__inner {
+		border-radius: 8px 2px 8px 2px;
+
+		box-shadow:
+			0 0 0 3px rgba(63, 102, 128, 0.82),
+			0 0 0 4px rgba(240, 228, 202, 0.17),
+			5px 6px 0 rgba(102, 139, 103, 0.55),
+			0 21px 46px rgba(28, 53, 68, 0.35);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__inner::before {
+		inset: 8px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__inner::after {
+		left: 15px;
+		top: 14px;
+
+		padding-left: 28px;
+
+		font-size: 0.375rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__content {
+		gap: 12px;
+
+		padding: 52px 17px 27px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__content::before {
+		right: -55px;
+		top: 66px;
+
+		opacity: 0.42;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__content::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__headline {
+		padding-bottom: 31px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__headline::after {
+		content: "LAST PERIOD • BOOKS IN • SUMMER OUT";
+
+		font-size: 0.3125rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__body {
+		padding: 12px 13px 12px 31px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__features {
+		grid-template-columns: 1fr;
+
+		gap: 4px;
+
+		padding-top: 19px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__feature {
+		min-height: 36px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__media {
+		padding: 5px 5px 25px;
+
+		box-shadow:
+			3px 3px 0 var(--summer-yellow-dark),
+			0 11px 23px rgba(28, 53, 68, 0.21);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 10px 11px;
+}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__coupon {
+		min-height: 46px;
+
+		background:
+			linear-gradient(
+				90deg,
+				var(--campus-green) 0 43px,
+				var(--canvas-cream) 43px 100%
+			);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 43px;
+
+		width: 43px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__coupon-code {
+		padding: 9px 69px 9px 10px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area textarea,
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayscontact-control {
+		min-height: 37px;
+
+		padding: 8px 10px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area textarea {
+		min-height: 66px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__cta {
+		width: 100%;
+		min-height: 43px;
+
+		padding: 9px 45px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__close {
+		top: 9px;
+		right: 9px;
+
+		width: 29px;
+		height: 29px;
+	}
+}
+
+
+/* ==========================================================
+   25. VERY SMALL MOBILE — MAX 360PX
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] {
+		--rayslead-theme-headline-size: clamp(24px, 7vw, 29px);
+		--rayslead-theme-body-size: 14px;
+		--rayslead-theme-offer-size: clamp(22px, 6vw, 27px);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__content {
+		padding: 49px 13px 23px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__inner::after {
+		content: "FINAL BELL • SUMMER";
+
+		letter-spacing: 0.08em;
+	}
+
+
+	
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__coupon::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__coupon-code {
+		padding-right: 10px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area .otp-fields {
+		gap: 3px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area .otp-fields input {
+		padding-right: 2px;
+		padding-left: 2px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__cta {
+		padding-right: 39px;
+		padding-left: 39px;
+
+		letter-spacing: 0.06em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__cta--primary::before {
+		left: 9px;
+
+		width: 22px;
+		height: 22px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__cta--primary::after {
+		right: 11px;
+	}
+}
+
+
+/* ==========================================================
+   26. HIGH CONTRAST
+   ========================================================== */
+
+@media (prefers-contrast: more) {
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__inner {
+		border-width: 2px;
+		border-color: var(--canvas-cream-light);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__body,
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__feature,
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__offer,
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__coupon {
+		border-color: var(--canvas-cream-light);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area textarea,
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayscontact-control {
+		border-width: 2px !important;
+		border-color: var(--yearbook-blue-deep) !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area input[type="checkbox"],
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area input[type="radio"] {
+		border-width: 2px;
+		border-color: var(--yearbook-blue-deep);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__cta--primary {
+		border-width: 2px;
+		border-color: var(--yearbook-blue-deep);
+	}
+}
+
+
+/* ==========================================================
+   27. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] *,
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] *::before,
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__feature:hover,
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__cta:hover,
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__close:hover,
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area button[type="submit"]:hover,
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"]
+	.rayslead-campaign__form-area input[type="submit"]:hover {
+		transform: none;
+	}
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   Enforces semantic readability limits while preserving each
+   theme's existing font families and in-range visual character.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayscontact-control::placeholder {
+	font-size: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+}
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="summer-break-academy"] .rayslead-campaign__form-area {
+	background-color: rgba(240, 228, 202, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

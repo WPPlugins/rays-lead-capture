@@ -1,0 +1,3047 @@
+
+/*
+==========================================================================
+RAYSLEAD THEME 12 — NORTHERN LIGHTS NOCTURNE
+==========================================================================
+
+Theme slug:
+  northern-lights-nocturne
+
+Design direction:
+  Futuristic / Cold / Dark
+
+Visual concept:
+  An advanced Arctic expedition interface beneath a luminous polar
+  night sky. Ultraviolet atmospheric waves, orchid plasma reflections,
+  electric-mint instrumentation, icy-blue star coordinates and
+  crystalline expedition markings create a cinematic nocturnal mood.
+
+Primary palette:
+  Nocturne Ultraviolet    #8546ED
+  Aurora Orchid          #AD52EF
+  Polar Indigo           #6045D5
+
+Accent palette:
+  Northern Mint          #42F0C7
+  Electric Ice           #50D8FF
+
+Background:
+  Polar Nocturne         #150D29
+
+Distinctive design elements:
+  - Dark ultraviolet atmospheric-wave background
+  - Fine CSS-only celestial coordinate lattice
+  - Expedition telemetry eyebrow with live indicator
+  - Contemporary geometric headline with controlled weight
+  - Compact mission-feature strips with dedicated icon columns
+  - CSS-only ice-blue media scanning frame
+  - Orbital offer display with electric-mint numerical emphasis
+  - Expedition access-code coupon
+  - Asymmetric violet CTA with mint terminal
+  - Slim integrated form controls and full form state coverage
+  - Responsive layout and reduced-motion accessibility
+
+Asset policy:
+  No SVG, external images, background assets or font imports.
+  Decorative artwork uses CSS gradients, borders, shadows,
+  geometric motifs and Unicode characters only.
+
+Standard Form Contract:
+  Complete Standard Form Contract v1.
+
+==========================================================================
+*/
+
+
+/* ======================================================================
+   01. ROOT / DESIGN TOKENS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] {
+	--rayslead-theme-micro-size: 0.5625em;
+    --nln-violet: #8546ED;
+    --nln-orchid: #AD52EF;
+    --nln-indigo: #6045D5;
+    --nln-mint: #42F0C7;
+    --nln-ice: #50D8FF;
+    --nln-night: #150D29;
+
+    --nln-abyss: #0D0920;
+    --nln-deep: #110B26;
+    --nln-panel: #20143C;
+    --nln-panel-raised: #29184A;
+    --nln-panel-glass: rgba(39, 23, 74, .86);
+
+    --nln-white: #F9F5FF;
+    --nln-text: #E3D9FA;
+    --nln-muted: #BEB0DC;
+    --nln-soft: #A99BCB;
+
+    --nln-border: rgba(164, 111, 246, .35);
+    --nln-border-bright: rgba(173, 82, 239, .68);
+    --nln-ice-border: rgba(80, 216, 255, .38);
+    --nln-mint-border: rgba(66, 240, 199, .38);
+
+    --nln-font:
+        "Century Gothic",
+        "Avenir Next",
+        "Trebuchet MS",
+        sans-serif;
+
+    --nln-heading-font:
+        "Futura",
+        "Century Gothic",
+        "Avenir Next",
+        sans-serif;
+
+    --nln-mono-font:
+        "Lucida Console",
+        "Courier New",
+        monospace;
+
+    --rayslead-theme-font: var(--nln-font);
+    --rayslead-theme-heading-font: var(--nln-heading-font);
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-bg: #150D29;
+    --rayslead-theme-text: #F9F5FF;
+    --rayslead-theme-border: var(--nln-border);
+    --rayslead-theme-primary: #8546ED;
+    --rayslead-theme-accent: #42F0C7;
+    --rayslead-theme-success: #42F0C7;
+    --rayslead-theme-error: #FF86B8;
+
+    --rayslead-theme-shell-background:
+        radial-gradient(
+            ellipse 66% 44% at 8% 5%,
+            rgba(133, 70, 237, .39),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 56% 36% at 90% 11%,
+            rgba(173, 82, 239, .29),
+            transparent 77%
+        ),
+        radial-gradient(
+            ellipse 38% 45% at 91% 83%,
+            rgba(80, 216, 255, .12),
+            transparent 77%
+        ),
+        linear-gradient(
+            155deg,
+            #21113F 0%,
+            #150D29 48%,
+            #100C2C 100%
+        );
+
+    --rayslead-theme-field-background: #21143D;
+    --rayslead-theme-field-border:
+        1px solid rgba(159, 113, 233, .39);
+    --rayslead-theme-field-text: #F9F5FF;
+
+    --rayslead-theme-cta-background:
+        linear-gradient(110deg, #8546ED, #AD52EF);
+    --rayslead-theme-cta-text: #FFFFFF;
+
+    /* Standard Form Contract v1 */
+
+    --rayslead-form-label-color: #EAE1FF;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 650;
+
+    --rayslead-form-help-color: #BEB0DC;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #42F0C7;
+
+    --rayslead-form-field-bg: #21143D;
+    --rayslead-form-field-text: #F9F5FF;
+    --rayslead-form-field-placeholder: #B4A5D0;
+    --rayslead-form-field-border:
+        1px solid rgba(159, 113, 233, .39);
+    --rayslead-form-field-radius: 7px;
+    --rayslead-form-field-shadow:
+        inset 0 1px 3px rgba(7, 4, 22, .23),
+        inset 2px 0 0 rgba(133, 70, 237, .18);
+
+    --rayslead-form-hover-border: #AD52EF;
+    --rayslead-form-focus-border: #50D8FF;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(80, 216, 255, .16);
+
+    --rayslead-form-choice-bg: #251642;
+    --rayslead-form-choice-border:
+        1px solid rgba(173, 82, 239, .56);
+    --rayslead-form-choice-active: #42F0C7;
+    --rayslead-form-choice-check: #10263B;
+
+    --rayslead-form-disabled-bg: #2B2441;
+    --rayslead-form-disabled-text: #9589B1;
+
+    --rayslead-form-error: #FF86B8;
+    --rayslead-form-error-bg: #3B1B3D;
+    --rayslead-form-success: #42F0C7;
+    --rayslead-form-success-bg: #103C3C;
+    --rayslead-form-warning: #FFD58A;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(110deg, #8546ED, #AD52EF);
+    --rayslead-form-submit-text: #FFFFFF;
+    --rayslead-form-submit-border:
+        1px solid rgba(204, 158, 255, .64);
+    --rayslead-form-submit-radius: 8px;
+    --rayslead-form-submit-shadow:
+        0 8px 22px rgba(102, 43, 202, .34),
+        inset 0 1px 0 rgba(255, 255, 255, .20);
+
+    --rayslead-form-upload-bg: #20153A;
+    --rayslead-form-upload-border:
+        1px dashed rgba(80, 216, 255, .48);
+    --rayslead-form-section-border:
+        rgba(173, 82, 239, .29);
+
+    position: relative;
+
+    background: var(--nln-night);
+    color: var(--nln-white);
+
+    font-family: var(--nln-font);
+    font-size: var(--rayslead-theme-font-size);
+    line-height: 1.5;
+
+    color-scheme: dark;
+}
+
+
+/* ======================================================================
+   02. UNIVERSAL BOX MODEL
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] *,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] *::before,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ======================================================================
+   03. MAIN SHELL — ATMOSPHERIC EXPEDITION CHAMBER
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(157, 99, 244, .52);
+    border-radius: 14px;
+
+    background: var(--rayslead-theme-shell-background);
+
+    box-shadow:
+        0 27px 80px rgba(7, 3, 23, .63),
+        0 0 0 1px rgba(80, 216, 255, .075),
+        inset 0 1px 0 rgba(221, 188, 255, .16);
+}
+
+/*
+ * The polar atmosphere is rendered as broad angled luminous waves.
+ * Each ribbon uses a separate gradient layer to preserve depth.
+ */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    inset: -20% -22% 8%;
+
+    background:
+        radial-gradient(
+            ellipse 15% 78% at 15% 9%,
+            rgba(133, 70, 237, .42),
+            transparent 78%
+        ),
+        radial-gradient(
+            ellipse 12% 91% at 36% -5%,
+            rgba(173, 82, 239, .32),
+            transparent 80%
+        ),
+        radial-gradient(
+            ellipse 14% 84% at 62% 0%,
+            rgba(66, 240, 199, .20),
+            transparent 80%
+        ),
+        radial-gradient(
+            ellipse 13% 79% at 84% 7%,
+            rgba(80, 216, 255, .23),
+            transparent 80%
+        ),
+        linear-gradient(
+            108deg,
+            transparent 8%,
+            rgba(133, 70, 237, .12) 22%,
+            transparent 34%,
+            rgba(173, 82, 239, .12) 47%,
+            transparent 60%,
+            rgba(66, 240, 199, .085) 77%,
+            transparent 92%
+        );
+
+    transform: rotate(-13deg) skewX(-6deg);
+    transform-origin: 50% 0;
+
+    filter: blur(18px);
+
+    opacity: .94;
+
+    pointer-events: none;
+}
+
+/* Celestial coordinate lattice and scattered starlight */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__inner::after {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 8% 13%,
+            #BDFEFF 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 29% 6%,
+            #E6C8FF 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 55% 17%,
+            #C3FFF0 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 79% 8%,
+            #D9C6FF 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 94% 29%,
+            #A5F2FF 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 73% 76%,
+            rgba(80, 216, 255, .60) 0 1px,
+            transparent 2px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 49px,
+            rgba(173, 82, 239, .042) 49px 50px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 49px,
+            rgba(80, 216, 255, .036) 49px 50px
+        ),
+        linear-gradient(
+            90deg,
+            #8546ED,
+            #AD52EF 38%,
+            #42F0C7 73%,
+            #50D8FF
+        ) top / 100% 2px no-repeat;
+
+    opacity: .74;
+
+    pointer-events: none;
+}
+
+
+/* ======================================================================
+   04. POPUP / INLINE VARIANTS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 940px);
+    max-height: min(92vh, 1000px);
+
+    margin: 4vh auto;
+
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+}
+
+
+/* ======================================================================
+   05. CONTENT / MEDIA / FORM LAYERS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+}
+
+
+/* ======================================================================
+   06. CONTENT — ARCTIC EXPEDITION INTERFACE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    padding: 79px 42px 43px;
+}
+
+/* Technical expedition identification */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__content::before {
+    content: "◈  POLAR EXPEDITION / NIGHT SYSTEM 12";
+
+    position: absolute;
+
+    top: 27px;
+    left: 42px;
+
+    max-width: calc(100% - 110px);
+
+    padding: 0 0 9px;
+
+    border-bottom: 1px solid rgba(80, 216, 255, .38);
+
+    color: #8CEAFF;
+
+    font-family: var(--nln-mono-font);
+    font-size: 0.5625rem;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: .045em;
+}
+
+/* Live aurora monitoring status */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__content::after {
+    content: "● LIVE";
+
+    position: absolute;
+
+    top: 26px;
+    right: 42px;
+
+    padding: 5px 8px;
+
+    border: 1px solid rgba(66, 240, 199, .42);
+    border-radius: 4px;
+
+    background: rgba(66, 240, 199, .10);
+    color: #68F9D5;
+
+    font-family: var(--nln-mono-font);
+    font-size: 0.5625rem;
+    line-height: 1.2;
+    letter-spacing: .045em;
+
+    box-shadow: 0 0 14px rgba(66, 240, 199, .08);
+}
+
+
+/* ======================================================================
+   07. EYEBROW — ATMOSPHERIC SIGNAL
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__eyebrow {
+    display: inline-grid;
+    grid-template-columns: 23px minmax(0, 1fr);
+    align-items: center;
+
+    gap: 9px;
+
+    align-self: flex-start;
+
+    max-width: 100%;
+    min-height: 29px;
+
+    margin: 0;
+    padding: 3px 12px 3px 4px;
+
+    border: 1px solid rgba(173, 82, 239, .53);
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(133, 70, 237, 0.9),
+            rgba(173, 82, 239, 0.9)
+        );
+
+    color: #D8B5FF;
+
+    font-family: var(--nln-mono-font);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__eyebrow::before {
+    content: "⌁";
+
+    display: grid;
+    place-items: center;
+
+    width: 23px;
+    height: 21px;
+
+    border-radius: 3px;
+
+    background: #8546ED;
+    color: #FFFFFF;
+
+    font-family: Georgia, serif;
+    font-size: 1.375rem;
+    line-height: 1;
+
+    box-shadow: 0 0 11px rgba(133, 70, 237, .37);
+}
+
+
+/* ======================================================================
+   08. HEADLINE — MODERN NOCTURNE TYPOGRAPHY
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 20em;
+
+    margin: 0;
+    padding-bottom: 22px;
+
+    color: #F9F5FF;
+
+    font-family: var(--nln-heading-font);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: -.038em;
+
+    text-wrap: balance;
+
+    text-shadow: 0 3px 19px rgba(7, 3, 24, .26);
+}
+
+/* Broken-spectrum telemetry separator */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__headline::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: min(100%, 264px);
+    height: 5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8546ED 0 22%,
+            transparent 22% 25%,
+            #AD52EF 25% 46%,
+            transparent 46% 49%,
+            #42F0C7 49% 75%,
+            transparent 75% 78%,
+            #50D8FF 78% 100%
+        );
+
+    clip-path: polygon(
+        0 20%,
+        100% 20%,
+        100% 80%,
+        0 80%
+    );
+
+    filter: drop-shadow(0 0 5px rgba(80, 216, 255, .38));
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__headline strong {
+    color: #B875FF;
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__headline em {
+    color: #69F8D8;
+    font-style: normal;
+    font-weight: 450;
+}
+
+
+/* ======================================================================
+   09. BODY — MISSION BRIEFING
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__body {
+    position: relative;
+
+    max-width: 76ch;
+
+    margin: 0;
+    padding: 14px 17px 14px 19px;
+
+    border: 1px solid rgba(155, 105, 238, .28);
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            112deg,
+            rgba(45, 25, 83, 0.9),
+            rgba(24, 17, 52, .80)
+        );
+
+    color: #DED5F4;
+
+    font-family: var(--nln-font);
+    font-size: var(--rayslead-theme-body-size);
+    line-height: 1.72;
+
+    box-shadow:
+        inset 0 1px 0 rgba(216, 169, 255, .055),
+        0 7px 23px rgba(5, 3, 18, .13);
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__body::before {
+    content: "";
+
+    position: absolute;
+
+    top: 9px;
+    bottom: 9px;
+    left: 0;
+
+    width: 3px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #8546ED,
+            #AD52EF 45%,
+            #42F0C7
+        );
+
+    box-shadow: 0 0 11px rgba(133, 70, 237, .30);
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__body strong {
+    color: #80FFE0;
+    font-weight: 650;
+}
+
+
+/* ======================================================================
+   10. FEATURES — COMPACT EXPEDITION MODULES
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__features {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 7px;
+
+    width: 100%;
+
+    margin: 5px 0 0;
+    padding: 23px 0 0;
+
+    border-top: 1px solid rgba(173, 82, 239, .35);
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__features::before {
+    content: "⌁  EXPEDITION CAPABILITIES / 04";
+
+    position: absolute;
+
+    top: -8px;
+    left: 0;
+
+    max-width: 100%;
+    padding-right: 12px;
+
+    background: #1D1239;
+    color: #85E7FF;
+
+    font-family: var(--nln-mono-font);
+    font-size: 0.5625rem;
+    line-height: 15px;
+    letter-spacing: .045em;
+}
+
+/*
+ * Strict three-column arrangement:
+ * 32px icon compartment / flexible text / 14px status marker.
+ * Icon and text never share the same positioning layer.
+ */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__feature {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 14px;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 42px;
+
+    padding: 4px 8px 4px 4px;
+
+    border: 1px solid rgba(150, 91, 234, .32);
+    border-radius: 6px;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(48, 27, 86, .90),
+            rgba(26, 19, 58, .87)
+        );
+
+    color: #EEE7FF;
+
+    font-family: var(--nln-font);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 550;
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+
+    box-shadow: inset 0 1px 0 rgba(203, 151, 255, .055);
+
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__feature::before {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    border: 1px solid rgba(173, 82, 239, .48);
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(133, 70, 237, .30),
+            rgba(96, 69, 213, .14)
+        );
+
+    color: #D1A5FF;
+
+    font-family: Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__feature::after {
+    content: "";
+
+    justify-self: center;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 2px;
+
+    background: #42F0C7;
+
+    box-shadow:
+        0 0 0 3px rgba(66, 240, 199, .08),
+        0 0 10px rgba(66, 240, 199, .36);
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__feature:nth-child(1)::before {
+    content: "✦";
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__feature:nth-child(2)::before {
+    content: "⌖";
+
+    border-color: rgba(80, 216, 255, .46);
+    background: rgba(80, 216, 255, .12);
+    color: #81E6FF;
+
+    font-size: 1.375rem;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__feature:nth-child(3)::before {
+    content: "❄";
+
+    border-color: rgba(66, 240, 199, .42);
+    background: rgba(66, 240, 199, .11);
+    color: #75F9D9;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__feature:nth-child(4)::before {
+    content: "◇";
+
+    font-size: 1.4375rem;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__feature:nth-child(even)::after {
+    background: #50D8FF;
+
+    box-shadow:
+        0 0 0 3px rgba(80, 216, 255, .08),
+        0 0 10px rgba(80, 216, 255, .34);
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-2px);
+
+    border-color: rgba(80, 216, 255, .66);
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(61, 31, 109, .93),
+            rgba(28, 27, 76, .91)
+        );
+
+    box-shadow:
+        0 8px 20px rgba(7, 4, 26, .24),
+        0 0 0 1px rgba(80, 216, 255, .075);
+}
+
+
+/* ======================================================================
+   11. MEDIA — ARCTIC SCANNING VIEWPORT
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+
+    padding: 34px 8px 8px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(80, 216, 255, .44);
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(80, 216, 255, .08),
+            transparent 40%,
+            rgba(133, 70, 237, .13)
+        ),
+        linear-gradient(
+            180deg,
+            #242047 0 29px,
+            #120D2C 29px 100%
+        );
+
+    box-shadow:
+        0 11px 28px rgba(5, 3, 19, .30),
+        inset 0 1px 0 rgba(161, 238, 255, .15);
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__media::before {
+    content: "⌖  POLAR SCAN / VISUAL FEED";
+
+    position: absolute;
+
+    top: 10px;
+    left: 12px;
+
+    max-width: calc(100% - 24px);
+
+    overflow: hidden;
+
+    color: #8BE9FF;
+
+    font-family: var(--nln-mono-font);
+    font-size: 0.5625rem;
+    line-height: 1.3;
+    letter-spacing: .055em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid rgba(80, 216, 255, .30);
+    border-radius: 4px;
+
+    background: #120D2C;
+
+    filter: saturate(1.18) contrast(1.06);
+}
+
+
+/* ======================================================================
+   12. OFFER — ATMOSPHERIC REWARD MODULE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 17px 20px;
+	overflow: hidden;
+	border: 1px solid rgba(133, 70, 237, .69);
+	border-radius: 9px;
+	background: radial-gradient(
+            ellipse at 92% 45%,
+            rgba(66, 240, 199, 0.9),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 20% 0%,
+            rgba(173, 82, 239, 0.9),
+            transparent 67%
+        ),
+        linear-gradient(
+            110deg,
+            #392064,
+            #211542 70%,
+            #15263D
+        );
+	box-shadow: 0 13px 30px rgba(6, 3, 22, .32),
+        inset 0 1px 0 rgba(221, 180, 255, .17);
+}
+
+/* Orbiting crystalline reward indicator */
+
+
+
+
+/* ======================================================================
+   13. OFFER VALUE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	color: #B9FFED;
+	font-family: var(--nln-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 500;
+	line-height: 1.13;
+	letter-spacing: -.04em;
+	overflow-wrap: normal;
+	text-shadow: 0 0 18px rgba(66, 240, 199, .20),
+        0 2px 12px rgba(6, 4, 23, .28);
+}
+
+
+/* ======================================================================
+   14. COUPON — EXPEDITION ACCESS TOKEN
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr);
+
+    align-items: stretch;
+
+    min-height: 46px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(80, 216, 255, .49);
+    border-radius: 7px;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(35, 26, 79, .94),
+            rgba(21, 20, 54, .96)
+        );
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__coupon::before {
+    content: "⌗";
+
+    display: grid;
+    place-items: center;
+
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 45px;
+
+    border-right: 1px solid rgba(80, 216, 255, .39);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(80, 216, 255, .21),
+            rgba(133, 70, 237, .20)
+        );
+
+    color: #8DEBFF;
+
+    font-family: var(--nln-mono-font);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__coupon::after {
+    content: "ACCESS / ACTIVE";
+
+    position: absolute;
+
+    top: 50%;
+    right: 11px;
+
+    transform: translateY(-50%);
+
+    padding: 5px 7px;
+
+    border: 1px solid rgba(66, 240, 199, .33);
+    border-radius: 3px;
+
+    background: rgba(66, 240, 199, .09);
+    color: #7AF7D8;
+
+    font-family: var(--nln-mono-font);
+    font-size: 0.5rem;
+    line-height: 1.3;
+    letter-spacing: .025em;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+
+    padding: 9px 116px 9px 13px;
+
+    color: #F3E9FF;
+
+    font-family: var(--nln-mono-font);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: .10em;
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ======================================================================
+   15. STANDARD FORM CONTRACT V1
+   ====================================================================== */
+
+/* Form area */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 7px 0;
+
+    color: var(--nln-white);
+}
+
+
+/* ----------------------------------------------------------------------
+   Embedded form containers
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    color: var(--nln-white) !important;
+
+    box-shadow: none !important;
+}
+
+
+/* ----------------------------------------------------------------------
+   Field wrappers
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+
+    margin-bottom: 9px;
+
+    background: transparent !important;
+    color: inherit;
+
+    box-shadow: none;
+}
+
+
+/* ----------------------------------------------------------------------
+   Labels
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color) !important;
+
+    font-family: var(--nln-font);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.35;
+    letter-spacing: .025em;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* ----------------------------------------------------------------------
+   Base text controls
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 37px;
+
+    margin: 0;
+    padding: 8px 11px;
+
+    border: var(--rayslead-form-field-border) !important;
+    border-radius: var(--rayslead-form-field-radius);
+
+    background: var(--rayslead-form-field-bg) !important;
+    color: var(--rayslead-form-field-text) !important;
+
+    font-family: var(--nln-font);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    caret-color: #42F0C7;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color .18s ease,
+        box-shadow .18s ease,
+        background .18s ease;
+}
+
+
+/* ----------------------------------------------------------------------
+   Explicit input types
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="text"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="email"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="tel"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="url"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="search"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="password"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="number"] {
+    color: #F9F5FF !important;
+    -webkit-text-fill-color: #F9F5FF;
+}
+
+
+/* ----------------------------------------------------------------------
+   Placeholders
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+
+/* ----------------------------------------------------------------------
+   Textarea
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area textarea {
+    min-height: 73px;
+
+    resize: vertical;
+
+    background:
+        linear-gradient(
+            130deg,
+            rgba(133, 70, 237, 0.9),
+            transparent 65%
+        ),
+        #21143D !important;
+}
+
+
+/* ----------------------------------------------------------------------
+   Select
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: dark;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area select option {
+    background: #21143D;
+    color: #F9F5FF;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 96px;
+    padding: 7px 9px;
+}
+
+
+/* ----------------------------------------------------------------------
+   Hover
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area select:hover,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area textarea:hover {
+    border-color: var(--rayslead-form-hover-border) !important;
+
+    box-shadow:
+        inset 2px 0 0 rgba(173, 82, 239, .42),
+        0 0 0 1px rgba(173, 82, 239, .07);
+}
+
+
+/* ----------------------------------------------------------------------
+   Focus / focus-visible
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: var(--rayslead-form-focus-border) !important;
+
+    box-shadow:
+        inset 3px 0 0 #50D8FF,
+        var(--rayslead-form-focus-ring) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid #50D8FF;
+    outline-offset: 2px;
+}
+
+
+/* ----------------------------------------------------------------------
+   Checkbox
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 4px;
+
+    background: var(--rayslead-form-choice-bg);
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #42F0C7;
+
+    background: var(--rayslead-form-choice-active);
+
+    box-shadow: 0 0 0 2px rgba(66, 240, 199, .14);
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--rayslead-form-choice-check);
+
+    font-family: Arial, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* ----------------------------------------------------------------------
+   Radio
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: 1px solid rgba(173, 82, 239, .60);
+    border-radius: 50%;
+
+    background: #251642;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #42F0C7;
+
+    background: #42F0C7;
+
+    box-shadow:
+        inset 0 0 0 4px #251642,
+        0 0 0 2px rgba(66, 240, 199, .14);
+}
+
+
+/* ----------------------------------------------------------------------
+   Choice rows
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: #E2D9F6 !important;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+
+    margin: 0;
+
+    cursor: pointer;
+}
+
+
+/* ----------------------------------------------------------------------
+   Toggle
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 54px;
+    height: 25px;
+    padding: 3px;
+
+    border: 1px solid rgba(173, 82, 239, .52);
+    border-radius: 5px;
+
+    background: #30204E;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    width: 17px;
+    height: 17px;
+
+    border-radius: 3px;
+
+    background: #B09BCF;
+
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .27);
+
+    transition: transform .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+    border-color: #42F0C7;
+
+    background: #16695F;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+    transform: translateX(29px);
+
+    background: #B4FFEA;
+}
+
+
+/* ----------------------------------------------------------------------
+   File input
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 5px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 7px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: #C5B8DF;
+
+    font-family: var(--nln-font);
+    font-size: 0.625rem;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(80, 216, 255, .42);
+    border-radius: 4px;
+
+    background: #19384E;
+    color: #A3EEFF;
+
+    font: inherit;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* ----------------------------------------------------------------------
+   File drop zone
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 14px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 7px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(80, 216, 255, 0.9) 0 7px,
+            transparent 7px 14px
+        ),
+        #20153A;
+
+    color: #D4C6EA;
+
+    font-size: 0.6875rem;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: #42F0C7;
+
+    background-color: #1D3650;
+
+    box-shadow: inset 0 0 0 2px rgba(66, 240, 199, .13);
+}
+
+
+/* ----------------------------------------------------------------------
+   Range
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="range"] {
+    width: 100%;
+
+    accent-color: #42F0C7;
+
+    cursor: pointer;
+}
+
+
+/* ----------------------------------------------------------------------
+   Color
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 43px;
+    height: 34px;
+
+    padding: 2px;
+
+    border: 1px solid rgba(173, 82, 239, .49);
+    border-radius: 5px;
+
+    background: #21143D;
+
+    cursor: pointer;
+}
+
+
+/* ----------------------------------------------------------------------
+   Date / time
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="date"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="time"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="month"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="week"] {
+    color: #F9F5FF !important;
+    color-scheme: dark;
+}
+
+
+/* ----------------------------------------------------------------------
+   Readonly
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #2D2448 !important;
+    color: #C2B4D9 !important;
+
+    cursor: default;
+}
+
+
+/* ----------------------------------------------------------------------
+   Disabled
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg) !important;
+    color: var(--rayslead-form-disabled-text) !important;
+
+    cursor: not-allowed;
+    opacity: .72;
+}
+
+
+/* ----------------------------------------------------------------------
+   Autofill
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #F9F5FF;
+
+    caret-color: #42F0C7;
+
+    -webkit-box-shadow: 0 0 0 1000px #21143D inset;
+}
+
+
+/* ----------------------------------------------------------------------
+   Help text
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.45;
+}
+
+
+/* ----------------------------------------------------------------------
+   Prefix / suffix
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    min-width: 36px;
+    padding: 0 9px;
+
+    border: 1px solid rgba(173, 82, 239, .40);
+    border-radius: 5px;
+
+    background: #352058;
+    color: #B9F9EA;
+
+    font-family: var(--nln-mono-font);
+    font-size: 0.625rem;
+}
+
+
+/* ----------------------------------------------------------------------
+   Fieldset / legend
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 12px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 7px;
+    padding: 0 12px 0 0;
+
+    color: #8DEBFF;
+
+    font-family: var(--nln-mono-font);
+    font-size: 0.625rem;
+    font-weight: 400;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+}
+
+
+/* ----------------------------------------------------------------------
+   Form rows
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ----------------------------------------------------------------------
+   Button / image / icon choices
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 12px;
+
+    border: 1px solid rgba(173, 82, 239, .43);
+    border-radius: 5px;
+
+    background: #2B1A4C;
+    color: #E6D9FB;
+
+    font-family: var(--nln-font);
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: #42F0C7;
+
+    background: #1C494A;
+    color: #B2FFEA;
+
+    box-shadow: 0 0 0 2px rgba(66, 240, 199, .12);
+}
+
+
+/* ----------------------------------------------------------------------
+   Submit buttons
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 43px;
+
+    padding: 10px 23px;
+
+    border: var(--rayslead-form-submit-border) !important;
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg) !important;
+    color: var(--rayslead-form-submit-text) !important;
+
+    font-family: var(--nln-heading-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: .04em;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform .18s ease,
+        filter .18s ease,
+        box-shadow .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.12);
+
+    box-shadow:
+        0 11px 27px rgba(112, 49, 215, .43),
+        0 0 0 3px rgba(66, 240, 199, .12);
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+    outline: 2px solid #50D8FF;
+    outline-offset: 3px;
+}
+
+
+/* ----------------------------------------------------------------------
+   Reset / repeater buttons
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 12px;
+
+    border: 1px solid rgba(173, 82, 239, .44);
+    border-radius: 5px;
+
+    background: #2A1B4C;
+    color: #E0D2F7;
+
+    font-family: var(--nln-font);
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* ----------------------------------------------------------------------
+   Validation
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        inset 3px 0 0 #FF86B8,
+        0 0 0 2px rgba(255, 134, 184, .13) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        inset 3px 0 0 #42F0C7,
+        0 0 0 2px rgba(66, 240, 199, .12) !important;
+}
+
+
+/* ----------------------------------------------------------------------
+   Field messages
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-error);
+
+    font-size: 0.625rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-success);
+
+    font-size: 0.625rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+
+/* ----------------------------------------------------------------------
+   Form notices
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 11px 13px;
+
+    border: 1px solid rgba(173, 82, 239, .26);
+    border-left-width: 3px;
+    border-radius: 6px;
+
+    font-size: 0.6875rem;
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-success {
+    border-left-color: #42F0C7;
+
+    background: #103C3C;
+    color: #C4FFF0;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-error {
+    border-left-color: #FF86B8;
+
+    background: #3B1B3D;
+    color: #FFD8E9;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .form-warning {
+    border-left-color: #FFD58A;
+
+    background: #393045;
+    color: #FFE6B3;
+}
+
+
+/* ----------------------------------------------------------------------
+   Loading
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: .55;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+    cursor: wait;
+    filter: saturate(.6);
+}
+
+
+/* ----------------------------------------------------------------------
+   Rating
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rating-stars {
+    color: #42F0C7;
+
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #786A9C;
+}
+
+
+/* ----------------------------------------------------------------------
+   Signature pad
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 98px;
+
+    border: 1px solid rgba(173, 82, 239, .43);
+    border-bottom: 2px solid #50D8FF;
+    border-radius: 7px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 22px,
+            rgba(80, 216, 255, 0.9) 22px 23px
+        ),
+        #21143D;
+}
+
+
+/* ----------------------------------------------------------------------
+   Captcha
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 5px 0;
+
+    overflow: hidden;
+}
+
+
+/* ----------------------------------------------------------------------
+   Conditional visibility
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+
+/* ----------------------------------------------------------------------
+   Repeater rows
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 11px;
+
+    border: 1px solid rgba(173, 82, 239, .31);
+    border-left: 2px solid #50D8FF;
+    border-radius: 6px;
+
+    background: #291B48;
+}
+
+
+/* ----------------------------------------------------------------------
+   Numeric scale / Likert
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+
+/* ----------------------------------------------------------------------
+   Upload metadata
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 9px;
+
+    border: 1px solid rgba(255, 134, 184, .40);
+    border-radius: 5px;
+
+    background: #48213E;
+    color: #FFC3DC;
+
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* ----------------------------------------------------------------------
+   Input groups
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+
+/* ----------------------------------------------------------------------
+   OTP
+   ---------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 6px;
+    max-width: 320px;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 2px;
+    padding-left: 2px;
+
+    font-family: var(--nln-mono-font);
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* ======================================================================
+   FORM RESPONSIVE — MAX 560PX
+   ====================================================================== */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area textarea {
+        width: 100%;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 195px;
+    }
+}
+
+
+/* ======================================================================
+   16. CTA BASE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr) 49px;
+    align-items: center;
+
+    min-height: 49px;
+
+    padding: 0 0 0 18px;
+
+    font-family: var(--nln-heading-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: .065em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform .18s ease,
+        filter .18s ease,
+        box-shadow .18s ease;
+}
+
+
+/* ======================================================================
+   17. PRIMARY CTA — ACTIVATE POLAR TRANSMISSION
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid rgba(206, 157, 255, .68);
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #6045D5 0%,
+            #8546ED 46%,
+            #AD52EF calc(100% - 49px),
+            #42F0C7 calc(100% - 49px) 100%
+        );
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 10px 27px rgba(104, 44, 208, .37),
+        inset 0 1px 0 rgba(255, 255, 255, .24);
+}
+
+/* Narrow scan rail */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__cta--primary::before {
+    content: "";
+
+    position: absolute;
+
+    top: 9px;
+    bottom: 9px;
+    left: 9px;
+
+    width: 3px;
+
+    border-radius: 2px;
+
+    background: #6CFFE0;
+
+    box-shadow: 0 0 9px rgba(66, 240, 199, .47);
+}
+
+/* Independent action terminal */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__cta--primary::after {
+    content: "↗";
+
+    grid-column: 2;
+
+    display: grid;
+    place-items: center;
+
+    width: 49px;
+    height: 100%;
+
+    border-left: 1px solid rgba(15, 92, 81, .30);
+
+    color: #103F46;
+
+    font-family: var(--nln-heading-font);
+    font-size: 1.4375rem;
+    font-weight: 500;
+    line-height: 1;
+
+    transition:
+        background .18s ease,
+        color .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__cta--primary:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.10);
+
+    box-shadow:
+        0 14px 33px rgba(114, 48, 225, .46),
+        0 0 0 3px rgba(66, 240, 199, .11);
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__cta--primary:hover::after {
+    background: #50D8FF;
+    color: #10304B;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__cta--primary:active {
+    transform: translateY(1px);
+
+    box-shadow: 0 4px 12px rgba(104, 44, 208, .26);
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__cta--primary:focus-visible {
+    outline: 2px solid #50D8FF;
+    outline-offset: 4px;
+}
+
+
+/* ======================================================================
+   18. FINE PRINT — TRANSMISSION ASSURANCE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 5px 0 0 21px;
+
+    color: #BEB0DC;
+
+    font-family: var(--nln-font);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.6;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__fine-print::before {
+    content: "◇";
+
+    position: absolute;
+
+    top: 5px;
+    left: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 15px;
+    height: 15px;
+
+    border: 1px solid rgba(80, 216, 255, .40);
+    border-radius: 3px;
+
+    background: rgba(80, 216, 255, .08);
+    color: #8BE9FF;
+
+    font-family: Georgia, serif;
+    font-size: 0.6875rem;
+    line-height: 1;
+}
+
+
+/* ======================================================================
+   19. CLOSE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 13px;
+    right: 13px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+    padding: 0;
+
+    border: 1px solid rgba(173, 82, 239, .50);
+    border-radius: 6px;
+
+    background: #281943;
+    color: #E3C6FF;
+
+    font-family: var(--nln-font);
+    font-size: 1.0625rem;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition:
+        border-color .18s ease,
+        background .18s ease,
+        color .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__close:hover {
+    border-color: #50D8FF;
+
+    background: #8546ED;
+    color: #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid #42F0C7;
+    outline-offset: 3px;
+}
+
+
+/* ======================================================================
+   20. SUCCESS / ERROR
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-error {
+    padding: 12px 14px;
+
+    border: 1px solid rgba(173, 82, 239, .29);
+    border-left-width: 3px;
+    border-radius: 7px;
+
+    background: #271A46;
+    color: #F1E8FF;
+
+    font-size: 0.6875rem;
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-success {
+    border-left-color: #42F0C7;
+    background: #103C3C;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-error {
+    border-left-color: #FF86B8;
+    background: #3B1B3D;
+}
+
+
+/* ======================================================================
+   21. COMPATIBILITY
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* ======================================================================
+   22. TABLET — MAX 782PX
+   ====================================================================== */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] {
+        --rayslead-theme-headline-size: clamp(1.8125rem, 5vw, 2.5625rem);
+        --rayslead-theme-offer-size: clamp(1.625rem, 4vw, 2.1875rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__content {
+        gap: 13px;
+        padding: 72px 28px 35px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__content::before {
+        top: 25px;
+        left: 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__content::after {
+        top: 24px;
+        right: 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* ======================================================================
+   23. MOBILE — MAX 480PX
+   ====================================================================== */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] {
+        --rayslead-theme-headline-size: 1.875rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.625em;
+        --rayslead-theme-offer-size: 1.6875rem;
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-field-size: 0.75em;
+        --rayslead-theme-cta-size: 0.6875em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__inner {
+        border-radius: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__content {
+        gap: 11px;
+        padding: 61px 17px 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__content::before {
+        top: 20px;
+        left: 17px;
+
+        font-size: 0.5rem;
+        letter-spacing: 0;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__content::after {
+        top: 19px;
+        right: 17px;
+
+        padding: 4px 6px;
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__eyebrow {
+        padding: 3px 9px 3px 4px;
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__headline {
+        max-width: 100%;
+        padding-bottom: 18px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__body {
+        padding: 11px 12px 11px 15px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__features {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 6px;
+        padding-top: 21px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__features::before {
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__feature {
+        min-height: 39px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__media {
+        padding: 32px 7px 7px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__media::before {
+        top: 9px;
+        left: 10px;
+
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__offer {
+	padding: 13px;
+}
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__coupon {
+        grid-template-columns: 39px minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__coupon::before {
+        width: 39px;
+
+        font-size: 1.25rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__coupon::after {
+        right: 7px;
+
+        padding: 4px 5px;
+
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 103px;
+        padding-left: 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 36px;
+        padding: 7px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 68px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__cta {
+        grid-template-columns: minmax(0, 1fr) 40px;
+
+        width: 100%;
+        min-height: 46px;
+
+        padding-left: 14px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                100deg,
+                #6045D5 0%,
+                #8546ED 46%,
+                #AD52EF calc(100% - 40px),
+                #42F0C7 calc(100% - 40px) 100%
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__cta--primary::after {
+        width: 40px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__close {
+        top: 9px;
+        right: 9px;
+
+        width: 26px;
+        height: 26px;
+    }
+}
+
+
+/* ======================================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ====================================================================== */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] {
+        --rayslead-theme-headline-size: 1.6875rem;
+        --rayslead-theme-offer-size: 1.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__content {
+        padding: 56px 12px 25px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__content::before {
+        left: 12px;
+
+        font-size: 0.4375rem;
+        letter-spacing: -.025em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__content::after {
+        right: 12px;
+
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__features::before {
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__offer {
+        padding-right: 57px;
+        padding-left: 11px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__coupon::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__cta {
+        grid-template-columns: minmax(0, 1fr) 35px;
+
+        min-height: 44px;
+        padding-left: 12px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                100deg,
+                #6045D5 0%,
+                #8546ED 46%,
+                #AD52EF calc(100% - 35px),
+                #42F0C7 calc(100% - 35px) 100%
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__cta--primary::after {
+        width: 35px;
+
+        font-size: 1.25rem;
+    }
+}
+
+
+/* ======================================================================
+   25. HIGH CONTRAST
+   ====================================================================== */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__inner {
+        border: 2px solid #B68AFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__headline {
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__feature {
+        border-color: #B68AFF;
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+
+    .rayslead-campaign__form-area textarea {
+        border: 2px solid #B68AFF !important;
+        color: #FFFFFF !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area input[type="checkbox"],
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area input[type="radio"] {
+        border: 2px solid #42F0C7;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__cta--primary {
+        border: 2px solid #42F0C7;
+    }
+}
+
+
+/* ======================================================================
+   26. REDUCED MOTION
+   ====================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] *,
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] *::before,
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__cta--primary:hover,
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+    .rayslead-campaign[data-rayslead-style="northern-lights-nocturne"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] input,
+	.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] select,
+	.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] textarea,
+	.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="northern-lights-nocturne"] .rayslead-campaign__form-area {
+	background-color: rgba(48, 27, 86, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

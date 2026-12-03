@@ -1,0 +1,2896 @@
+/**
+ * =====================================================================
+ * RAYSLEAD THEME 16 — BURGUNDY HERITAGE FEAST
+ * =====================================================================
+ *
+ * Design Direction: Executive / Warm / Dark
+ * Vertical: Thanksgiving, Heritage Dining, Private Holiday Receptions,
+ *           Exclusive Hospitality, Executive Seasonal Invitations
+ *
+ * PRIMARY PALETTE
+ *   Heritage Burgundy       #922D4E
+ *   Thanksgiving Merlot     #B33B5A
+ *   Imperial Wine           #70233E
+ *
+ * ACCENT PALETTE
+ *   Heritage Brass          #E6BA5B
+ *   Autumn Bluebell         #8796E8
+ *
+ * BACKGROUND
+ *   Burgundy Heritage Midnight  #220E18
+ *
+ * TYPOGRAPHY
+ *   Display:  "Palatino Linotype", "Book Antiqua", Palatino, serif
+ *   Body:     "Gill Sans", "Trebuchet MS", Candara, sans-serif
+ *   Details:  "Century Gothic", "Segoe UI", sans-serif
+ *   Codes:    "Lucida Console", Consolas, monospace
+ *
+ * CSS-ONLY DESIGN MOTIFS
+ *   • Mahogany-paneled invitation shell
+ *   • Burgundy damask-inspired geometric wallpaper
+ *   • Brass corner joinery and fine double-line framing
+ *   • Heritage monogram seal and archival folio typography
+ *   • Compact dining privilege rows with separate brass icons
+ *   • Bluebell silk-ribbon accents
+ *   • Antique brass offer plaque
+ *   • Embossed invitation-code ticket
+ *   • Mahogany form fields with slim bluebell focus indicators
+ *   • Formal reservation CTA with dedicated ornamental compartments
+ *
+ * All effects are CSS-only.
+ * No SVG, external graphics, images, or external fonts.
+ *
+ * Theme scope:
+ * .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+ * =====================================================================
+ */
+
+
+/* =====================================================================
+   01 — THEME TOKENS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"] {
+    --bhf-burgundy: #922D4E;
+    --bhf-merlot: #B33B5A;
+    --bhf-wine: #70233E;
+    --bhf-brass: #E6BA5B;
+    --bhf-bluebell: #8796E8;
+    --bhf-midnight: #220E18;
+
+    --bhf-mahogany: #321521;
+    --bhf-mahogany-light: #47202E;
+    --bhf-panel: #3B1828;
+    --bhf-panel-dark: #29111D;
+    --bhf-rosewood: #592338;
+    --bhf-cream: #FFF0DC;
+    --bhf-parchment: #F3DCC5;
+    --bhf-muted: #D5B7B5;
+    --bhf-subtle: #C7A4A7;
+    --bhf-silk: #C1C8FF;
+
+    --bhf-display:
+        "Palatino Linotype",
+        "Book Antiqua",
+        Palatino,
+        Georgia,
+        serif;
+
+    --bhf-body:
+        "Gill Sans",
+        "Trebuchet MS",
+        Candara,
+        sans-serif;
+
+    --bhf-detail:
+        "Century Gothic",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    --bhf-mono:
+        "Lucida Console",
+        Consolas,
+        monospace;
+
+    --bhf-brass-gradient:
+        linear-gradient(
+            110deg,
+            #A77932 0%,
+            #D8A84E 23%,
+            #F4D58A 49%,
+            #E6BA5B 70%,
+            #B98739 100%
+        );
+
+    --bhf-damask:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0 29px,
+            rgba(230, 186, 91, 0.035) 30px,
+            transparent 31px 60px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0 29px,
+            rgba(230, 186, 91, 0.035) 30px,
+            transparent 31px 60px
+        );
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+    --rayslead-theme-micro-size: 0.5625em;
+
+    --rayslead-theme-bg: #220E18;
+    --rayslead-theme-text: #FFF0DC;
+    --rayslead-theme-primary: #B33B5A;
+    --rayslead-theme-accent: #E6BA5B;
+    --rayslead-theme-border: rgba(230, 186, 91, 0.45);
+    --rayslead-theme-success: #8AE3BF;
+    --rayslead-theme-error: #FFAAA9;
+
+    /* Extended form contract */
+
+    --rayslead-form-label-color: #F3DCC5;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 600;
+    --rayslead-form-help-color: #D5B7B5;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #E6BA5B;
+
+    --rayslead-form-field-bg: #371824;
+    --rayslead-form-field-text: #FFF0DC;
+    --rayslead-form-field-placeholder: #C9A6AB;
+    --rayslead-form-field-border: 1px solid #996276;
+    --rayslead-form-field-radius: 3px;
+    --rayslead-form-field-shadow:
+        inset 0 2px 5px rgba(16, 5, 11, 0.25),
+        inset 0 0 0 1px rgba(230, 186, 91, 0.025);
+
+    --rayslead-form-hover-border: #E6BA5B;
+    --rayslead-form-focus-border: #A7B3FF;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(135, 150, 232, 0.19);
+
+    --rayslead-form-choice-bg: #452031;
+    --rayslead-form-choice-border: 1px solid #C78B9B;
+    --rayslead-form-choice-active: #B33B5A;
+    --rayslead-form-choice-check: #FFF0DC;
+
+    --rayslead-form-disabled-bg: #35232A;
+    --rayslead-form-disabled-text: #B69AA2;
+
+    --rayslead-form-error: #FFAAA9;
+    --rayslead-form-error-bg: #52222D;
+    --rayslead-form-success: #8AE3BF;
+    --rayslead-form-success-bg: #173B34;
+    --rayslead-form-warning: #F5D58B;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(
+            105deg,
+            #922D4E,
+            #B33B5A 50%,
+            #70233E
+        );
+
+    --rayslead-form-submit-text: #FFF0DC;
+    --rayslead-form-submit-border: 1px solid #E6BA5B;
+    --rayslead-form-submit-radius: 3px;
+    --rayslead-form-submit-shadow:
+        0 7px 18px rgba(15, 4, 10, 0.35),
+        inset 0 1px 0 rgba(255, 224, 189, 0.16);
+
+    --rayslead-form-upload-bg: #381925;
+    --rayslead-form-upload-border: 1px dashed #C68B76;
+    --rayslead-form-section-border: rgba(230, 186, 91, 0.34);
+
+    position: relative;
+
+    background: var(--bhf-midnight);
+    color: var(--bhf-cream);
+
+    font-family: var(--bhf-body);
+    font-size: var(--rayslead-theme-font-size);
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"] *,
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"] *::before,
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* =====================================================================
+   02 — HERITAGE MAHOGANY SHELL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid #C18B48;
+    border-radius: 4px;
+
+    background:
+        radial-gradient(
+            ellipse at 92% 8%,
+            rgba(179, 59, 90, 0.24),
+            transparent 44%
+        ),
+        radial-gradient(
+            ellipse at 4% 100%,
+            rgba(135, 150, 232, 0.10),
+            transparent 42%
+        ),
+        var(--bhf-damask),
+        linear-gradient(
+            145deg,
+            #3C1928 0%,
+            #29111D 52%,
+            #1D0B14 100%
+        );
+
+    box-shadow:
+        0 29px 76px rgba(12, 3, 8, 0.57),
+        0 0 0 1px rgba(230, 186, 91, 0.10),
+        inset 0 0 0 5px rgba(32, 9, 20, 0.62),
+        inset 0 0 0 6px rgba(230, 186, 91, 0.28),
+        inset 0 0 0 10px rgba(112, 35, 62, 0.24);
+}
+
+/* Fine double-rule at the top of the invitation */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 1;
+
+    top: 14px;
+    left: 17px;
+    right: 17px;
+
+    height: 7px;
+
+    border-top: 1px solid rgba(230, 186, 91, 0.75);
+    border-bottom: 1px solid rgba(230, 186, 91, 0.34);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 0 46%,
+            #8796E8 46% 54%,
+            transparent 54% 100%
+        ) center / 100% 1px no-repeat;
+
+    pointer-events: none;
+}
+
+/*
+ * Antique architectural panel:
+ * Repeating rectangular inlays recall mahogany wall moldings.
+ */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__inner::after {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    top: 43px;
+    right: -80px;
+
+    width: 285px;
+    height: 315px;
+
+    border: 1px solid rgba(230, 186, 91, 0.18);
+    border-radius: 47% 47% 8px 8px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 34%,
+            rgba(230, 186, 91, 0.11),
+            transparent 58%
+        ),
+        repeating-radial-gradient(
+            ellipse at 50% 34%,
+            transparent 0 25px,
+            rgba(230, 186, 91, 0.09) 26px,
+            transparent 27px 39px
+        ),
+        linear-gradient(
+            150deg,
+            rgba(179, 59, 90, 0.11),
+            transparent 70%
+        );
+
+    opacity: 0.62;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================================
+   03 — POPUP / INLINE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 790px);
+    max-height: min(92vh, 960px);
+
+    margin: 4vh auto;
+
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+}
+
+
+/* =====================================================================
+   04 — CONTENT LAYOUT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+:is(
+    .rayslead-campaign__content,
+    .rayslead-campaign__media,
+    .rayslead-campaign__form-area
+) {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+
+    padding: 44px 43px 39px;
+}
+
+/* Formal folio header */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__content::before {
+    content: "THE HERITAGE TABLE  •  PRIVATE AUTUMN EDITION";
+
+    display: block;
+
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 0 0 9px;
+
+    border-bottom: 1px solid rgba(230, 186, 91, 0.50);
+
+    color: #F5D58B;
+
+    font-family: var(--bhf-detail);
+    font-size: 0.5625rem;
+    font-weight: 500;
+    line-height: 1.4;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+
+/* =====================================================================
+   05 — EYEBROW / ARCHIVAL SEAL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__eyebrow {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 31px;
+
+    margin: 0;
+    padding: 6px 13px 6px 41px;
+
+    border: 1px solid rgba(230, 186, 91, 0.61);
+    border-radius: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #57243A,
+            #3D1A2A
+        );
+
+    color: #F4D58A;
+
+    font-family: var(--bhf-detail);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 600;
+    line-height: 1.3;
+
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__eyebrow::before {
+    content: "H";
+
+    position: absolute;
+
+    top: 50%;
+    left: 6px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 24px;
+
+    border: 1px solid #E6BA5B;
+    border-radius: 50%;
+
+    background: #321521;
+    color: #F5D58B;
+
+    font-family: var(--bhf-display);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1;
+
+    box-shadow: inset 0 0 0 2px #321521,
+                inset 0 0 0 3px rgba(230, 186, 91, 0.40);
+}
+
+
+/* =====================================================================
+   06 — HEADLINE / HERITAGE EDITORIAL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 20em;
+
+    margin: 0;
+    padding: 0 0 21px;
+
+    color: #FFF0DC;
+
+    font-family: var(--bhf-display);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.16;
+
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__headline strong {
+    color: #F5D58B;
+    font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__headline em {
+    color: #C1C8FF;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* Brass engraving with bluebell center jewel */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__headline::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: min(255px, 100%);
+    height: 11px;
+
+    background:
+        radial-gradient(
+            circle,
+            #8796E8 0 3px,
+            #220E18 3.5px 5px,
+            #E6BA5B 5.5px 6px,
+            transparent 6.5px
+        ) center / 13px 11px no-repeat,
+
+        linear-gradient(
+            90deg,
+            #A77932,
+            #E6BA5B
+        ) left center / calc(50% - 11px) 1px no-repeat,
+
+        linear-gradient(
+            90deg,
+            #E6BA5B,
+            #A77932
+        ) right center / calc(50% - 11px) 1px no-repeat;
+}
+
+
+/* =====================================================================
+   07 — BODY / HERITAGE NOTEPAPER
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__body {
+    max-width: 76ch;
+
+    margin: 0;
+    padding: 11px 15px;
+
+    border: 1px solid rgba(230, 186, 91, 0.22);
+    border-left: 2px solid #E6BA5B;
+    border-radius: 0 3px 3px 0;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(179, 59, 90, 0.9),
+            rgba(32, 8, 19, 0.9)
+        );
+
+    color: #E9D4D0;
+
+    font-family: var(--bhf-body);
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.62;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__body strong {
+    color: #F5D58B;
+    font-weight: 600;
+}
+
+
+/* =====================================================================
+   08 — COMPACT HERITAGE PRIVILEGES
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 7px;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__feature {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 37px;
+
+    padding: 5px 9px 5px 5px;
+
+    border: 1px solid rgba(230, 186, 91, 0.34);
+    border-radius: 2px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #4C2032,
+            #321622
+        );
+
+    color: #F5E3D6;
+
+    font-family: var(--bhf-body);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 500;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        inset 0 1px 0 rgba(230, 186, 91, 0.08),
+        inset 3px 0 0 rgba(230, 186, 91, 0.16);
+
+    transition:
+        border-color 160ms ease,
+        transform 160ms ease;
+}
+
+/* Dedicated icon compartment keeps every icon clear of the text */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__feature::before {
+    content: "❧";
+
+    flex: 0 0 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    border: 1px solid rgba(230, 186, 91, 0.60);
+    border-radius: 2px;
+
+    background: #6A2940;
+    color: #F5D58B;
+
+    font-family: var(--bhf-display);
+    font-size: 1.3125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__feature:nth-child(4n + 2)::before {
+    content: "✧";
+
+    border-color: #8796E8;
+
+    background: #38365F;
+    color: #C1C8FF;
+
+    font-size: 1.25rem;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__feature:nth-child(4n + 3)::before {
+    content: "♜";
+
+    border-color: #E6BA5B;
+
+    background: #5B3040;
+    color: #F5D58B;
+
+    font-size: 1.125rem;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__feature:nth-child(4n + 4)::before {
+    content: "❖";
+
+    border-color: #A8B5FF;
+
+    background: #39345C;
+    color: #C1C8FF;
+
+    font-size: 1.0625rem;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-1px);
+    border-color: #E6BA5B;
+}
+
+
+/* =====================================================================
+   09 — MEDIA / FRAMED HERITAGE PORTRAIT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+
+    padding: 30px 11px 29px;
+
+    overflow: hidden;
+
+    border: 2px solid #B98739;
+    border-radius: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #E6BA5B,
+            #8796E8 50%,
+            #E6BA5B
+        ) center 20px / 90% 1px no-repeat,
+
+        var(--bhf-damask),
+
+        linear-gradient(
+            135deg,
+            #5A273A,
+            #29111D
+        );
+
+    box-shadow:
+        inset 0 0 0 4px #321521,
+        inset 0 0 0 5px rgba(230, 186, 91, 0.46),
+        0 12px 29px rgba(12, 3, 8, 0.34);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__media::before {
+    content: "THE HERITAGE COLLECTION";
+
+    position: absolute;
+
+    top: 7px;
+    left: 14px;
+
+    color: #F5D58B;
+
+    font-family: var(--bhf-detail);
+    font-size: 0.5rem;
+    line-height: 1.3;
+
+    letter-spacing: 0.13em;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__media::after {
+    content: "A TRADITION OF EXCEPTIONAL HOSPITALITY";
+
+    position: absolute;
+
+    bottom: 8px;
+    right: 13px;
+
+    color: #C1C8FF;
+
+    font-family: var(--bhf-detail);
+    font-size: 0.5rem;
+    line-height: 1.2;
+
+    letter-spacing: 0.08em;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid rgba(230, 186, 91, 0.70);
+    border-radius: 1px;
+}
+
+
+/* =====================================================================
+   10 — OFFER / ANTIQUE BRASS PLAQUE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 16px 21px;
+	overflow: hidden;
+	border: 1px solid #E6BA5B;
+	border-radius: 3px;
+	background: linear-gradient(
+            90deg,
+            rgba(230, 186, 91, 0.9),
+            transparent 34%,
+            rgba(135, 150, 232, 0.9)
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 11px,
+            rgba(230, 186, 91, 0.9) 12px,
+            transparent 13px 25px
+        ),
+        linear-gradient(
+            110deg,
+            #64253D,
+            #3A1728 66%,
+            #321321
+        );
+	box-shadow: inset 0 0 0 4px rgba(32, 9, 20, 0.54),
+        inset 0 0 0 5px rgba(230, 186, 91, 0.22),
+        0 10px 25px rgba(12, 3, 8, 0.33);
+}
+
+/* Formal floral rosette rendered with gradients */
+
+
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	max-width: 100%;
+	color: #F6D990;
+	font-family: var(--bhf-display);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.16;
+	letter-spacing: -0.035em;
+	overflow-wrap: normal;
+}
+
+
+/* =====================================================================
+   11 — COUPON / ENGRAVED INVITATION TICKET
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: flex;
+    align-items: stretch;
+
+    min-height: 49px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(230, 186, 91, 0.82);
+    border-radius: 2px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 17px,
+            rgba(230, 186, 91, 0.9) 18px,
+            transparent 19px 35px
+        ),
+        #361724;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__coupon::before {
+    content: "✉";
+
+    flex: 0 0 51px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 51px;
+
+    border-right: 1px dashed rgba(230, 186, 91, 0.75);
+
+    background:
+        linear-gradient(
+            135deg,
+            #70233E,
+            #4B1C30
+        );
+
+    color: #F5D58B;
+
+    font-family: var(--bhf-display);
+    font-size: 1.4375rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__coupon::after {
+    content: "GUEST ACCESS";
+
+    position: absolute;
+
+    top: 50%;
+    right: 13px;
+
+    transform: translateY(-50%);
+
+    color: #C1C8FF;
+
+    font-family: var(--bhf-detail);
+    font-size: 0.5625rem;
+    line-height: 1;
+
+    letter-spacing: 0.09em;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 8px 114px 8px 13px;
+
+    color: #F5D58B;
+
+    font-family: var(--bhf-mono);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 600;
+    line-height: 1.35;
+
+    letter-spacing: 0.07em;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================================
+   12 — FORM AREA / WRAPPERS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 4px 0;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    form,
+    .rays-contact-form,
+    .rays-contact-form-form,
+    .rcf-form,
+    .rcf-form-wrapper,
+    .form-container,
+    .form-wrapper
+) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+    color: var(--bhf-cream);
+
+    box-shadow: none;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .form-field,
+    .field,
+    .form-group,
+    .rays-form-field,
+    .rcf-field,
+    .rays-contact-form-field
+) {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 7px;
+}
+
+
+/* =====================================================================
+   13 — LABELS / REQUIRED
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    label,
+    .form-label,
+    .field-label,
+    .rcf-label
+) {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color);
+
+    font-family: var(--bhf-detail);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.3;
+
+    letter-spacing: 0.015em;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .required,
+    .is-required
+) {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* =====================================================================
+   14 — ALL STANDARD INPUTS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    select,
+    textarea
+) {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 38px;
+
+    padding: 8px 11px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: var(--rayslead-form-field-radius);
+
+    background:
+        linear-gradient(
+            110deg,
+            #371824,
+            #421C2B
+        );
+
+    color: var(--rayslead-form-field-text);
+
+    font-family: var(--bhf-body);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.3;
+
+    caret-color: #A7B3FF;
+    color-scheme: dark;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="search"],
+    input[type="password"],
+    input[type="number"]
+) {
+    border: var(--rayslead-form-field-border);
+    border-radius: var(--rayslead-form-field-radius);
+    color: var(--rayslead-form-field-text);
+    box-shadow: var(--rayslead-form-field-shadow);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    input,
+    textarea
+)::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area textarea {
+    min-height: 68px;
+    resize: vertical;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area select option {
+    background: #371824;
+    color: #FFF0DC;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 96px;
+    padding: 5px;
+}
+
+
+/* =====================================================================
+   15 — HOVER / FOCUS / KEYBOARD ACCESS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    select,
+    textarea
+):hover:not(:disabled) {
+    border-color: var(--rayslead-form-hover-border);
+
+    box-shadow:
+        inset 0 2px 5px rgba(16, 5, 11, 0.25),
+        0 0 0 2px rgba(230, 186, 91, 0.08);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    select,
+    textarea
+):focus {
+    outline: none;
+
+    border-color: var(--rayslead-form-focus-border);
+    background: #482234;
+
+    box-shadow:
+        inset 3px 0 0 #8796E8,
+        var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    input,
+    select,
+    textarea,
+    button
+):focus-visible {
+    outline: 2px solid #A7B3FF;
+    outline-offset: 2px;
+}
+
+
+/* =====================================================================
+   16 — CHECKBOX
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 2px;
+
+    background: var(--rayslead-form-choice-bg);
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #E6BA5B;
+    background: #B33B5A;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFF0DC;
+
+    font-family: Arial, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* =====================================================================
+   17 — RADIO
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 50%;
+
+    background: #452031;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #E6BA5B;
+    background: #8796E8;
+
+    box-shadow: inset 0 0 0 4px #371824;
+}
+
+
+/* =====================================================================
+   18 — CHOICE ROWS / CONSENT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .checkbox-option,
+    .radio-option,
+    .choice-option,
+    .consent-field,
+    .terms-field
+) {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: #E9D4D0;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    input[type="checkbox"] + label,
+    input[type="radio"] + label
+) {
+    display: inline;
+
+    margin: 0;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================================
+   19 — BLUEBELL SILK TOGGLE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 42px;
+    height: 22px;
+
+    padding: 2px;
+
+    border: 1px solid #C78B9B;
+    border-radius: 12px;
+
+    background: #452031;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    width: 16px;
+    height: 16px;
+
+    border-radius: 50%;
+
+    background: #C8A8AF;
+
+    box-shadow: 0 1px 4px rgba(12, 3, 8, 0.35);
+
+    transition: transform 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .rayslead-form-toggle:is(
+    .is-active,
+    [aria-checked="true"]
+) {
+    border-color: #A7B3FF;
+    background: #434477;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .rayslead-form-toggle:is(
+    .is-active,
+    [aria-checked="true"]
+)::after {
+    transform: translateX(19px);
+    background: #D8DEFF;
+}
+
+
+/* =====================================================================
+   20 — FILE UPLOAD
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 5px 7px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 3px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: #E9D4D0;
+
+    font-family: var(--bhf-body);
+    font-size: 0.625rem;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 11px;
+
+    border: 1px solid #E6BA5B;
+    border-radius: 2px;
+
+    background: #70233E;
+    color: #F5D58B;
+
+    font-family: var(--bhf-detail);
+    font-size: 0.625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 12px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 3px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            #381925 0 10px,
+            #421D2C 10px 20px
+        );
+
+    color: #E9D4D0;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .file-drop-zone:is(
+    .is-drag-active,
+    .is-dragover
+) {
+    border-color: #A7B3FF;
+    background: #38365F;
+
+    box-shadow: 0 0 0 3px rgba(135, 150, 232, 0.16);
+}
+
+
+/* =====================================================================
+   21 — RANGE SLIDER
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input[type="range"] {
+    width: 100%;
+    accent-color: #B33B5A;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+    height: 5px;
+
+    border-radius: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #70233E,
+            #B33B5A 54%,
+            #8796E8
+        );
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+    accent-color: #E6BA5B;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+    height: 5px;
+
+    border-radius: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #70233E,
+            #B33B5A 54%,
+            #8796E8
+        );
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+    border: 2px solid #220E18;
+    border-radius: 50%;
+
+    background: #E6BA5B;
+}
+
+
+/* =====================================================================
+   22 — COLOR / DATE / TIME
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 46px;
+    height: 34px;
+
+    padding: 3px;
+
+    border: 1px solid #E6BA5B;
+    border-radius: 3px;
+
+    background: #452031;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    input[type="month"],
+    input[type="week"]
+) {
+    color-scheme: dark;
+}
+
+
+/* =====================================================================
+   23 — READONLY / DISABLED / AUTOFILL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    input[readonly],
+    textarea[readonly]
+) {
+    background: #35232A;
+    color: #C6AFB4;
+
+    cursor: default;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    input,
+    select,
+    textarea,
+    button
+):disabled {
+    background: var(--rayslead-form-disabled-bg);
+    color: var(--rayslead-form-disabled-text);
+
+    cursor: not-allowed;
+    opacity: 0.72;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #FFF0DC;
+
+    caret-color: #A7B3FF;
+
+    -webkit-box-shadow: 0 0 0 1000px #371824 inset;
+
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+
+/* =====================================================================
+   24 — HELP TEXT / PREFIX / SUFFIX
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .field-description,
+    .help-text,
+    .form-description
+) {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-family: var(--bhf-body);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .input-prefix,
+    .input-suffix
+) {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 0 10px;
+
+    border: 1px solid #996276;
+
+    background: #592338;
+    color: #F5D58B;
+
+    font-family: var(--bhf-detail);
+    font-size: 0.6875rem;
+}
+
+
+/* =====================================================================
+   25 — FIELDSET / LEGEND / FORM ROWS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 10px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 5px;
+    padding: 0 10px 0 0;
+
+    color: #F5D58B;
+
+    font-family: var(--bhf-display);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* =====================================================================
+   26 — BUTTON / IMAGE / ICON CHOICES
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+
+    padding: 6px 12px;
+
+    border: 1px solid #996276;
+    border-radius: 2px;
+
+    background: #452031;
+    color: #F3DCC5;
+
+    font-family: var(--bhf-detail);
+    font-size: 0.65625rem;
+    font-weight: 600;
+    line-height: 1.25;
+
+    cursor: pointer;
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        transform 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice
+):hover {
+    transform: translateY(-1px);
+    border-color: #E6BA5B;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice
+).is-selected {
+    border-color: #A7B3FF;
+
+    background: #38365F;
+    color: #E4E7FF;
+
+    box-shadow: inset 0 -2px 0 #8796E8;
+}
+
+
+/* =====================================================================
+   27 — FORM SUBMIT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 42px;
+
+    padding: 9px 21px;
+
+    border: var(--rayslead-form-submit-border);
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg);
+    color: var(--rayslead-form-submit-text);
+
+    font-family: var(--bhf-detail);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 600;
+    line-height: 1.2;
+
+    letter-spacing: 0.045em;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+):hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.12);
+
+    box-shadow:
+        0 10px 23px rgba(15, 4, 10, 0.41),
+        0 0 0 3px rgba(135, 150, 232, 0.14);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+):active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+):focus-visible {
+    outline: 2px solid #A7B3FF;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================================
+   28 — RESET / REPEATER BUTTONS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    button[type="reset"],
+    input[type="reset"],
+    .repeater-add,
+    .repeater-remove
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+
+    padding: 6px 11px;
+
+    border: 1px solid #C78B9B;
+    border-radius: 2px;
+
+    background: #452031;
+    color: #F3DCC5;
+
+    font-family: var(--bhf-detail);
+    font-size: 0.625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================================
+   29 — VALIDATION STATES
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    input.is-invalid,
+    select.is-invalid,
+    textarea.is-invalid,
+    input[aria-invalid="true"],
+    select[aria-invalid="true"],
+    textarea[aria-invalid="true"]
+) {
+    border-color: #FFAAA9;
+
+    box-shadow:
+        inset 3px 0 0 #FFAAA9,
+        0 0 0 2px rgba(255, 170, 169, 0.14);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    input.is-valid,
+    select.is-valid,
+    textarea.is-valid
+) {
+    border-color: #8AE3BF;
+
+    box-shadow:
+        inset 3px 0 0 #8AE3BF,
+        0 0 0 2px rgba(138, 227, 191, 0.13);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .field-error,
+    .error-message
+) {
+    margin-top: 3px;
+
+    color: #FFAAA9;
+
+    font-family: var(--bhf-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .field-success,
+    .success-message
+) {
+    margin-top: 3px;
+
+    color: #8AE3BF;
+
+    font-family: var(--bhf-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+/* =====================================================================
+   30 — FORM MESSAGES
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .form-success,
+    .form-error,
+    .form-warning
+) {
+    padding: 10px 12px;
+
+    border-radius: 3px;
+
+    font-family: var(--bhf-body);
+    font-size: 0.65625rem;
+    line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid #8AE3BF;
+    border-left: 3px solid #8AE3BF;
+
+    background: #173B34;
+    color: #D2FFE9;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid #D17E8A;
+    border-left: 3px solid #FFAAA9;
+
+    background: #52222D;
+    color: #FFD9D9;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid #E6BA5B;
+    border-left: 3px solid #F5D58B;
+
+    background: #4B3425;
+    color: #FFE6B0;
+}
+
+
+/* =====================================================================
+   31 — LOADING / RATING
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: 0.62;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+)[aria-busy="true"] {
+    cursor: wait;
+    filter: saturate(0.65);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .rating,
+    .rating-stars
+) {
+    color: #E6BA5B;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .rating,
+    .rating-stars
+) .is-inactive {
+    color: #94747D;
+}
+
+
+/* =====================================================================
+   32 — SIGNATURE / CAPTCHA / CONDITIONAL FIELDS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 100px;
+
+    border: 1px solid #996276;
+    border-radius: 3px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 23px,
+            rgba(230, 186, 91, 0.9) 23px 24px
+        ),
+        #371824;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+
+    margin: 5px 0;
+    overflow: hidden;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    [hidden],
+    .is-conditionally-hidden
+) {
+    display: none !important;
+}
+
+
+/* =====================================================================
+   33 — REPEATERS / LIKERT / FILE STATUS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 9px;
+
+    border: 1px solid rgba(230, 186, 91, 0.34);
+    border-radius: 3px;
+
+    background: #381925;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .numeric-scale,
+    .likert
+) {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 5px;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area :is(
+    .file-name,
+    .upload-status
+) {
+    color: #E9D4D0;
+
+    font-family: var(--bhf-body);
+    font-size: 0.625rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 8px;
+
+    border: 1px solid #D17E8A;
+    border-radius: 2px;
+
+    background: #52222D;
+    color: #FFD9D9;
+
+    font-family: var(--bhf-detail);
+    font-size: 0.625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================================
+   34 — INPUT GROUPS / OTP
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .input-group > :is(
+    input,
+    select
+) {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 5px;
+    max-width: 294px;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 3px;
+    padding-left: 3px;
+
+    font-family: var(--bhf-mono);
+    font-weight: 600;
+    text-align: center;
+}
+
+
+/* =====================================================================
+   35 — PRIMARY CTA / FORMAL RESERVATION
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 51px;
+
+    padding: 10px 62px;
+
+    font-family: var(--bhf-detail);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 600;
+    line-height: 1.2;
+
+    letter-spacing: 0.055em;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 170ms ease,
+        filter 170ms ease,
+        box-shadow 170ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid #E6BA5B;
+    border-radius: 3px;
+
+    background:
+        linear-gradient(
+            105deg,
+            #70233E 0%,
+            #922D4E 27%,
+            #B33B5A 54%,
+            #922D4E 77%,
+            #70233E 100%
+        );
+
+    color: #FFF0DC;
+
+    box-shadow:
+        0 11px 25px rgba(12, 3, 8, 0.40),
+        inset 0 1px 0 rgba(255, 231, 204, 0.18),
+        inset 0 -3px 0 rgba(39, 8, 22, 0.29);
+}
+
+/* Brass heritage seal — dedicated left compartment */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__cta--primary::before {
+    content: "H";
+
+    position: absolute;
+
+    top: 50%;
+    left: 7px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    border: 1px solid rgba(230, 186, 91, 0.85);
+    border-radius: 50%;
+
+    background: #411628;
+    color: #F5D58B;
+
+    font-family: var(--bhf-display);
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+/* Bluebell direction tile — dedicated right compartment */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__cta--primary::after {
+    content: "→";
+
+    position: absolute;
+
+    top: 50%;
+    right: 7px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    border: 1px solid rgba(193, 200, 255, 0.77);
+    border-radius: 2px;
+
+    background: #414272;
+    color: #E3E7FF;
+
+    font-family: var(--bhf-detail);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1;
+
+    transition: transform 170ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__cta:hover {
+    transform: translateY(-2px);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__cta--primary:hover {
+    filter: brightness(1.12);
+
+    box-shadow:
+        0 15px 30px rgba(12, 3, 8, 0.47),
+        0 0 0 3px rgba(135, 150, 232, 0.14);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__cta--primary:hover::after {
+    transform: translate(2px, -50%);
+
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__cta:active {
+    transform: translateY(1px);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__cta:focus-visible {
+    outline: 2px solid #A7B3FF;
+    outline-offset: 4px;
+}
+
+
+/* =====================================================================
+   36 — FINE PRINT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 5px 0 0 18px;
+
+    color: #D5B7B5;
+
+    font-family: var(--bhf-body);
+    font-size: var(--rayslead-theme-fine-print-size);
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__fine-print::before {
+    content: "❖";
+
+    position: absolute;
+
+    top: 5px;
+    left: 0;
+
+    color: #8796E8;
+
+    font-family: var(--bhf-display);
+    font-size: 0.6875rem;
+    line-height: 1;
+}
+
+
+/* =====================================================================
+   37 — CLOSE CONTROL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 27px;
+    right: 19px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    padding: 0;
+
+    border: 1px solid #E6BA5B;
+    border-radius: 2px;
+
+    background: #4B1C30;
+    color: #F5D58B;
+
+    font-family: var(--bhf-detail);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 12px rgba(12, 3, 8, 0.33);
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        transform 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__close:hover {
+    transform: rotate(90deg);
+
+    border-color: #A7B3FF;
+    background: #38365F;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid #A7B3FF;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================================
+   38 — CAMPAIGN SUCCESS / ERROR
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+:is(
+    .rayslead-success,
+    .rayslead-error
+) {
+    padding: 11px 13px;
+
+    border-radius: 3px;
+
+    font-family: var(--bhf-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-success {
+    border: 1px solid #8AE3BF;
+    border-left: 4px solid #8AE3BF;
+
+    background: #173B34;
+    color: #D2FFE9;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-error {
+    border: 1px solid #D17E8A;
+    border-left: 4px solid #FFAAA9;
+
+    background: #52222D;
+    color: #FFD9D9;
+}
+
+
+/* =====================================================================
+   39 — TYPOGRAPHY NORMALIZATION
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__content :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6
+) {
+    font-family: var(--bhf-display);
+    letter-spacing: -0.025em;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__headline:is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6
+) {
+    margin: 0;
+    padding-bottom: 21px;
+
+    color: #FFF0DC;
+
+    font-family: var(--bhf-display);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.16;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__content p {
+    max-width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+:is(
+    .rayslead-campaign__content,
+    .rayslead-campaign__form-area
+) small {
+    font-size: var(--rayslead-theme-fine-print-size);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__content strong {
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__headline strong,
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__offer-value strong {
+    font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+.rayslead-campaign__content a:not(.rayslead-campaign__cta) {
+    color: #C1C8FF;
+    text-underline-offset: 3px;
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+:is(
+    .rayslead-campaign__content,
+    .rayslead-campaign__form-area
+) button {
+    font-family: var(--bhf-detail);
+}
+
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================================================
+   40 — TABLET / 782PX
+   ===================================================================== */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"] {
+        --rayslead-theme-headline-size: 2.125rem;
+        --rayslead-theme-offer-size: 1.9375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__content {
+        gap: 12px;
+        padding: 42px 29px 32px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__inner::after {
+        right: -115px;
+        opacity: 0.39;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* =====================================================================
+   41 — COMPACT FORM STACKING / 560PX
+   ===================================================================== */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__form-area :is(
+        .form-row,
+        .form-row--3
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 210px;
+    }
+}
+
+
+/* =====================================================================
+   42 — MOBILE / 480PX
+   ===================================================================== */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"] {
+        --rayslead-theme-font-size: 0.75rem;
+        --rayslead-theme-eyebrow-size: 0.5625em;
+        --rayslead-theme-headline-size: 1.75rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.65625em;
+        --rayslead-theme-offer-size: 1.6875rem;
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-field-size: 0.75em;
+        --rayslead-theme-cta-size: 0.6875em;
+        --rayslead-theme-fine-print-size: 0.5625em;
+        --rayslead-theme-micro-size: 0.5em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__inner {
+        border-radius: 3px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__inner::before {
+        top: 11px;
+        left: 12px;
+        right: 12px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__inner::after {
+        top: 54px;
+        right: -150px;
+
+        transform: scale(0.72);
+        transform-origin: top right;
+
+        opacity: 0.28;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__content {
+        gap: 10px;
+        padding: 36px 17px 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__content::before {
+        font-size: 0.5rem;
+        letter-spacing: 0.07em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__eyebrow {
+        min-height: 28px;
+        padding: 5px 10px 5px 37px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__eyebrow::before {
+        left: 5px;
+
+        width: 24px;
+        height: 22px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__headline,
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__headline:is(
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6
+    ) {
+        max-width: 100%;
+        padding-bottom: 17px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__body {
+        padding: 9px 11px;
+        line-height: 1.55;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__features {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__feature {
+        min-height: 34px;
+        padding: 4px 8px 4px 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__feature::before {
+        flex-basis: 25px;
+
+        width: 25px;
+        height: 25px;
+
+        font-size: 1.0625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__media {
+        padding: 26px 8px 25px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__media::before,
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__media::after {
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__offer {
+	padding: 12px;
+}
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__coupon {
+        min-height: 44px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 42px;
+        width: 42px;
+
+        font-size: 1.1875rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__coupon::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__coupon-code {
+        padding: 8px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__form-area :is(
+        input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+        select
+    ) {
+        min-height: 36px;
+        padding: 7px 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 64px;
+        padding: 7px 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__cta {
+        min-height: 46px;
+        padding: 8px 47px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__cta--primary::before {
+        left: 5px;
+
+        width: 31px;
+        height: 31px;
+
+        font-size: 1rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__cta--primary::after {
+        right: 5px;
+
+        width: 31px;
+        height: 31px;
+
+        font-size: 1.1875rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__close {
+        top: 23px;
+        right: 12px;
+
+        width: 26px;
+        height: 26px;
+    }
+}
+
+
+/* =====================================================================
+   43 — SMALL MOBILE / 360PX
+   ===================================================================== */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"] {
+        --rayslead-theme-headline-size: 1.5625rem;
+        --rayslead-theme-offer-size: 1.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__content {
+        gap: 9px;
+        padding: 34px 12px 24px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__feature {
+        min-height: 32px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__offer {
+	padding: 11px 10px;
+}
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__cta {
+        min-height: 44px;
+        padding: 8px 43px;
+    }
+}
+
+
+/* =====================================================================
+   44 — HIGH CONTRAST
+   ===================================================================== */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__inner {
+        border-width: 2px;
+        border-color: #F5D58B;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    :is(
+        .rayslead-campaign__headline,
+        .rayslead-campaign__body,
+        .rayslead-campaign__feature
+    ) {
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__fine-print {
+        color: #F3DCC5;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    :is(
+        .rayslead-campaign__feature,
+        .rayslead-campaign__media,
+        .rayslead-campaign__coupon
+    ) {
+        border-color: #F5D58B;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__form-area :is(
+        input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+        select,
+        textarea
+    ) {
+        border-width: 2px;
+        border-color: #A7B3FF;
+
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    .rayslead-campaign__cta--primary {
+        border-width: 2px;
+        border-color: #F5D58B;
+    }
+}
+
+
+/* =====================================================================
+   45 — REDUCED MOTION
+   ===================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"] *,
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"] *::before,
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"]
+    :is(
+        .rayslead-campaign__feature,
+        .rayslead-campaign__cta,
+        .rayslead-campaign__close
+    ):hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="burgundy-heritage-feast"] .rayslead-campaign__form-area {
+	background-color: rgba(76, 32, 50, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

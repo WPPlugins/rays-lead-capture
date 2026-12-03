@@ -1,0 +1,2983 @@
+/**
+ * =====================================================================
+ * RAYSLEAD THEME 10 — CERULEAN CLIENTFLOW CRM
+ * =====================================================================
+ *
+ * INDUSTRY:
+ * Customer Relationship Management / Sales Enablement /
+ * Lead Management / Customer Success / Pipeline Automation /
+ * Enterprise Revenue Operations
+ *
+ * DESIGN DIRECTION:
+ * Executive / Cold / Light
+ *
+ * PRIMARY COLORS:
+ * ClientFlow Cerulean  #238CCF
+ * Relationship Blue    #3673DB
+ * Pipeline Azure       #36B0D7
+ *
+ * ACCENT COLORS:
+ * Conversion Mint      #4ADBB7
+ * Sales Chartreuse     #C1E84D
+ *
+ * BACKGROUND:
+ * ClientFlow Frost     #F0F8FF
+ *
+ * VISUAL IDENTITY:
+ * A sophisticated SaaS operations console inspired by enterprise CRM
+ * interfaces, connected customer records, sales pipeline stages,
+ * conversion intelligence and revenue performance workspaces.
+ *
+ * DISTINCTIVE DETAILS:
+ * - Frosted enterprise dashboard shell
+ * - Connected pipeline-stage ribbon
+ * - Fine operational telemetry lines
+ * - Floating CRM workspace identification
+ * - Compact customer-success feature modules
+ * - Dedicated icon cells that never overlap feature text
+ * - Blue glass media viewport
+ * - Conversion metric offer presentation
+ * - Lead-access coupon with operational status treatment
+ * - Streamlined form fields with inline active-state rails
+ * - Segmented conversion CTA with directional action indicator
+ * - Responsive layouts and accessibility considerations
+ *
+ * TYPOGRAPHY:
+ * Headings: "Avenir Next", "Century Gothic", sans-serif
+ * Body:     "Segoe UI", "Helvetica Neue", Arial, sans-serif
+ * Data:     "Consolas", "Lucida Console", monospace
+ *
+ * GRAPHICS:
+ * CSS only. No SVG, external images, image URLs, font imports,
+ * external icon sets or graphic assets.
+ *
+ * CONTRACT:
+ * Extended RAYSLEAD CSS Contract
+ * Standard Form Contract v1
+ *
+ * ROOT SELECTOR:
+ * .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+ *
+ * =====================================================================
+ */
+
+
+/* =====================================================================
+   01. ROOT TOKENS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+    --cf-cerulean: #238CCF;
+    --cf-blue: #3673DB;
+    --cf-azure: #36B0D7;
+    --cf-mint: #4ADBB7;
+    --cf-chartreuse: #C1E84D;
+    --cf-frost: #F0F8FF;
+
+    --cf-white: #FFFFFF;
+    --cf-snow: #F9FCFF;
+    --cf-ice: #E5F3FD;
+    --cf-cloud: #D7EBF9;
+    --cf-pale-blue: #C9E5F8;
+
+    --cf-ink: #143653;
+    --cf-deep-blue: #194A7B;
+    --cf-secondary: #486A84;
+    --cf-muted: #68879C;
+
+    --cf-line: rgba(35, 140, 207, .21);
+    --cf-line-strong: rgba(35, 140, 207, .46);
+    --cf-shadow: rgba(25, 74, 123, .12);
+
+    --cf-success: #118B6B;
+    --cf-error: #D64762;
+    --cf-warning: #AA740C;
+
+    --cf-display:
+        "Avenir Next", "Century Gothic", "Trebuchet MS", sans-serif;
+
+    --cf-body:
+        "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+    --cf-data:
+        "Consolas", "Lucida Console", Monaco, monospace;
+
+    --rayslead-theme-font: var(--cf-body);
+    --rayslead-theme-heading-font: var(--cf-display);
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-bg: var(--cf-frost);
+    --rayslead-theme-text: var(--cf-ink);
+    --rayslead-theme-border: var(--cf-line);
+    --rayslead-theme-primary: var(--cf-cerulean);
+    --rayslead-theme-accent: var(--cf-mint);
+    --rayslead-theme-success: var(--cf-success);
+    --rayslead-theme-error: var(--cf-error);
+
+    --rayslead-theme-shell-background:
+        radial-gradient(
+            ellipse at 94% 6%,
+            rgba(54, 176, 215, .19),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 8% 95%,
+            rgba(74, 219, 183, .12),
+            transparent 43%
+        ),
+        linear-gradient(
+            135deg,
+            #FFFFFF 0%,
+            #F0F8FF 53%,
+            #E4F3FF 100%
+        );
+
+    --rayslead-theme-field-background: #FFFFFF;
+    --rayslead-theme-field-border:
+        1px solid rgba(35, 140, 207, .27);
+    --rayslead-theme-field-text: #143653;
+
+    --rayslead-theme-cta-background:
+        linear-gradient(105deg, #238CCF, #3673DB);
+
+    --rayslead-theme-cta-text: #FFFFFF;
+
+    /* Standard Form Contract v1 */
+
+    --rayslead-form-label-color: #285578;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 650;
+
+    --rayslead-form-help-color: #66859A;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #D64762;
+
+    --rayslead-form-field-bg: #FFFFFF;
+    --rayslead-form-field-text: #143653;
+    --rayslead-form-field-placeholder: #829FB3;
+    --rayslead-form-field-border:
+        1px solid rgba(35, 140, 207, .28);
+    --rayslead-form-field-radius: 7px;
+
+    --rayslead-form-field-shadow:
+        inset 0 1px 2px rgba(25, 74, 123, .035),
+        0 1px 3px rgba(25, 74, 123, .035);
+
+    --rayslead-form-hover-border: #238CCF;
+    --rayslead-form-focus-border: #3673DB;
+
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(54, 115, 219, .13);
+
+    --rayslead-form-choice-bg: #FFFFFF;
+    --rayslead-form-choice-border:
+        1px solid rgba(35, 140, 207, .47);
+    --rayslead-form-choice-active: #238CCF;
+    --rayslead-form-choice-check: #FFFFFF;
+
+    --rayslead-form-disabled-bg: #E6EFF6;
+    --rayslead-form-disabled-text: #8BA0AF;
+
+    --rayslead-form-error: #D64762;
+    --rayslead-form-error-bg: #FFF0F3;
+
+    --rayslead-form-success: #118B6B;
+    --rayslead-form-success-bg: #E6FAF3;
+
+    --rayslead-form-warning: #AA740C;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(105deg, #238CCF, #3673DB);
+
+    --rayslead-form-submit-text: #FFFFFF;
+    --rayslead-form-submit-border: 1px solid #267CC5;
+    --rayslead-form-submit-radius: 7px;
+
+    --rayslead-form-submit-shadow:
+        0 4px 11px rgba(35, 140, 207, .20),
+        inset 0 1px 0 rgba(255, 255, 255, .23);
+
+    --rayslead-form-upload-bg: #F5FAFF;
+    --rayslead-form-upload-border:
+        1px dashed rgba(35, 140, 207, .48);
+    --rayslead-form-section-border:
+        rgba(35, 140, 207, .22);
+
+    background: var(--cf-frost);
+    color: var(--cf-ink);
+
+    font-family: var(--cf-body);
+    font-size: var(--rayslead-theme-font-size);
+    line-height: 1.5;
+
+    color-scheme: light;
+}
+
+
+/* =====================================================================
+   02. BOX SIZING
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] *,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] *::before,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* =====================================================================
+   03. SHELL — ENTERPRISE CLIENT OPERATIONS WORKSPACE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(35, 140, 207, .28);
+    border-radius: 13px;
+
+    background: var(--rayslead-theme-shell-background);
+    color: var(--cf-ink);
+
+    box-shadow:
+        0 2px 5px rgba(25, 74, 123, .035),
+        0 16px 45px rgba(25, 74, 123, .12),
+        0 38px 75px rgba(25, 74, 123, .065),
+        inset 0 1px 0 #FFFFFF;
+}
+
+/* Fine CRM analytics grid */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 71px,
+            rgba(35, 140, 207, .032) 71px 72px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 71px,
+            rgba(35, 140, 207, .027) 71px 72px
+        );
+
+    pointer-events: none;
+}
+
+/* Multistage pipeline status ribbon */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__inner::after {
+    content: "";
+
+    position: absolute;
+    z-index: 1;
+
+    top: 0;
+    right: 0;
+    left: 0;
+
+    height: 5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #238CCF 0 21%,
+            #3673DB 21% 43%,
+            #36B0D7 43% 65%,
+            #4ADBB7 65% 84%,
+            #C1E84D 84% 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =====================================================================
+   04. POPUP / INLINE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 910px);
+    max-height: min(92vh, 980px);
+
+    margin: 4vh auto;
+
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+
+/* =====================================================================
+   05. CONTENT LAYERS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+}
+
+
+/* =====================================================================
+   06. CONTENT — CLIENTFLOW COMMAND VIEW
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding: 79px 43px 43px;
+}
+
+/* Workspace navigation header */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__content::before {
+    content: "CLIENTFLOW  /  REVENUE OPERATIONS";
+
+    position: absolute;
+
+    top: 25px;
+    left: 43px;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 27px;
+    max-width: calc(100% - 150px);
+
+    padding: 0 12px;
+
+    border: 1px solid rgba(35, 140, 207, .19);
+    border-radius: 6px;
+
+    background: rgba(255, 255, 255, .86);
+    color: #3673DB;
+
+    font-family: var(--cf-data);
+    font-size: 0.5625rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: .015em;
+
+    box-shadow: 0 2px 7px rgba(25, 74, 123, .035);
+}
+
+/* Live operational status */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__content::after {
+    content: "●  LIVE";
+
+    position: absolute;
+
+    top: 28px;
+    right: 43px;
+
+    padding: 5px 9px;
+
+    border: 1px solid rgba(17, 139, 107, .18);
+    border-radius: 20px;
+
+    background: #E5FBF2;
+    color: #118B6B;
+
+    font-family: var(--cf-data);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: .035em;
+}
+
+
+/* =====================================================================
+   07. EYEBROW — CUSTOMER INTELLIGENCE LABEL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    align-self: flex-start;
+
+    gap: 9px;
+
+    max-width: 100%;
+    min-height: 29px;
+
+    margin: 0;
+    padding: 5px 12px 5px 7px;
+
+    border: 1px solid rgba(54, 115, 219, .20);
+    border-radius: 6px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #E6F2FF,
+            #F8FCFF
+        );
+
+    color: #2768B9;
+
+    font-family: var(--cf-body);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: .075em;
+    text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__eyebrow::before {
+    content: "↗";
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 21px;
+
+    width: 21px;
+    height: 20px;
+
+    border-radius: 4px;
+
+    background: #3673DB;
+    color: #FFFFFF;
+
+    font-family: var(--cf-body);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* =====================================================================
+   08. HEADLINE — EXECUTIVE SAAS TYPOGRAPHY
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 19em;
+
+    margin: 0;
+    padding-bottom: 18px;
+
+    color: #143653;
+
+    font-family: var(--cf-display);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 550;
+    line-height: 1.18;
+    letter-spacing: -.038em;
+
+    text-wrap: balance;
+}
+
+/* Three-stage progress line */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__headline::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: min(100%, 252px);
+    height: 5px;
+
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #238CCF 0 38%,
+            transparent 38% 40%,
+            #36B0D7 40% 72%,
+            transparent 72% 74%,
+            #4ADBB7 74% 100%
+        );
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__headline strong {
+    color: #238CCF;
+    font-weight: 650;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__headline em {
+    color: #3673DB;
+    font-style: normal;
+    font-weight: 500;
+
+    background:
+        linear-gradient(
+            transparent 78%,
+            rgba(74, 219, 183, .31) 78%
+        );
+}
+
+
+/* =====================================================================
+   09. BODY — CLEAR EXECUTIVE COPY
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__body {
+    position: relative;
+
+    max-width: 76ch;
+
+    margin: 0;
+    padding: 12px 16px 12px 19px;
+
+    border: 1px solid rgba(35, 140, 207, .14);
+    border-radius: 7px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(230, 245, 255, .92),
+            rgba(255, 255, 255, 0.9)
+        );
+
+    color: #486A84;
+
+    font-family: var(--cf-body);
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.65;
+
+    box-shadow: 0 2px 9px rgba(25, 74, 123, .035);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__body::before {
+    content: "";
+
+    position: absolute;
+
+    top: 10px;
+    bottom: 10px;
+    left: 0;
+
+    width: 3px;
+
+    border-radius: 0 3px 3px 0;
+
+    background:
+        linear-gradient(
+            #238CCF,
+            #4ADBB7
+        );
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__body strong {
+    color: #216DB5;
+    font-weight: 700;
+}
+
+
+/* =====================================================================
+   10. FEATURES — COMPACT PIPELINE CAPABILITY MODULES
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__features {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 7px;
+
+    width: 100%;
+
+    margin: 7px 0 0;
+    padding: 21px 0 0;
+
+    border-top: 1px solid rgba(35, 140, 207, .19);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__features::before {
+    content: "PIPELINE CAPABILITIES";
+
+    position: absolute;
+
+    top: -8px;
+    left: 0;
+
+    padding-right: 10px;
+
+    background: #F5FAFF;
+    color: #3673DB;
+
+    font-family: var(--cf-data);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    line-height: 15px;
+    letter-spacing: .03em;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__feature {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 31px minmax(0, 1fr) 14px;
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 39px;
+
+    padding: 4px 8px 4px 4px;
+
+    border: 1px solid rgba(35, 140, 207, .18);
+    border-radius: 7px;
+
+    background: rgba(255, 255, 255, .91);
+    color: #285578;
+
+    font-family: var(--cf-body);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 650;
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 2px 6px rgba(25, 74, 123, .035);
+
+    transition:
+        border-color .17s ease,
+        background .17s ease,
+        transform .17s ease,
+        box-shadow .17s ease;
+}
+
+/* Dedicated feature icon column */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__feature::before {
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 29px;
+
+    border: 1px solid rgba(35, 140, 207, .13);
+    border-radius: 5px;
+
+    background: #E4F3FF;
+    color: #238CCF;
+
+    font-family: var(--cf-body);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Independent progress indicator column */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__feature::after {
+    content: "";
+
+    justify-self: center;
+
+    width: 7px;
+    height: 7px;
+
+    border: 2px solid #4ADBB7;
+    border-radius: 50%;
+
+    background: #FFFFFF;
+
+    box-shadow: 0 0 0 2px rgba(74, 219, 183, .12);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__feature:nth-child(1)::before {
+    content: "◎";
+    font-size: 1.25rem;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__feature:nth-child(2)::before {
+    content: "↗";
+
+    background: #E7EEFF;
+    color: #3673DB;
+
+    font-size: 1.1875rem;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__feature:nth-child(3)::before {
+    content: "✓";
+
+    background: #E2FAF1;
+    color: #118B6B;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__feature:nth-child(4)::before {
+    content: "▥";
+
+    background: #F1F9DC;
+    color: #547E0D;
+
+    font-size: 1.1875rem;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-2px);
+
+    border-color: rgba(35, 140, 207, .43);
+
+    background: #FFFFFF;
+
+    box-shadow:
+        0 6px 16px rgba(35, 140, 207, .10);
+}
+
+
+/* =====================================================================
+   11. MEDIA — CRM APPLICATION VIEWPORT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+
+    padding: 29px 8px 8px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(35, 140, 207, .25);
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #E5F3FE 0 29px,
+            #FFFFFF 29px 100%
+        );
+
+    box-shadow:
+        0 10px 25px rgba(25, 74, 123, .10),
+        inset 0 1px 0 #FFFFFF;
+}
+
+/* Application window controls */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__media::before {
+    content: "●  ●  ●     CLIENTFLOW / OVERVIEW";
+
+    position: absolute;
+
+    top: 7px;
+    left: 11px;
+
+    max-width: calc(100% - 22px);
+
+    overflow: hidden;
+
+    color: #3673DB;
+
+    font-family: var(--cf-data);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: .025em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid rgba(35, 140, 207, .14);
+    border-radius: 5px;
+
+    background: #FFFFFF;
+
+    filter: saturate(1.06) contrast(1.015);
+}
+
+
+/* =====================================================================
+   12. OFFER — CONVERSION PERFORMANCE MODULE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 15px 19px;
+	overflow: hidden;
+	border: 1px solid rgba(35, 140, 207, .24);
+	border-radius: 9px;
+	background: radial-gradient(
+            circle at 92% 16%,
+            rgba(74, 219, 183, 0.9),
+            transparent 42%
+        ),
+        linear-gradient(
+            105deg,
+            #FFFFFF,
+            #E7F4FF
+        );
+	box-shadow: 0 5px 18px rgba(25, 74, 123, .07),
+        inset 0 1px 0 #FFFFFF;
+}
+
+/* CSS-only conversion chart bars */
+
+
+
+
+/* =====================================================================
+   13. OFFER VALUE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	color: #216FBC;
+	font-family: var(--cf-display);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 550;
+	line-height: 1.15;
+	letter-spacing: -.035em;
+	overflow-wrap: normal;
+}
+
+
+/* =====================================================================
+   14. COUPON — LEAD ACTIVATION TOKEN
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: flex;
+    align-items: stretch;
+
+    min-height: 45px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(35, 140, 207, .28);
+    border-radius: 7px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 44px,
+            rgba(35, 140, 207, 0.9) 44px 45px
+        ),
+        #FFFFFF;
+
+    box-shadow: 0 3px 9px rgba(25, 74, 123, .04);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__coupon::before {
+    content: "⌘";
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 45px;
+
+    width: 45px;
+
+    border-right: 1px solid rgba(35, 140, 207, .21);
+
+    background: #E2F2FF;
+    color: #238CCF;
+
+    font-family: var(--cf-body);
+    font-size: 1.3125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__coupon::after {
+    content: "READY TO ACTIVATE";
+
+    position: absolute;
+
+    top: 50%;
+    right: 10px;
+
+    transform: translateY(-50%);
+
+    padding: 5px 7px;
+
+    border: 1px solid rgba(17, 139, 107, .18);
+    border-radius: 4px;
+
+    background: #E1F9EF;
+    color: #118B6B;
+
+    font-family: var(--cf-data);
+    font-size: 0.5rem;
+    font-weight: 600;
+    letter-spacing: .015em;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 8px 134px 8px 12px;
+
+    color: #205B91;
+
+    font-family: var(--cf-data);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================================
+   15. FORM AREA — STANDARD FORM CONTRACT V1
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 7px 0;
+
+    color: var(--cf-ink);
+}
+
+
+/* ---------------------------------------------------------------------
+   Embedded forms
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    color: var(--cf-ink) !important;
+
+    box-shadow: none !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   Field wrappers
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent !important;
+    color: inherit;
+
+    box-shadow: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   Labels
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color) !important;
+
+    font-family: var(--cf-body);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.35;
+    letter-spacing: .018em;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* ---------------------------------------------------------------------
+   Base text controls
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 36px;
+
+    padding: 7px 11px;
+
+    border: var(--rayslead-form-field-border) !important;
+    border-radius: var(--rayslead-form-field-radius);
+
+    background: var(--rayslead-form-field-bg) !important;
+    color: var(--rayslead-form-field-text) !important;
+
+    font-family: var(--cf-body);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    caret-color: #238CCF;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color .16s ease,
+        box-shadow .16s ease,
+        background .16s ease;
+}
+
+
+/* ---------------------------------------------------------------------
+   Explicit input types
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="text"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="email"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="tel"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="url"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="search"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="password"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="number"] {
+    color: var(--rayslead-form-field-text) !important;
+    -webkit-text-fill-color: var(--rayslead-form-field-text);
+}
+
+
+/* ---------------------------------------------------------------------
+   Placeholders
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+
+/* ---------------------------------------------------------------------
+   Textarea
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area textarea {
+    min-height: 72px;
+    resize: vertical;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 26px,
+            rgba(35, 140, 207, 0.9) 26px 27px
+        ),
+        #FFFFFF !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   Select
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: light;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area select option {
+    background: #FFFFFF;
+    color: #143653;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 87px;
+    padding: 7px 10px;
+}
+
+
+/* ---------------------------------------------------------------------
+   Hover
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area select:hover,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area textarea:hover {
+    border-color: var(--rayslead-form-hover-border) !important;
+
+    box-shadow:
+        0 0 0 1px rgba(35, 140, 207, .08),
+        0 2px 8px rgba(35, 140, 207, .06);
+}
+
+
+/* ---------------------------------------------------------------------
+   Focus
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: var(--rayslead-form-focus-border) !important;
+
+    background: #FFFFFF !important;
+
+    box-shadow:
+        inset 3px 0 0 #4ADBB7,
+        var(--rayslead-form-focus-ring) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid #3673DB;
+    outline-offset: 2px;
+}
+
+
+/* ---------------------------------------------------------------------
+   Checkbox
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 4px;
+
+    background: var(--rayslead-form-choice-bg);
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #238CCF;
+
+    background: var(--rayslead-form-choice-active);
+
+    box-shadow: 0 0 0 2px rgba(35, 140, 207, .12);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--rayslead-form-choice-check);
+
+    font-family: Arial, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* ---------------------------------------------------------------------
+   Radio
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: 1px solid rgba(35, 140, 207, .55);
+    border-radius: 50%;
+
+    background: #FFFFFF;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #238CCF;
+
+    background: #238CCF;
+
+    box-shadow:
+        inset 0 0 0 4px #FFFFFF,
+        0 0 0 2px rgba(35, 140, 207, .13);
+}
+
+
+/* ---------------------------------------------------------------------
+   Choice rows
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: #486A84 !important;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+
+    margin: 0;
+
+    cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------------------
+   Toggle
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 64px;
+    height: 25px;
+    padding: 3px;
+
+    border: 1px solid rgba(35, 140, 207, .27);
+    border-radius: 20px;
+
+    background: #DCEAF5;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "OFF";
+
+    display: grid;
+    place-items: center;
+
+    width: 27px;
+    height: 17px;
+
+    border-radius: 15px;
+
+    background: #FFFFFF;
+    color: #68879C;
+
+    font-family: var(--cf-data);
+    font-size: 0.5rem;
+    font-weight: 700;
+
+    box-shadow: 0 1px 3px rgba(25, 74, 123, .12);
+
+    transition: transform .16s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+    border-color: #238CCF;
+    background: #238CCF;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+    content: "ON";
+
+    transform: translateX(30px);
+
+    color: #1763A4;
+}
+
+
+/* ---------------------------------------------------------------------
+   File input
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 4px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 7px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: #486A84;
+
+    font-family: var(--cf-body);
+    font-size: 0.625rem;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(35, 140, 207, .27);
+    border-radius: 5px;
+
+    background: #E2F2FF;
+    color: #216FBC;
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------------------
+   File drop zone
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 13px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 8px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(35, 140, 207, 0.9) 0 2px,
+            transparent 2px 17px
+        ),
+        #F5FAFF;
+
+    color: #5B7B92;
+
+    font-size: 0.6875rem;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: #238CCF;
+
+    background-color: #E2F4FF;
+
+    box-shadow: inset 0 0 0 2px rgba(35, 140, 207, .10);
+}
+
+
+/* ---------------------------------------------------------------------
+   Range
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="range"] {
+    width: 100%;
+    accent-color: #238CCF;
+    cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------------------
+   Color
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 45px;
+    height: 33px;
+
+    padding: 2px;
+
+    border: 1px solid rgba(35, 140, 207, .35);
+    border-radius: 6px;
+
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------------------
+   Date / time
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="date"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="time"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="month"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="week"] {
+    color: #143653 !important;
+    color-scheme: light;
+}
+
+
+/* ---------------------------------------------------------------------
+   Readonly
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #EEF4F9 !important;
+    color: #66859A !important;
+
+    cursor: default;
+}
+
+
+/* ---------------------------------------------------------------------
+   Disabled
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg) !important;
+    color: var(--rayslead-form-disabled-text) !important;
+
+    cursor: not-allowed;
+    opacity: .73;
+}
+
+
+/* ---------------------------------------------------------------------
+   Autofill
+   --------------------------------------------------------------------- *
+
+
+/* ---------------------------------------------------------------------
+   Help text
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+
+/* ---------------------------------------------------------------------
+   Prefix / suffix
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    min-width: 35px;
+    padding: 0 9px;
+
+    border: 1px solid rgba(35, 140, 207, .25);
+    border-radius: 5px;
+
+    background: #E7F3FD;
+    color: #2768B9;
+
+    font-family: var(--cf-data);
+    font-size: 0.625rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   Fieldset / legend
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 11px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 6px;
+    padding: 0 10px 0 0;
+
+    color: #3673DB;
+
+    font-family: var(--cf-data);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: .025em;
+    text-transform: uppercase;
+}
+
+
+/* ---------------------------------------------------------------------
+   Compact form rows
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ---------------------------------------------------------------------
+   Button / image / icon choices
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(35, 140, 207, .24);
+    border-radius: 6px;
+
+    background: #FFFFFF;
+    color: #285578;
+
+    font-family: var(--cf-body);
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    box-shadow: 0 1px 3px rgba(25, 74, 123, .035);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: #238CCF;
+
+    background: #E2F2FF;
+    color: #216FBC;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(35, 140, 207, .13);
+}
+
+
+/* ---------------------------------------------------------------------
+   Submit buttons
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 42px;
+
+    padding: 9px 22px;
+
+    border: var(--rayslead-form-submit-border) !important;
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg) !important;
+    color: var(--rayslead-form-submit-text) !important;
+
+    font-family: var(--cf-body);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: .035em;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform .16s ease,
+        filter .16s ease,
+        box-shadow .16s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.07);
+
+    box-shadow:
+        0 7px 16px rgba(35, 140, 207, .26);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+    outline: 2px solid #3673DB;
+    outline-offset: 4px;
+}
+
+
+/* ---------------------------------------------------------------------
+   Reset / repeater controls
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 31px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(35, 140, 207, .26);
+    border-radius: 6px;
+
+    background: #E7F3FD;
+    color: #2768B9;
+
+    font-family: var(--cf-body);
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------------------
+   Validation
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        inset 3px 0 0 #D64762,
+        0 0 0 2px rgba(214, 71, 98, .10) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        inset 3px 0 0 #4ADBB7,
+        0 0 0 2px rgba(74, 219, 183, .13) !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   Field messages
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-error);
+
+    font-size: 0.625rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-success);
+
+    font-size: 0.625rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+
+/* ---------------------------------------------------------------------
+   Form notices
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 10px 12px;
+
+    border: 1px solid rgba(35, 140, 207, .16);
+    border-left-width: 3px;
+    border-radius: 6px;
+
+    font-size: 0.6875rem;
+    line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-success {
+    border-left-color: #118B6B;
+
+    background: var(--rayslead-form-success-bg);
+    color: #116F56;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-error {
+    border-left-color: #D64762;
+
+    background: var(--rayslead-form-error-bg);
+    color: #B82F4A;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .form-warning {
+    border-left-color: #AA740C;
+
+    background: #FFF7E5;
+    color: #8A5D0B;
+}
+
+
+/* ---------------------------------------------------------------------
+   Loading
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: .57;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+    cursor: wait;
+    filter: saturate(.7);
+}
+
+
+/* ---------------------------------------------------------------------
+   Rating
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rating-stars {
+    color: #238CCF;
+
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #B8CFE0;
+}
+
+
+/* ---------------------------------------------------------------------
+   Signature pad
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 95px;
+
+    border: 1px solid rgba(35, 140, 207, .28);
+    border-bottom: 2px solid #238CCF;
+    border-radius: 7px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 26px,
+            rgba(35, 140, 207, 0.9) 26px 27px
+        ),
+        #FFFFFF;
+}
+
+
+/* ---------------------------------------------------------------------
+   Captcha
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 5px 0;
+    overflow: hidden;
+}
+
+
+/* ---------------------------------------------------------------------
+   Conditional visibility
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   Repeater
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 10px;
+
+    border: 1px solid rgba(35, 140, 207, .19);
+    border-left: 3px solid #238CCF;
+    border-radius: 7px;
+
+    background: #F5FAFF;
+}
+
+
+/* ---------------------------------------------------------------------
+   Numeric scale / Likert
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+
+/* ---------------------------------------------------------------------
+   Upload metadata
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 9px;
+
+    border: 1px solid rgba(35, 140, 207, .23);
+    border-radius: 5px;
+
+    background: #E7F3FD;
+    color: #2768B9;
+
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------------------
+   Input group
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   OTP
+   --------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 6px;
+    max-width: 315px;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 2px;
+    padding-left: 2px;
+
+    font-family: var(--cf-data);
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* =====================================================================
+   FORM RESPONSIVE CONTRACT — MAX 560PX
+   ===================================================================== */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area textarea {
+        width: 100%;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 195px;
+    }
+}
+
+
+/* =====================================================================
+   16. CTA BASE — SALES CONVERSION ACTION
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+
+    min-height: 48px;
+    padding: 0;
+
+    font-family: var(--cf-body);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: .055em;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform .16s ease,
+        filter .16s ease,
+        box-shadow .16s ease;
+}
+
+
+/* =====================================================================
+   17. PRIMARY CTA — CLIENTFLOW ACTIVATION CONTROL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid #267CC5;
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #176BB2 0 44px,
+            #238CCF 44px 57%,
+            #3673DB 57% calc(100% - 44px),
+            #C1E84D calc(100% - 44px)
+        );
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 5px 13px rgba(35, 140, 207, .21),
+        inset 0 1px 0 rgba(255, 255, 255, .21);
+}
+
+/* Independent conversion icon cell */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__cta--primary::before {
+    content: "◎";
+
+    grid-column: 1;
+
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 100%;
+
+    border-right: 1px solid rgba(255, 255, 255, .23);
+
+    color: #FFFFFF;
+
+    font-family: var(--cf-body);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+/* Independent action arrow cell */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__cta--primary::after {
+    content: "→";
+
+    grid-column: 3;
+
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 100%;
+
+    border-left: 1px solid rgba(25, 74, 123, .13);
+
+    color: #1C4B36;
+
+    font-family: var(--cf-body);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__cta--primary:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.045);
+
+    box-shadow:
+        0 9px 20px rgba(35, 140, 207, .29),
+        0 0 0 3px rgba(74, 219, 183, .10);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__cta--primary:hover::after {
+    background: #D4F578;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__cta--primary:active {
+    transform: translateY(1px);
+
+    box-shadow: 0 2px 6px rgba(35, 140, 207, .16);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__cta--primary:focus-visible {
+    outline: 2px solid #3673DB;
+    outline-offset: 4px;
+}
+
+
+/* =====================================================================
+   18. FINE PRINT — ENTERPRISE DATA ASSURANCE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 4px 0 0 22px;
+
+    color: #68879C;
+
+    font-family: var(--cf-body);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__fine-print::before {
+    content: "✓";
+
+    position: absolute;
+
+    top: 3px;
+    left: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 16px;
+    height: 16px;
+
+    border: 1px solid rgba(17, 139, 107, .20);
+    border-radius: 50%;
+
+    background: #DDF8ED;
+    color: #118B6B;
+
+    font-family: var(--cf-body);
+    font-size: 0.625rem;
+    font-weight: 800;
+}
+
+
+/* =====================================================================
+   19. CLOSE CONTROL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 12px;
+    right: 12px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    border: 1px solid rgba(35, 140, 207, .25);
+    border-radius: 7px;
+
+    background: #FFFFFF;
+    color: #3673DB;
+
+    font-family: var(--cf-body);
+    font-size: 1rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 2px 7px rgba(25, 74, 123, .07);
+
+    transition:
+        background .16s ease,
+        color .16s ease,
+        transform .16s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__close:hover {
+    transform: translateY(-1px);
+
+    border-color: #238CCF;
+
+    background: #238CCF;
+    color: #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid #3673DB;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================================
+   20. SUCCESS / ERROR
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-error {
+    padding: 11px 13px;
+
+    border: 1px solid rgba(35, 140, 207, .16);
+    border-left-width: 3px;
+    border-radius: 7px;
+
+    background: #FFFFFF;
+    color: #285578;
+
+    font-size: 0.6875rem;
+    line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-success {
+    border-left-color: #118B6B;
+    background: #E6FAF3;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-error {
+    border-left-color: #D64762;
+    background: #FFF0F3;
+}
+
+
+/* =====================================================================
+   21. COMPATIBILITY
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================================================
+   22. TABLET — MAX 782PX
+   ===================================================================== */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] {
+        --rayslead-theme-headline-size: clamp(1.6875rem, 5vw, 2.4375rem);
+        --rayslead-theme-offer-size: clamp(1.4375rem, 4vw, 1.9375rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__content {
+        gap: 11px;
+        padding: 69px 28px 38px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__content::before {
+        top: 23px;
+        left: 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__content::after {
+        top: 26px;
+        right: 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* =====================================================================
+   23. MOBILE — MAX 480PX
+   ===================================================================== */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] {
+        --rayslead-theme-headline-size: 1.75rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.625em;
+        --rayslead-theme-offer-size: 1.5rem;
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-field-size: 0.75em;
+        --rayslead-theme-cta-size: 0.6875em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__inner {
+        border-radius: 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__content {
+        gap: 10px;
+        padding: 58px 15px 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__content::before {
+        top: 19px;
+        left: 15px;
+
+        max-width: calc(100% - 95px);
+
+        min-height: 24px;
+        padding: 0 8px;
+
+        font-size: 0.4375rem;
+        letter-spacing: 0;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__content::after {
+        top: 19px;
+        right: 15px;
+
+        padding: 4px 6px;
+
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__eyebrow {
+        min-height: 27px;
+        font-size: 0.5625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__headline {
+        max-width: 100%;
+        padding-bottom: 16px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__body {
+        padding: 10px 12px 10px 15px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__features {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 5px;
+        padding-top: 19px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__feature {
+        min-height: 36px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__media {
+        padding-top: 27px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__media::before {
+        font-size: 0.5rem;
+        letter-spacing: 0;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__offer {
+	padding: 12px;
+}
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 39px;
+        width: 39px;
+
+        font-size: 1.125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__coupon::after {
+        right: 6px;
+
+        padding: 4px 5px;
+
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 110px;
+        padding-left: 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 35px;
+        padding: 7px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 65px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__cta {
+        grid-template-columns: 39px minmax(0, 1fr) 39px;
+
+        width: 100%;
+        min-height: 45px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                90deg,
+                #176BB2 0 39px,
+                #238CCF 39px 57%,
+                #3673DB 57% calc(100% - 39px),
+                #C1E84D calc(100% - 39px)
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__cta--primary::before,
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__cta--primary::after {
+        width: 39px;
+        font-size: 1.25rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__close {
+        top: 7px;
+        right: 7px;
+
+        width: 27px;
+        height: 27px;
+    }
+}
+
+
+/* =====================================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ===================================================================== */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] {
+        --rayslead-theme-headline-size: 1.5625rem;
+        --rayslead-theme-offer-size: 1.3125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__content {
+        padding: 54px 11px 25px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__content::before {
+        left: 11px;
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__features::before {
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__offer {
+        padding-right: 58px;
+        padding-left: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__coupon::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__cta {
+        grid-template-columns: 34px minmax(0, 1fr) 34px;
+        min-height: 43px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                90deg,
+                #176BB2 0 34px,
+                #238CCF 34px 57%,
+                #3673DB 57% calc(100% - 34px),
+                #C1E84D calc(100% - 34px)
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__cta--primary::before,
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__cta--primary::after {
+        width: 34px;
+        font-size: 1.125rem;
+    }
+}
+
+
+/* =====================================================================
+   25. HIGH CONTRAST
+   ===================================================================== */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__inner {
+        border: 2px solid #176BB2;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__headline {
+        color: #092F50;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__feature {
+        border-color: #238CCF;
+        color: #143653;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area textarea {
+        border: 2px solid #176BB2 !important;
+        color: #092F50 !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area input[type="checkbox"],
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area input[type="radio"] {
+        border: 2px solid #176BB2;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__cta--primary {
+        border: 2px solid #123F78;
+    }
+}
+
+
+/* =====================================================================
+   26. REDUCED MOTION
+   ===================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] *,
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] *::before,
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__cta--primary:hover,
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__close:hover,
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+    .rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none;
+    }
+}
+
+/* RAYSLEAD FORM + TYPOGRAPHY CONTRACT COMPATIBILITY */
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayscontact-form {
+	display: grid;
+	gap: 5px;
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text, inherit);
+}
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayscontact-field { min-width: 0; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayscontact-control,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area textarea {
+	box-sizing: border-box;
+	max-width: 100%;
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area input[type="checkbox"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area input[type="radio"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area input[type="range"] {
+	accent-color: var(--rayslead-theme-primary, currentColor);
+}
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area input[type="file"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area input[type="color"] { max-width: 100%; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayscontact-control:focus,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area input:focus,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area textarea:focus { outline-offset: 2px; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayscontact-control:disabled,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area input:disabled,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area select:disabled,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area textarea:disabled { cursor: not-allowed; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayscontact-control:read-only,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area textarea[readonly] { cursor: default; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayscontact-control::placeholder { font-size: inherit; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] { font-size: var(--rayslead-theme-font-size, 1rem); line-height: 1.5; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__eyebrow { font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em); line-height: 1.3; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__headline { font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem); line-height: 1.1; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__body p { font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em); line-height: 1.55; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__feature { font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em); line-height: 1.45; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem); line-height: 1.05; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__coupon-code { font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em); line-height: 1.35; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__fine-print { font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em); line-height: 1.45; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayscontact-field > legend { font-size: clamp(0.75em, 0.8125em, 0.875em); line-height: 1.35; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area input[type="submit"],
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__cta {
+	width: auto;
+	max-width: 100%;
+	min-height: 42px;
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	font-weight: 650;
+}
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__headline { font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem); }
+	.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem); }
+}
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__headline { font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem); }
+	.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__offer-value { font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem); }
+	.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayscontact-control,
+	.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area textarea { font-size: 1rem; }
+}
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__headline { font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem); }
+	.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem); }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="cerulean-clientflow-crm"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 255, 255, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

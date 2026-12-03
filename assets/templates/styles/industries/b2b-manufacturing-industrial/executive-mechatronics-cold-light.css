@@ -1,0 +1,3545 @@
+/**
+ * Ray's Lead Capture — Style: Executive Mechatronics — Cold / Light
+ * RAYSLEAD Style CSS Contract: v1
+ * Extended Form Styling Contract
+ */
+
+
+/* ==========================================================
+   1. THEME TOKENS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+	--rayslead-theme-font:
+		"IBM Plex Sans",
+		"Segoe UI",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-heading-font:
+		"Bahnschrift",
+		"DIN Alternate",
+		"Arial Narrow",
+		sans-serif;
+
+	--rayslead-theme-display-font:
+		"Trebuchet MS",
+		"Segoe UI",
+		sans-serif;
+
+	--rayslead-theme-ui-font:
+		"Segoe UI",
+		"Helvetica Neue",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-mono-font:
+		"Lucida Console",
+		Consolas,
+		monospace;
+
+	--rayslead-theme-font-size: 1rem;
+	--rayslead-theme-eyebrow-size: 0.75em;
+	--rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+	--rayslead-theme-body-size: 1em;
+	--rayslead-theme-feature-size: 0.8125em;
+	--rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+	--rayslead-theme-coupon-size: 0.875em;
+	--rayslead-theme-field-size: 1em;
+	--rayslead-theme-cta-size: 0.875em;
+	--rayslead-theme-fine-print-size: 0.75em;
+
+	--mechatronic-teal: #23878C;
+	--mechatronic-teal-dark: #17696D;
+	--mechatronic-teal-deep: #10575B;
+	--mechatronic-teal-light: #5AB5B9;
+
+	--servo-aqua: #4BA6AE;
+	--servo-aqua-light: #79C5CB;
+	--servo-aqua-pale: #BDE3E5;
+
+	--technical-slate: #617E84;
+	--technical-slate-dark: #405F65;
+	--technical-slate-light: #8CA4A8;
+
+	--control-cyan: #42CDD0;
+	--control-cyan-light: #7CE5E7;
+	--control-cyan-pale: #C6F3F3;
+
+	--indicator-green: #66CF9A;
+	--indicator-green-dark: #39966A;
+	--indicator-green-pale: #C9F0DD;
+
+	--control-frost: #DCEBEC;
+	--control-frost-light: #F7FCFC;
+	--control-frost-mid: #CBE1E3;
+	--control-frost-dark: #B7D1D3;
+
+	--engineering-ink: #24464B;
+	--engineering-ink-soft: #47656A;
+	--panel-white: #F9FEFE;
+
+	--rayslead-theme-bg: var(--control-frost);
+	--rayslead-theme-text: var(--engineering-ink);
+	--rayslead-theme-border: rgba(35, 135, 140, 0.28);
+	--rayslead-theme-primary: var(--mechatronic-teal);
+	--rayslead-theme-accent: var(--control-cyan);
+	--rayslead-theme-success: var(--indicator-green-dark);
+	--rayslead-theme-error: #C45462;
+
+	--rayslead-theme-shell-background:
+		radial-gradient(
+			circle at 86% 12%,
+			rgba(66, 205, 208, 0.32) 0 2px,
+			rgba(66, 205, 208, 0.09) 3px 55px,
+			transparent 56px
+		),
+		radial-gradient(
+			circle at 8% 91%,
+			rgba(102, 207, 154, 0.22) 0 2px,
+			rgba(102, 207, 154, 0.06) 3px 72px,
+			transparent 73px
+		),
+		linear-gradient(
+			90deg,
+			rgba(35, 135, 140, 0.07) 1px,
+			transparent 1px
+		),
+		linear-gradient(
+			0deg,
+			rgba(35, 135, 140, 0.07) 1px,
+			transparent 1px
+		),
+		linear-gradient(
+			135deg,
+			#F8FDFD 0%,
+			#E9F5F5 48%,
+			#DCEBEC 100%
+		);
+
+	--rayslead-theme-field-background:
+		linear-gradient(
+			180deg,
+			#FFFFFF 0%,
+			#F3FAFA 100%
+		);
+
+	--rayslead-theme-field-border:
+		1px solid rgba(35, 135, 140, 0.34);
+
+	--rayslead-theme-field-text: #25494E;
+
+	--rayslead-form-label-color: #315B60;
+	--rayslead-form-label-size: 0.8125em;
+	--rayslead-form-label-weight: 650;
+
+	--rayslead-form-help-color: #688489;
+	--rayslead-form-help-size: 0.75em;
+	--rayslead-form-required-color: #C45462;
+
+	--rayslead-form-field-bg: var(--rayslead-theme-field-background);
+	--rayslead-form-field-text: #25494E;
+	--rayslead-form-field-placeholder: #799397;
+	--rayslead-form-field-border: var(--rayslead-theme-field-border);
+	--rayslead-form-field-radius: 5px;
+
+	--rayslead-form-field-shadow:
+		inset 3px 0 0 rgba(75, 166, 174, 0.10),
+		0 2px 5px rgba(36, 70, 75, 0.045);
+
+	--rayslead-form-hover-border: rgba(35, 135, 140, 0.72);
+	--rayslead-form-focus-border: var(--mechatronic-teal);
+
+	--rayslead-form-focus-ring:
+		0 0 0 3px rgba(66, 205, 208, 0.15);
+
+	--rayslead-form-choice-bg:
+		linear-gradient(
+			180deg,
+			#FFFFFF,
+			#EAF7F7
+		);
+
+	--rayslead-form-choice-border:
+		1px solid rgba(35, 135, 140, 0.40);
+
+	--rayslead-form-choice-active: var(--mechatronic-teal);
+	--rayslead-form-choice-check: #FFFFFF;
+
+	--rayslead-form-disabled-bg: #D5E2E3;
+	--rayslead-form-disabled-text: #7B9094;
+
+	--rayslead-form-error: #C45462;
+	--rayslead-form-error-bg: rgba(196, 84, 98, 0.09);
+
+	--rayslead-form-success: #39966A;
+	--rayslead-form-success-bg: rgba(102, 207, 154, 0.12);
+
+	--rayslead-form-warning: #B78935;
+
+	--rayslead-form-submit-bg:
+		linear-gradient(
+			110deg,
+			#176F74 0%,
+			#23878C 58%,
+			#35A9AD 100%
+		);
+
+	--rayslead-form-submit-text: #FFFFFF;
+
+	--rayslead-form-submit-border:
+		1px solid rgba(23, 105, 109, 0.72);
+
+	--rayslead-form-submit-radius: 5px;
+
+	--rayslead-form-submit-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.22),
+		0 5px 12px rgba(35, 135, 140, 0.18);
+
+	--rayslead-form-upload-bg:
+		linear-gradient(
+			135deg,
+			#F9FEFE,
+			#E9F6F6
+		);
+
+	--rayslead-form-upload-border:
+		1px dashed rgba(35, 135, 140, 0.50);
+
+	--rayslead-form-section-border:
+		rgba(35, 135, 140, 0.18);
+
+	box-sizing: border-box;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-font-size);
+
+	color: var(--rayslead-theme-text);
+}
+
+
+/* ==========================================================
+   2. UNIVERSAL BOX SIZING
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] *,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] *::before,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] *::after {
+	box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   3. CAMPAIGN SHELL
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__inner {
+	position: relative;
+	isolation: isolate;
+
+	width: 100%;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(35, 135, 140, 0.34);
+	border-radius: 12px 3px 12px 3px;
+
+	background-color: var(--control-frost);
+	background-image: var(--rayslead-theme-shell-background);
+	background-size:
+		auto,
+		auto,
+		24px 24px,
+		24px 24px,
+		auto;
+
+	color: var(--engineering-ink);
+
+	box-shadow:
+		inset 0 0 0 5px rgba(255, 255, 255, 0.50),
+		inset 0 0 0 6px rgba(35, 135, 140, 0.08),
+		0 24px 52px rgba(35, 92, 98, 0.16);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__inner::before {
+	content: "";
+
+	position: absolute;
+	z-index: 0;
+
+	inset: 12px;
+
+	border:
+		1px solid rgba(35, 135, 140, 0.12);
+
+	border-radius: 7px 1px 7px 1px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--control-cyan) 0 58px,
+			transparent 58px calc(100% - 58px),
+			var(--indicator-green) calc(100% - 58px)
+		)
+		top / 100% 2px no-repeat,
+		linear-gradient(
+			90deg,
+			var(--mechatronic-teal) 0 15%,
+			transparent 15% 85%,
+			var(--servo-aqua) 85%
+		)
+		bottom / 100% 1px no-repeat;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__inner::after {
+	content: "M";
+
+	position: absolute;
+	z-index: 1;
+
+	left: 25px;
+	top: 24px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 39px;
+	height: 39px;
+
+	border: 1px solid var(--mechatronic-teal);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle at center,
+			#FFFFFF 0 32%,
+			transparent 33%
+		),
+		repeating-conic-gradient(
+			from 0deg,
+			var(--control-cyan) 0deg 8deg,
+			transparent 8deg 22deg
+		),
+		linear-gradient(
+			145deg,
+			#EAF9F9,
+			#BFE4E5
+		);
+
+	color: var(--mechatronic-teal-dark);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1;
+
+	box-shadow:
+		0 0 0 4px rgba(66, 205, 208, 0.10),
+		0 5px 12px rgba(35, 135, 140, 0.12);
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   4. POPUP / INLINE MODIFIERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+	width: min(94vw, 780px);
+	max-height: min(92vh, 960px);
+
+	margin: 4vh auto;
+
+	overflow-y: auto;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+	max-width: 100%;
+
+	margin: 0;
+}
+
+
+/* ==========================================================
+   5. CONTENT LAYERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* ==========================================================
+   6. CONTENT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__content {
+	position: relative;
+
+	display: flex;
+	flex-direction: column;
+
+	gap: 12px;
+
+	padding: 74px 54px 50px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__content::before {
+	content: "";
+
+	position: absolute;
+	z-index: -1;
+
+	right: 38px;
+	top: 79px;
+
+	width: 188px;
+	height: 188px;
+
+	border: 1px solid rgba(35, 135, 140, 0.11);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle at center,
+			transparent 0 25px,
+			rgba(66, 205, 208, 0.10) 26px 27px,
+			transparent 28px 51px,
+			rgba(35, 135, 140, 0.08) 52px 53px,
+			transparent 54px
+		),
+		repeating-conic-gradient(
+			from 0deg,
+			rgba(35, 135, 140, 0.15) 0deg 1deg,
+			transparent 1deg 15deg
+		);
+
+	opacity: 0.72;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__content::after {
+	content: "MECHATRONICS / MOTION / CONTROL / 01";
+
+	position: absolute;
+
+	right: 38px;
+	top: 37px;
+
+	color: var(--technical-slate);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	line-height: 1;
+
+	letter-spacing: 0.12em;
+
+	opacity: 0.75;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   7. EYEBROW
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__eyebrow {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: fit-content;
+	max-width: 100%;
+
+	margin: 0;
+
+	padding: 6px 13px 6px 33px;
+
+	border: 1px solid rgba(35, 135, 140, 0.27);
+	border-radius: 3px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(66, 205, 208, 0.9),
+			rgba(255, 255, 255, 0.9)
+		);
+
+	color: var(--mechatronic-teal-dark);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-eyebrow-size);
+	font-weight: 700;
+	line-height: 1.15;
+
+	letter-spacing: 0.13em;
+	text-transform: uppercase;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__eyebrow::before {
+	content: "⌁";
+
+	position: absolute;
+
+	left: 9px;
+	top: 50%;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 15px;
+	height: 15px;
+
+	transform: translateY(-50%);
+
+	border: 1px solid var(--mechatronic-teal);
+	border-radius: 50%;
+
+	background: var(--control-frost-light);
+
+	color: var(--mechatronic-teal);
+
+	font-size: 0.625rem;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   8. HEADLINE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__headline {
+	position: relative;
+
+	max-width: 15em;
+
+	margin: 0;
+
+	padding: 0 0 20px;
+
+	color: #1D5D62;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-headline-size);
+	font-weight: 400;
+	line-height: 1.06;
+
+	letter-spacing: -0.018em;
+
+	text-wrap: balance;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__headline::after {
+	content: "";
+
+	position: absolute;
+
+	left: 0;
+	bottom: 5px;
+
+	width: min(340px, 100%);
+	height: 7px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--mechatronic-teal) 0 56px,
+			transparent 56px 64px,
+			var(--control-cyan) 64px 170px,
+			transparent 170px 178px,
+			var(--indicator-green) 178px 208px,
+			transparent 208px
+		)
+		center / 100% 2px no-repeat,
+		linear-gradient(
+			90deg,
+			rgba(35, 135, 140, 0.18),
+			rgba(35, 135, 140, 0)
+		)
+		bottom / 100% 1px no-repeat;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__headline strong {
+	color: var(--mechatronic-teal);
+
+	font-weight: 500;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__headline em {
+	color: var(--servo-aqua);
+
+	font-weight: 400;
+	font-style: normal;
+}
+
+
+/* ==========================================================
+   9. BODY COPY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__body {
+	position: relative;
+
+	max-width: 67ch;
+
+	margin: 0;
+
+	padding: 11px 42px 11px 17px;
+
+	border: 1px solid rgba(35, 135, 140, 0.18);
+	border-left: 3px solid var(--servo-aqua);
+
+	border-radius: 3px 9px 3px 3px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(255, 255, 255, 0.88),
+			rgba(225, 244, 244, 0.9)
+		);
+
+	color: #3F6267;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-body-size);
+	font-weight: 400;
+	line-height: 1.48;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__body::after {
+	content: "●";
+
+	position: absolute;
+
+	right: 14px;
+	top: 14px;
+
+	color: var(--indicator-green);
+
+	font-size: 0.5625rem;
+	line-height: 1;
+
+	text-shadow:
+		0 0 0 4px rgba(102, 207, 154, 0.13);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__body strong {
+	color: var(--mechatronic-teal-dark);
+
+	font-weight: 650;
+}
+
+
+/* ==========================================================
+   10. FEATURES
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__features {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 6px 9px;
+
+	width: 100%;
+
+	margin: 3px 0 0;
+
+	padding: 20px 0 0;
+
+	border-top: 1px solid rgba(35, 135, 140, 0.20);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__features::before {
+	content: "SYSTEM CAPABILITIES";
+
+	position: absolute;
+
+	left: 0;
+	top: -7px;
+
+	padding-right: 10px;
+
+	background: #EDF7F7;
+
+	color: var(--technical-slate-dark);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	line-height: 14px;
+
+	letter-spacing: 0.12em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__feature {
+	position: relative;
+
+	display: flex;
+	align-items: center;
+
+	gap: 9px;
+
+	min-width: 0;
+	min-height: 36px;
+
+	padding: 5px 23px 5px 5px;
+
+	border: 1px solid rgba(35, 135, 140, 0.15);
+	border-radius: 4px;
+
+	background:
+		linear-gradient(
+			100deg,
+			rgba(255, 255, 255, 0.90),
+			rgba(219, 241, 242, 0.9)
+		);
+
+	color: #315B60;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-feature-size);
+	font-weight: 600;
+	line-height: 1.25;
+
+	overflow-wrap: anywhere;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+	transition:
+		border-color 150ms ease,
+		background 150ms ease,
+		transform 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__feature::before {
+	position: relative;
+
+	flex: 0 0 25px;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 25px;
+	height: 25px;
+
+	border: 1px solid rgba(35, 135, 140, 0.48);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#FFFFFF 0 28%,
+			transparent 30%
+		),
+		repeating-conic-gradient(
+			var(--control-cyan) 0deg 12deg,
+			transparent 12deg 32deg
+		),
+		#DDF4F4;
+
+	color: var(--mechatronic-teal-dark);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__feature:nth-child(1)::before {
+	content: "M1";
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__feature:nth-child(2)::before {
+	content: "S2";
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__feature:nth-child(3)::before {
+	content: "C3";
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__feature:nth-child(4)::before {
+	content: "I4";
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__feature::after {
+	content: "";
+
+	position: absolute;
+
+	right: 9px;
+	top: 50%;
+
+	width: 6px;
+	height: 6px;
+
+	transform: translateY(-50%);
+
+	border-radius: 50%;
+
+	background: var(--indicator-green);
+
+	box-shadow:
+		0 0 0 3px rgba(102, 207, 154, 0.13);
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__feature:hover {
+	transform: translateY(-1px);
+
+	border-color: rgba(35, 135, 140, 0.36);
+
+	background:
+		linear-gradient(
+			100deg,
+			#FFFFFF,
+			#D7F2F3
+		);
+}
+
+
+/* ==========================================================
+   11. MEDIA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__media {
+	position: relative;
+
+	width: 100%;
+
+	padding: 6px 6px 21px;
+
+	border: 1px solid rgba(35, 135, 140, 0.30);
+	border-radius: 3px 14px 3px 3px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--control-cyan) 0 18%,
+			var(--mechatronic-teal) 18% 54%,
+			var(--indicator-green) 54% 64%,
+			transparent 64%
+		)
+		top / 100% 3px no-repeat,
+		linear-gradient(
+			135deg,
+			#F9FEFE,
+			#CBE6E7
+		);
+
+	box-shadow:
+		inset 0 0 0 2px rgba(255, 255, 255, 0.72),
+		5px 5px 0 rgba(35, 135, 140, 0.08),
+		0 13px 26px rgba(35, 92, 98, 0.12);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__media::before {
+	content: "VISION MODULE / OPTICAL INPUT";
+
+	position: absolute;
+	z-index: 2;
+
+	left: 13px;
+	bottom: 7px;
+
+	color: var(--technical-slate-dark);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	line-height: 1;
+
+	letter-spacing: 0.12em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__media::after {
+	content: "◎";
+
+	position: absolute;
+	z-index: 2;
+
+	right: 13px;
+	top: 13px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 34px;
+	height: 34px;
+
+	border: 1px solid rgba(35, 135, 140, 0.58);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#F9FFFF 0 25%,
+			#BEEAEC 27% 43%,
+			#23878C 45% 48%,
+			#F4FFFF 50%
+		);
+
+	color: var(--mechatronic-teal-dark);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.875rem;
+	line-height: 1;
+
+	box-shadow:
+		0 4px 10px rgba(35, 92, 98, 0.16);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__image {
+	display: block;
+
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+
+	border: 1px solid rgba(35, 135, 140, 0.13);
+	border-radius: 1px 9px 1px 1px;
+
+	filter:
+		saturate(0.92)
+		contrast(1.03)
+		brightness(1.04);
+}
+
+
+/* ==========================================================
+   12. OFFER
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 10px 15px;
+	overflow: hidden;
+	border: 1px solid rgba(35, 135, 140, 0.24);
+	border-left: 4px solid var(--control-cyan);
+	border-radius: 3px 10px 3px 3px;
+	background: linear-gradient(
+			105deg,
+			#FFFFFF 0%,
+			#E3F4F4 62%,
+			#C7EBEC 100%
+		);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+
+/* ==========================================================
+   13. OFFER VALUE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: var(--mechatronic-teal-dark);
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.015em;
+	overflow-wrap: normal;
+}
+
+
+/* ==========================================================
+   14. COUPON
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__coupon {
+	position: relative;
+
+	display: flex;
+	align-items: stretch;
+
+	min-height: 54px;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(35, 135, 140, 0.32);
+	border-radius: 6px 2px 6px 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(35, 135, 140, 0.9) 1px,
+			transparent 1px
+		),
+		linear-gradient(
+			0deg,
+			rgba(35, 135, 140, 0.9) 1px,
+			transparent 1px
+		),
+		linear-gradient(
+			90deg,
+			#F9FFFF,
+			#E4F4F4
+		);
+
+	background-size:
+		12px 12px,
+		12px 12px,
+		auto;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.90),
+		3px 3px 0 rgba(35, 135, 140, 0.07);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__coupon::before {
+	content: "01";
+
+	flex: 0 0 50px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 50px;
+
+	border-right: 1px solid rgba(255, 255, 255, 0.30);
+
+	background:
+		linear-gradient(
+			145deg,
+			var(--mechatronic-teal),
+			#176D72
+		);
+
+	color: #FFFFFF;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.08em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__coupon::after {
+	content: "CONTROL / AUTHORIZED";
+
+	position: absolute;
+
+	right: 12px;
+	top: 50%;
+
+	transform: translateY(-50%);
+
+	color: rgba(64, 95, 101, 0.55);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	line-height: 1;
+
+	letter-spacing: 0.10em;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__coupon-code {
+	position: relative;
+	z-index: 1;
+
+	display: flex;
+	align-items: center;
+
+	min-width: 0;
+
+	padding: 9px 100px 9px 14px;
+
+	color: var(--mechatronic-teal-dark);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-theme-coupon-size);
+	font-weight: 700;
+	line-height: 1.3;
+
+	letter-spacing: 0.065em;
+	text-transform: uppercase;
+
+	overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   15. FORM AREA — STANDARD FORM CONTRACT v1
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area {
+	display: flex;
+	flex-direction: column;
+
+	gap: 5px;
+
+	width: 100%;
+	min-width: 0;
+
+	padding: 9px;
+
+	border: 1px solid rgba(35, 135, 140, 0.24);
+	border-radius: 7px 2px 7px 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--control-cyan) 0 28px,
+			var(--indicator-green) 28px 39px,
+			transparent 39px
+		)
+		top / 100% 2px no-repeat,
+		linear-gradient(
+			135deg,
+			#FBFFFF,
+			#EAF6F6
+		);
+
+	color: var(--engineering-ink);
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.95),
+		0 9px 20px rgba(35, 92, 98, 0.09);
+}
+
+
+/* Embedded form normalization */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	border: 0 !important;
+	border-radius: 0 !important;
+
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+
+	color: var(--engineering-ink) !important;
+
+	box-shadow: none !important;
+}
+
+
+/* Field wrappers */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+	width: 100%;
+	min-width: 0;
+
+	background: transparent !important;
+
+	color: inherit;
+
+	box-shadow: none;
+}
+
+
+/* Labels */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rcf-label {
+	display: block;
+
+	margin: 0 0 4px;
+
+	color: var(--rayslead-form-label-color) !important;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-label-size);
+	font-weight: var(--rayslead-form-label-weight);
+	line-height: 1.25;
+
+	letter-spacing: 0.025em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .is-required {
+	color: var(--rayslead-form-required-color);
+}
+
+
+/* Text controls */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area textarea {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 40px;
+
+	padding: 7px 10px;
+
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius);
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-field-size);
+	font-weight: 400;
+	line-height: 1.35;
+
+	box-shadow: var(--rayslead-form-field-shadow);
+
+	transition:
+		border-color 150ms ease,
+		box-shadow 150ms ease,
+		background 150ms ease;
+}
+
+
+/* Explicit typed inputs */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="number"] {
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius) !important;
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	box-shadow: var(--rayslead-form-field-shadow) !important;
+
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+}
+
+
+/* Placeholder */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area textarea::placeholder {
+	color: var(--rayslead-form-field-placeholder);
+
+	opacity: 0.84;
+}
+
+
+/* Textarea */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area textarea {
+	min-height: 76px;
+
+	resize: vertical;
+
+	background:
+		linear-gradient(
+			90deg,
+			transparent 0 24px,
+			rgba(66, 205, 208, 0.9) 24px 25px,
+			transparent 25px
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 20px,
+			rgba(35, 135, 140, 0.9) 20px 21px
+		),
+		linear-gradient(
+			180deg,
+			#FFFFFF,
+			#F2FAFA
+		) !important;
+}
+
+
+/* Select */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area select {
+	appearance: auto;
+	-webkit-appearance: menulist;
+
+	cursor: pointer;
+
+	color-scheme: light;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area select[multiple] {
+	min-height: 94px;
+
+	padding: 7px;
+}
+
+
+/* Hover */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area textarea:hover {
+	border-color: var(--rayslead-form-hover-border) !important;
+}
+
+
+/* Focus */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area textarea:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border) !important;
+
+	background:
+		linear-gradient(
+			180deg,
+			#FFFFFF,
+			#F5FFFF
+		) !important;
+
+	box-shadow:
+		inset 3px 0 0 var(--control-cyan),
+		var(--rayslead-form-focus-ring),
+		0 4px 9px rgba(35, 135, 140, 0.06) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area :focus-visible {
+	outline: none;
+}
+
+
+/* Checkbox */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	flex: 0 0 18px;
+
+	width: 18px;
+	height: 18px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 3px;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+	vertical-align: middle;
+
+	box-shadow:
+		inset 0 0 0 2px rgba(255, 255, 255, 0.62);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="checkbox"]:hover {
+	border-color: var(--mechatronic-teal);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+	border-color: var(--mechatronic-teal-dark);
+
+	background:
+		linear-gradient(
+			145deg,
+			var(--control-cyan),
+			var(--mechatronic-teal)
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+	content: "✓";
+
+	position: absolute;
+	inset: 0;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	color: #FFFFFF;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+
+/* Radio */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	flex: 0 0 18px;
+
+	width: 18px;
+	height: 18px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 50%;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="radio"]:hover {
+	border-color: var(--mechatronic-teal);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+	border-color: var(--mechatronic-teal);
+
+	background: var(--mechatronic-teal);
+
+	box-shadow:
+		inset 0 0 0 5px #FFFFFF,
+		0 0 0 2px rgba(66, 205, 208, 0.12);
+}
+
+
+/* Choice rows */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .terms-field {
+	display: flex;
+	align-items: flex-start;
+
+	gap: 8px;
+
+	color: var(--rayslead-form-label-color) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+	display: inline;
+
+	margin: 0;
+
+	cursor: pointer;
+}
+
+
+/* Toggle */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: 42px;
+	height: 22px;
+
+	padding: 2px;
+
+	border: 1px solid rgba(35, 135, 140, 0.40);
+	border-radius: 12px;
+
+	background:
+		linear-gradient(
+			180deg,
+			#C8DADB,
+			#E6F0F0
+		);
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+	content: "";
+
+	width: 16px;
+	height: 16px;
+
+	border-radius: 50%;
+
+	background: #FFFFFF;
+
+	box-shadow:
+		0 1px 4px rgba(36, 70, 75, 0.20);
+
+	transition:
+		transform 150ms ease,
+		background 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+	border-color: var(--mechatronic-teal);
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--mechatronic-teal),
+			var(--control-cyan)
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+	transform: translateX(20px);
+
+	background: #FFFFFF;
+}
+
+
+/* File upload */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+
+	padding: 6px 7px;
+
+	border: var(--rayslead-form-upload-border);
+
+	border-radius: 4px;
+
+	background: var(--rayslead-form-upload-bg);
+
+	color: #48686D;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+	margin-right: 9px;
+
+	padding: 7px 11px;
+
+	border: 1px solid rgba(23, 105, 109, 0.52);
+	border-radius: 3px;
+
+	background:
+		linear-gradient(
+			135deg,
+			var(--mechatronic-teal),
+			var(--servo-aqua)
+		);
+
+	color: #FFFFFF;
+
+	font: inherit;
+	font-weight: 650;
+
+	cursor: pointer;
+}
+
+
+/* File drop zone */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .file-drop-zone {
+	position: relative;
+
+	padding: 12px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 5px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(35, 135, 140, 0.9) 1px,
+			transparent 1px
+		),
+		linear-gradient(
+			0deg,
+			rgba(35, 135, 140, 0.9) 1px,
+			transparent 1px
+		),
+		var(--rayslead-form-upload-bg);
+
+	background-size:
+		12px 12px,
+		12px 12px,
+		auto;
+
+	color: #537378;
+
+	text-align: center;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+	border-color: var(--control-cyan);
+
+	background-color: rgba(66, 205, 208, 0.9);
+
+	box-shadow:
+		inset 0 0 0 2px rgba(66, 205, 208, 0.12);
+}
+
+
+/* Range */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="range"] {
+	width: 100%;
+	height: 22px;
+
+	margin: 0;
+
+	accent-color: var(--mechatronic-teal);
+
+	cursor: pointer;
+}
+
+
+/* Color */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="color"] {
+	width: 46px;
+	height: 35px;
+
+	padding: 3px;
+
+	border: 1px solid rgba(35, 135, 140, 0.40);
+	border-radius: 4px;
+
+	background: #F8FFFF;
+
+	cursor: pointer;
+}
+
+
+/* Native date / time */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="time"],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="week"] {
+	color: var(--engineering-ink) !important;
+
+	color-scheme: light;
+}
+
+
+/* Readonly / disabled */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area textarea[readonly] {
+	border-style: dashed !important;
+
+	background:
+		linear-gradient(
+			180deg,
+			#EFF7F7,
+			#E4EEEE
+		) !important;
+
+	cursor: default;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area :disabled {
+	background: var(--rayslead-form-disabled-bg) !important;
+
+	color: var(--rayslead-form-disabled-text) !important;
+
+	cursor: not-allowed;
+
+	opacity: 0.72;
+}
+
+
+/* Autofill *
+
+
+/* Help text */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-description {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.3;
+}
+
+
+/* Prefix / suffix */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .input-suffix {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	padding: 0 10px;
+
+	border: 1px solid rgba(35, 135, 140, 0.35);
+
+	background:
+		linear-gradient(
+			180deg,
+			#DDF5F5,
+			#C8E9EA
+		);
+
+	color: var(--mechatronic-teal-dark);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+}
+
+
+/* Fieldset / legend */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area fieldset {
+	min-width: 0;
+
+	margin: 0;
+	padding: 12px 0;
+
+	border: 0;
+	border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area legend {
+	margin: 0 0 8px;
+	padding: 0 12px 0 0;
+
+	color: var(--mechatronic-teal-dark);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	line-height: 1.3;
+
+	letter-spacing: 0.02em;
+}
+
+
+/* Form rows */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* Button / image / icon choices */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .icon-choice {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 34px;
+
+	padding: 6px 11px;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 4px;
+
+	background: var(--rayslead-form-choice-bg);
+
+	color: #365E63;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	line-height: 1.25;
+
+	cursor: pointer;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.82);
+
+	transition:
+		border-color 150ms ease,
+		background 150ms ease,
+		color 150ms ease,
+		transform 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .button-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .image-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .icon-choice:hover {
+	transform: translateY(-1px);
+
+	border-color: var(--control-cyan);
+
+	color: var(--mechatronic-teal-dark);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+	border-color: var(--mechatronic-teal);
+
+	background:
+		linear-gradient(
+			135deg,
+			var(--mechatronic-teal),
+			var(--servo-aqua)
+		);
+
+	color: #FFFFFF;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+
+/* Submit */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	max-width: 100%;
+	min-height: 41px;
+
+	padding: 8px 20px;
+
+	border: var(--rayslead-form-submit-border) !important;
+	border-radius: var(--rayslead-form-submit-radius);
+
+	background: var(--rayslead-form-submit-bg) !important;
+
+	color: var(--rayslead-form-submit-text) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	box-shadow: var(--rayslead-form-submit-shadow);
+
+	transition:
+		transform 150ms ease,
+		filter 150ms ease,
+		box-shadow 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+	transform: translateY(-1px);
+
+	filter: saturate(1.10) brightness(1.04);
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.24),
+		0 7px 15px rgba(35, 135, 140, 0.22);
+}
+
+
+/* Reset / repeater controls */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .repeater-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	min-height: 33px;
+
+	padding: 6px 10px;
+
+	border: 1px solid rgba(35, 135, 140, 0.42);
+	border-radius: 4px;
+
+	background:
+		linear-gradient(
+			180deg,
+			#F9FFFF,
+			#DDF1F2
+		);
+
+	color: var(--mechatronic-teal-dark);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	font-weight: 650;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area button[type="reset"]:hover,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area input[type="reset"]:hover,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .repeater-add:hover,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .repeater-remove:hover {
+	border-color: var(--control-cyan);
+
+	background:
+		linear-gradient(
+			180deg,
+			#FFFFFF,
+			#CFF0F1
+		);
+}
+
+
+/* Validation */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+	border-color: var(--rayslead-form-error) !important;
+
+	box-shadow:
+		inset 3px 0 0 var(--rayslead-form-error),
+		0 0 0 2px var(--rayslead-form-error-bg) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .is-valid {
+	border-color: var(--rayslead-form-success) !important;
+
+	box-shadow:
+		inset 3px 0 0 var(--indicator-green),
+		0 0 0 2px var(--rayslead-form-success-bg) !important;
+}
+
+
+/* Field messages */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .error-message {
+	margin-top: 3px;
+
+	color: #B44151;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 650;
+	line-height: 1.3;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .success-message {
+	margin-top: 3px;
+
+	color: #287C56;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 650;
+	line-height: 1.3;
+}
+
+
+/* Form messages */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-warning {
+	padding: 8px 10px;
+
+	border-radius: 4px;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-success {
+	border: 1px solid #66CF9A;
+	border-left-width: 4px;
+
+	background: #E5F8EF;
+
+	color: #287C56;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-error {
+	border: 1px solid #D26A77;
+	border-left-width: 4px;
+
+	background: #FFF0F2;
+
+	color: #A53D4B;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .form-warning {
+	border: 1px solid #D3A64E;
+	border-left-width: 4px;
+
+	background: #FFF8E5;
+
+	color: #8A6621;
+}
+
+
+/* Loading */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .is-loading,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area [aria-busy="true"] {
+	opacity: 0.62;
+
+	cursor: wait;
+
+	pointer-events: none;
+}
+
+
+/* Rating */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rating-stars {
+	color: var(--control-cyan);
+
+	font-size: 1.125rem;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rating .is-inactive,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+	color: rgba(97, 126, 132, 0.25);
+}
+
+
+/* Signature */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .signature-pad {
+	min-height: 100px;
+
+	border: var(--rayslead-form-field-border);
+	border-radius: 5px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(35, 135, 140, 0.9) 1px,
+			transparent 1px
+		),
+		linear-gradient(
+			0deg,
+			rgba(35, 135, 140, 0.9) 1px,
+			transparent 1px
+		),
+		linear-gradient(
+			180deg,
+			#FFFFFF,
+			#F1FAFA
+		);
+
+	background-size:
+		16px 16px,
+		16px 16px,
+		auto;
+
+	box-shadow: var(--rayslead-form-field-shadow);
+}
+
+
+/* CAPTCHA */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .captcha-wrapper {
+	margin: 5px 0;
+
+	max-width: 100%;
+
+	overflow: hidden;
+}
+
+
+/* Conditional */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+	display: none !important;
+}
+
+
+/* Repeater */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .repeater-row {
+	padding: 8px;
+
+	border: 1px dashed rgba(35, 135, 140, 0.36);
+	border-radius: 4px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(35, 135, 140, 0.9) 1px,
+			transparent 1px
+		),
+		linear-gradient(
+			0deg,
+			rgba(35, 135, 140, 0.9) 1px,
+			transparent 1px
+		),
+		rgba(255, 255, 255, 0.9);
+
+	background-size:
+		14px 14px,
+		14px 14px,
+		auto;
+}
+
+
+/* Numeric scale / Likert */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .likert {
+	display: flex;
+	flex-wrap: wrap;
+
+	gap: 5px;
+}
+
+
+/* File information */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .file-name,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .upload-status {
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.3;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .file-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	padding: 4px 8px;
+
+	border: 1px solid var(--mechatronic-teal);
+	border-radius: 3px;
+
+	background: rgba(66, 205, 208, 0.9);
+
+	color: var(--mechatronic-teal-dark);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 650;
+
+	cursor: pointer;
+}
+
+
+/* Composite input groups */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .input-group {
+	display: flex;
+
+	width: 100%;
+	min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .input-group > select {
+	flex: 1 1 auto;
+
+	min-width: 0;
+}
+
+
+/* OTP */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .otp-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+
+	gap: 5px;
+
+	max-width: 330px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__form-area .otp-fields input {
+	min-width: 0;
+
+	padding-right: 4px;
+	padding-left: 4px;
+
+	text-align: center;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-weight: 700;
+
+	color: var(--mechatronic-teal-dark) !important;
+}
+
+
+/* ==========================================================
+   16. CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__cta {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 46px;
+
+	padding: 10px 58px;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.105em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	transition:
+		transform 150ms ease,
+		box-shadow 150ms ease,
+		filter 150ms ease;
+}
+
+
+/* ==========================================================
+   17. PRIMARY CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__cta--primary {
+	overflow: hidden;
+
+	border: 1px solid #176B70;
+	border-radius: 5px 13px 5px 5px;
+
+	background:
+		linear-gradient(
+			105deg,
+			#176B70 0%,
+			#23878C 55%,
+			#42B8BD 100%
+		);
+
+	color: #FFFFFF;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.24),
+		inset 0 -3px 0 rgba(16, 87, 91, 0.28),
+		0 8px 18px rgba(35, 135, 140, 0.22);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__cta--primary::before {
+	content: "⏵";
+
+	position: absolute;
+
+	left: 10px;
+	top: 50%;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 28px;
+	height: 28px;
+
+	transform: translateY(-50%);
+
+	border: 1px solid rgba(255, 255, 255, 0.50);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#FFFFFF 0 14%,
+			transparent 16%
+		),
+		repeating-conic-gradient(
+			var(--control-cyan-light) 0deg 9deg,
+			transparent 9deg 24deg
+		),
+		rgba(15, 89, 94, 0.42);
+
+	color: #FFFFFF;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__cta--primary::after {
+	content: "→";
+
+	position: absolute;
+
+	right: 17px;
+	top: 50%;
+
+	transform: translateY(-52%);
+
+	color: var(--control-cyan-light);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 1.0625rem;
+	font-weight: 400;
+	line-height: 1;
+
+	transition: transform 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__cta:hover {
+	transform: translateY(-1px);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__cta--primary:hover {
+	filter: saturate(1.12) brightness(1.04);
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.28),
+		inset 0 -3px 0 rgba(16, 87, 91, 0.25),
+		0 11px 22px rgba(35, 135, 140, 0.26);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__cta--primary:hover::after {
+	transform: translate(3px, -52%);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__cta:active {
+	transform: translateY(1px);
+
+	box-shadow:
+		inset 0 2px 3px rgba(16, 87, 91, 0.24),
+		0 4px 9px rgba(35, 135, 140, 0.18);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__cta:focus-visible {
+	outline: 2px solid var(--control-cyan);
+	outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   18. FINE PRINT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__fine-print {
+	position: relative;
+
+	margin: 0;
+
+	padding: 5px 0 0 20px;
+
+	color: #5D7A80;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-fine-print-size);
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__fine-print::before {
+	content: "●";
+
+	position: absolute;
+
+	left: 3px;
+	top: 9px;
+
+	color: var(--indicator-green);
+
+	font-size: 0.4375rem;
+	line-height: 1;
+
+	box-shadow:
+		0 0 0 3px rgba(102, 207, 154, 0.11);
+}
+
+
+/* ==========================================================
+   19. CLOSE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__close {
+	position: absolute;
+	z-index: 5;
+
+	top: 18px;
+	right: 18px;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 31px;
+	height: 31px;
+
+	padding: 0;
+
+	border: 1px solid rgba(35, 135, 140, 0.42);
+	border-radius: 50%;
+
+	background:
+		linear-gradient(
+			145deg,
+			#FFFFFF,
+			#D2EEEE
+		);
+
+	color: var(--mechatronic-teal-dark);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	line-height: 1;
+
+	cursor: pointer;
+
+	box-shadow:
+		inset 0 0 0 3px rgba(66, 205, 208, 0.07),
+		0 4px 10px rgba(35, 92, 98, 0.12);
+
+	transition:
+		transform 150ms ease,
+		background 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__close:hover {
+	transform: rotate(45deg);
+
+	background:
+		linear-gradient(
+			145deg,
+			#FFFFFF,
+			#BDEBEC
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__close:focus-visible {
+	outline: 2px solid var(--control-cyan);
+	outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   20. SUCCESS / ERROR
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-success,
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-error {
+	padding: 9px 11px;
+
+	border: 1px solid rgba(35, 135, 140, 0.22);
+	border-left: 4px solid var(--rayslead-theme-success);
+	border-radius: 4px;
+
+	background:
+		linear-gradient(
+			180deg,
+			#FFFFFF,
+			#EDF9F9
+		);
+
+	color: #315B60;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-success {
+	border-left-color: var(--indicator-green);
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-error {
+	border-left-color: var(--rayslead-theme-error);
+}
+
+
+/* ==========================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__body p {
+	color: inherit;
+
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__body p:first-child {
+	margin-top: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+.rayslead-campaign__body p:last-child {
+	margin-bottom: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+[hidden] {
+	display: none !important;
+}
+
+
+/* ==========================================================
+   22. TABLET — MAX 782PX
+   ========================================================== */
+
+@media (max-width: 782px) {
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] {
+		--rayslead-theme-headline-size: clamp(1.9375rem, 5vw, 2.4375rem);
+		--rayslead-theme-offer-size: clamp(1.75rem, 4.55vw, 2.125rem);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"].rayslead-campaign--popup
+	.rayslead-campaign__inner {
+		width: calc(100vw - 24px);
+		max-height: calc(100vh - 24px);
+
+		margin: 12px auto;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__content {
+		gap: 11px;
+
+		padding: 67px 31px 38px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__content::before {
+		right: -66px;
+
+		opacity: 0.44;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__cta {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   23. FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================== */
+
+@media (max-width: 560px) {
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area textarea {
+		max-width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area .form-row,
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area .form-row--3 {
+		grid-template-columns: 1fr;
+
+		gap: 5px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area .input-group {
+		flex-wrap: wrap;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area .otp-fields {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+
+		max-width: 205px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area button[type="submit"],
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area input[type="submit"] {
+		width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area .file-drop-zone {
+		padding: 10px;
+	}
+}
+
+
+/* ==========================================================
+   24. MOBILE — MAX 480PX
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] {
+		--rayslead-theme-font-size: 0.9375rem;
+		--rayslead-theme-eyebrow-size: 0.5625em;
+		--rayslead-theme-headline-size: 1.8125rem;
+		--rayslead-theme-body-size: 0.875em;
+		--rayslead-theme-feature-size: 0.6875em;
+		--rayslead-theme-offer-size: 1.75rem;
+		--rayslead-theme-coupon-size: 0.75em;
+		--rayslead-theme-field-size: 0.8125em;
+		--rayslead-theme-cta-size: 0.6875em;
+		--rayslead-theme-fine-print-size: 0.625em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__inner {
+		border-radius: 8px 2px 8px 2px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__inner::before {
+		inset: 7px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__inner::after {
+		left: 11px;
+		top: 11px;
+
+		width: 34px;
+		height: 34px;
+
+		font-size: 0.625rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__content {
+		gap: 10px;
+
+		padding: 53px 16px 27px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__content::before,
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__content::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__eyebrow {
+		padding: 5px 9px 5px 29px;
+
+		letter-spacing: 0.09em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__headline {
+		max-width: 100%;
+
+		padding-bottom: 19px;
+
+		line-height: 1.08;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__body {
+		padding: 9px 34px 9px 13px;
+
+		line-height: 1.44;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__features {
+		grid-template-columns: 1fr;
+
+		gap: 4px;
+
+		padding-top: 18px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__feature {
+		min-height: 34px;
+
+		padding: 4px 21px 4px 4px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__feature::before {
+		flex-basis: 24px;
+
+		width: 24px;
+		height: 24px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__media {
+		padding: 5px 5px 18px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__offer {
+		padding: 9px 10px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__coupon {
+		min-height: 51px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 43px;
+
+		width: 43px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__coupon::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__coupon-code {
+		padding: 9px 11px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area {
+		padding: 6px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area select {
+		min-height: 38px;
+
+		padding: 7px 9px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area textarea {
+		min-height: 70px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__cta {
+		width: 100%;
+		min-height: 44px;
+
+		padding: 9px 47px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__cta--primary::before {
+		left: 8px;
+
+		width: 25px;
+		height: 25px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__cta--primary::after {
+		right: 13px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__close {
+		top: 10px;
+		right: 10px;
+
+		width: 29px;
+		height: 29px;
+	}
+}
+
+
+/* ==========================================================
+   25. VERY SMALL MOBILE — MAX 360PX
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] {
+		--rayslead-theme-headline-size: 1.625rem;
+		--rayslead-theme-offer-size: 1.625rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__content {
+		padding: 49px 12px 22px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__headline {
+		line-height: 1.09;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__body {
+		padding: 9px 31px 9px 12px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__feature {
+		min-height: 33px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__feature::before {
+		flex: 0 0 23px;
+
+		width: 23px;
+		height: 23px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__offer {
+		padding: 8px 9px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 39px;
+
+		width: 39px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__coupon-code {
+		padding: 8px 9px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__cta {
+		min-height: 42px;
+
+		padding: 8px 40px;
+
+		letter-spacing: 0.075em;
+	}
+}
+
+
+/* ==========================================================
+   26. HIGH CONTRAST
+   ========================================================== */
+
+@media (prefers-contrast: more) {
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__inner {
+		border-width: 2px;
+		border-color: var(--mechatronic-teal-dark);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__headline,
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__feature,
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__fine-print {
+		color: #123F43;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__feature,
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__media,
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__coupon {
+		border-color: var(--mechatronic-teal);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__form-area textarea {
+		border-width: 2px;
+		border-color: var(--mechatronic-teal-dark);
+
+		color: #153F43 !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__cta--primary {
+		border-width: 2px;
+		border-color: #10575B;
+	}
+}
+
+
+/* ==========================================================
+   27. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] *,
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] *::before,
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__feature:hover,
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__cta:hover,
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"]
+	.rayslead-campaign__close:hover {
+		transform: none;
+	}
+}
+
+/* ==========================================================
+   RAYSLEAD FORM STYLING CONTRACT — COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayscontact-form {
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text);
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayscontact-field {
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayscontact-control {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayscontact-control:focus {
+	outline-offset: 2px;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayscontact-control:disabled {
+	cursor: not-allowed;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayscontact-control:read-only {
+	cursor: default;
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   Enforces semantic readability limits while preserving each
+   theme's existing font families and in-range visual character.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayscontact-control::placeholder {
+	font-size: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+}
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="executive-mechatronics-cold-light"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 255, 255, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

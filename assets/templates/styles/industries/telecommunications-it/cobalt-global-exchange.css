@@ -1,0 +1,3001 @@
+/**
+ * ========================================================================
+ * RAYSLEAD THEME 20 — COBALT GLOBAL EXCHANGE
+ * ========================================================================
+ *
+ * Theme slug: cobalt-global-exchange
+ *
+ * Design direction:
+ * Luxury / Cold / Dark
+ *
+ * Industries:
+ * Global connectivity carriers, subsea cable networks, internet exchanges,
+ * international WAN infrastructure, premium data transport, global
+ * interconnection services and enterprise network solutions.
+ *
+ * Primary palette:
+ * Exchange Ultramarine     #3150D9
+ * Global Cobalt            #4265F0
+ * Subsea Royal Blue        #3443AC
+ *
+ * Accent palette:
+ * Ocean Fluorescent Aqua   #29E6C9
+ * Global Signal Gold       #F5CF47
+ *
+ * Background:
+ * Exchange Ink Blue        #0B1130
+ *
+ * Visual identity:
+ * An international network exchange presented as a private luxury
+ * communications terminal. Midnight-blue architectural surfaces,
+ * luminous cobalt interfaces, precision aqua connection indicators
+ * and restrained golden signal details create a premium global
+ * infrastructure aesthetic.
+ *
+ * Signature treatments:
+ * - Layered ink-blue exchange chamber
+ * - CSS-only transmission paths and optical signal markings
+ * - Narrow gold registration accents
+ * - Refined geometric sans-serif typography
+ * - Dedicated icon compartments for feature rows
+ * - Compact international network specification cards
+ * - Dark-glass connectivity offer presentation
+ * - Exchange reference coupon with segmented routing label
+ * - Full dark-mode form component system
+ * - Aqua-to-cobalt action controls
+ * - Responsive layouts and accessibility states
+ *
+ * Implementation:
+ * Extended RAYSLEAD CSS Contract
+ * Standard Form Contract v1
+ * CSS only — no SVG, images, external graphics or imported fonts.
+ *
+ * ========================================================================
+ */
+
+
+/* ========================================================================
+   01. ROOT / DESIGN TOKENS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+    --cge-ultramarine: #3150D9;
+    --cge-cobalt: #4265F0;
+    --cge-royal: #3443AC;
+    --cge-aqua: #29E6C9;
+    --cge-gold: #F5CF47;
+    --cge-ink: #0B1130;
+
+    --cge-deep: #080D25;
+    --cge-navy: #101A43;
+    --cge-panel: #14204B;
+    --cge-panel-light: #1A2A5C;
+    --cge-glass: rgba(22, 36, 83, .86);
+
+    --cge-white: #F7FAFF;
+    --cge-silver: #DCE7FF;
+    --cge-text: #C5D4F4;
+    --cge-muted: #9AADD7;
+    --cge-faint: #788DBD;
+
+    --cge-border: rgba(108, 143, 255, .25);
+    --cge-border-bright: rgba(107, 155, 255, .50);
+    --cge-aqua-border: rgba(41, 230, 201, .37);
+    --cge-gold-border: rgba(245, 207, 71, .40);
+
+    --cge-success: #29E6C9;
+    --cge-error: #FF779A;
+    --cge-warning: #F5CF47;
+
+    --cge-heading-font:
+        "Gill Sans", "Avenir Next", "Century Gothic",
+        "Trebuchet MS", sans-serif;
+
+    --cge-body-font:
+        "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+
+    --cge-mono-font:
+        "Lucida Console", Consolas, "Courier New", monospace;
+
+    --rayslead-theme-font: var(--cge-body-font);
+    --rayslead-theme-heading-font: var(--cge-heading-font);
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-bg: var(--cge-ink);
+    --rayslead-theme-text: var(--cge-white);
+    --rayslead-theme-border: var(--cge-border);
+    --rayslead-theme-primary: var(--cge-cobalt);
+    --rayslead-theme-accent: var(--cge-aqua);
+    --rayslead-theme-success: var(--cge-success);
+    --rayslead-theme-error: var(--cge-error);
+
+    --rayslead-theme-shell-background:
+        radial-gradient(
+            ellipse at 89% 11%,
+            rgba(66, 101, 240, .24),
+            transparent 43%
+        ),
+        radial-gradient(
+            ellipse at 8% 85%,
+            rgba(41, 230, 201, .075),
+            transparent 48%
+        ),
+        linear-gradient(
+            145deg,
+            #111A40 0%,
+            #0B1130 53%,
+            #101C46 100%
+        );
+
+    --rayslead-theme-field-background: #111D42;
+    --rayslead-theme-field-border:
+        1px solid rgba(116, 149, 255, .31);
+    --rayslead-theme-field-text: #F7FAFF;
+
+    --rayslead-theme-cta-background:
+        linear-gradient(105deg, #3150D9, #4265F0);
+    --rayslead-theme-cta-text: #FFFFFF;
+
+    /* Standard Form Contract v1 */
+
+    --rayslead-form-label-color: #DCE7FF;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 650;
+
+    --rayslead-form-help-color: #A3B5DE;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #F5CF47;
+
+    --rayslead-form-field-bg: #111D42;
+    --rayslead-form-field-text: #F7FAFF;
+    --rayslead-form-field-placeholder: #9BAED6;
+    --rayslead-form-field-border:
+        1px solid rgba(116, 149, 255, .32);
+    --rayslead-form-field-radius: 3px;
+
+    --rayslead-form-field-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, .15),
+        0 1px 0 rgba(125, 159, 255, .045);
+
+    --rayslead-form-hover-border: #6787FF;
+    --rayslead-form-focus-border: #29E6C9;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(41, 230, 201, .13);
+
+    --rayslead-form-choice-bg: #13204A;
+    --rayslead-form-choice-border:
+        1px solid rgba(130, 160, 255, .53);
+    --rayslead-form-choice-active: #29E6C9;
+    --rayslead-form-choice-check: #0B1130;
+
+    --rayslead-form-disabled-bg: #1C2746;
+    --rayslead-form-disabled-text: #8494BA;
+
+    --rayslead-form-error: #FF779A;
+    --rayslead-form-error-bg: #361B39;
+    --rayslead-form-success: #29E6C9;
+    --rayslead-form-success-bg: #103C44;
+    --rayslead-form-warning: #F5CF47;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(105deg, #3150D9, #4265F0);
+    --rayslead-form-submit-text: #FFFFFF;
+    --rayslead-form-submit-border:
+        1px solid rgba(137, 168, 255, .55);
+    --rayslead-form-submit-radius: 3px;
+
+    --rayslead-form-submit-shadow:
+        0 7px 21px rgba(17, 43, 164, .32),
+        inset 0 1px 0 rgba(255, 255, 255, .19);
+
+    --rayslead-form-upload-bg: #111C3D;
+    --rayslead-form-upload-border:
+        1px dashed rgba(41, 230, 201, .43);
+    --rayslead-form-section-border:
+        rgba(116, 149, 255, .24);
+
+    background: var(--cge-ink);
+    color: var(--cge-white);
+
+    font-family: var(--cge-body-font);
+    font-size: var(--rayslead-theme-font-size);
+    line-height: 1.5;
+
+    color-scheme: dark;
+}
+
+
+/* ========================================================================
+   02. BOX MODEL
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] *,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] *::before,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ========================================================================
+   03. EXCHANGE SHELL
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(111, 148, 255, .37);
+    border-radius: 5px;
+
+    background: var(--rayslead-theme-shell-background);
+    color: var(--cge-white);
+
+    box-shadow:
+        0 0 0 1px rgba(41, 230, 201, .055),
+        0 23px 70px rgba(0, 4, 25, .46),
+        0 0 42px rgba(49, 80, 217, .10),
+        inset 0 1px 0 rgba(158, 183, 255, .12);
+}
+
+/* Fine transmission channels, rendered as CSS gradients */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 79px,
+            rgba(95, 136, 255, .045) 79px 80px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 79px,
+            rgba(95, 136, 255, .035) 79px 80px
+        ),
+        linear-gradient(
+            125deg,
+            transparent 0 64%,
+            rgba(41, 230, 201, .055) 64.1% 64.25%,
+            transparent 64.4% 100%
+        );
+
+    mask-image:
+        linear-gradient(
+            100deg,
+            transparent 3%,
+            rgba(0, 0, 0, .35) 45%,
+            #000 100%
+        );
+
+    pointer-events: none;
+}
+
+/* Optical exchange header line */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__inner::after {
+    content: "";
+
+    position: absolute;
+    z-index: 1;
+
+    top: 0;
+    right: 0;
+    left: 0;
+
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #3443AC 0%,
+            #4265F0 27%,
+            #29E6C9 51%,
+            #4265F0 73%,
+            #F5CF47 100%
+        );
+
+    box-shadow:
+        0 2px 14px rgba(41, 230, 201, .18);
+
+    pointer-events: none;
+}
+
+
+/* ========================================================================
+   04. POPUP / INLINE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 940px);
+    max-height: min(92vh, 1000px);
+
+    margin: 4vh auto;
+
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+}
+
+
+/* ========================================================================
+   05. CONTENT LAYERS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+}
+
+
+/* ========================================================================
+   06. CONTENT — PRIVATE NETWORK EXCHANGE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    padding: 78px 44px 43px;
+}
+
+/* International infrastructure masthead */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__content::before {
+    content: "COBALT / GLOBAL EXCHANGE";
+
+    position: absolute;
+
+    top: 28px;
+    left: 44px;
+
+    padding-bottom: 9px;
+
+    border-bottom: 1px solid rgba(245, 207, 71, .43);
+
+    color: #F5CF47;
+
+    font-family: var(--cge-mono-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: .11em;
+}
+
+/* Premium network status */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__content::after {
+    content: "●  NETWORK ONLINE";
+
+    position: absolute;
+
+    top: 28px;
+    right: 44px;
+
+    color: #29E6C9;
+
+    font-family: var(--cge-mono-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: .035em;
+
+    text-shadow: 0 0 11px rgba(41, 230, 201, .25);
+}
+
+
+/* ========================================================================
+   07. EYEBROW — INTERNATIONAL SERVICE CLASS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    align-self: flex-start;
+
+    gap: 9px;
+
+    max-width: 100%;
+
+    margin: 0;
+    padding: 5px 13px 5px 6px;
+
+    border: 1px solid rgba(41, 230, 201, .36);
+    border-radius: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(41, 230, 201, 0.9),
+            rgba(49, 80, 217, 0.9)
+        );
+
+    color: #7DF5E2;
+
+    font-family: var(--cge-body-font);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__eyebrow::before {
+    content: "✦";
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 22px;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 1px;
+
+    background: #29E6C9;
+    color: #0B1130;
+
+    font-family: Georgia, serif;
+    font-size: 0.875rem;
+    line-height: 1;
+
+    box-shadow: 0 0 13px rgba(41, 230, 201, .20);
+}
+
+
+/* ========================================================================
+   08. HEADLINE — INTERNATIONAL PREMIUM TYPOGRAPHY
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 21em;
+
+    margin: 0;
+    padding-bottom: 20px;
+
+    color: #F7FAFF;
+
+    font-family: var(--cge-heading-font);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 450;
+    line-height: 1.14;
+    letter-spacing: -.032em;
+
+    text-wrap: balance;
+
+    text-shadow: 0 2px 16px rgba(6, 12, 41, .25);
+}
+
+/* Optical wavelength separator */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__headline::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: min(100%, 280px);
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #F5CF47 0 13%,
+            transparent 13% 16%,
+            #29E6C9 16% 53%,
+            transparent 53% 56%,
+            #4265F0 56% 100%
+        );
+
+    box-shadow: 0 2px 12px rgba(41, 230, 201, .15);
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__headline strong {
+    color: #82A0FF;
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__headline em {
+    color: #29E6C9;
+    font-style: normal;
+    font-weight: 450;
+}
+
+
+/* ========================================================================
+   09. BODY — CONNECTIVITY BRIEF
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__body {
+    position: relative;
+
+    max-width: 76ch;
+
+    margin: 0;
+    padding: 12px 16px 12px 19px;
+
+    border: 1px solid rgba(108, 143, 255, .19);
+    border-left: 2px solid #F5CF47;
+    border-radius: 0 3px 3px 0;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(29, 45, 99, 0.9),
+            rgba(13, 23, 58, 0.9)
+        );
+
+    color: #C7D6F5;
+
+    font-family: var(--cge-body-font);
+    font-size: var(--rayslead-theme-body-size);
+    line-height: 1.7;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__body::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -2px;
+
+    width: 14px;
+    height: 2px;
+
+    background: #F5CF47;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__body strong {
+    color: #72F5E1;
+
+    font-weight: 650;
+}
+
+
+/* ========================================================================
+   10. FEATURES — GLOBAL CONNECTION CHANNELS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__features {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin: 6px 0 0;
+    padding: 23px 0 0;
+
+    border-top: 1px solid rgba(104, 139, 247, .25);
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__features::before {
+    content: "INTERNATIONAL CONNECTIVITY / 04 CHANNELS";
+
+    position: absolute;
+
+    top: -8px;
+    left: 0;
+
+    max-width: 100%;
+    padding-right: 12px;
+
+    background: #10183A;
+    color: #F5CF47;
+
+    font-family: var(--cge-mono-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 15px;
+    letter-spacing: .025em;
+}
+
+/* Dedicated grid columns prevent icon/text collision */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__feature {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 37px minmax(0, 1fr) 13px;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 43px;
+
+    padding: 4px 10px 4px 4px;
+
+    border: 1px solid rgba(106, 139, 245, .28);
+    border-radius: 2px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(27, 45, 100, .86),
+            rgba(16, 27, 66, .83)
+        );
+
+    color: #E2EAFF;
+
+    font-family: var(--cge-body-font);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 550;
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+
+    box-shadow: inset 0 1px 0 rgba(169, 191, 255, .06);
+
+    transition:
+        border-color .2s ease,
+        background .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+/* Separate icon chamber */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__feature::before {
+    display: grid;
+    place-items: center;
+
+    width: 37px;
+    height: 33px;
+
+    border: 1px solid rgba(41, 230, 201, .25);
+    border-radius: 1px;
+
+    background: rgba(41, 230, 201, .09);
+    color: #29E6C9;
+
+    font-family: var(--cge-mono-font);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+/* Optical terminal marker */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__feature::after {
+    content: "";
+
+    justify-self: center;
+
+    width: 7px;
+    height: 7px;
+
+    border: 1px solid rgba(41, 230, 201, .62);
+    border-radius: 50%;
+
+    background: #29E6C9;
+
+    box-shadow: 0 0 9px rgba(41, 230, 201, .36);
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__feature:nth-child(1)::before {
+    content: "◎";
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__feature:nth-child(2)::before {
+    content: "↔";
+
+    border-color: rgba(136, 160, 255, .37);
+    background: rgba(66, 101, 240, .16);
+    color: #A1B4FF;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__feature:nth-child(3)::before {
+    content: "⌁";
+
+    font-size: 1.375rem;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__feature:nth-child(4)::before {
+    content: "✧";
+
+    border-color: rgba(245, 207, 71, .32);
+    background: rgba(245, 207, 71, .09);
+    color: #F5CF47;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__feature:nth-child(4)::after {
+    border-color: #F5CF47;
+    background: #F5CF47;
+
+    box-shadow: 0 0 9px rgba(245, 207, 71, .31);
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-2px);
+
+    border-color: rgba(41, 230, 201, .57);
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(33, 57, 122, .95),
+            rgba(18, 36, 81, .96)
+        );
+
+    box-shadow:
+        0 6px 20px rgba(0, 5, 33, .20),
+        inset 0 1px 0 rgba(41, 230, 201, .11);
+}
+
+
+/* ========================================================================
+   11. MEDIA — PRIVATE TRANSPORT VIEWPORT
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+
+    padding: 36px 9px 9px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(116, 148, 255, .36);
+    border-radius: 3px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #1A2858 0 32px,
+            #0C1535 32px 100%
+        );
+
+    box-shadow:
+        0 10px 30px rgba(0, 4, 28, .24),
+        inset 0 1px 0 rgba(151, 178, 255, .14);
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__media::before {
+    content: "◉  GLOBAL TRANSPORT / SECURE CHANNEL";
+
+    position: absolute;
+
+    top: 11px;
+    left: 13px;
+
+    max-width: calc(100% - 26px);
+
+    overflow: hidden;
+
+    color: #81F4E2;
+
+    font-family: var(--cge-mono-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .025em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid rgba(101, 140, 255, .23);
+    border-radius: 1px;
+
+    background: #0D1639;
+
+    filter: saturate(1.09) contrast(1.04);
+}
+
+
+/* ========================================================================
+   12. OFFER — GLOBAL TRANSPORT ALLOCATION
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 17px 21px;
+	overflow: hidden;
+	border: 1px solid rgba(245, 207, 71, .37);
+	border-radius: 2px;
+	background: linear-gradient(
+            90deg,
+            rgba(26, 40, 91, .97) 0 75%,
+            rgba(48, 67, 146, 0.9) 75% 100%
+        );
+	box-shadow: 0 9px 28px rgba(0, 4, 30, .22),
+        inset 0 1px 0 rgba(245, 207, 71, .09);
+}
+
+/* Premium signal seal */
+
+
+
+
+/* ========================================================================
+   13. OFFER VALUE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	color: #FFFFFF;
+	font-family: var(--cge-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 500;
+	line-height: 1.14;
+	letter-spacing: -.028em;
+	overflow-wrap: normal;
+	text-shadow: 0 0 20px rgba(111, 153, 255, .13);
+}
+
+
+/* ========================================================================
+   14. COUPON — INTERNATIONAL ROUTING REFERENCE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: flex;
+    align-items: stretch;
+
+    min-height: 45px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(41, 230, 201, .37);
+    border-radius: 2px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 23px,
+            rgba(41, 230, 201, 0.9) 23px 24px
+        ),
+        #101C43;
+}
+
+/* Dedicated routing icon compartment */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__coupon::before {
+    content: "⌁";
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 45px;
+
+    width: 45px;
+
+    border-right: 1px solid rgba(41, 230, 201, .28);
+
+    background: rgba(41, 230, 201, .12);
+    color: #29E6C9;
+
+    font-family: var(--cge-mono-font);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__coupon::after {
+    content: "EXCHANGE REF.";
+
+    position: absolute;
+
+    top: 50%;
+    right: 11px;
+
+    transform: translateY(-50%);
+
+    padding: 5px 8px;
+
+    border-left: 1px solid rgba(245, 207, 71, .44);
+
+    color: #F5CF47;
+
+    font-family: var(--cge-mono-font);
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: .025em;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 8px 116px 8px 14px;
+
+    color: #E8F0FF;
+
+    font-family: var(--cge-mono-font);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================================================
+   15. STANDARD FORM CONTRACT V1
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 7px 0;
+
+    color: var(--cge-white);
+}
+
+
+/* ------------------------------------------------------------------------
+   Embedded form containers
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    color: var(--cge-white) !important;
+
+    box-shadow: none !important;
+}
+
+
+/* ------------------------------------------------------------------------
+   Field wrappers
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+
+    margin-bottom: 9px;
+
+    background: transparent !important;
+    color: inherit;
+
+    box-shadow: none;
+}
+
+
+/* ------------------------------------------------------------------------
+   Labels
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color) !important;
+
+    font-family: var(--cge-body-font);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.35;
+    letter-spacing: .045em;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* ------------------------------------------------------------------------
+   Base controls
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 37px;
+
+    padding: 8px 11px;
+
+    border: var(--rayslead-form-field-border) !important;
+    border-radius: var(--rayslead-form-field-radius);
+
+    background: var(--rayslead-form-field-bg) !important;
+    color: var(--rayslead-form-field-text) !important;
+
+    font-family: var(--cge-body-font);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    caret-color: #29E6C9;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color .18s ease,
+        box-shadow .18s ease,
+        background .18s ease;
+}
+
+
+/* ------------------------------------------------------------------------
+   Explicit input types
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="text"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="email"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="tel"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="url"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="search"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="password"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="number"] {
+    color: #F7FAFF !important;
+    -webkit-text-fill-color: #F7FAFF;
+}
+
+
+/* ------------------------------------------------------------------------
+   Placeholder
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+
+/* ------------------------------------------------------------------------
+   Textarea
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area textarea {
+    min-height: 74px;
+
+    resize: vertical;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 27px,
+            rgba(109, 146, 255, 0.9) 27px 28px
+        ),
+        #111D42 !important;
+}
+
+
+/* ------------------------------------------------------------------------
+   Select
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: dark;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area select option {
+    background: #111D42;
+    color: #F7FAFF;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 92px;
+    padding: 7px 10px;
+}
+
+
+/* ------------------------------------------------------------------------
+   Hover
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area select:hover,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area textarea:hover {
+    border-color: var(--rayslead-form-hover-border) !important;
+
+    box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, .13),
+        0 0 0 1px rgba(103, 135, 255, .08);
+}
+
+
+/* ------------------------------------------------------------------------
+   Focus
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: var(--rayslead-form-focus-border) !important;
+
+    box-shadow:
+        inset 0 -2px 0 #29E6C9,
+        var(--rayslead-form-focus-ring) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid #29E6C9;
+    outline-offset: 2px;
+}
+
+
+/* ------------------------------------------------------------------------
+   Checkbox
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 2px;
+
+    background: var(--rayslead-form-choice-bg);
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #29E6C9;
+
+    background: var(--rayslead-form-choice-active);
+
+    box-shadow: 0 0 0 2px rgba(41, 230, 201, .13);
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--rayslead-form-choice-check);
+
+    font-family: Arial, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* ------------------------------------------------------------------------
+   Radio
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: 1px solid rgba(137, 165, 255, .62);
+    border-radius: 50%;
+
+    background: #13204A;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #29E6C9;
+
+    background: #29E6C9;
+
+    box-shadow:
+        inset 0 0 0 4px #101A43,
+        0 0 0 2px rgba(41, 230, 201, .15);
+}
+
+
+/* ------------------------------------------------------------------------
+   Choice rows
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: #D4E0FB !important;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+
+    margin: 0;
+
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   Toggle
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 62px;
+    height: 25px;
+    padding: 3px;
+
+    border: 1px solid rgba(113, 144, 244, .40);
+    border-radius: 2px;
+
+    background: #1B2855;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "OFF";
+
+    display: grid;
+    place-items: center;
+
+    width: 27px;
+    height: 17px;
+
+    border-radius: 1px;
+
+    background: #5D719D;
+    color: #FFFFFF;
+
+    font-family: var(--cge-mono-font);
+    font-size: 0.5rem;
+    font-weight: 700;
+
+    transition: transform .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+    border-color: #29E6C9;
+
+    background: #235C72;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+    content: "ON";
+
+    transform: translateX(29px);
+
+    background: #29E6C9;
+    color: #0B1130;
+}
+
+
+/* ------------------------------------------------------------------------
+   File input
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 5px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 2px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: #C5D4F4;
+
+    font-family: var(--cge-body-font);
+    font-size: 0.625rem;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(41, 230, 201, .37);
+    border-radius: 2px;
+
+    background: #1A3A57;
+    color: #82F4E2;
+
+    font: inherit;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   File drop zone
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 14px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 2px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(41, 230, 201, 0.9) 0 2px,
+            transparent 2px 18px
+        ),
+        #111C3D;
+
+    color: #B5C8EB;
+
+    font-size: 0.6875rem;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: #29E6C9;
+
+    background-color: #163B52;
+
+    box-shadow: inset 0 0 0 2px rgba(41, 230, 201, .13);
+}
+
+
+/* ------------------------------------------------------------------------
+   Range
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="range"] {
+    width: 100%;
+
+    accent-color: #29E6C9;
+
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   Color
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 44px;
+    height: 33px;
+
+    padding: 2px;
+
+    border: 1px solid rgba(116, 149, 255, .40);
+    border-radius: 2px;
+
+    background: #14204B;
+
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   Date and time
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="date"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="time"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="month"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="week"] {
+    color: #F7FAFF !important;
+    color-scheme: dark;
+}
+
+
+/* ------------------------------------------------------------------------
+   Readonly
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #1A2549 !important;
+    color: #A1B2D5 !important;
+
+    cursor: default;
+}
+
+
+/* ------------------------------------------------------------------------
+   Disabled
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg) !important;
+    color: var(--rayslead-form-disabled-text) !important;
+
+    cursor: not-allowed;
+    opacity: .72;
+}
+
+
+/* ------------------------------------------------------------------------
+   Autofill
+   ------------------------------------------------------------------------ *
+
+
+/* ------------------------------------------------------------------------
+   Help text
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.45;
+}
+
+
+/* ------------------------------------------------------------------------
+   Prefix / suffix
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    min-width: 36px;
+    padding: 0 9px;
+
+    border: 1px solid rgba(116, 149, 255, .32);
+    border-radius: 2px;
+
+    background: #1A2A5C;
+    color: #8EF5E4;
+
+    font-family: var(--cge-mono-font);
+    font-size: 0.625rem;
+}
+
+
+/* ------------------------------------------------------------------------
+   Fieldset / legend
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 12px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 7px;
+    padding: 0 11px 0 0;
+
+    color: #F5CF47;
+
+    font-family: var(--cge-mono-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+}
+
+
+/* ------------------------------------------------------------------------
+   Compact form rows
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ------------------------------------------------------------------------
+   Button / image / icon choices
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 33px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(116, 149, 255, .35);
+    border-radius: 2px;
+
+    background: #17244F;
+    color: #D7E3FC;
+
+    font-family: var(--cge-body-font);
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: #29E6C9;
+
+    background: #154454;
+    color: #A0FFF0;
+
+    box-shadow: inset 0 -2px 0 rgba(41, 230, 201, .50);
+}
+
+
+/* ------------------------------------------------------------------------
+   Submit controls
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 43px;
+
+    padding: 10px 22px;
+
+    border: var(--rayslead-form-submit-border) !important;
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg) !important;
+    color: var(--rayslead-form-submit-text) !important;
+
+    font-family: var(--cge-body-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .06em;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform .18s ease,
+        filter .18s ease,
+        box-shadow .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.13);
+
+    box-shadow:
+        0 10px 25px rgba(32, 68, 211, .37),
+        0 0 0 2px rgba(41, 230, 201, .11);
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+    outline: 2px solid #29E6C9;
+    outline-offset: 3px;
+}
+
+
+/* ------------------------------------------------------------------------
+   Reset / repeater buttons
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 12px;
+
+    border: 1px solid rgba(116, 149, 255, .38);
+    border-radius: 2px;
+
+    background: #1A2857;
+    color: #C7D7FF;
+
+    font-family: var(--cge-body-font);
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   Validation
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        inset 0 -2px 0 #FF779A,
+        0 0 0 2px rgba(255, 119, 154, .13) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        inset 0 -2px 0 #29E6C9,
+        0 0 0 2px rgba(41, 230, 201, .13) !important;
+}
+
+
+/* ------------------------------------------------------------------------
+   Field messages
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-error);
+
+    font-size: 0.625rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-success);
+
+    font-size: 0.625rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+
+/* ------------------------------------------------------------------------
+   Form notices
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 11px 13px;
+
+    border: 1px solid rgba(116, 149, 255, .25);
+    border-left-width: 3px;
+    border-radius: 2px;
+
+    font-size: 0.6875rem;
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-success {
+    border-left-color: #29E6C9;
+
+    background: #103C44;
+    color: #B6FFF2;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-error {
+    border-left-color: #FF779A;
+
+    background: #361B39;
+    color: #FFD2DF;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .form-warning {
+    border-left-color: #F5CF47;
+
+    background: #38301E;
+    color: #FFE99D;
+}
+
+
+/* ------------------------------------------------------------------------
+   Loading
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: .55;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+    cursor: wait;
+    filter: saturate(.58);
+}
+
+
+/* ------------------------------------------------------------------------
+   Rating
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rating-stars {
+    color: #F5CF47;
+
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #5C6E9A;
+}
+
+
+/* ------------------------------------------------------------------------
+   Signature pad
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 98px;
+
+    border: 1px solid rgba(116, 149, 255, .34);
+    border-bottom: 2px solid #29E6C9;
+    border-radius: 2px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 28px,
+            rgba(116, 149, 255, 0.9) 28px 29px
+        ),
+        #111D42;
+}
+
+
+/* ------------------------------------------------------------------------
+   Captcha
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 5px 0;
+
+    overflow: hidden;
+}
+
+
+/* ------------------------------------------------------------------------
+   Conditional visibility
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+
+/* ------------------------------------------------------------------------
+   Repeater rows
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 11px;
+
+    border: 1px solid rgba(116, 149, 255, .28);
+    border-left: 2px solid #F5CF47;
+    border-radius: 2px;
+
+    background: #14204B;
+}
+
+
+/* ------------------------------------------------------------------------
+   Numeric scale / Likert
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+
+/* ------------------------------------------------------------------------
+   Upload metadata
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 9px;
+
+    border: 1px solid rgba(255, 119, 154, .35);
+    border-radius: 2px;
+
+    background: #38213D;
+    color: #FFB5CA;
+
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   Input groups
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+
+/* ------------------------------------------------------------------------
+   OTP fields
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 6px;
+    max-width: 320px;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 2px;
+    padding-left: 2px;
+
+    font-family: var(--cge-mono-font);
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* ========================================================================
+   FORM RESPONSIVE — MAX 560PX
+   ======================================================================== */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area textarea {
+        width: 100%;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 195px;
+    }
+}
+
+
+/* ========================================================================
+   16. CTA BASE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-grid;
+    grid-template-columns: 47px minmax(0, 1fr) 48px;
+    align-items: center;
+
+    min-height: 49px;
+    padding: 0;
+
+    font-family: var(--cge-body-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: .09em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform .18s ease,
+        filter .18s ease,
+        box-shadow .18s ease;
+}
+
+
+/* ========================================================================
+   17. PRIMARY CTA — GLOBAL CONNECTION COMMAND
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid rgba(122, 163, 255, .67);
+    border-radius: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #263BA0 0 47px,
+            #3150D9 47px 54%,
+            #4265F0 54% calc(100% - 48px),
+            #29E6C9 calc(100% - 48px) 100%
+        );
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 8px 23px rgba(20, 48, 171, .34),
+        inset 0 1px 0 rgba(255, 255, 255, .20);
+}
+
+/* Left optical connection compartment */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__cta--primary::before {
+    content: "◎";
+
+    grid-column: 1;
+
+    display: grid;
+    place-items: center;
+
+    width: 47px;
+    height: 100%;
+
+    border-right: 1px solid rgba(255, 255, 255, .18);
+
+    color: #F5CF47;
+
+    font-family: var(--cge-mono-font);
+    font-size: 1.4375rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+/* Aqua connection terminal */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__cta--primary::after {
+    content: "↗";
+
+    grid-column: 3;
+
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 100%;
+
+    border-left: 1px solid rgba(8, 64, 82, .23);
+
+    color: #09283B;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.4375rem;
+    font-weight: 700;
+    line-height: 1;
+
+    transition:
+        background .18s ease,
+        color .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__cta--primary:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.09);
+
+    box-shadow:
+        0 12px 29px rgba(25, 59, 202, .44),
+        0 0 0 3px rgba(41, 230, 201, .12);
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__cta--primary:hover::after {
+    background: #F5CF47;
+    color: #182650;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__cta--primary:active {
+    transform: translateY(1px);
+
+    box-shadow: 0 3px 10px rgba(25, 59, 202, .27);
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__cta--primary:focus-visible {
+    outline: 2px solid #29E6C9;
+    outline-offset: 4px;
+}
+
+
+/* ========================================================================
+   18. FINE PRINT — NETWORK ASSURANCE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 5px 0 0 23px;
+
+    color: #A3B5DE;
+
+    font-family: var(--cge-body-font);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.6;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__fine-print::before {
+    content: "✧";
+
+    position: absolute;
+
+    top: 5px;
+    left: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 16px;
+    height: 16px;
+
+    border: 1px solid rgba(245, 207, 71, .38);
+    border-radius: 1px;
+
+    background: rgba(245, 207, 71, .09);
+    color: #F5CF47;
+
+    font-family: Georgia, serif;
+    font-size: 0.8125rem;
+    line-height: 1;
+}
+
+
+/* ========================================================================
+   19. CLOSE CONTROL
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 14px;
+    right: 14px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+    padding: 0;
+
+    border: 1px solid rgba(122, 155, 255, .35);
+    border-radius: 2px;
+
+    background: #17234B;
+    color: #C5D5FA;
+
+    font-family: var(--cge-body-font);
+    font-size: 1.0625rem;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition:
+        border-color .18s ease,
+        background .18s ease,
+        color .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__close:hover {
+    border-color: #29E6C9;
+
+    background: #29E6C9;
+    color: #0B1130;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid #29E6C9;
+    outline-offset: 3px;
+}
+
+
+/* ========================================================================
+   20. SUCCESS / ERROR
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-error {
+    padding: 12px 14px;
+
+    border: 1px solid rgba(116, 149, 255, .28);
+    border-left-width: 3px;
+    border-radius: 2px;
+
+    background: #14204B;
+    color: #E5EDFF;
+
+    font-size: 0.6875rem;
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-success {
+    border-left-color: #29E6C9;
+    background: #103C44;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-error {
+    border-left-color: #FF779A;
+    background: #361B39;
+}
+
+
+/* ========================================================================
+   21. COMPATIBILITY
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================================================
+   22. TABLET — MAX 782PX
+   ======================================================================== */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] {
+        --rayslead-theme-headline-size: clamp(1.75rem, 5vw, 2.5rem);
+        --rayslead-theme-offer-size: clamp(1.5625rem, 4vw, 2.0625rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__content {
+        gap: 12px;
+        padding: 71px 28px 36px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__content::before {
+        top: 25px;
+        left: 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__content::after {
+        top: 25px;
+        right: 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* ========================================================================
+   23. MOBILE — MAX 480PX
+   ======================================================================== */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] {
+        --rayslead-theme-headline-size: 1.875rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.625em;
+        --rayslead-theme-offer-size: 1.625rem;
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-field-size: 0.75em;
+        --rayslead-theme-cta-size: 0.6875em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__inner {
+        border-radius: 3px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__content {
+        gap: 11px;
+        padding: 59px 17px 29px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__content::before {
+        top: 19px;
+        left: 17px;
+
+        padding-bottom: 7px;
+
+        font-size: 0.5rem;
+        letter-spacing: .025em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__content::after {
+        top: 20px;
+        right: 17px;
+
+        font-size: 0.5rem;
+        letter-spacing: 0;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__eyebrow {
+        padding: 5px 9px 5px 5px;
+        font-size: 0.5625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__headline {
+        max-width: 100%;
+        padding-bottom: 17px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__body {
+        padding: 10px 12px 10px 14px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__features {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 6px;
+        padding-top: 21px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__features::before {
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__feature {
+        min-height: 40px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__media {
+        padding: 32px 6px 6px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__media::before {
+        top: 10px;
+        left: 9px;
+
+        font-size: 0.5rem;
+        letter-spacing: 0;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__offer {
+	padding: 13px;
+}
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 38px;
+        width: 38px;
+
+        font-size: 1.3125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__coupon::after {
+        right: 7px;
+
+        padding: 4px 5px;
+
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 103px;
+        padding-left: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 36px;
+        padding: 7px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 68px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__cta {
+        grid-template-columns: 39px minmax(0, 1fr) 40px;
+
+        width: 100%;
+        min-height: 47px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                90deg,
+                #263BA0 0 39px,
+                #3150D9 39px 54%,
+                #4265F0 54% calc(100% - 40px),
+                #29E6C9 calc(100% - 40px) 100%
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__cta--primary::before {
+        width: 39px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__cta--primary::after {
+        width: 40px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__close {
+        top: 9px;
+        right: 9px;
+
+        width: 26px;
+        height: 26px;
+    }
+}
+
+
+/* ========================================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ======================================================================== */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] {
+        --rayslead-theme-headline-size: 1.625rem;
+        --rayslead-theme-offer-size: 1.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__content {
+        padding: 55px 12px 26px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__content::before {
+        left: 12px;
+
+        font-size: 0.4375rem;
+        letter-spacing: 0;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__content::after {
+        right: 12px;
+
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__features::before {
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__offer {
+        padding-right: 57px;
+        padding-left: 11px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__coupon::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__cta {
+        grid-template-columns: 34px minmax(0, 1fr) 35px;
+        min-height: 45px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                90deg,
+                #263BA0 0 34px,
+                #3150D9 34px 54%,
+                #4265F0 54% calc(100% - 35px),
+                #29E6C9 calc(100% - 35px) 100%
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__cta--primary::before {
+        width: 34px;
+        font-size: 1.25rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__cta--primary::after {
+        width: 35px;
+        font-size: 1.25rem;
+    }
+}
+
+
+/* ========================================================================
+   25. HIGH CONTRAST
+   ======================================================================== */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__inner {
+        border: 2px solid #A1B8FF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__headline {
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__feature {
+        border-color: #A1B8FF;
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area textarea {
+        border: 2px solid #A1B8FF !important;
+        color: #FFFFFF !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area input[type="checkbox"],
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area input[type="radio"] {
+        border: 2px solid #29E6C9;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__cta--primary {
+        border: 2px solid #A8BEFF;
+    }
+}
+
+
+/* ========================================================================
+   26. REDUCED MOTION
+   ======================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] *,
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] *::before,
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__cta--primary:hover,
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+    .rayslead-campaign[data-rayslead-style="cobalt-global-exchange"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none;
+    }
+}
+
+/* RAYSLEAD FORM + TYPOGRAPHY CONTRACT COMPATIBILITY */
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayscontact-form {
+	display: grid;
+	gap: 5px;
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text, inherit);
+}
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayscontact-field { min-width: 0; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayscontact-control,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area textarea {
+	box-sizing: border-box;
+	max-width: 100%;
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area input[type="checkbox"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area input[type="radio"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area input[type="range"] {
+	accent-color: var(--rayslead-theme-primary, currentColor);
+}
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area input[type="file"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area input[type="color"] { max-width: 100%; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayscontact-control:focus,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area input:focus,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area textarea:focus { outline-offset: 2px; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayscontact-control:disabled,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area input:disabled,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area select:disabled,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area textarea:disabled { cursor: not-allowed; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayscontact-control:read-only,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area textarea[readonly] { cursor: default; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayscontact-control::placeholder { font-size: inherit; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] { font-size: var(--rayslead-theme-font-size, 1rem); line-height: 1.5; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__eyebrow { font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em); line-height: 1.3; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__headline { font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem); line-height: 1.1; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__body p { font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em); line-height: 1.55; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__feature { font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em); line-height: 1.45; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem); line-height: 1.05; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__coupon-code { font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em); line-height: 1.35; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__fine-print { font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em); line-height: 1.45; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayscontact-field > legend { font-size: clamp(0.75em, 0.8125em, 0.875em); line-height: 1.35; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area input[type="submit"],
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__cta {
+	width: auto;
+	max-width: 100%;
+	min-height: 42px;
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	font-weight: 650;
+}
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__headline { font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem); }
+	.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem); }
+}
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__headline { font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem); }
+	.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__offer-value { font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem); }
+	.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayscontact-control,
+	.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area textarea { font-size: 1rem; }
+}
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__headline { font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem); }
+	.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem); }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="cobalt-global-exchange"] .rayslead-campaign__form-area {
+	background-color: rgba(27, 45, 100, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

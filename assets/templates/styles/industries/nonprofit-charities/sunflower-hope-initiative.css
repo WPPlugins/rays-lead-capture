@@ -1,0 +1,2658 @@
+/* ======================================================================
+   RAYSLEAD THEME 13 — SUNFLOWER HOPE INITIATIVE
+   ======================================================================
+
+   Theme Slug:
+   sunflower-hope-initiative
+
+   Style:
+   Classic / Warm / Light
+
+   Industry:
+   Nonprofit Organizations, Hunger Relief & Community Development
+
+   Design Direction:
+   Hunger relief charities, community kitchens, food banks,
+   agricultural support foundations, poverty alleviation programs,
+   food donation campaigns and volunteer recruitment.
+
+   Primary Colors:
+   Hope Sunflower       #E8B21A
+   Harvest Yellow       #F5C83C
+   Community Ochre      #C9961E
+
+   Accent Colors:
+   Nourishment Orange   #F47936
+   Giving Poppy         #EB5952
+
+   Background:
+   Sunflower Vanilla    #FFFAE9
+
+   Design Identity:
+   - Classic charitable campaign stationery
+   - Cheerful sunflower-yellow visual hierarchy
+   - Warm vanilla surfaces with vivid orange and poppy accents
+   - CSS-only sunflower petal and harvest-stamp motifs
+   - Compact food-bank impact and donation feature rows
+   - Vintage community noticeboard details
+   - Friendly, accessible forms with small vertical footprints
+   - Distinctive orange donation buttons and golden coupon tickets
+   - Responsive composition without external assets
+
+   Typography:
+   Georgia, Palatino Linotype, Trebuchet MS, Verdana,
+   Arial and system monospace fallbacks.
+
+   Graphics:
+   CSS backgrounds, gradients, borders, pseudo-elements,
+   shadows and typographic symbols only.
+
+   Contract:
+   Extended RAYSLEAD CSS Contract / Full Form Contract V1
+
+   ====================================================================== */
+
+
+/* ======================================================================
+   1. THEME TOKENS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+  --rayslead-theme-font:
+    "Trebuchet MS", Verdana, Arial, sans-serif;
+
+  --rayslead-theme-heading-font:
+    Georgia, "Palatino Linotype", "Book Antiqua", serif;
+
+  --rayslead-theme-display-font:
+    "Palatino Linotype", Georgia, serif;
+
+  --rayslead-theme-ui-font:
+    "Trebuchet MS", Verdana, sans-serif;
+
+  --rayslead-theme-mono-font:
+    "Courier New", Courier, monospace;
+
+  --rayslead-theme-font-size: 1rem;
+  --rayslead-theme-eyebrow-size: 0.75em;
+  --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+  --rayslead-theme-body-size: 1em;
+  --rayslead-theme-feature-size: 0.8125em;
+  --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+  --rayslead-theme-coupon-size: 0.875em;
+  --rayslead-theme-field-size: 1em;
+  --rayslead-theme-cta-size: 0.875em;
+  --rayslead-theme-fine-print-size: 0.75em;
+
+  --hope-sunflower: #E8B21A;
+  --harvest-yellow: #F5C83C;
+  --community-ochre: #C9961E;
+  --nourishment-orange: #F47936;
+  --giving-poppy: #EB5952;
+  --sunflower-vanilla: #FFFAE9;
+
+  --sunflower-bright: #FFDC58;
+  --sunflower-pale: #FFF2BA;
+  --sunflower-cream: #FFFDF4;
+  --sunflower-paper: #FFF7DB;
+  --sunflower-honey: #FCE4A0;
+
+  --harvest-ink: #68400D;
+  --harvest-ink-deep: #503006;
+  --harvest-ink-soft: #86591D;
+  --harvest-muted: #946D36;
+  --harvest-border: #E9C978;
+
+  --orange-deep: #C94D19;
+  --poppy-deep: #B83E38;
+  --ochre-deep: #92640D;
+
+  --rayslead-theme-bg: var(--sunflower-vanilla);
+  --rayslead-theme-text: var(--harvest-ink);
+  --rayslead-theme-border: rgba(201, 150, 30, .34);
+  --rayslead-theme-primary: var(--hope-sunflower);
+  --rayslead-theme-accent: var(--nourishment-orange);
+  --rayslead-theme-success: #377D39;
+  --rayslead-theme-error: #B83E38;
+
+  --rayslead-theme-shell-background:
+    radial-gradient(
+      circle at 93% 10%,
+      rgba(245, 200, 60, .26) 0 9%,
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 3% 93%,
+      rgba(244, 121, 54, .11),
+      transparent 33%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 29px,
+      rgba(201, 150, 30, .035) 29px 30px
+    ),
+    linear-gradient(
+      145deg,
+      #FFFDF4 0%,
+      #FFFAE9 48%,
+      #FFF1C8 100%
+    );
+
+  --rayslead-theme-field-background: #FFFFFF;
+  --rayslead-theme-field-border: 1px solid #E3C780;
+  --rayslead-theme-field-text: #68400D;
+
+  --rayslead-theme-cta-background:
+    linear-gradient(110deg, #DB561F, #F47936 57%, #F79442);
+
+  --rayslead-theme-cta-text: #FFFFFF;
+
+  /* Extended form tokens */
+
+  --rayslead-form-label-color: #775017;
+  --rayslead-form-label-size: 0.8125em;
+  --rayslead-form-label-weight: 700;
+  --rayslead-form-help-color: #946D36;
+  --rayslead-form-help-size: 0.75em;
+  --rayslead-form-required-color: #D7443C;
+
+  --rayslead-form-field-bg: #FFFFFF;
+  --rayslead-form-field-alt-bg: #FFF6DC;
+  --rayslead-form-field-text: #68400D;
+  --rayslead-form-field-placeholder: #AA8C5B;
+  --rayslead-form-field-border-color: #E3C780;
+  --rayslead-form-field-border:
+    1px solid var(--rayslead-form-field-border-color);
+  --rayslead-form-field-radius: 5px 12px 5px 12px;
+  --rayslead-form-field-height: 39px;
+  --rayslead-form-field-padding-x: 12px;
+  --rayslead-form-field-padding-y: 7px;
+  --rayslead-form-field-shadow:
+    inset 0 1px 2px rgba(143, 89, 17, .045),
+    0 2px 5px rgba(157, 101, 19, .035);
+
+  --rayslead-form-hover-border: #E8B21A;
+  --rayslead-form-focus-border: #C94D19;
+  --rayslead-form-focus-ring:
+    0 0 0 3px rgba(245, 200, 60, .27);
+
+  --rayslead-form-choice-bg: #FFFFFF;
+  --rayslead-form-choice-border: 1px solid #D9B45B;
+  --rayslead-form-choice-active: #F47936;
+  --rayslead-form-choice-check: #FFFFFF;
+
+  --rayslead-form-disabled-bg: #F2EAD7;
+  --rayslead-form-disabled-text: #A69A82;
+
+  --rayslead-form-error: #B83E38;
+  --rayslead-form-error-bg: #FFF0EC;
+  --rayslead-form-success: #377D39;
+  --rayslead-form-success-bg: #ECF8E7;
+  --rayslead-form-warning: #906008;
+  --rayslead-form-warning-bg: #FFF3D0;
+
+  --rayslead-form-submit-bg:
+    linear-gradient(110deg, #DB561F, #F47936 57%, #F79442);
+
+  --rayslead-form-submit-text: #FFFFFF;
+  --rayslead-form-submit-border: 1px solid #C94D19;
+  --rayslead-form-submit-radius: 5px 13px 5px 13px;
+  --rayslead-form-submit-shadow:
+    0 8px 18px rgba(201, 77, 25, .20),
+    0 3px 0 #B7461B;
+
+  --rayslead-form-upload-bg: #FFFBED;
+  --rayslead-form-upload-border: 1px dashed #D9B45B;
+  --rayslead-form-section-border: #E9C978;
+
+  box-sizing: border-box;
+  color: var(--rayslead-theme-text);
+  color-scheme: light;
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-theme-font-size);
+}
+
+
+/* ======================================================================
+   2. UNIVERSAL BOX SIZING
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] *,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] *::before,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] *::after {
+  box-sizing: border-box;
+}
+
+
+/* ======================================================================
+   3. CAMPAIGN SHELL
+   Classic cream community noticeboard with sunflower rosette.
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__inner {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #E1BD63;
+  border-radius: 8px 24px 8px 24px;
+  background: var(--rayslead-theme-shell-background);
+  color: var(--harvest-ink);
+  box-shadow:
+    inset 0 0 0 5px rgba(255, 255, 255, .65),
+    inset 0 0 0 6px rgba(201, 150, 30, .13),
+    0 23px 53px rgba(141, 93, 18, .15);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__inner::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 12px;
+  border: 1px solid rgba(201, 150, 30, .22);
+  border-radius: 3px 17px 3px 17px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--hope-sunflower) 0 15px,
+      var(--harvest-yellow) 15px 30px,
+      var(--nourishment-orange) 30px 34px,
+      var(--sunflower-cream) 34px 39px
+    ) top / 100% 5px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      var(--community-ochre) 0 3px,
+      transparent 3px 11px
+    ) bottom / 100% 3px no-repeat;
+  pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__inner::after {
+  content: "✿";
+  position: absolute;
+  z-index: 1;
+  top: 25px;
+  left: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 47px;
+  height: 47px;
+  border: 2px solid #D9A222;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      #A86C16 0 19%,
+      #F5C83C 20% 54%,
+      #FFF3BF 55% 67%,
+      #E8B21A 68% 100%
+    );
+  color: #C76E1D;
+  font-family: Georgia, serif;
+  font-size: 2.375rem;
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .8);
+  box-shadow:
+    0 0 0 4px rgba(245, 200, 60, .20),
+    0 5px 11px rgba(157, 101, 19, .14);
+  pointer-events: none;
+}
+
+
+/* ======================================================================
+   4. POPUP / INLINE MODIFIERS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+  width: min(94vw, 760px);
+  max-height: min(92vh, 960px);
+  margin: 4vh auto;
+  overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+
+/* ======================================================================
+   5. CONTENT LAYERS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ======================================================================
+   6. CONTENT
+   Classic charity appeal with harvest-ticket details.
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 81px 43px 38px;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__content::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  right: 48px;
+  width: 151px;
+  height: 12px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--hope-sunflower) 0 16px,
+      var(--nourishment-orange) 16px 21px,
+      transparent 21px 27px
+    ) top / 100% 4px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      rgba(201, 150, 30, .75) 0 2px,
+      transparent 2px 9px
+    ) bottom / 100% 3px no-repeat;
+  pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__content::after {
+  content: "SHARE FOOD · SPREAD HOPE";
+  position: absolute;
+  top: 53px;
+  right: 47px;
+  color: var(--ochre-deep);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: 0.4375rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .035em;
+  pointer-events: none;
+}
+
+
+/* ======================================================================
+   7. EYEBROW
+   Community relief campaign label.
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 27px;
+  margin: 0;
+  padding: 5px 13px 5px 42px;
+  border: 1px solid #D9B35D;
+  border-radius: 4px 13px 4px 13px;
+  background: linear-gradient(110deg, #FFFFFF, #FFF0B8);
+  color: var(--harvest-ink-deep);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-theme-eyebrow-size);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  box-shadow: inset 0 -2px 0 var(--harvest-yellow);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__eyebrow::before {
+  content: "✿";
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  border-radius: 3px 0 0 12px;
+  background: var(--hope-sunflower);
+  color: #71420C;
+  font-family: Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1;
+}
+
+
+/* ======================================================================
+   8. HEADLINE
+   Warm editorial serif, restrained weight and scale.
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__headline {
+  position: relative;
+  max-width: 17em;
+  margin: 0;
+  padding: 0 0 19px;
+  color: var(--harvest-ink-deep);
+  font-family: var(--rayslead-theme-heading-font);
+  font-size: var(--rayslead-theme-headline-size);
+  font-weight: 400;
+  line-height: 1.13;
+  letter-spacing: -.023em;
+  text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__headline::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  width: min(380px, 92%);
+  height: 10px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--hope-sunflower) 0 42%,
+      var(--nourishment-orange) 42% 71%,
+      var(--giving-poppy) 71% 84%,
+      var(--harvest-yellow) 84%
+    ) top / 100% 3px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      var(--community-ochre) 0 3px,
+      transparent 3px 13px
+    ) bottom / 100% 3px no-repeat;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__headline strong {
+  color: var(--orange-deep);
+  font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__headline em {
+  color: #B77A0C;
+  font-style: italic;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: var(--harvest-yellow);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+
+/* ======================================================================
+   9. BODY
+   Community mission note with small flower emblem.
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__body {
+  position: relative;
+  max-width: 70ch;
+  margin: 0;
+  padding: 11px 13px 11px 53px;
+  border: 1px solid rgba(201, 150, 30, .26);
+  border-radius: 4px 14px 4px 14px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 25px,
+      rgba(201, 150, 30, 0.9) 25px 26px
+    ),
+    linear-gradient(110deg, #FFFFFF, #FFF2CC);
+  color: var(--harvest-ink-soft);
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-theme-body-size);
+  font-weight: 400;
+  line-height: 1.5;
+  box-shadow: inset 3px 0 0 var(--nourishment-orange);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__body::before {
+  content: "✿";
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  transform: translateY(-50%);
+  border: 1px solid #D9A222;
+  border-radius: 50%;
+  background: var(--harvest-yellow);
+  color: #9D5A0C;
+  font-family: Georgia, serif;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__body strong {
+  color: var(--orange-deep);
+  font-weight: 700;
+}
+
+
+/* ======================================================================
+   10. FEATURES
+   Compact food relief impact labels.
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__features {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 8px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px dashed rgba(201, 150, 30, .55);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__features::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 135px;
+  height: 5px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--nourishment-orange) 0 8px,
+      var(--harvest-yellow) 8px 13px,
+      transparent 13px 18px
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__feature {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 34px;
+  padding: 3px 9px 3px 4px;
+  border: 1px solid rgba(201, 150, 30, .27);
+  border-radius: 4px 11px 4px 11px;
+  background: linear-gradient(110deg, #FFFFFF, #FFF0BE);
+  color: var(--harvest-ink);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-theme-feature-size);
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow:
+    inset -3px 0 0 rgba(244, 121, 54, .60),
+    0 2px 5px rgba(141, 93, 18, .045);
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__feature::before {
+  content: "✿";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 26px;
+  border-radius: 4px 9px 4px 9px;
+  background: var(--hope-sunflower);
+  color: #75420A;
+  font-family: Georgia, serif;
+  font-size: 1.1875rem;
+  font-weight: 400;
+  line-height: 1;
+  box-shadow: inset 0 -3px 0 var(--nourishment-orange);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__feature:nth-child(2)::before {
+  content: "♥";
+  background: var(--giving-poppy);
+  color: #FFFFFF;
+  font-size: 0.8125rem;
+  box-shadow: inset 0 -3px 0 var(--harvest-yellow);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__feature:nth-child(3)::before {
+  content: "✦";
+  background: var(--nourishment-orange);
+  color: #FFFFFF;
+  font-size: 0.9375rem;
+  box-shadow: inset 0 -3px 0 var(--harvest-yellow);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__feature:nth-child(4)::before {
+  content: "✓";
+  background: var(--community-ochre);
+  color: #FFFFFF;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--giving-poppy);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__feature:hover {
+  transform: translateY(-1px);
+  border-color: var(--nourishment-orange);
+  background: #FFFFFF;
+}
+
+
+/* ======================================================================
+   11. MEDIA
+   Food-bank campaign photo with archival label.
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 7px;
+  border: 1px solid #D9B45B;
+  border-radius: 5px 17px 5px 17px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--hope-sunflower) 0 18px,
+      var(--nourishment-orange) 18px 22px,
+      var(--harvest-yellow) 22px 40px
+    ) top / 100% 4px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      var(--community-ochre) 0 3px,
+      transparent 3px 11px
+    ) bottom / 100% 4px no-repeat,
+    #FFFFFF;
+  box-shadow:
+    0 12px 25px rgba(141, 93, 18, .13),
+    inset 0 0 0 1px rgba(245, 200, 60, .17);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__media::before {
+  content: "COMMUNITY / HOPE IN ACTION";
+  position: absolute;
+  z-index: 2;
+  left: 15px;
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 5px 10px 5px 41px;
+  border: 1px solid rgba(201, 150, 30, .35);
+  border-radius: 4px 10px 4px 10px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--harvest-yellow) 0 31px,
+      rgba(255, 255, 255, .97) 31px
+    );
+  color: var(--harvest-ink-deep);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: 0.4375rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .025em;
+  pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 3px 12px 3px 12px;
+  filter: saturate(1.07) contrast(1.025);
+}
+
+
+/* ======================================================================
+   12. OFFER
+   Donation impact pledge panel.
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 11px 13px;
+	border: 1px solid rgba(201, 150, 30, .34);
+	border-radius: 5px 15px 5px 15px;
+	background: repeating-linear-gradient(
+      135deg,
+      rgba(245, 200, 60, 0.9) 0 2px,
+      transparent 2px 13px
+    ),
+    linear-gradient(110deg, #FFFFFF, #FFECA9);
+	box-shadow: inset 0 -3px 0 var(--nourishment-orange),
+    0 7px 15px rgba(141, 93, 18, .085);
+}
+
+
+/* ======================================================================
+   13. OFFER VALUE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: var(--harvest-ink-deep);
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.1;
+	letter-spacing: -.018em;
+	overflow-wrap: normal;
+}
+
+
+/* ======================================================================
+   14. COUPON
+   Golden community support ticket.
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__coupon {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 55px;
+  overflow: hidden;
+  border: 1px dashed #D0A341;
+  border-radius: 5px 14px 5px 14px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 20px,
+      rgba(201, 150, 30, 0.9) 20px 21px
+    ),
+    linear-gradient(110deg, #FFFFFF, #FFF0BC);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 7px 15px rgba(141, 93, 18, .08);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__coupon::before {
+  content: "HOPE";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 65px;
+  width: 65px;
+  border-right: 2px dashed rgba(255, 255, 255, .78);
+  background:
+    linear-gradient(
+      0deg,
+      var(--giving-poppy) 0 5px,
+      transparent 5px
+    ),
+    linear-gradient(135deg, #E8B21A, #F5C83C);
+  color: var(--harvest-ink-deep);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .09em;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__coupon::after {
+  content: "COMMUNITY PASS";
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  color: var(--ochre-deep);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: 0.4375rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .05em;
+  pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__coupon-code {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 18px 13px 8px 14px;
+  color: var(--harvest-ink-deep);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: var(--rayslead-theme-coupon-size);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+
+/* ======================================================================
+   15. FORM AREA — EXTENDED FORM CONTRACT V1
+   Donation, volunteer, food drive and supporter forms.
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+
+/* Form shell normalization */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  form,
+  .rays-contact-form,
+  .rays-contact-form-form,
+  .rcf-form,
+  .rcf-form-wrapper,
+  .form-container,
+  .form-wrapper
+) {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+}
+
+
+/* Field wrappers */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .form-field,
+  .field,
+  .form-group,
+  .rays-form-field,
+  .rcf-field,
+  .rays-contact-form-field
+) {
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 5px;
+  padding: 0;
+}
+
+
+/* Labels */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  label,
+  .form-label,
+  .field-label,
+  .rcf-label
+) {
+  display: block;
+  margin: 0 0 3px;
+  color: var(--rayslead-form-label-color);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-form-label-size);
+  font-weight: var(--rayslead-form-label-weight);
+  line-height: 1.15;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(.required, .is-required) {
+  color: var(--rayslead-form-required-color);
+}
+
+
+/* Standard text controls */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea
+) {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--rayslead-form-field-height);
+  padding:
+    var(--rayslead-form-field-padding-y)
+    var(--rayslead-form-field-padding-x);
+  border: var(--rayslead-form-field-border);
+  border-radius: var(--rayslead-form-field-radius);
+  background:
+    linear-gradient(
+      90deg,
+      var(--hope-sunflower) 0 35px,
+      var(--nourishment-orange) 35px 53px,
+      var(--giving-poppy) 53px 65px,
+      transparent 65px
+    ) left bottom / 100% 2px no-repeat,
+    linear-gradient(
+      90deg,
+      rgba(245, 200, 60, 0.9),
+      transparent 45%
+    ),
+    #FFFFFF;
+  color: var(--rayslead-form-field-text);
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-theme-field-size);
+  font-weight: 400;
+  line-height: 1.25;
+  box-shadow: var(--rayslead-form-field-shadow);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+
+
+/* Explicit text types */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="search"],
+  input[type="password"],
+  input[type="number"]
+) {
+  height: var(--rayslead-form-field-height);
+}
+
+
+/* Placeholder */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(input, textarea)::placeholder {
+  color: var(--rayslead-form-field-placeholder);
+  opacity: 1;
+}
+
+
+/* Textarea */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+
+/* Select */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area select {
+  appearance: auto;
+  -webkit-appearance: menulist;
+  height: var(--rayslead-form-field-height);
+  color-scheme: light;
+  cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area select[multiple] {
+  height: auto;
+  min-height: 82px;
+  padding: 6px 10px;
+}
+
+
+/* Hover */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea
+):hover {
+  border-color: var(--rayslead-form-hover-border);
+}
+
+
+/* Focus */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea
+):focus {
+  outline: none;
+  border-color: var(--rayslead-form-focus-border);
+  background:
+    linear-gradient(
+      90deg,
+      var(--hope-sunflower) 0 42%,
+      var(--nourishment-orange) 42% 76%,
+      var(--giving-poppy) 76%
+    ) left bottom / 100% 3px no-repeat,
+    #FFFFFF;
+  box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :focus-visible {
+  outline: 2px solid var(--orange-deep);
+  outline-offset: 2px;
+}
+
+
+/* Checkbox */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  border: var(--rayslead-form-choice-border);
+  border-radius: 4px 6px 4px 6px;
+  background: #FFFFFF;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+  border-color: var(--orange-deep);
+  background: var(--nourishment-orange);
+  box-shadow: inset 0 -3px 0 var(--harvest-yellow);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* Radio */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  border: 1px solid #D9B45B;
+  border-radius: 50%;
+  background: #FFFFFF;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+  border-color: var(--orange-deep);
+  background: var(--nourishment-orange);
+  box-shadow:
+    inset 0 0 0 4px #FFFFFF,
+    0 0 0 2px rgba(245, 200, 60, .30);
+}
+
+
+/* Choice rows */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .checkbox-option,
+  .radio-option,
+  .choice-option,
+  .consent-field,
+  .terms-field
+) {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  color: var(--harvest-ink-soft);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.625rem;
+  line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  input[type="checkbox"] + label,
+  input[type="radio"] + label
+) {
+  display: inline;
+  min-width: 0;
+  margin: 0;
+  color: var(--harvest-ink-soft);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+
+/* Toggle */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 39px;
+  width: 39px;
+  height: 20px;
+  padding: 2px;
+  border: 1px solid #D9B45B;
+  border-radius: 11px;
+  background: #F4E7C4;
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px rgba(141, 93, 18, .10);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow:
+    0 1px 4px rgba(141, 93, 18, .19),
+    inset 0 0 0 1px #D9B45B;
+  transition: transform 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+  border-color: var(--orange-deep);
+  background: linear-gradient(90deg, #DB561F, #F47936);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+  transform: translateX(19px);
+  background: var(--harvest-yellow);
+  box-shadow: 0 1px 4px rgba(141, 93, 18, .19);
+}
+
+
+/* File input */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 5px 7px;
+  border: var(--rayslead-form-upload-border);
+  border-radius: 5px 11px 5px 11px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(201, 150, 30, 0.9) 0 1px,
+      transparent 1px 13px
+    ),
+    var(--rayslead-form-upload-bg);
+  color: var(--harvest-ink-soft);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+  margin-right: 8px;
+  padding: 6px 11px;
+  border: 1px solid var(--orange-deep);
+  border-radius: 4px 9px 4px 9px;
+  background: linear-gradient(105deg, #DB561F, #F47936);
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+/* File drop zone */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .file-drop-zone {
+  position: relative;
+  padding: 10px 12px 10px 54px;
+  border: var(--rayslead-form-upload-border);
+  border-radius: 5px 13px 5px 13px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 23px,
+      rgba(201, 150, 30, 0.9) 23px 24px
+    ),
+    #FFFBED;
+  color: var(--harvest-ink-soft);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .file-drop-zone::before {
+  content: "↑";
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  transform: translateY(-50%);
+  border: 1px solid #D9B45B;
+  border-radius: 4px 9px 4px 9px;
+  background: var(--harvest-yellow);
+  color: var(--harvest-ink-deep);
+  font-size: 0.9375rem;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+  border-color: var(--nourishment-orange);
+  background: #FFF0C7;
+  box-shadow: 0 0 0 3px rgba(245, 200, 60, .24);
+}
+
+
+/* Range */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 5px;
+  background:
+    linear-gradient(
+      90deg,
+      #C9961E,
+      #E8B21A 30%,
+      #F5C83C 52%,
+      #F47936 78%,
+      #EB5952
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  margin-top: -5px;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  background: var(--nourishment-orange);
+  box-shadow: 0 0 0 1px var(--orange-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+  height: 5px;
+  border: 0;
+  border-radius: 5px;
+  background:
+    linear-gradient(
+      90deg,
+      #C9961E,
+      #E8B21A 30%,
+      #F5C83C 52%,
+      #F47936 78%,
+      #EB5952
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  background: var(--nourishment-orange);
+  box-shadow: 0 0 0 1px var(--orange-deep);
+}
+
+
+/* Color */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area input[type="color"] {
+  width: 43px;
+  height: 31px;
+  padding: 3px;
+  border: 1px solid #D9B45B;
+  border-radius: 7px;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+
+
+/* Date and time */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="week"]
+) {
+  height: var(--rayslead-form-field-height);
+  color: var(--harvest-ink);
+  color-scheme: light;
+  font-family: var(--rayslead-theme-ui-font);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Readonly */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  input[readonly],
+  textarea[readonly]
+) {
+  background: #F3EBD8;
+  color: #9B8A69;
+  cursor: default;
+}
+
+
+/* Disabled */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :disabled {
+  background: var(--rayslead-form-disabled-bg);
+  color: var(--rayslead-form-disabled-text);
+  cursor: not-allowed;
+  opacity: .75;
+}
+
+
+/* Autofill *
+
+
+/* Help text */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .field-description,
+  .help-text,
+  .form-description
+) {
+  margin: 2px 0 0;
+  color: var(--rayslead-form-help-color);
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-form-help-size);
+  line-height: 1.25;
+}
+
+
+/* Prefix / suffix */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .input-prefix,
+  .input-suffix
+) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 36px;
+  padding: 0 8px;
+  border: 1px solid #E3C780;
+  background: #FFF0BC;
+  color: var(--harvest-ink-deep);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* Fieldset / legend */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area fieldset {
+  min-width: 0;
+  margin: 4px 0 0;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px dashed var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area legend {
+  margin: 0 0 6px;
+  padding: 0 12px 0 0;
+  color: var(--harvest-ink-deep);
+  font-family: var(--rayslead-theme-heading-font);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+
+/* Form rows */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .form-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* Button / image / icon choices */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .button-choice,
+  .image-choice,
+  .icon-choice
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid #E3C780;
+  border-radius: 4px 10px 4px 10px;
+  background: linear-gradient(110deg, #FFFFFF, #FFF0C4);
+  color: var(--harvest-ink-deep);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .015em;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 rgba(245, 200, 60, .75);
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .button-choice,
+  .image-choice,
+  .icon-choice
+):hover {
+  transform: translateY(-1px);
+  border-color: var(--nourishment-orange);
+  background: #FFF0B8;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .button-choice,
+  .image-choice,
+  .icon-choice
+).is-selected {
+  border-color: var(--orange-deep);
+  background: linear-gradient(110deg, #DB561F, #F47936);
+  color: #FFFFFF;
+  box-shadow: inset 0 -3px 0 var(--harvest-yellow);
+}
+
+
+/* Submit */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  button[type="submit"],
+  input[type="submit"]
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 7px 24px;
+  border: var(--rayslead-form-submit-border);
+  border-radius: var(--rayslead-form-submit-radius);
+  background:
+    linear-gradient(
+      0deg,
+      var(--harvest-yellow) 0 3px,
+      transparent 3px
+    ),
+    var(--rayslead-form-submit-bg);
+  color: var(--rayslead-form-submit-text);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-theme-cta-size);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--rayslead-form-submit-shadow);
+  transition:
+    transform 140ms ease,
+    filter 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  button[type="submit"],
+  input[type="submit"]
+):hover {
+  transform: translateY(-1px);
+  filter: brightness(1.055);
+  box-shadow:
+    0 11px 22px rgba(201, 77, 25, .24),
+    0 4px 0 #B7461B;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  button[type="submit"],
+  input[type="submit"]
+):focus-visible {
+  outline: 2px solid var(--orange-deep);
+  outline-offset: 3px;
+}
+
+
+/* Secondary controls */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  button[type="button"],
+  button[type="reset"],
+  input[type="button"],
+  input[type="reset"],
+  .repeater-add,
+  .repeater-remove
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid #D9B45B;
+  border-radius: 4px 9px 4px 9px;
+  background: linear-gradient(110deg, #FFFFFF, #FFF0C4);
+  color: var(--harvest-ink-deep);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 rgba(245, 200, 60, .70);
+}
+
+
+/* Validation */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .is-invalid,
+  [aria-invalid="true"]
+) {
+  border-color: var(--rayslead-form-error) !important;
+  box-shadow: 0 0 0 3px rgba(235, 89, 82, .14) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .is-valid {
+  border-color: var(--rayslead-form-success) !important;
+  box-shadow: 0 0 0 3px rgba(55, 125, 57, .11) !important;
+}
+
+
+/* Field feedback */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .field-error,
+  .error-message
+) {
+  margin: 2px 0 0;
+  color: var(--rayslead-form-error);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .field-success,
+  .success-message
+) {
+  margin: 2px 0 0;
+  color: var(--rayslead-form-success);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+
+/* Form notices */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .form-success,
+  .form-error,
+  .form-warning
+) {
+  position: relative;
+  padding: 8px 10px 8px 42px;
+  border-radius: 4px 10px 4px 10px;
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .form-success {
+  border: 1px solid rgba(55, 125, 57, .35);
+  background: var(--rayslead-form-success-bg);
+  color: #2D6B30;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .form-error {
+  border: 1px solid rgba(184, 62, 56, .35);
+  background: var(--rayslead-form-error-bg);
+  color: #A3342F;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .form-warning {
+  border: 1px solid rgba(144, 96, 8, .35);
+  background: var(--rayslead-form-warning-bg);
+  color: #79510A;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .form-success::before {
+  content: "✓";
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .form-error::before {
+  content: "!";
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .form-warning::before {
+  content: "!";
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .form-success,
+  .form-error,
+  .form-warning
+)::before {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 21px;
+  transform: translateY(-50%);
+  border: 1px solid currentColor;
+  border-radius: 4px 8px 4px 8px;
+  background: rgba(255, 255, 255, .70);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* Loading */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .is-loading,
+  [aria-busy="true"]
+) {
+  opacity: .58;
+  cursor: wait;
+  pointer-events: none;
+}
+
+
+/* Rating */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .rating,
+  .rating-stars
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--nourishment-orange);
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .rating,
+  .rating-stars
+) .is-inactive {
+  color: #D9C9A3;
+}
+
+
+/* Signature pad */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .signature-pad {
+  position: relative;
+  min-height: 80px;
+  border: 1px solid #D9B45B;
+  border-radius: 5px 12px 5px 12px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 25px,
+      rgba(201, 150, 30, 0.9) 25px 26px
+    ),
+    #FFFFFF;
+  box-shadow: inset 0 -3px 0 rgba(245, 200, 60, .75);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .signature-pad::after {
+  content: "PLEDGE OF HOPE";
+  position: absolute;
+  right: 11px;
+  bottom: 7px;
+  color: var(--ochre-deep);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: 0.4375rem;
+  font-weight: 700;
+  letter-spacing: .055em;
+  pointer-events: none;
+}
+
+
+/* CAPTCHA */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .captcha-wrapper {
+  max-width: 100%;
+  margin: 4px 0;
+  overflow: hidden;
+}
+
+
+/* Conditional visibility */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  [hidden],
+  .is-conditionally-hidden
+) {
+  display: none !important;
+}
+
+
+/* Repeater */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .repeater-row {
+  padding: 8px;
+  border: 1px dashed var(--rayslead-form-section-border);
+  border-radius: 5px 12px 5px 12px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 24px,
+      rgba(201, 150, 30, 0.9) 24px 25px
+    ),
+    #FFFBED;
+  box-shadow: inset 3px 0 0 var(--nourishment-orange);
+}
+
+
+/* Numeric scale / Likert */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .numeric-scale,
+  .likert
+) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+
+/* Upload metadata */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area :is(
+  .file-name,
+  .upload-status
+) {
+  color: var(--rayslead-form-help-color);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: var(--rayslead-form-help-size);
+  line-height: 1.25;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .file-remove {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid rgba(184, 62, 56, .35);
+  border-radius: 5px;
+  background: #FFF0EC;
+  color: var(--rayslead-form-error);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+/* Input group */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .input-group {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .input-group > :is(input, select) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+
+/* OTP */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .otp-fields {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__form-area .otp-fields input {
+  min-width: 0;
+  padding-right: 3px;
+  padding-left: 3px;
+  border-color: #D9B45B;
+  border-radius: 4px 9px 4px 9px;
+  background:
+    linear-gradient(
+      0deg,
+      var(--harvest-yellow) 0 3px,
+      transparent 3px
+    ),
+    #FFFFFF;
+  text-align: center;
+  font-family: var(--rayslead-theme-mono-font);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ======================================================================
+   FORM RESPONSIVE CONTRACT — MAX 560PX
+   ====================================================================== */
+
+@media (max-width: 560px) {
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+    select,
+    textarea
+  ) {
+    font-size: 1rem;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__form-area :is(
+    .form-row,
+    .form-row--3
+  ) {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__form-area .otp-fields {
+    max-width: 100%;
+    gap: 3px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+  ) {
+    width: 100%;
+  }
+}
+
+
+/* ======================================================================
+   16. CTA BASE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+  padding: 8px 61px;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-theme-cta-size);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .095em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    filter 140ms ease;
+}
+
+
+/* ======================================================================
+   17. PRIMARY CTA
+   Vivid nourishment-orange button with charity-heart motif.
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__cta--primary {
+  overflow: hidden;
+  border: 1px solid var(--orange-deep);
+  border-radius: 5px 15px 5px 15px;
+  background:
+    linear-gradient(
+      0deg,
+      var(--harvest-yellow) 0 4px,
+      transparent 4px
+    ),
+    linear-gradient(
+      110deg,
+      #D95220 0%,
+      #F47936 58%,
+      #F79442 100%
+    );
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .24),
+    0 11px 22px rgba(201, 77, 25, .23),
+    0 4px 0 #B7461B;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__cta--primary::before {
+  content: "♥";
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  border-right: 1px dashed rgba(255, 255, 255, .40);
+  background: rgba(169, 53, 17, .20);
+  color: #FFFFFF;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__cta--primary::after {
+  content: "→";
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  border-left: 1px dashed rgba(255, 255, 255, .38);
+  background: rgba(245, 200, 60, .23);
+  color: #FFFFFF;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__cta--primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06) saturate(1.06);
+  box-shadow:
+    0 15px 28px rgba(201, 77, 25, .27),
+    0 5px 0 #B7461B;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__cta--primary:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 3px 8px rgba(137, 45, 13, .20),
+    0 4px 11px rgba(201, 77, 25, .13);
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__cta--primary:focus-visible {
+  outline: 2px solid var(--orange-deep);
+  outline-offset: 4px;
+}
+
+
+/* ======================================================================
+   18. FINE PRINT
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__fine-print {
+  position: relative;
+  margin: 0;
+  padding: 8px 0 0 30px;
+  border-top: 1px dashed rgba(201, 150, 30, .42);
+  color: var(--harvest-muted);
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-theme-fine-print-size);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__fine-print::before {
+  content: "♥";
+  position: absolute;
+  top: 5px;
+  left: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #D9B45B;
+  border-radius: 50%;
+  background: var(--harvest-yellow);
+  color: var(--orange-deep);
+  font-size: 0.6875rem;
+  line-height: 1;
+}
+
+
+/* ======================================================================
+   19. CLOSE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__close {
+  position: absolute;
+  z-index: 5;
+  top: 17px;
+  right: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #D9B45B;
+  border-radius: 4px 10px 4px 10px;
+  background: linear-gradient(145deg, #FFFFFF, #FFF0BD);
+  color: var(--harvest-ink-deep);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 var(--harvest-yellow);
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__close:hover {
+  transform: translateY(-1px);
+  border-color: var(--nourishment-orange);
+  background: #FFE8A3;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__close:focus-visible {
+  outline: 2px solid var(--orange-deep);
+  outline-offset: 4px;
+}
+
+
+/* ======================================================================
+   20. SUCCESS / ERROR
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+:is(.rayslead-success, .rayslead-error) {
+  position: relative;
+  padding: 8px 11px 8px 42px;
+  border-radius: 4px 10px 4px 10px;
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-success {
+  border: 1px solid rgba(55, 125, 57, .35);
+  background: #ECF8E7;
+  color: #2D6B30;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-error {
+  border: 1px solid rgba(184, 62, 56, .35);
+  background: #FFF0EC;
+  color: #A3342F;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+:is(.rayslead-success, .rayslead-error)::before {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 21px;
+  transform: translateY(-50%);
+  border: 1px solid currentColor;
+  border-radius: 4px 8px 4px 8px;
+  background: rgba(255, 255, 255, .72);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-success::before {
+  content: "✓";
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-error::before {
+  content: "!";
+}
+
+
+/* ======================================================================
+   21. CONTRACT COMPATIBILITY
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__body p {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__body p:first-child {
+  margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+.rayslead-campaign__body p:last-child {
+  margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+[hidden] {
+  display: none !important;
+}
+
+
+/* ======================================================================
+   22. TABLET — MAX 782PX
+   ====================================================================== */
+
+@media (max-width: 782px) {
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] {
+    --rayslead-theme-headline-size: clamp(1.8125rem, 5vw, 2.375rem);
+    --rayslead-theme-offer-size: clamp(1.625rem, 4vw, 2.0625rem);
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__content {
+    gap: 9px;
+    padding: 66px 27px 30px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__content::before,
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__content::after {
+    opacity: .70;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__cta {
+    width: 100%;
+  }
+}
+
+
+/* ======================================================================
+   23. MOBILE — MAX 480PX
+   ====================================================================== */
+
+@media (max-width: 480px) {
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] {
+    --rayslead-theme-headline-size: clamp(1.6875rem, 7vw, 2.125rem);
+    --rayslead-theme-body-size: 0.75em;
+    --rayslead-theme-offer-size: clamp(1.5rem, 6vw, 1.875rem);
+    --rayslead-theme-coupon-size: 0.625em;
+    --rayslead-theme-cta-size: 0.625em;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__content {
+    gap: 8px;
+    padding: 58px 14px 22px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__content::before,
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__content::after {
+    display: none;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__features {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__feature {
+    min-height: 32px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__body {
+    padding: 9px 10px 9px 46px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__body::before {
+    left: 8px;
+    width: 26px;
+    height: 26px;
+    font-size: 1.25rem;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__offer {
+	padding: 8px 10px;
+}
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__coupon::before {
+    flex-basis: 53px;
+    width: 53px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__coupon::after {
+    display: none;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__coupon-code {
+    padding: 8px 10px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__cta {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 51px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__close {
+    top: 13px;
+    right: 13px;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+
+/* ======================================================================
+   24. SMALL MOBILE — MAX 360PX
+   ====================================================================== */
+
+@media (max-width: 360px) {
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] {
+    --rayslead-theme-headline-size: clamp(1.5625rem, 7vw, 1.875rem);
+    --rayslead-theme-offer-size: clamp(1.4375rem, 6vw, 1.75rem);
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__content {
+    padding: 53px 10px 18px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__form-area .otp-fields {
+    gap: 2px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__form-area .otp-fields input {
+    padding-right: 1px;
+    padding-left: 1px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__cta {
+    min-height: 40px;
+    padding: 8px 46px;
+  }
+}
+
+
+/* ======================================================================
+   25. HIGH CONTRAST
+   ====================================================================== */
+
+@media (prefers-contrast: more) {
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__inner {
+    border-width: 2px;
+    border-color: var(--harvest-ink-deep);
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__headline {
+    color: #503006;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__body {
+    color: #68400D;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+    select,
+    textarea
+  ) {
+    border-width: 2px;
+    border-color: var(--harvest-ink-deep);
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__form-area :is(
+    input[type="checkbox"],
+    input[type="radio"]
+  ) {
+    border-width: 2px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__cta--primary {
+    border-width: 2px;
+    border-color: var(--harvest-ink-deep);
+  }
+}
+
+
+/* ======================================================================
+   26. REDUCED MOTION
+   ====================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] *,
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] *::before,
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__feature:hover,
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__close:hover,
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__cta--primary:hover,
+  .rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"]
+  .rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice,
+    button[type="submit"],
+    input[type="submit"]
+  ):hover {
+    transform: none;
+  }
+}
+
+/* ======================================================================
+   END — SUNFLOWER HOPE INITIATIVE
+   ====================================================================== */
+
+/* RAYSLEAD FORM + TYPOGRAPHY CONTRACT COMPATIBILITY */
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayscontact-form {
+	display: grid;
+	gap: 5px;
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text, inherit);
+}
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayscontact-field { min-width: 0; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayscontact-control,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area textarea {
+	box-sizing: border-box;
+	max-width: 100%;
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area input[type="checkbox"],
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area input[type="radio"],
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area input[type="range"] {
+	accent-color: var(--rayslead-theme-primary, currentColor);
+}
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area input[type="file"],
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area input[type="color"] { max-width: 100%; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayscontact-control:focus,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area input:focus,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area textarea:focus { outline-offset: 2px; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayscontact-control:disabled,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area input:disabled,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area select:disabled,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area textarea:disabled { cursor: not-allowed; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayscontact-control:read-only,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area textarea[readonly] { cursor: default; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayscontact-control::placeholder { font-size: inherit; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] { font-size: var(--rayslead-theme-font-size, 1rem); line-height: 1.5; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__eyebrow { font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em); line-height: 1.3; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__headline { font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem); line-height: 1.1; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__body p { font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em); line-height: 1.55; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__feature { font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em); line-height: 1.45; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem); line-height: 1.05; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__coupon-code { font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em); line-height: 1.35; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__fine-print { font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em); line-height: 1.45; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayscontact-field > legend { font-size: clamp(0.75em, 0.8125em, 0.875em); line-height: 1.35; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area input[type="submit"],
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__cta {
+	width: auto;
+	max-width: 100%;
+	min-height: 42px;
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	font-weight: 650;
+}
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__headline { font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem); }
+	.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem); }
+}
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__headline { font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem); }
+	.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__offer-value { font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem); }
+	.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayscontact-control,
+	.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area textarea { font-size: 1rem; }
+}
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__headline { font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem); }
+	.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem); }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="sunflower-hope-initiative"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 255, 255, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

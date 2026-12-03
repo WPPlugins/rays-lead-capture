@@ -1,0 +1,3349 @@
+/* ==========================================================
+   RAYSLEAD THEME
+   Copper Claim Registry — Classic / Warm / Light
+   Slug: copper-claim-registry
+
+   Insurance claims and brokerage styling influenced by policy
+   certificates, registry stamps, archival folders, adjuster
+   documentation and traditional underwriting offices.
+
+   Visual language:
+   - Warm registry paper and archival filing surfaces
+   - Copper + brick underwriting marks
+   - Olive policy indexing
+   - Turquoise verification details
+   - Saffron certificate seals
+   - Fine ledger rules, registry tabs and document stamps
+   - Compact form controls for data-heavy insurance workflows
+   - CSS + Unicode motifs only; no external graphics
+   ========================================================== */
+
+
+/* ==========================================================
+   1. THEME TOKENS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+	/* Traditional document typography paired with narrow office labels. */
+	--rayslead-theme-font:
+		"Gill Sans",
+		"Trebuchet MS",
+		"Segoe UI",
+		sans-serif;
+
+	--rayslead-theme-heading-font:
+		"Book Antiqua",
+		Palatino,
+		"Palatino Linotype",
+		Georgia,
+		serif;
+
+	--rayslead-theme-display-font:
+		"Arial Narrow",
+		"Franklin Gothic Medium",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-document-font:
+		Cambria,
+		Georgia,
+		serif;
+
+	--rayslead-theme-mono-font:
+		"Lucida Console",
+		Monaco,
+		monospace;
+
+	--rayslead-theme-font-size: 1rem;
+	--rayslead-theme-eyebrow-size: 0.75em;
+	--rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+	--rayslead-theme-body-size: 1em;
+	--rayslead-theme-feature-size: 0.8125em;
+	--rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+	--rayslead-theme-coupon-size: 0.875em;
+	--rayslead-theme-field-size: 1em;
+	--rayslead-theme-cta-size: 0.875em;
+	--rayslead-theme-fine-print-size: 0.75em;
+
+	/* Supplied palette */
+	--registry-copper: #B85A2B;
+	--claim-brick: #A33D35;
+	--policy-olive: #76802E;
+	--certificate-turquoise: #2EA89B;
+	--seal-saffron: #F0B52F;
+	--registry-paper: #FFF2D8;
+
+	/* Supporting archival tones */
+	--copper-deep: #863A20;
+	--brick-deep: #782D29;
+	--olive-deep: #555F1C;
+	--turquoise-deep: #18796F;
+	--saffron-deep: #A96D0D;
+
+	--paper-light: #FFF9EA;
+	--paper-cream: #FBE7C2;
+	--paper-aged: #F2D9AA;
+	--folder-manila: #E9C98F;
+	--registry-ink: #402D25;
+	--registry-copy: #654B3E;
+	--registry-muted: #876F5D;
+	--registry-faint: #A68E79;
+
+	--success-green: #5B7B35;
+	--error-red: #A33D35;
+	--warning-gold: #B87513;
+
+	--rayslead-theme-bg: var(--registry-paper);
+	--rayslead-theme-text: var(--registry-ink);
+	--rayslead-theme-primary: var(--registry-copper);
+	--rayslead-theme-accent: var(--certificate-turquoise);
+	--rayslead-theme-border: rgba(184, 90, 43, 0.27);
+	--rayslead-theme-success: var(--success-green);
+	--rayslead-theme-error: var(--error-red);
+
+	/*
+	 * Archival registry-paper surface:
+	 * fine ledger rulings + offset filing columns + warm paper depth.
+	 */
+	--rayslead-theme-shell-background:
+		linear-gradient(
+			90deg,
+			transparent 0 51px,
+			rgba(163, 61, 53, 0.075) 51px 52px,
+			transparent 52px
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 27px,
+			rgba(118, 128, 46, 0.045) 27px 28px
+		),
+		radial-gradient(
+			circle at 91% 10%,
+			rgba(240, 181, 47, 0.17),
+			transparent 19%
+		),
+		radial-gradient(
+			circle at 5% 94%,
+			rgba(46, 168, 155, 0.10),
+			transparent 22%
+		),
+		linear-gradient(
+			132deg,
+			#FFF9E9 0%,
+			#FFF2D8 48%,
+			#FCE9C7 100%
+		);
+
+	--rayslead-theme-field-background:
+		linear-gradient(
+			180deg,
+			#FFFDF6,
+			#FFF7E8
+		);
+
+	--rayslead-theme-field-border:
+		1px solid rgba(134, 58, 32, 0.29);
+
+	--rayslead-theme-field-text: #493229;
+
+	--rayslead-theme-cta-background:
+		linear-gradient(
+			105deg,
+			#963B30 0%,
+			#B85A2B 52%,
+			#D9772D 100%
+		);
+
+	--rayslead-theme-cta-text: #FFF8E9;
+
+	/* Extended form contract */
+	--rayslead-form-label-color: #70402C;
+	--rayslead-form-label-size: 0.8125em;
+	--rayslead-form-label-weight: 700;
+	--rayslead-form-help-color: #8A705E;
+	--rayslead-form-help-size: 0.75em;
+	--rayslead-form-required-color: #A33D35;
+
+	--rayslead-form-field-bg:
+		linear-gradient(
+			180deg,
+			#FFFDF6 0%,
+			#FFF8EB 100%
+		);
+
+	--rayslead-form-field-text: #493229;
+	--rayslead-form-field-placeholder: #AA8E78;
+	--rayslead-form-field-border: 1px solid rgba(134, 58, 32, 0.28);
+	--rayslead-form-field-radius: 2px;
+
+	--rayslead-form-field-shadow:
+		inset 3px 0 0 rgba(240, 181, 47, 0.12),
+		inset 0 -1px 0 rgba(118, 128, 46, 0.06),
+		0 2px 5px rgba(92, 56, 31, 0.035);
+
+	--rayslead-form-hover-border: rgba(184, 90, 43, 0.62);
+	--rayslead-form-focus-border: #2EA89B;
+
+	--rayslead-form-focus-ring:
+		0 0 0 2px rgba(46, 168, 155, 0.12),
+		3px 3px 0 rgba(240, 181, 47, 0.12);
+
+	--rayslead-form-choice-bg: #FFFDF6;
+	--rayslead-form-choice-border: 1px solid rgba(134, 58, 32, 0.42);
+	--rayslead-form-choice-active: #B85A2B;
+	--rayslead-form-choice-check: #FFF8E9;
+
+	--rayslead-form-disabled-bg: #EEDFC4;
+	--rayslead-form-disabled-text: #9D8C79;
+
+	--rayslead-form-error: #A33D35;
+	--rayslead-form-error-bg: #FBE6DF;
+	--rayslead-form-success: #637A2A;
+	--rayslead-form-success-bg: #EEF2D9;
+	--rayslead-form-warning: #AD7218;
+
+	--rayslead-form-submit-bg:
+		linear-gradient(
+			105deg,
+			#963B30 0%,
+			#B85A2B 55%,
+			#D16B2E 100%
+		);
+
+	--rayslead-form-submit-text: #FFF9EB;
+	--rayslead-form-submit-border: 1px solid #7E3429;
+	--rayslead-form-submit-radius: 2px;
+
+	--rayslead-form-submit-shadow:
+		4px 4px 0 #F0B52F,
+		0 8px 18px rgba(126, 52, 41, 0.16);
+
+	--rayslead-form-upload-bg: #FFF9EC;
+	--rayslead-form-upload-border: 1px dashed rgba(46, 168, 155, 0.60);
+	--rayslead-form-section-border: rgba(118, 128, 46, 0.25);
+
+	box-sizing: border-box;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-font-size);
+
+	color: var(--registry-ink);
+}
+
+
+/* ==========================================================
+   2. UNIVERSAL BOX SIZING
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] *,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] *::before,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] *::after {
+	box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   3. CAMPAIGN SHELL
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__inner {
+	position: relative;
+	isolation: isolate;
+
+	width: 100%;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(134, 58, 32, 0.38);
+	border-radius: 3px 16px 3px 16px;
+
+	background-color: var(--registry-paper);
+	background-image: var(--rayslead-theme-shell-background);
+
+	color: var(--registry-ink);
+
+	box-shadow:
+		inset 0 0 0 4px rgba(255, 252, 239, 0.66),
+		inset 0 0 0 5px rgba(118, 128, 46, 0.13),
+		8px 8px 0 rgba(118, 128, 46, 0.13),
+		0 27px 54px rgba(90, 52, 30, 0.16);
+}
+
+
+/* Registry folder tabs across the document edge. */
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__inner::before {
+	content: "";
+
+	position: absolute;
+	z-index: 0;
+
+	top: 0;
+	left: 0;
+	right: 0;
+
+	height: 9px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--claim-brick) 0 15%,
+			var(--registry-copper) 15% 38%,
+			var(--seal-saffron) 38% 51%,
+			var(--policy-olive) 51% 72%,
+			var(--certificate-turquoise) 72% 100%
+		);
+
+	pointer-events: none;
+}
+
+
+/* Administrative registry notation in a protected header zone. */
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__inner::after {
+	content: "CLAIM REGISTRY  /  POLICY RECORD  /  FILE 01";
+
+	position: absolute;
+	z-index: 3;
+
+	top: 23px;
+	left: 35px;
+
+	color: var(--copper-deep);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+
+	opacity: 0.76;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] ::selection {
+	background: var(--seal-saffron);
+
+	color: var(--brick-deep);
+}
+
+
+/* ==========================================================
+   4. POPUP / INLINE MODIFIERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+	width: min(94vw, 820px);
+	max-height: min(92vh, 960px);
+
+	margin: 4vh auto;
+
+	overflow-y: auto;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+	max-width: 100%;
+
+	margin: 0;
+}
+
+
+/* ==========================================================
+   5. CONTENT LAYERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* ==========================================================
+   6. CONTENT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__content {
+	display: flex;
+	flex-direction: column;
+
+	gap: 11px;
+
+	padding: 55px 43px 39px;
+}
+
+
+/*
+ * Rotated registry stamp. It is positioned in a reserved upper-right
+ * area and deliberately kept behind content.
+ */
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__content::before {
+	content: "VERIFIED\A REGISTRY";
+
+	position: absolute;
+	z-index: -1;
+
+	top: 74px;
+	right: 27px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 78px;
+	height: 78px;
+
+	border: 2px double rgba(46, 168, 155, 0.22);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			transparent 0 25px,
+			rgba(46, 168, 155, 0.06) 26px 27px,
+			transparent 28px
+		);
+
+	color: rgba(24, 121, 111, 0.30);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1.35;
+
+	letter-spacing: 0.08em;
+	text-align: center;
+	white-space: pre;
+
+	transform: rotate(-9deg);
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__content::after {
+	content: "CERT.  •  REVIEW  •  SETTLE";
+
+	position: absolute;
+
+	top: 162px;
+	right: 26px;
+
+	color: rgba(118, 128, 46, 0.58);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+
+	letter-spacing: 0.09em;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   7. EYEBROW
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__eyebrow {
+	display: inline-grid;
+	grid-template-columns: 28px minmax(0, 1fr);
+	align-items: stretch;
+
+	gap: 8px;
+
+	width: fit-content;
+	max-width: 100%;
+
+	margin: 0;
+	padding: 0 11px 0 0;
+
+	border: 1px solid rgba(163, 61, 53, 0.28);
+	border-radius: 2px;
+
+	background: rgba(255, 250, 237, 0.82);
+
+	color: var(--brick-deep);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-eyebrow-size);
+	font-weight: 700;
+	line-height: 27px;
+
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+
+	box-shadow:
+		2px 2px 0 rgba(240, 181, 47, 0.17);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__eyebrow::before {
+	content: "§";
+
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 28px;
+	min-height: 27px;
+
+	background: var(--claim-brick);
+
+	color: var(--paper-light);
+
+	font-family: var(--rayslead-theme-document-font);
+	font-size: 0.75rem;
+	font-weight: 400;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   8. HEADLINE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__headline {
+	position: relative;
+
+	max-width: 15.5em;
+
+	margin: 0;
+	padding: 0 0 25px;
+
+	color: #4D3026;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-headline-size);
+	font-weight: 400;
+	line-height: 1.07;
+
+	letter-spacing: -0.028em;
+
+	text-wrap: balance;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__headline strong {
+	color: var(--registry-copper);
+
+	font-weight: 600;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__headline em {
+	color: var(--policy-olive);
+
+	font-style: italic;
+	font-weight: 400;
+}
+
+
+/* Fine certificate-rule separator. */
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__headline::before {
+	content: "";
+
+	position: absolute;
+
+	left: 0;
+	bottom: 10px;
+
+	width: min(385px, 100%);
+	height: 6px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--claim-brick) 0 7%,
+			transparent 7% 9%,
+			var(--registry-copper) 9% 40%,
+			transparent 40% 42%,
+			var(--seal-saffron) 42% 52%,
+			transparent 52% 54%,
+			var(--policy-olive) 54% 78%,
+			transparent 78% 80%,
+			var(--certificate-turquoise) 80% 100%
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__headline::after {
+	content: "REGISTERED  /  REVIEWED  /  DOCUMENTED";
+
+	position: absolute;
+
+	left: 0;
+	bottom: -1px;
+
+	color: var(--registry-muted);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+
+	letter-spacing: 0.09em;
+}
+
+
+/* ==========================================================
+   9. BODY COPY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__body {
+	position: relative;
+
+	max-width: 68ch;
+
+	margin: 0;
+	padding: 10px 13px 10px 43px;
+
+	border: 1px solid rgba(184, 90, 43, 0.19);
+	border-left: 3px solid var(--registry-copper);
+	border-radius: 0 8px 8px 0;
+
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 22px,
+			rgba(118, 128, 46, 0.9) 22px 23px
+		),
+		rgba(255, 251, 239, 0.82);
+
+	color: var(--registry-copy);
+
+	font-family: var(--rayslead-theme-document-font);
+	font-size: var(--rayslead-theme-body-size);
+	font-weight: 400;
+	line-height: 1.48;
+
+	box-shadow:
+		3px 3px 0 rgba(118, 128, 46, 0.07);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__body::before {
+	content: "R";
+
+	position: absolute;
+
+	left: 10px;
+	top: 9px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 22px;
+	height: 22px;
+
+	border: 1px solid rgba(184, 90, 43, 0.35);
+	border-radius: 50%;
+
+	background: var(--paper-light);
+
+	color: var(--registry-copper);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.625rem;
+	font-weight: 600;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__body strong {
+	color: var(--brick-deep);
+
+	font-weight: 600;
+}
+
+
+/* ==========================================================
+   10. FEATURES
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__features {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 4px 7px;
+
+	width: 100%;
+
+	margin: 5px 0 0;
+	padding: 15px 0 0;
+
+	border-top: 1px solid rgba(118, 128, 46, 0.28);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__features::before {
+	content: "POLICY REGISTER / INCLUDED";
+
+	position: absolute;
+
+	left: 0;
+	top: -6px;
+
+	padding: 0 10px 0 0;
+
+	background: var(--registry-paper);
+
+	color: var(--olive-deep);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+	line-height: 11px;
+
+	letter-spacing: 0.11em;
+}
+
+
+/* Compact registry rows with a protected reference-number column. */
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__feature {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: 31px minmax(0, 1fr) 9px;
+	align-items: center;
+
+	gap: 7px;
+
+	min-width: 0;
+	min-height: 31px;
+
+	padding: 3px 7px 3px 3px;
+
+	border: 1px solid rgba(134, 58, 32, 0.18);
+	border-radius: 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			#FFFDF6,
+			#FFF7E7
+		);
+
+	color: #664738;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-feature-size);
+	font-weight: 600;
+	line-height: 1.25;
+
+	overflow-wrap: anywhere;
+
+	box-shadow:
+		2px 2px 0 rgba(240, 181, 47, 0.08);
+
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		box-shadow 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__feature::before {
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 29px;
+	height: 23px;
+
+	border: 1px solid rgba(255, 255, 255, 0.35);
+
+	color: #FFFFFF;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.02em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__feature::after {
+	content: "";
+
+	grid-column: 3;
+
+	width: 5px;
+	height: 5px;
+
+	border-radius: 50%;
+
+	background: var(--certificate-turquoise);
+
+	box-shadow:
+		0 0 0 2px rgba(46, 168, 155, 0.12);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__feature:nth-child(1)::before {
+	content: "A01";
+
+	background: var(--registry-copper);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__feature:nth-child(2)::before {
+	content: "A02";
+
+	background: var(--policy-olive);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__feature:nth-child(3)::before {
+	content: "A03";
+
+	background: var(--claim-brick);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__feature:nth-child(4)::before {
+	content: "A04";
+
+	background: var(--certificate-turquoise);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__feature:hover {
+	transform: translateX(2px);
+
+	border-color: rgba(184, 90, 43, 0.43);
+
+	box-shadow:
+		3px 3px 0 rgba(240, 181, 47, 0.16);
+}
+
+
+/* ==========================================================
+   11. MEDIA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__media {
+	position: relative;
+
+	width: 100%;
+
+	padding: 8px 8px 28px;
+
+	border: 1px solid rgba(134, 58, 32, 0.30);
+	border-radius: 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(163, 61, 53, 0.06) 1px,
+			transparent 1px
+		),
+		linear-gradient(
+			0deg,
+			rgba(118, 128, 46, 0.055) 1px,
+			transparent 1px
+		),
+		#FFF9E9;
+
+	background-size: 25px 25px;
+
+	box-shadow:
+		5px 5px 0 rgba(118, 128, 46, 0.14),
+		0 13px 25px rgba(104, 60, 33, 0.10);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__media::before {
+	content: "EXHIBIT A  /  DOCUMENTED EVIDENCE";
+
+	position: absolute;
+	z-index: 2;
+
+	left: 13px;
+	bottom: 8px;
+
+	color: var(--copper-deep);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+
+	letter-spacing: 0.10em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__media::after {
+	content: "✓";
+
+	position: absolute;
+	z-index: 2;
+
+	right: 10px;
+	bottom: 5px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 18px;
+	height: 18px;
+
+	border: 1px solid var(--certificate-turquoise);
+	border-radius: 50%;
+
+	background: #FFF9E9;
+
+	color: var(--turquoise-deep);
+
+	font-size: 0.5rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__image {
+	display: block;
+
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+
+	border: 1px solid rgba(134, 58, 32, 0.18);
+	border-radius: 1px;
+
+	filter:
+		saturate(1.04)
+		contrast(1.02)
+		sepia(0.035);
+}
+
+
+/* ==========================================================
+   12. OFFER
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 6px 8px;
+	border: 1px solid rgba(184, 90, 43, 0.34);
+	border-radius: 2px;
+	background: linear-gradient(
+			100deg,
+			#FFF9E9 0%,
+			#FFF1D1 64%,
+			#F9E5B7 100%
+		);
+	box-shadow: 4px 4px 0 rgba(240, 181, 47, 0.24),
+		0 8px 17px rgba(113, 62, 30, 0.08);
+}
+
+
+/* ==========================================================
+   13. OFFER VALUE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__offer-value {
+	grid-column: 1;
+	min-width: 0;
+	color: var(--brick-deep);
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 500;
+	line-height: 1.08;
+	letter-spacing: -0.02em;
+	overflow-wrap: normal;
+}
+
+
+/* ==========================================================
+   14. COUPON
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__coupon {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: 59px minmax(0, 1fr);
+
+	min-height: 40px;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(118, 128, 46, 0.43);
+	border-radius: 1px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--policy-olive) 0 59px,
+			#FFFDF4 59px
+		);
+
+	box-shadow:
+		3px 3px 0 rgba(184, 90, 43, 0.14);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__coupon::before {
+	content: "№";
+
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 59px;
+
+	border-right: 1px dashed rgba(255, 255, 255, 0.58);
+
+	color: #FFF4D4;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.875rem;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__coupon::after {
+	content: "REGISTRY CODE";
+
+	position: absolute;
+
+	top: 50%;
+	right: 10px;
+
+	transform: translateY(-50%);
+
+	color: var(--turquoise-deep);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+
+	letter-spacing: 0.10em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__coupon-code {
+	grid-column: 2;
+
+	display: flex;
+	align-items: center;
+
+	min-width: 0;
+
+	padding: 7px 73px 7px 11px;
+
+	color: var(--copper-deep);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-theme-coupon-size);
+	font-weight: 700;
+	line-height: 1.3;
+
+	letter-spacing: 0.075em;
+	text-transform: uppercase;
+
+	overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   15. FORM AREA — EXTENDED FORM CONTRACT v1
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area {
+	display: flex;
+	flex-direction: column;
+
+	gap: 5px;
+
+	width: 100%;
+	min-width: 0;
+
+	padding: 5px 0;
+
+	color: var(--registry-ink);
+}
+
+
+/* ----- Form shell normalization ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	border: 0 !important;
+	border-radius: 0 !important;
+
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+
+	color: var(--registry-ink) !important;
+
+	box-shadow: none !important;
+}
+
+
+/* ----- Field wrappers ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+	width: 100%;
+	min-width: 0;
+
+	margin: 0 0 5px;
+
+	background: transparent !important;
+
+	color: inherit;
+
+	box-shadow: none;
+}
+
+
+/* ----- Labels ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rcf-label {
+	display: block;
+
+	margin: 0 0 3px;
+
+	color: var(--rayslead-form-label-color) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-form-label-size);
+	font-weight: var(--rayslead-form-label-weight);
+	line-height: 1.3;
+
+	letter-spacing: 0.075em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .is-required {
+	color: var(--rayslead-form-required-color);
+}
+
+
+/* ----- Base controls ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area textarea {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 34px;
+
+	padding: 6px 10px 6px 12px;
+
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius);
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-field-size);
+	font-weight: 400;
+	line-height: 1.3;
+
+	caret-color: var(--registry-copper);
+
+	box-shadow: var(--rayslead-form-field-shadow);
+
+	transition:
+		border-color 140ms ease,
+		box-shadow 140ms ease,
+		background 140ms ease;
+}
+
+
+/* ----- Explicit text controls ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="number"] {
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius) !important;
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	box-shadow: var(--rayslead-form-field-shadow) !important;
+
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+}
+
+
+/* ----- Placeholder ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area textarea::placeholder {
+	color: var(--rayslead-form-field-placeholder);
+
+	opacity: 1;
+}
+
+
+/* ----- Textarea ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area textarea {
+	min-height: 64px;
+
+	resize: vertical;
+
+	background:
+		linear-gradient(
+			90deg,
+			transparent 0 28px,
+			rgba(163, 61, 53, 0.9) 28px 29px,
+			transparent 29px
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 20px,
+			rgba(118, 128, 46, 0.9) 20px 21px
+		),
+		#FFFDF6 !important;
+}
+
+
+/* ----- Select ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area select {
+	appearance: auto;
+	-webkit-appearance: menulist;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area select option {
+	background: #FFFDF6;
+
+	color: var(--registry-ink);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area select[multiple] {
+	min-height: 76px;
+
+	padding: 5px 9px;
+}
+
+
+/* ----- Hover ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area textarea:hover {
+	border-color: var(--rayslead-form-hover-border) !important;
+
+	background-color: #FFFDF7 !important;
+}
+
+
+/* ----- Focus ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area textarea:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border) !important;
+
+	background-color: #FFFDF7 !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--certificate-turquoise),
+		var(--rayslead-form-focus-ring) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area :focus-visible {
+	outline: none;
+}
+
+
+/* ----- Checkbox ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	flex: 0 0 15px;
+
+	width: 15px;
+	height: 15px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 1px;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+
+	box-shadow:
+		inset 0 0 0 2px rgba(240, 181, 47, 0.08);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+	border-color: var(--copper-deep);
+
+	background: var(--registry-copper);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+	content: "✓";
+
+	position: absolute;
+	inset: 0;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	color: var(--rayslead-form-choice-check);
+
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+/* ----- Radio ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	flex: 0 0 15px;
+
+	width: 15px;
+	height: 15px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 50%;
+
+	background: #FFFDF6;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+	border-color: var(--turquoise-deep);
+
+	background: var(--certificate-turquoise);
+
+	box-shadow:
+		inset 0 0 0 4px #FFFDF6;
+}
+
+
+/* ----- Choice rows ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .terms-field {
+	display: flex;
+	align-items: flex-start;
+
+	gap: 7px;
+
+	color: var(--registry-copy) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+	display: inline;
+
+	margin: 0;
+
+	color: var(--registry-copy) !important;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.6875rem;
+	font-weight: 400;
+	line-height: 1.38;
+
+	letter-spacing: 0;
+	text-transform: none;
+
+	cursor: pointer;
+}
+
+
+/* ----- Toggle ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: 42px;
+	height: 20px;
+
+	padding: 2px;
+
+	border: 1px solid rgba(134, 58, 32, 0.34);
+	border-radius: 2px;
+
+	background: #E8D9BD;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+	content: "";
+
+	width: 14px;
+	height: 14px;
+
+	border: 1px solid rgba(91, 53, 33, 0.20);
+	border-radius: 1px;
+
+	background: #A98C70;
+
+	transition:
+		transform 140ms ease,
+		background 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+	border-color: var(--turquoise-deep);
+
+	background: var(--certificate-turquoise);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+	transform: translateX(20px);
+
+	background: #FFF8E9;
+}
+
+
+/* ----- File input ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+
+	padding: 4px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 2px;
+
+	background: var(--rayslead-form-upload-bg);
+
+	color: var(--registry-muted);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.5625rem;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+	margin-right: 8px;
+
+	padding: 5px 10px;
+
+	border: 1px solid var(--turquoise-deep);
+	border-radius: 1px;
+
+	background: var(--certificate-turquoise);
+
+	color: #FFFFFF;
+
+	font: inherit;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+
+/* ----- Drop zone ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .file-drop-zone {
+	padding: 10px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 2px;
+
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 20px,
+			rgba(118, 128, 46, 0.9) 20px 21px
+		),
+		#FFF9EC;
+
+	color: var(--registry-muted);
+
+	text-align: center;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+	border-color: var(--registry-copper);
+
+	background-color: #FFF4D8;
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* ----- Range ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="range"] {
+	width: 100%;
+
+	accent-color: var(--registry-copper);
+
+	cursor: pointer;
+}
+
+
+/* ----- Color ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="color"] {
+	width: 43px;
+	height: 30px;
+
+	padding: 2px;
+
+	border: 1px solid rgba(134, 58, 32, 0.35);
+	border-radius: 2px;
+
+	background: #FFFDF6;
+
+	cursor: pointer;
+}
+
+
+/* ----- Date / time controls ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="time"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="week"] {
+	color: var(--rayslead-form-field-text) !important;
+
+	color-scheme: light;
+}
+
+
+/* ----- Readonly / disabled ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area textarea[readonly] {
+	background: #F1E5CE !important;
+
+	color: #887463 !important;
+
+	cursor: default;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area :disabled {
+	background: var(--rayslead-form-disabled-bg) !important;
+
+	color: var(--rayslead-form-disabled-text) !important;
+
+	cursor: not-allowed;
+
+	opacity: 0.78;
+}
+
+
+/* ----- Autofill ----- *
+
+
+/* ----- Help text ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-description {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+/* ----- Prefix / suffix ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .input-suffix {
+	display: flex;
+	align-items: center;
+
+	padding: 0 9px;
+
+	border: 1px solid rgba(134, 58, 32, 0.28);
+
+	background: #F4DFC0;
+
+	color: var(--copper-deep);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+}
+
+
+/* ----- Fieldsets / legends ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area fieldset {
+	min-width: 0;
+
+	margin: 0;
+	padding: 9px 0;
+
+	border: 0;
+	border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area legend {
+	margin: 0 0 6px;
+	padding: 0 10px 0 0;
+
+	color: var(--brick-deep);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+
+/* ----- Form rows ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 6px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ----- Button / image / icon choices ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .icon-choice {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 29px;
+
+	padding: 5px 10px;
+
+	border: 1px solid rgba(134, 58, 32, 0.25);
+	border-radius: 2px;
+
+	background: #FFFDF6;
+
+	color: var(--registry-copy);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.625rem;
+	font-weight: 600;
+
+	cursor: pointer;
+
+	box-shadow:
+		2px 2px 0 rgba(240, 181, 47, 0.09);
+
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		background 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+	border-color: var(--registry-copper);
+
+	background: #FFF0CF;
+
+	color: var(--brick-deep);
+
+	box-shadow:
+		inset 0 -3px 0 var(--seal-saffron);
+}
+
+
+/* ----- Submit ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	max-width: 100%;
+	min-height: 38px;
+
+	padding: 7px 21px;
+
+	border: var(--rayslead-form-submit-border) !important;
+	border-radius: var(--rayslead-form-submit-radius);
+
+	background: var(--rayslead-form-submit-bg) !important;
+
+	color: var(--rayslead-form-submit-text) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	box-shadow: var(--rayslead-form-submit-shadow);
+
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+	transform: translate(-1px, -1px);
+
+	filter: saturate(1.08);
+
+	box-shadow:
+		6px 6px 0 var(--seal-saffron),
+		0 11px 21px rgba(126, 52, 41, 0.20);
+}
+
+
+/* ----- Reset / repeater controls ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .repeater-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	min-height: 28px;
+
+	padding: 5px 10px;
+
+	border: 1px solid rgba(118, 128, 46, 0.40);
+	border-radius: 1px;
+
+	background: #FFFDF6;
+
+	color: var(--olive-deep);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+
+/* ----- Validation states ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+	border-color: var(--rayslead-form-error) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--rayslead-form-error),
+		0 0 0 2px var(--rayslead-form-error-bg) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .is-valid {
+	border-color: var(--rayslead-form-success) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--rayslead-form-success),
+		0 0 0 2px var(--rayslead-form-success-bg) !important;
+}
+
+
+/* ----- Field messages ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .error-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-error);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .success-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-success);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+
+/* ----- Form-level messages ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-warning {
+	padding: 8px 10px;
+
+	border: 1px solid currentColor;
+	border-radius: 2px;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.625rem;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-success {
+	background: var(--rayslead-form-success-bg);
+
+	color: var(--rayslead-form-success);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-error {
+	background: var(--rayslead-form-error-bg);
+
+	color: var(--rayslead-form-error);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .form-warning {
+	background: #FFF1CF;
+
+	color: var(--rayslead-form-warning);
+}
+
+
+/* ----- Loading ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .is-loading {
+	opacity: 0.55;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+	cursor: wait;
+
+	filter: saturate(0.72);
+}
+
+
+/* ----- Rating ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rating-stars {
+	color: var(--seal-saffron);
+
+	font-size: 1rem;
+	line-height: 1;
+
+	letter-spacing: 2px;
+
+	text-shadow:
+		0 1px 0 rgba(120, 70, 15, 0.18);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rating .is-inactive,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+	color: #D7C6A7;
+
+	text-shadow: none;
+}
+
+
+/* ----- Signature pad ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .signature-pad {
+	min-height: 92px;
+
+	border: var(--rayslead-form-field-border);
+	border-radius: 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			transparent 0 31px,
+			rgba(163, 61, 53, 0.9) 31px 32px,
+			transparent 32px
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 21px,
+			rgba(118, 128, 46, 0.9) 21px 22px
+		),
+		#FFFDF6;
+}
+
+
+/* ----- CAPTCHA ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .captcha-wrapper {
+	max-width: 100%;
+
+	margin: 6px 0;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(134, 58, 32, 0.24);
+	border-radius: 2px;
+
+	background: #FFFDF6;
+}
+
+
+/* ----- Conditional fields ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+	display: none !important;
+}
+
+
+/* ----- Repeater row ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .repeater-row {
+	padding: 8px;
+
+	border: 1px solid var(--rayslead-form-section-border);
+	border-left: 3px solid var(--policy-olive);
+	border-radius: 0 4px 4px 0;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(118, 128, 46, 0.9),
+			#FFFDF6 34%
+		);
+}
+
+
+/* ----- Numeric scale / Likert ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .likert {
+	display: flex;
+	flex-wrap: wrap;
+
+	gap: 5px;
+}
+
+
+/* ----- Upload metadata ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .file-name,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .upload-status {
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .file-remove {
+	display: inline-flex;
+
+	padding: 4px 8px;
+
+	border: 1px solid rgba(163, 61, 53, 0.42);
+	border-radius: 1px;
+
+	background: #FCEAE3;
+
+	color: var(--rayslead-form-error);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+
+	cursor: pointer;
+}
+
+
+/* ----- Input group ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .input-group {
+	display: flex;
+
+	width: 100%;
+	min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .input-group > select {
+	flex: 1 1 auto;
+
+	min-width: 0;
+}
+
+
+/* ----- OTP fields ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .otp-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+
+	gap: 5px;
+
+	max-width: 330px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__form-area .otp-fields input {
+	min-width: 0;
+
+	padding-right: 3px;
+	padding-left: 3px;
+
+	text-align: center;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-weight: 700;
+
+	border-radius: 1px !important;
+
+	box-shadow:
+		inset 0 -3px 0 rgba(240, 181, 47, 0.24) !important;
+}
+
+
+/* ==========================================================
+   16. CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__cta {
+	position: relative;
+
+	display: inline-grid;
+	grid-template-columns: 35px minmax(0, 1fr) 29px;
+	align-items: center;
+
+	column-gap: 8px;
+
+	min-height: 44px;
+
+	padding: 4px 7px 4px 4px;
+
+	border-radius: 2px;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.10em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+
+/* ==========================================================
+   17. PRIMARY CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__cta--primary {
+	border: 1px solid var(--brick-deep);
+
+	background: var(--rayslead-theme-cta-background);
+
+	color: var(--rayslead-theme-cta-text);
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 247, 222, 0.25),
+		5px 5px 0 var(--seal-saffron),
+		0 12px 23px rgba(126, 52, 41, 0.18);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__cta--primary::before {
+	content: "✓";
+
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 34px;
+	height: 34px;
+
+	border: 1px solid rgba(255, 246, 221, 0.52);
+	border-radius: 50%;
+
+	background: rgba(105, 37, 30, 0.40);
+
+	color: var(--seal-saffron);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__cta--primary::after {
+	content: "→";
+
+	grid-column: 3;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 27px;
+	height: 22px;
+
+	border-left: 1px solid rgba(255, 248, 231, 0.28);
+
+	color: #FFF8E9;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1;
+
+	transition: transform 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__cta--primary:hover {
+	transform: translate(-1px, -1px);
+
+	filter: saturate(1.09) brightness(1.015);
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 247, 222, 0.25),
+		7px 7px 0 var(--seal-saffron),
+		0 15px 27px rgba(126, 52, 41, 0.21);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__cta--primary:hover::after {
+	transform: translateX(2px);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__cta:focus-visible {
+	outline: 2px solid var(--certificate-turquoise);
+	outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   18. FINE PRINT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__fine-print {
+	position: relative;
+
+	margin: 0;
+	padding: 5px 0 0 19px;
+
+	color: var(--registry-muted);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-fine-print-size);
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__fine-print::before {
+	content: "§";
+
+	position: absolute;
+
+	left: 3px;
+	top: 4px;
+
+	color: var(--policy-olive);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.625rem;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   19. CLOSE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__close {
+	position: absolute;
+	z-index: 5;
+
+	top: 19px;
+	right: 21px;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 29px;
+	height: 29px;
+
+	padding: 0;
+
+	border: 1px solid rgba(134, 58, 32, 0.38);
+	border-radius: 2px;
+
+	background: rgba(255, 250, 237, 0.94);
+
+	color: var(--copper-deep);
+
+	cursor: pointer;
+
+	box-shadow:
+		3px 3px 0 rgba(240, 181, 47, 0.25);
+
+	transition:
+		transform 140ms ease,
+		background 140ms ease,
+		color 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__close::before,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__close::after {
+	content: "";
+
+	position: absolute;
+
+	width: 10px;
+	height: 1px;
+
+	background: currentColor;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__close::before {
+	transform: rotate(45deg);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__close::after {
+	transform: rotate(-45deg);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__close:hover {
+	transform: translate(-1px, -1px);
+
+	background: var(--claim-brick);
+
+	color: #FFF8E9;
+}
+
+
+/* ==========================================================
+   20. SUCCESS / ERROR
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-success,
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-error {
+	position: relative;
+
+	padding: 8px 10px 8px 34px;
+
+	border: 1px solid currentColor;
+	border-radius: 2px;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-success {
+	background: var(--rayslead-form-success-bg);
+
+	color: var(--success-green);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-error {
+	background: var(--rayslead-form-error-bg);
+
+	color: var(--error-red);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-success::before {
+	content: "✓";
+
+	position: absolute;
+
+	left: 11px;
+	top: 8px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-error::before {
+	content: "!";
+
+	position: absolute;
+
+	left: 13px;
+	top: 8px;
+}
+
+
+/* ==========================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__body p {
+	color: inherit;
+
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__body p:first-child {
+	margin-top: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayslead-campaign__body p:last-child {
+	margin-bottom: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+[hidden] {
+	display: none !important;
+}
+
+
+/* ----- Canonical Rays Contact Form selectors ----- */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayscontact-form {
+	font: inherit;
+
+	color: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayscontact-field {
+	min-width: 0;
+
+	margin: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayscontact-control {
+	box-sizing: border-box;
+
+	width: 100%;
+	max-width: 100%;
+	min-height: 34px;
+
+	padding: 6px 10px 6px 12px;
+
+	border: var(--rayslead-form-field-border);
+	border-radius: var(--rayslead-form-field-radius);
+
+	background: var(--rayslead-form-field-bg);
+
+	color: var(--rayslead-form-field-text);
+
+	font: inherit;
+
+	caret-color: var(--registry-copper);
+
+	box-shadow: var(--rayslead-form-field-shadow);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayscontact-control:hover {
+	border-color: var(--rayslead-form-hover-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayscontact-control:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border);
+
+	background: #FFFDF7;
+
+	box-shadow:
+		inset 4px 0 0 var(--certificate-turquoise),
+		var(--rayslead-form-focus-ring);
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayscontact-control:disabled {
+	background: var(--rayslead-form-disabled-bg);
+
+	color: var(--rayslead-form-disabled-text);
+
+	cursor: not-allowed;
+
+	opacity: 0.78;
+}
+
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+.rayscontact-control[readonly] {
+	background: #F1E5CE;
+
+	color: #887463;
+
+	cursor: default;
+}
+
+
+/* ==========================================================
+   22. TABLET — MAX 782PX
+   ========================================================== */
+
+@media (max-width: 782px) {
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] {
+		--rayslead-theme-headline-size: clamp(1.625rem, 5vw, 2.125rem);
+		--rayslead-theme-offer-size: clamp(1.25rem, 4vw, 1.5625rem);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"].rayslead-campaign--popup
+	.rayslead-campaign__inner {
+		width: calc(100vw - 24px);
+		max-height: calc(100vh - 24px);
+
+		margin: 12px auto;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__content {
+		padding: 54px 30px 33px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__content::before {
+		right: 19px;
+
+		width: 68px;
+		height: 68px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__cta {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   23. FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================== */
+
+@media (max-width: 560px) {
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area textarea {
+		max-width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area .form-row,
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area .form-row--3 {
+		grid-template-columns: 1fr;
+
+		gap: 5px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area .otp-fields {
+		max-width: 100%;
+
+		gap: 4px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area .input-group {
+		max-width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area button[type="submit"],
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area input[type="submit"] {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   24. MOBILE — MAX 480PX
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] {
+		--rayslead-theme-font-size: 0.9375rem;
+		--rayslead-theme-headline-size: clamp(1.5rem, 7vw, 1.8125rem);
+		--rayslead-theme-body-size: 0.8125em;
+		--rayslead-theme-feature-size: 0.6875em;
+		--rayslead-theme-offer-size: clamp(1.1875rem, 6vw, 1.5rem);
+		--rayslead-theme-coupon-size: 0.625em;
+		--rayslead-theme-field-size: 0.8125em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__inner {
+		border-radius: 2px 12px 2px 12px;
+
+		box-shadow:
+			inset 0 0 0 3px rgba(255, 252, 239, 0.60),
+			5px 5px 0 rgba(118, 128, 46, 0.12),
+			0 19px 36px rgba(90, 52, 30, 0.13);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__inner::after {
+		left: 16px;
+
+		content: "CLAIM REGISTRY  /  FILE 01";
+
+		font-size: 0.3125rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__content {
+		gap: 10px;
+
+		padding: 52px 15px 24px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__content::before {
+		top: 80px;
+		right: -28px;
+
+		width: 63px;
+		height: 63px;
+
+		font-size: 0.375rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__content::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__features {
+		grid-template-columns: 1fr;
+
+		gap: 4px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__feature {
+		min-height: 29px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 6px 8px;
+}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__coupon {
+		grid-template-columns: 48px minmax(0, 1fr);
+
+		background:
+			linear-gradient(
+				90deg,
+				var(--policy-olive) 0 48px,
+				#FFFDF4 48px
+			);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__coupon::before {
+		width: 48px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__coupon-code {
+		padding-right: 65px;
+		padding-left: 8px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area textarea,
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayscontact-control {
+		min-height: 34px;
+
+		padding-top: 6px;
+		padding-bottom: 6px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area textarea {
+		min-height: 60px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__cta {
+		width: 100%;
+		min-height: 41px;
+
+		grid-template-columns: 30px minmax(0, 1fr) 23px;
+
+		column-gap: 6px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__cta--primary::before {
+		width: 29px;
+		height: 29px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__close {
+		top: 18px;
+		right: 13px;
+
+		width: 27px;
+		height: 27px;
+	}
+}
+
+
+/* ==========================================================
+   25. VERY SMALL MOBILE — MAX 360PX
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] {
+		--rayslead-theme-headline-size: clamp(1.375rem, 7vw, 1.6875rem);
+		--rayslead-theme-offer-size: clamp(1.125rem, 6vw, 1.375rem);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__content {
+		padding: 51px 11px 21px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__inner::after {
+		content: "REGISTRY / FILE 01";
+	}
+
+
+	
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__coupon::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__coupon-code {
+		padding-right: 8px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area .otp-fields {
+		gap: 3px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area .otp-fields input {
+		padding-right: 2px;
+		padding-left: 2px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__cta {
+		column-gap: 5px;
+
+		letter-spacing: 0.07em;
+	}
+}
+
+
+/* ==========================================================
+   26. HIGH CONTRAST
+   ========================================================== */
+
+@media (prefers-contrast: more) {
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__inner {
+		border-width: 2px;
+		border-color: var(--copper-deep);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__body,
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__feature,
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__offer,
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__coupon {
+		border-color: var(--copper-deep);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area textarea,
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayscontact-control {
+		border-width: 2px !important;
+		border-color: var(--copper-deep) !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area input[type="checkbox"],
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area input[type="radio"] {
+		border-width: 2px;
+		border-color: var(--copper-deep);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__cta--primary {
+		border-width: 2px;
+		border-color: #64261F;
+	}
+}
+
+
+/* ==========================================================
+   27. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] *,
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] *::before,
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__feature:hover,
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__cta:hover,
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__close:hover,
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area button[type="submit"]:hover,
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"]
+	.rayslead-campaign__form-area input[type="submit"]:hover {
+		transform: none;
+	}
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayscontact-control::placeholder {
+	font-size: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+}
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="copper-claim-registry"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 253, 246, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

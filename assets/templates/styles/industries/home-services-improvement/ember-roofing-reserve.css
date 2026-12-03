@@ -1,0 +1,3349 @@
+/* ==========================================================
+   RAYSLEAD THEME — EMBER ROOFING RESERVE
+   ==========================================================
+   Theme: Ember Roofing Reserve
+   Style: Premium / Warm / Dark
+   Slug: ember-roofing-reserve
+
+   Design direction:
+   Premium weather-resistant roofing influenced by fired clay
+   roof tiles, sunset rooflines, architectural flashing, storm
+   protection, ridge caps, drainage channels, exterior material
+   samples and high-end residential roofing specifications.
+
+   Palette:
+   Roof Ember       #D84B27
+   Tile Scarlet     #B72D31
+   Weather Paprika  #A94228
+   Storm Amber      #FFB52D
+   Lightning Yellow #F5DC3D
+   Roof Ash         #27191A
+
+   Visual language:
+   - Layered tile courses rather than conventional grid patterns
+   - Slim metal-flashing rules and staggered roof-edge details
+   - Storm-status marks, pitch notation and material codes
+   - CSS-only diagonal roof pitches and repeating tile seams
+   - Compact, premium architectural controls
+   - Bright ember/amber accents against deep roof-ash surfaces
+   - Dedicated icon columns ensure motifs never overlap text
+   ========================================================== */
+
+
+/* ==========================================================
+   1. THEME TOKENS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+	--rayslead-theme-font:
+		"Corbel",
+		"Segoe UI",
+		"Trebuchet MS",
+		sans-serif;
+
+	--rayslead-theme-heading-font:
+		"Rockwell",
+		"Bookman Old Style",
+		"Palatino Linotype",
+		serif;
+
+	--rayslead-theme-display-font:
+		"Franklin Gothic Medium",
+		"Arial Narrow",
+		"Trebuchet MS",
+		sans-serif;
+
+	--rayslead-theme-spec-font:
+		"Lucida Console",
+		"Courier New",
+		monospace;
+
+	--rayslead-theme-font-size: 1rem;
+	--rayslead-theme-eyebrow-size: 0.75em;
+	--rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+	--rayslead-theme-body-size: 1em;
+	--rayslead-theme-feature-size: 0.8125em;
+	--rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+	--rayslead-theme-coupon-size: 0.875em;
+	--rayslead-theme-field-size: 1em;
+	--rayslead-theme-cta-size: 0.875em;
+	--rayslead-theme-fine-print-size: 0.75em;
+
+	/* Supplied palette */
+	--roof-ember: #D84B27;
+	--tile-scarlet: #B72D31;
+	--weather-paprika: #A94228;
+	--storm-amber: #FFB52D;
+	--lightning-yellow: #F5DC3D;
+	--roof-ash: #27191A;
+
+	/* Supporting material tones */
+	--roof-night: #170E0F;
+	--roof-shadow: #1E1214;
+	--tile-dark: #34191A;
+	--tile-mid: #47201D;
+	--ember-bright: #F05B2F;
+	--amber-bright: #FFC64B;
+	--flashing-cream: #FFF0C7;
+	--mortar-light: #EBD6BC;
+	--ash-copy: #D6C1B6;
+	--ash-muted: #9D817B;
+	--ash-dim: #725C59;
+
+	--rayslead-theme-bg: var(--roof-ash);
+	--rayslead-theme-text: var(--flashing-cream);
+	--rayslead-theme-primary: var(--roof-ember);
+	--rayslead-theme-accent: var(--storm-amber);
+	--rayslead-theme-border: rgba(255, 181, 45, 0.28);
+	--rayslead-theme-success: var(--lightning-yellow);
+	--rayslead-theme-error: #FF765C;
+
+	/*
+	 * Roofing surface:
+	 * staggered tile courses, flashing seams and sunset warmth.
+	 */
+	--rayslead-theme-shell-background:
+		linear-gradient(
+			135deg,
+			transparent 0 71%,
+			rgba(255, 181, 45, 0.045) 71% 71.5%,
+			transparent 71.5%
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 41px,
+			rgba(216, 75, 39, 0.055) 41px 42px,
+			transparent 42px 82px
+		),
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 76px,
+			rgba(183, 45, 49, 0.035) 76px 77px,
+			transparent 77px 153px
+		),
+		radial-gradient(
+			circle at 88% 8%,
+			rgba(255, 181, 45, 0.16),
+			transparent 24%
+		),
+		linear-gradient(
+			145deg,
+			#3A1C1A 0%,
+			#27191A 48%,
+			#1A1012 100%
+		);
+
+	--rayslead-theme-field-background:
+		linear-gradient(
+			180deg,
+			#39201E 0%,
+			#281718 100%
+		);
+
+	--rayslead-theme-field-border:
+		1px solid rgba(255, 181, 45, 0.20);
+
+	--rayslead-theme-field-text: #FFF0C7;
+
+	--rayslead-theme-cta-background:
+		linear-gradient(
+			96deg,
+			#D84B27 0%,
+			#C83A2A 48%,
+			#A94228 100%
+		);
+
+	--rayslead-theme-cta-text: #FFF8D8;
+
+	/* Extended form contract */
+	--rayslead-form-label-color: #FFD178;
+	--rayslead-form-label-size: 0.8125em;
+	--rayslead-form-label-weight: 700;
+	--rayslead-form-help-color: #BFA29A;
+	--rayslead-form-help-size: 0.75em;
+	--rayslead-form-required-color: #F5DC3D;
+
+	--rayslead-form-field-bg:
+		linear-gradient(
+			180deg,
+			#3A201E,
+			#281718
+		);
+
+	--rayslead-form-field-text: #FFF0C7;
+	--rayslead-form-field-placeholder: #8F706B;
+	--rayslead-form-field-border: 1px solid rgba(255, 181, 45, 0.21);
+	--rayslead-form-field-radius: 3px;
+	--rayslead-form-field-shadow:
+		inset 3px 0 0 rgba(169, 66, 40, 0.42),
+		inset 0 -1px 0 rgba(245, 220, 61, 0.08);
+
+	--rayslead-form-hover-border: rgba(255, 181, 45, 0.63);
+	--rayslead-form-focus-border: #FFB52D;
+	--rayslead-form-focus-ring:
+		0 0 0 2px rgba(255, 181, 45, 0.10),
+		4px 0 0 rgba(216, 75, 39, 0.55);
+
+	--rayslead-form-choice-bg: #211315;
+	--rayslead-form-choice-border: 1px solid rgba(255, 181, 45, 0.40);
+	--rayslead-form-choice-active: #FFB52D;
+	--rayslead-form-choice-check: #27191A;
+
+	--rayslead-form-disabled-bg: #302426;
+	--rayslead-form-disabled-text: #786365;
+
+	--rayslead-form-error: #FF765C;
+	--rayslead-form-error-bg: #431D1D;
+	--rayslead-form-success: #F5DC3D;
+	--rayslead-form-success-bg: #3A3218;
+	--rayslead-form-warning: #FFB52D;
+
+	--rayslead-form-submit-bg:
+		linear-gradient(
+			96deg,
+			#D84B27,
+			#B72D31 61%,
+			#A94228
+		);
+
+	--rayslead-form-submit-text: #FFF8D8;
+	--rayslead-form-submit-border: 1px solid #FFB52D;
+	--rayslead-form-submit-radius: 3px;
+
+	--rayslead-form-submit-shadow:
+		0 4px 0 #6D241F,
+		6px 7px 0 rgba(255, 181, 45, 0.15),
+		0 13px 25px rgba(0, 0, 0, 0.28);
+
+	--rayslead-form-upload-bg: #251618;
+	--rayslead-form-upload-border: 1px dashed rgba(255, 181, 45, 0.53);
+	--rayslead-form-section-border: rgba(216, 75, 39, 0.35);
+
+	box-sizing: border-box;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-font-size);
+
+	color: var(--flashing-cream);
+}
+
+
+/* ==========================================================
+   2. UNIVERSAL BOX SIZING
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] *,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] *::before,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] *::after {
+	box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   3. CAMPAIGN SHELL
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__inner {
+	position: relative;
+	isolation: isolate;
+
+	width: 100%;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(255, 181, 45, 0.48);
+	border-top-width: 3px;
+	border-radius: 4px 4px 22px 4px;
+
+	background-color: var(--roof-ash);
+	background-image: var(--rayslead-theme-shell-background);
+
+	color: var(--flashing-cream);
+
+	box-shadow:
+		inset 0 0 0 4px rgba(216, 75, 39, 0.025),
+		inset 0 0 0 5px rgba(255, 181, 45, 0.07),
+		9px 9px 0 rgba(169, 66, 40, 0.18),
+		0 30px 68px rgba(12, 4, 5, 0.54);
+}
+
+
+/* Ridge-cap strip. */
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__inner::before {
+	content: "";
+
+	position: absolute;
+	z-index: 0;
+
+	top: 0;
+	left: 0;
+	right: 0;
+
+	height: 10px;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			var(--roof-ember) 0 56px,
+			var(--tile-scarlet) 56px 110px,
+			var(--weather-paprika) 110px 164px,
+			var(--storm-amber) 164px 168px
+		);
+
+	box-shadow:
+		0 4px 0 rgba(23, 14, 15, 0.60);
+
+	pointer-events: none;
+}
+
+
+/* Roofing specification notation. */
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__inner::after {
+	content: "ROOF SYSTEM 04  /  PITCH 7:12  /  STORM RATED";
+
+	position: absolute;
+	z-index: 3;
+
+	top: 22px;
+	left: 34px;
+
+	color: var(--storm-amber);
+
+	font-family: var(--rayslead-theme-spec-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.11em;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] ::selection {
+	background: var(--lightning-yellow);
+
+	color: var(--roof-night);
+}
+
+
+/* ==========================================================
+   4. POPUP / INLINE MODIFIERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+	width: min(94vw, 830px);
+	max-height: min(92vh, 960px);
+
+	margin: 4vh auto;
+
+	overflow-y: auto;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+	max-width: 100%;
+
+	margin: 0;
+}
+
+
+/* ==========================================================
+   5. CONTENT LAYERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* ==========================================================
+   6. CONTENT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__content {
+	display: flex;
+	flex-direction: column;
+
+	gap: 11px;
+
+	padding: 54px 42px 39px;
+}
+
+
+/* Dedicated roof-pitch motif. */
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__content::before {
+	content: "";
+
+	position: absolute;
+	z-index: -1;
+
+	top: 74px;
+	right: 32px;
+
+	width: 106px;
+	height: 64px;
+
+	border-top: 1px solid rgba(255, 181, 45, 0.24);
+	border-right: 1px solid rgba(216, 75, 39, 0.17);
+
+	background:
+		linear-gradient(
+			145deg,
+			transparent 0 47%,
+			rgba(255, 181, 45, 0.20) 47% 49%,
+			transparent 49%
+		),
+		linear-gradient(
+			35deg,
+			transparent 0 47%,
+			rgba(183, 45, 49, 0.18) 47% 49%,
+			transparent 49%
+		);
+
+	opacity: 0.80;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__content::after {
+	content: "RIDGE / EAVE / FLASH";
+
+	position: absolute;
+	z-index: -1;
+
+	top: 144px;
+	right: 34px;
+
+	color: rgba(245, 220, 61, 0.34);
+
+	font-family: var(--rayslead-theme-spec-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+
+	letter-spacing: 0.12em;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   7. EYEBROW
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__eyebrow {
+	display: inline-grid;
+	grid-template-columns: 30px minmax(0, 1fr);
+	align-items: center;
+
+	gap: 8px;
+
+	width: fit-content;
+	max-width: 100%;
+
+	margin: 0;
+	padding: 3px 11px 3px 3px;
+
+	border: 1px solid rgba(255, 181, 45, 0.36);
+	border-radius: 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(169, 66, 40, 0.9),
+			rgba(39, 25, 26, 0.80)
+		);
+
+	color: #FFD783;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-eyebrow-size);
+	font-weight: 700;
+	line-height: 1.25;
+
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+
+	box-shadow:
+		4px 4px 0 rgba(183, 45, 49, 0.17);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__eyebrow::before {
+	content: "⌂";
+
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 26px;
+	height: 23px;
+
+	background: var(--storm-amber);
+
+	color: var(--roof-ash);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   8. HEADLINE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__headline {
+	position: relative;
+
+	max-width: 14em;
+
+	margin: 0;
+	padding: 0 0 28px;
+
+	color: var(--flashing-cream);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-headline-size);
+	font-weight: 500;
+	line-height: 1.05;
+
+	letter-spacing: -0.025em;
+
+	text-wrap: balance;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__headline strong {
+	color: var(--amber-bright);
+
+	font-weight: 600;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__headline em {
+	color: var(--ember-bright);
+
+	font-style: normal;
+	font-weight: 500;
+}
+
+
+/* Stepped roof-course separator. */
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__headline::before {
+	content: "";
+
+	position: absolute;
+
+	left: 0;
+	bottom: 12px;
+
+	width: min(390px, 100%);
+	height: 10px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--roof-ember) 0 17%,
+			transparent 17% 19%,
+			var(--tile-scarlet) 19% 39%,
+			transparent 39% 41%,
+			var(--weather-paprika) 41% 66%,
+			transparent 66% 68%,
+			var(--storm-amber) 68% 83%,
+			transparent 83% 85%,
+			var(--lightning-yellow) 85% 100%
+		);
+
+	clip-path: polygon(
+		0 55%,
+		17% 55%,
+		17% 38%,
+		39% 38%,
+		39% 68%,
+		66% 68%,
+		66% 25%,
+		83% 25%,
+		83% 48%,
+		100% 48%,
+		100% 75%,
+		0 75%
+	);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__headline::after {
+	content: "DECK  •  BARRIER  •  FLASHING  •  FINISH";
+
+	position: absolute;
+
+	left: 0;
+	bottom: 0;
+
+	color: var(--ash-muted);
+
+	font-family: var(--rayslead-theme-spec-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+
+	letter-spacing: 0.09em;
+}
+
+
+/* ==========================================================
+   9. BODY COPY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__body {
+	position: relative;
+
+	max-width: 68ch;
+
+	margin: 0;
+	padding: 9px 13px 9px 45px;
+
+	border-top: 1px solid rgba(255, 181, 45, 0.16);
+	border-right: 1px solid rgba(216, 75, 39, 0.20);
+	border-bottom: 1px solid rgba(183, 45, 49, 0.48);
+	border-left: 3px solid var(--weather-paprika);
+
+	border-radius: 2px;
+
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 25px,
+			rgba(255, 181, 45, 0.9) 25px 26px
+		),
+		linear-gradient(
+			90deg,
+			rgba(169, 66, 40, 0.9),
+			rgba(48, 27, 27, 0.88) 34%,
+			rgba(39, 25, 26, 0.9)
+		);
+
+	color: var(--ash-copy);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-body-size);
+	font-weight: 400;
+	line-height: 1.48;
+
+	box-shadow:
+		4px 4px 0 rgba(216, 75, 39, 0.09);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__body::before {
+	content: "7:12";
+
+	position: absolute;
+
+	left: 8px;
+	top: 9px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 27px;
+	height: 24px;
+
+	border: 1px solid var(--storm-amber);
+
+	background: var(--roof-night);
+
+	color: var(--lightning-yellow);
+
+	font-family: var(--rayslead-theme-spec-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+
+	box-shadow:
+		inset 0 -3px 0 var(--roof-ember);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__body strong {
+	color: var(--storm-amber);
+
+	font-weight: 600;
+}
+
+
+/* ==========================================================
+   10. FEATURES
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__features {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+
+	gap: 5px 7px;
+
+	width: 100%;
+
+	margin: 5px 0 0;
+	padding: 16px 0 0;
+
+	border-top: 1px solid rgba(255, 181, 45, 0.33);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__features::before {
+	content: "WEATHER PROTECTION ASSEMBLY";
+
+	position: absolute;
+
+	top: -6px;
+	left: 0;
+
+	padding-right: 10px;
+
+	background: var(--roof-ash);
+
+	color: var(--storm-amber);
+
+	font-family: var(--rayslead-theme-spec-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+	line-height: 11px;
+
+	letter-spacing: 0.12em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__feature {
+	display: grid;
+	grid-template-columns: 30px minmax(0, 1fr) 22px;
+	align-items: center;
+
+	gap: 7px;
+
+	min-width: 0;
+	min-height: 31px;
+
+	padding: 3px 5px 3px 3px;
+
+	border: 1px solid rgba(255, 181, 45, 0.12);
+	border-bottom-color: rgba(216, 75, 39, 0.38);
+	border-radius: 2px;
+
+	background:
+		linear-gradient(
+			180deg,
+			#3B201E,
+			#291819
+		);
+
+	color: var(--ash-copy);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-feature-size);
+	font-weight: 600;
+	line-height: 1.24;
+
+	overflow-wrap: anywhere;
+
+	box-shadow:
+		0 3px 0 rgba(169, 66, 40, 0.15);
+
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		background 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__feature::before {
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 27px;
+	height: 23px;
+
+	border-bottom: 3px solid var(--roof-ember);
+
+	background: #1B1012;
+
+	color: var(--storm-amber);
+
+	font-family: var(--rayslead-theme-spec-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__feature:nth-child(1)::before {
+	content: "R1";
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__feature:nth-child(2)::before {
+	content: "R2";
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__feature:nth-child(3)::before {
+	content: "R3";
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__feature:nth-child(4)::before {
+	content: "R4";
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__feature::after {
+	content: "◆";
+
+	grid-column: 3;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 19px;
+	height: 17px;
+
+	color: var(--lightning-yellow);
+
+	font-size: 0.375rem;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__feature:hover {
+	transform: translateY(-1px);
+
+	border-color: rgba(255, 181, 45, 0.46);
+
+	background:
+		linear-gradient(
+			180deg,
+			#49251F,
+			#31191A
+		);
+}
+
+
+/* ==========================================================
+   11. MEDIA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__media {
+	position: relative;
+
+	width: 100%;
+
+	padding: 6px 6px 30px;
+
+	border: 1px solid rgba(255, 181, 45, 0.40);
+	border-bottom: 3px solid var(--weather-paprika);
+	border-radius: 3px;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			transparent 0 29px,
+			rgba(216, 75, 39, 0.045) 29px 30px,
+			transparent 30px 59px
+		),
+		#1B1112;
+
+	box-shadow:
+		6px 6px 0 rgba(183, 45, 49, 0.18);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__media::before {
+	content: "EXTERIOR / MATERIAL INSPECTION";
+
+	position: absolute;
+	z-index: 2;
+
+	left: 12px;
+	bottom: 9px;
+
+	color: var(--storm-amber);
+
+	font-family: var(--rayslead-theme-spec-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+
+	letter-spacing: 0.12em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__media::after {
+	content: "W4";
+
+	position: absolute;
+	z-index: 2;
+
+	right: 8px;
+	bottom: 5px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 34px;
+	height: 20px;
+
+	border: 1px solid var(--lightning-yellow);
+
+	background: var(--roof-ember);
+
+	color: #FFF6C7;
+
+	font-family: var(--rayslead-theme-spec-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__image {
+	display: block;
+
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+
+	border: 1px solid rgba(255, 181, 45, 0.13);
+	border-radius: 1px;
+
+	filter:
+		saturate(1.08)
+		contrast(1.04);
+}
+
+
+/* ==========================================================
+   12. OFFER
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 6px 8px;
+	border-top: 2px solid var(--storm-amber);
+	border-right: 1px solid rgba(216, 75, 39, 0.42);
+	border-bottom: 3px solid var(--tile-scarlet);
+	border-left: 1px solid rgba(245, 220, 61, 0.30);
+	border-radius: 3px 3px 14px 3px;
+	background: linear-gradient(
+			104deg,
+			#48221E 0%,
+			#33191A 60%,
+			#251516 100%
+		);
+	box-shadow: 5px 5px 0 rgba(216, 75, 39, 0.16);
+}
+
+
+/* ==========================================================
+   13. OFFER VALUE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__offer-value {
+	grid-column: 1;
+	min-width: 0;
+	color: var(--flashing-cream);
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 500;
+	line-height: 1.08;
+	letter-spacing: -0.012em;
+	overflow-wrap: normal;
+}
+
+
+/* ==========================================================
+   14. COUPON
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__coupon {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: 58px minmax(0, 1fr);
+
+	min-height: 40px;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(245, 220, 61, 0.42);
+	border-radius: 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--tile-scarlet) 0 58px,
+			#291819 58px
+		);
+
+	box-shadow:
+		inset 0 -3px 0 rgba(216, 75, 39, 0.30),
+		4px 4px 0 rgba(169, 66, 40, 0.18);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__coupon::before {
+	content: "⌂";
+
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 58px;
+
+	border-right: 1px dashed rgba(255, 240, 199, 0.52);
+
+	color: var(--lightning-yellow);
+
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__coupon::after {
+	content: "ROOF CODE";
+
+	position: absolute;
+
+	top: 50%;
+	right: 10px;
+
+	transform: translateY(-50%);
+
+	color: var(--storm-amber);
+
+	font-family: var(--rayslead-theme-spec-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+
+	letter-spacing: 0.11em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__coupon-code {
+	grid-column: 2;
+
+	display: flex;
+	align-items: center;
+
+	min-width: 0;
+
+	padding: 7px 65px 7px 11px;
+
+	color: var(--flashing-cream);
+
+	font-family: var(--rayslead-theme-spec-font);
+	font-size: var(--rayslead-theme-coupon-size);
+	font-weight: 700;
+	line-height: 1.3;
+
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+
+	overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   15. FORM AREA — EXTENDED FORM CONTRACT v1
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area {
+	display: flex;
+	flex-direction: column;
+
+	gap: 5px;
+
+	width: 100%;
+	min-width: 0;
+
+	padding: 5px 0;
+
+	color: var(--flashing-cream);
+}
+
+
+/* ----- Form shell normalization ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	border: 0 !important;
+	border-radius: 0 !important;
+
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+
+	color: var(--flashing-cream) !important;
+
+	box-shadow: none !important;
+}
+
+
+/* ----- Field wrappers ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+	width: 100%;
+	min-width: 0;
+
+	margin: 0 0 5px;
+
+	background: transparent !important;
+
+	color: inherit;
+
+	box-shadow: none;
+}
+
+
+/* ----- Labels ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rcf-label {
+	display: block;
+
+	margin: 0 0 3px;
+
+	color: var(--rayslead-form-label-color) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-form-label-size);
+	font-weight: var(--rayslead-form-label-weight);
+	line-height: 1.3;
+
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .is-required {
+	color: var(--rayslead-form-required-color);
+}
+
+
+/* ----- Base controls ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area textarea {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 34px;
+
+	padding: 6px 10px;
+
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius);
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-field-size);
+	font-weight: 400;
+	line-height: 1.3;
+
+	caret-color: var(--lightning-yellow);
+
+	box-shadow: var(--rayslead-form-field-shadow);
+
+	transition:
+		border-color 140ms ease,
+		box-shadow 140ms ease,
+		background 140ms ease;
+}
+
+
+/* ----- Explicit text controls ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="number"] {
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius) !important;
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	box-shadow: var(--rayslead-form-field-shadow) !important;
+
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="number"] {
+	font-family: var(--rayslead-theme-spec-font);
+
+	font-variant-numeric: tabular-nums;
+}
+
+
+/* ----- Placeholder ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area textarea::placeholder {
+	color: var(--rayslead-form-field-placeholder);
+
+	opacity: 1;
+}
+
+
+/* ----- Textarea: weather-course rules ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area textarea {
+	min-height: 64px;
+
+	resize: vertical;
+
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 20px,
+			rgba(255, 181, 45, 0.9) 20px 21px
+		),
+		linear-gradient(
+			180deg,
+			#3A201E,
+			#281718
+		) !important;
+}
+
+
+/* ----- Select / multi-select ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area select {
+	appearance: auto;
+	-webkit-appearance: menulist;
+
+	color-scheme: dark;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area select option {
+	background: #35201F;
+
+	color: var(--flashing-cream);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area select[multiple] {
+	min-height: 74px;
+
+	padding: 5px 9px;
+}
+
+
+/* ----- Hover ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area textarea:hover {
+	border-color: var(--rayslead-form-hover-border) !important;
+}
+
+
+/* ----- Focus ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area textarea:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border) !important;
+
+	background-color: #40211E !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--roof-ember),
+		inset 0 -2px 0 var(--lightning-yellow),
+		var(--rayslead-form-focus-ring) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area :focus-visible {
+	outline: none;
+}
+
+
+/* ----- Checkbox ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	flex: 0 0 15px;
+
+	width: 15px;
+	height: 15px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 2px;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+	border-color: var(--storm-amber);
+
+	background: var(--rayslead-form-choice-active);
+
+	box-shadow:
+		inset 0 -3px 0 var(--roof-ember);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+	content: "✓";
+
+	position: absolute;
+	inset: 0;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	color: var(--rayslead-form-choice-check);
+
+	font-size: 0.5625rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+
+/* ----- Radio ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	flex: 0 0 15px;
+
+	width: 15px;
+	height: 15px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 50%;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+	border-color: var(--lightning-yellow);
+
+	background: var(--storm-amber);
+
+	box-shadow:
+		inset 0 0 0 4px var(--roof-ash),
+		0 0 0 1px var(--storm-amber);
+}
+
+
+/* ----- Choice rows ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .terms-field {
+	display: flex;
+	align-items: flex-start;
+
+	gap: 7px;
+
+	color: var(--ash-copy) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+	display: inline;
+
+	margin: 0;
+
+	color: var(--ash-copy) !important;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.6875rem;
+	font-weight: 400;
+	line-height: 1.38;
+
+	letter-spacing: 0;
+	text-transform: none;
+
+	cursor: pointer;
+}
+
+
+/* ----- Toggle ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: 43px;
+	height: 20px;
+
+	padding: 2px;
+
+	border: 1px solid rgba(255, 181, 45, 0.30);
+	border-radius: 2px;
+
+	background: #1B1112;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+	content: "";
+
+	width: 14px;
+	height: 14px;
+
+	background: #846A66;
+
+	box-shadow:
+		inset 0 -3px 0 #5F4644;
+
+	transition:
+		transform 140ms ease,
+		background 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+	border-color: var(--lightning-yellow);
+
+	background: var(--weather-paprika);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+	transform: translateX(21px);
+
+	background: var(--storm-amber);
+
+	box-shadow:
+		inset 0 -3px 0 var(--roof-ember);
+}
+
+
+/* ----- File input ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+
+	padding: 4px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 3px;
+
+	background: var(--rayslead-form-upload-bg);
+
+	color: var(--ash-muted);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.5625rem;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+	margin-right: 8px;
+
+	padding: 5px 10px;
+
+	border: 1px solid var(--storm-amber);
+	border-radius: 2px;
+
+	background: var(--weather-paprika);
+
+	color: #FFF4C5;
+
+	font: inherit;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+
+/* ----- File drop zone ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .file-drop-zone {
+	padding: 10px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 3px;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			transparent 0 11px,
+			rgba(255, 181, 45, 0.9) 11px 12px
+		),
+		#251618;
+
+	color: var(--ash-muted);
+
+	text-align: center;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+	border-color: var(--lightning-yellow);
+
+	background-color: #3B211D;
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* ----- Range ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="range"] {
+	width: 100%;
+
+	accent-color: var(--storm-amber);
+
+	cursor: pointer;
+}
+
+
+/* ----- Color ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="color"] {
+	width: 43px;
+	height: 30px;
+
+	padding: 2px;
+
+	border: 1px solid rgba(255, 181, 45, 0.40);
+	border-radius: 2px;
+
+	background: #1C1112;
+
+	cursor: pointer;
+}
+
+
+/* ----- Native date / time ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="time"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="week"] {
+	color: var(--rayslead-form-field-text) !important;
+
+	color-scheme: dark;
+
+	font-variant-numeric: tabular-nums;
+}
+
+
+/* ----- Readonly / disabled ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area textarea[readonly] {
+	background: #302426 !important;
+
+	color: #927A76 !important;
+
+	cursor: default;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area :disabled {
+	background: var(--rayslead-form-disabled-bg) !important;
+
+	color: var(--rayslead-form-disabled-text) !important;
+
+	cursor: not-allowed;
+
+	opacity: 0.76;
+}
+
+
+/* ----- Autofill ----- *
+
+
+/* ----- Help text ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-description {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+/* ----- Prefix / suffix ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .input-suffix {
+	display: flex;
+	align-items: center;
+
+	padding: 0 9px;
+
+	border: 1px solid rgba(255, 181, 45, 0.40);
+
+	background: #48231E;
+
+	color: var(--lightning-yellow);
+
+	font-family: var(--rayslead-theme-spec-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+}
+
+
+/* ----- Fieldsets / legends ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area fieldset {
+	min-width: 0;
+
+	margin: 0;
+	padding: 9px 0;
+
+	border: 0;
+	border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area legend {
+	margin: 0 0 6px;
+	padding: 0 10px 0 0;
+
+	color: var(--storm-amber);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	line-height: 1.3;
+
+	letter-spacing: 0.03em;
+}
+
+
+/* ----- Form rows ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 6px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ----- Button / image / icon choices ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .icon-choice {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 29px;
+
+	padding: 5px 10px;
+
+	border: 1px solid rgba(255, 181, 45, 0.18);
+	border-bottom: 2px solid rgba(169, 66, 40, 0.60);
+	border-radius: 2px;
+
+	background:
+		linear-gradient(
+			180deg,
+			#40211F,
+			#291819
+		);
+
+	color: var(--ash-copy);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.625rem;
+	font-weight: 600;
+
+	cursor: pointer;
+
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		background 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+	border-color: var(--lightning-yellow);
+
+	background: var(--weather-paprika);
+
+	color: #FFF9D7;
+
+	box-shadow:
+		inset 0 -3px 0 var(--storm-amber);
+}
+
+
+/* ----- Submit ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	max-width: 100%;
+	min-height: 38px;
+
+	padding: 7px 21px;
+
+	border: var(--rayslead-form-submit-border) !important;
+	border-radius: var(--rayslead-form-submit-radius);
+
+	background: var(--rayslead-form-submit-bg) !important;
+
+	color: var(--rayslead-form-submit-text) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	box-shadow: var(--rayslead-form-submit-shadow);
+
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+	transform: translateY(-1px);
+
+	filter: saturate(1.12) brightness(1.05);
+
+	box-shadow:
+		0 5px 0 #6D241F,
+		8px 9px 0 rgba(255, 181, 45, 0.19),
+		0 16px 28px rgba(0, 0, 0, 0.32);
+}
+
+
+/* ----- Reset / repeater controls ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .repeater-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	min-height: 28px;
+
+	padding: 5px 10px;
+
+	border: 1px solid rgba(255, 181, 45, 0.39);
+	border-radius: 2px;
+
+	background: #291819;
+
+	color: #F2CC80;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+
+/* ----- Validation states ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+	border-color: var(--rayslead-form-error) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--rayslead-form-error),
+		0 0 0 2px rgba(255, 118, 92, 0.10) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .is-valid {
+	border-color: var(--rayslead-form-success) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--rayslead-form-success),
+		0 0 0 2px rgba(245, 220, 61, 0.09) !important;
+}
+
+
+/* ----- Field messages ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .error-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-error);
+
+	font-size: 0.5625rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .success-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-success);
+
+	font-size: 0.5625rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+
+/* ----- Form-level messages ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-warning {
+	padding: 8px 10px;
+
+	border: 1px solid currentColor;
+	border-left-width: 4px;
+	border-radius: 2px;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.625rem;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-success {
+	background: var(--rayslead-form-success-bg);
+
+	color: var(--rayslead-form-success);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-error {
+	background: var(--rayslead-form-error-bg);
+
+	color: var(--rayslead-form-error);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .form-warning {
+	background: #443317;
+
+	color: var(--rayslead-form-warning);
+}
+
+
+/* ----- Loading ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .is-loading {
+	opacity: 0.55;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+	cursor: wait;
+
+	filter: saturate(0.65);
+}
+
+
+/* ----- Rating ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rating-stars {
+	color: var(--lightning-yellow);
+
+	font-size: 0.9375rem;
+	line-height: 1;
+
+	letter-spacing: 2px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rating .is-inactive,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+	color: #755B58;
+}
+
+
+/* ----- Signature pad ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .signature-pad {
+	min-height: 92px;
+
+	border: var(--rayslead-form-field-border);
+	border-radius: 3px;
+
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 21px,
+			rgba(255, 181, 45, 0.9) 21px 22px
+		),
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 67px,
+			rgba(216, 75, 39, 0.9) 67px 68px
+		),
+		#291819;
+}
+
+
+/* ----- CAPTCHA ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .captcha-wrapper {
+	max-width: 100%;
+
+	margin: 6px 0;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(255, 181, 45, 0.30);
+	border-radius: 3px;
+
+	background: #251618;
+}
+
+
+/* ----- Conditional fields ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+	display: none !important;
+}
+
+
+/* ----- Repeater row ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .repeater-row {
+	padding: 8px;
+
+	border: 1px solid var(--rayslead-form-section-border);
+	border-top: 3px solid var(--roof-ember);
+	border-radius: 2px;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 71px,
+			rgba(255, 181, 45, 0.9) 71px 72px
+		),
+		#291819;
+
+	box-shadow:
+		4px 4px 0 rgba(183, 45, 49, 0.11);
+}
+
+
+/* ----- Numeric scale / Likert ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .likert {
+	display: flex;
+	flex-wrap: wrap;
+
+	gap: 5px;
+}
+
+
+/* ----- Upload metadata ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .file-name,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .upload-status {
+	color: var(--rayslead-form-help-color);
+
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .file-remove {
+	display: inline-flex;
+
+	padding: 4px 8px;
+
+	border: 1px solid rgba(255, 118, 92, 0.43);
+	border-radius: 2px;
+
+	background: #431D1D;
+
+	color: #FF8B70;
+
+	font-size: 0.5625rem;
+	font-weight: 600;
+
+	cursor: pointer;
+}
+
+
+/* ----- Input group ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .input-group {
+	display: flex;
+
+	width: 100%;
+	min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .input-group > select {
+	flex: 1 1 auto;
+
+	min-width: 0;
+}
+
+
+/* ----- OTP / roofing specification code ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .otp-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+
+	gap: 5px;
+
+	max-width: 330px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__form-area .otp-fields input {
+	min-width: 0;
+
+	padding-right: 3px;
+	padding-left: 3px;
+
+	text-align: center;
+
+	font-family: var(--rayslead-theme-spec-font);
+	font-weight: 700;
+
+	border-radius: 2px !important;
+
+	box-shadow:
+		inset 0 -3px 0 var(--roof-ember) !important;
+}
+
+
+/* ==========================================================
+   16. CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__cta {
+	position: relative;
+
+	display: inline-grid;
+	grid-template-columns: 40px minmax(0, 1fr) 31px;
+	align-items: center;
+
+	column-gap: 8px;
+
+	min-height: 45px;
+
+	padding: 4px 7px 4px 4px;
+
+	border-radius: 3px;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.10em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+
+/* ==========================================================
+   17. PRIMARY CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__cta--primary {
+	border: 1px solid var(--storm-amber);
+	border-top: 2px solid var(--lightning-yellow);
+	border-bottom: 4px solid #81251F;
+
+	background: var(--rayslead-theme-cta-background);
+
+	color: var(--rayslead-theme-cta-text);
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.15),
+		7px 7px 0 rgba(255, 181, 45, 0.22),
+		0 15px 26px rgba(8, 2, 3, 0.38);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__cta--primary::before {
+	content: "⌂";
+
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 36px;
+	height: 34px;
+
+	border: 1px solid rgba(245, 220, 61, 0.55);
+
+	background: rgba(39, 25, 26, 0.72);
+
+	color: var(--lightning-yellow);
+
+	font-size: 0.75rem;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__cta--primary::after {
+	content: "→";
+
+	grid-column: 3;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 28px;
+	height: 23px;
+
+	border-left: 1px solid rgba(255, 255, 255, 0.28);
+
+	color: #FFF38A;
+
+	font-family: var(--rayslead-theme-spec-font);
+	font-size: 0.6875rem;
+	font-weight: 700;
+
+	transition: transform 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__cta--primary:hover {
+	transform: translateY(-1px);
+
+	filter: saturate(1.10) brightness(1.05);
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.15),
+		9px 9px 0 rgba(255, 181, 45, 0.27),
+		0 18px 31px rgba(8, 2, 3, 0.44);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__cta--primary:hover::after {
+	transform: translateX(2px);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__cta:focus-visible {
+	outline: 2px solid var(--lightning-yellow);
+	outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   18. FINE PRINT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__fine-print {
+	position: relative;
+
+	margin: 0;
+	padding: 5px 0 0 24px;
+
+	color: var(--ash-muted);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-fine-print-size);
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__fine-print::before {
+	content: "◆";
+
+	position: absolute;
+
+	left: 4px;
+	top: 7px;
+
+	color: var(--storm-amber);
+
+	font-size: 0.3125rem;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   19. CLOSE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__close {
+	position: absolute;
+	z-index: 5;
+
+	top: 18px;
+	right: 19px;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 29px;
+	height: 29px;
+
+	padding: 0;
+
+	border: 1px solid rgba(255, 181, 45, 0.46);
+	border-radius: 2px;
+
+	background: #1B1012;
+
+	color: var(--storm-amber);
+
+	cursor: pointer;
+
+	box-shadow:
+		4px 4px 0 rgba(183, 45, 49, 0.24);
+
+	transition:
+		transform 140ms ease,
+		background 140ms ease,
+		color 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__close::before,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__close::after {
+	content: "";
+
+	position: absolute;
+
+	width: 11px;
+	height: 1px;
+
+	background: currentColor;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__close::before {
+	transform: rotate(45deg);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__close::after {
+	transform: rotate(-45deg);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__close:hover {
+	transform: translateY(-1px);
+
+	background: var(--weather-paprika);
+
+	color: var(--lightning-yellow);
+}
+
+
+/* ==========================================================
+   20. SUCCESS / ERROR
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-success,
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-error {
+	position: relative;
+
+	padding: 8px 10px 8px 37px;
+
+	border: 1px solid currentColor;
+	border-left-width: 4px;
+	border-radius: 2px;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-success {
+	background: var(--rayslead-form-success-bg);
+
+	color: var(--rayslead-form-success);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-error {
+	background: var(--rayslead-form-error-bg);
+
+	color: var(--rayslead-form-error);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-success::before {
+	content: "◆";
+
+	position: absolute;
+
+	left: 13px;
+	top: 10px;
+
+	font-size: 0.375rem;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-error::before {
+	content: "×";
+
+	position: absolute;
+
+	left: 13px;
+	top: 7px;
+
+	font-family: var(--rayslead-theme-spec-font);
+}
+
+
+/* ==========================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__body p {
+	color: inherit;
+
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__body p:first-child {
+	margin-top: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayslead-campaign__body p:last-child {
+	margin-bottom: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+[hidden] {
+	display: none !important;
+}
+
+
+/* ----- Canonical Rays Contact Form selectors ----- */
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayscontact-form {
+	font: inherit;
+
+	color: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayscontact-field {
+	min-width: 0;
+
+	margin: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayscontact-control {
+	box-sizing: border-box;
+
+	width: 100%;
+	max-width: 100%;
+	min-height: 34px;
+
+	padding: 6px 10px;
+
+	border: var(--rayslead-form-field-border);
+	border-radius: var(--rayslead-form-field-radius);
+
+	background: var(--rayslead-form-field-bg);
+
+	color: var(--rayslead-form-field-text);
+
+	font: inherit;
+
+	caret-color: var(--lightning-yellow);
+
+	box-shadow: var(--rayslead-form-field-shadow);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayscontact-control:hover {
+	border-color: var(--rayslead-form-hover-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayscontact-control:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border);
+
+	background: #40211E;
+
+	box-shadow:
+		inset 4px 0 0 var(--roof-ember),
+		inset 0 -2px 0 var(--lightning-yellow),
+		var(--rayslead-form-focus-ring);
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayscontact-control:disabled {
+	background: var(--rayslead-form-disabled-bg);
+
+	color: var(--rayslead-form-disabled-text);
+
+	cursor: not-allowed;
+
+	opacity: 0.76;
+}
+
+
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+.rayscontact-control[readonly] {
+	background: #302426;
+
+	color: #927A76;
+
+	cursor: default;
+}
+
+
+/* ==========================================================
+   22. TABLET — MAX 782PX
+   ========================================================== */
+
+@media (max-width: 782px) {
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] {
+		--rayslead-theme-headline-size: clamp(1.5625rem, 5vw, 2.125rem);
+		--rayslead-theme-offer-size: clamp(1.1875rem, 4vw, 1.5625rem);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"].rayslead-campaign--popup
+	.rayslead-campaign__inner {
+		width: calc(100vw - 24px);
+		max-height: calc(100vh - 24px);
+
+		margin: 12px auto;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__content {
+		padding: 52px 29px 31px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__content::before {
+		right: 18px;
+
+		width: 88px;
+		height: 54px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__cta {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   23. FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================== */
+
+@media (max-width: 560px) {
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area textarea {
+		max-width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area .form-row,
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area .form-row--3 {
+		grid-template-columns: 1fr;
+
+		gap: 5px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area .otp-fields {
+		max-width: 100%;
+
+		gap: 4px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area .input-group {
+		max-width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area button[type="submit"],
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area input[type="submit"] {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   24. MOBILE — MAX 480PX
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] {
+		--rayslead-theme-font-size: 0.9375rem;
+		--rayslead-theme-headline-size: clamp(1.4375rem, 7vw, 1.8125rem);
+		--rayslead-theme-body-size: 0.8125em;
+		--rayslead-theme-feature-size: 0.6875em;
+		--rayslead-theme-offer-size: clamp(1.125rem, 6vw, 1.4375rem);
+		--rayslead-theme-coupon-size: 0.625em;
+		--rayslead-theme-field-size: 0.8125em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__inner {
+		border-radius: 3px 3px 15px 3px;
+
+		box-shadow:
+			inset 0 0 0 3px rgba(216, 75, 39, 0.025),
+			6px 6px 0 rgba(169, 66, 40, 0.18),
+			0 22px 42px rgba(12, 4, 5, 0.49);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__inner::after {
+		left: 14px;
+
+		content: "ROOF 04 / 7:12 / STORM";
+
+		font-size: 0.3125rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__content {
+		gap: 10px;
+
+		padding: 50px 15px 23px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__content::before {
+		top: 78px;
+		right: -34px;
+
+		width: 74px;
+		height: 48px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__content::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__features {
+		grid-template-columns: 1fr;
+
+		gap: 4px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__feature {
+		min-height: 29px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 6px 8px;
+}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__coupon {
+		grid-template-columns: 48px minmax(0, 1fr);
+
+		background:
+			linear-gradient(
+				90deg,
+				var(--tile-scarlet) 0 48px,
+				#291819 48px
+			);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__coupon::before {
+		width: 48px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__coupon-code {
+		padding-right: 61px;
+		padding-left: 8px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area textarea,
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayscontact-control {
+		min-height: 34px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area textarea {
+		min-height: 60px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__cta {
+		width: 100%;
+		min-height: 42px;
+
+		grid-template-columns: 31px minmax(0, 1fr) 24px;
+
+		column-gap: 6px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__cta--primary::before {
+		width: 29px;
+		height: 29px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__close {
+		top: 17px;
+		right: 13px;
+
+		width: 27px;
+		height: 27px;
+	}
+}
+
+
+/* ==========================================================
+   25. VERY SMALL MOBILE — MAX 360PX
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] {
+		--rayslead-theme-headline-size: clamp(1.375rem, 7vw, 1.6875rem);
+		--rayslead-theme-offer-size: clamp(1.125rem, 6vw, 1.375rem);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__content {
+		padding: 49px 11px 20px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__inner::after {
+		content: "ROOF 04 / 7:12";
+	}
+
+
+	
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__coupon::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__coupon-code {
+		padding-right: 8px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area .otp-fields {
+		gap: 3px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area .otp-fields input {
+		padding-right: 2px;
+		padding-left: 2px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__cta {
+		column-gap: 5px;
+
+		letter-spacing: 0.07em;
+	}
+}
+
+
+/* ==========================================================
+   26. HIGH CONTRAST
+   ========================================================== */
+
+@media (prefers-contrast: more) {
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__inner {
+		border-width: 2px;
+		border-top-width: 4px;
+		border-color: var(--storm-amber);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__body,
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__feature,
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__offer,
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__coupon {
+		border-color: var(--lightning-yellow);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area textarea,
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayscontact-control {
+		border-width: 2px !important;
+		border-color: var(--storm-amber) !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area input[type="checkbox"],
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area input[type="radio"] {
+		border-width: 2px;
+		border-color: var(--lightning-yellow);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__cta--primary {
+		border-width: 2px;
+		border-bottom-width: 4px;
+		border-color: var(--lightning-yellow);
+	}
+}
+
+
+/* ==========================================================
+   27. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] *,
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] *::before,
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__feature:hover,
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__cta:hover,
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__close:hover,
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area button[type="submit"]:hover,
+
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"]
+	.rayslead-campaign__form-area input[type="submit"]:hover {
+		transform: none;
+	}
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayscontact-control::placeholder { font-size: inherit; }
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+	width: auto;
+	max-width: 100%;
+}
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+	.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="ember-roofing-reserve"] .rayslead-campaign__form-area {
+	background-color: rgba(59, 32, 30, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

@@ -1,0 +1,3014 @@
+/**
+ * ========================================================================
+ * RAYSLEAD THEME 13 — PASTEL POTION HALLOWEEN
+ * ========================================================================
+ *
+ * STYLE SLUG:
+ * pastel-potion-halloween
+ *
+ * DESIGN DIRECTION:
+ * Contemporary / Vibrant / Light
+ *
+ * INSPIRATION:
+ * Pastel witches, sparkling potion bottles, candy-colored cauldrons,
+ * enchanted spellbooks, floating bubbles, magical Halloween parties,
+ * whimsical spellcasting and boutique seasonal celebrations.
+ *
+ * SUITABLE FOR:
+ * Halloween parties, costume boutiques, candy stores, beauty studios,
+ * themed cafés, family attractions, event planners, seasonal giveaways,
+ * party invitations and magical retail promotions.
+ *
+ * PRIMARY PALETTE:
+ * Potion Aqua          #39C9D0
+ * Enchanted Turquoise  #66DFE0
+ * Spellbook Lagoon     #259BAF
+ *
+ * ACCENT PALETTE:
+ * Potion Candy Pink    #F16CAF
+ * Witchy Tangerine     #FF9D4B
+ *
+ * BACKGROUND:
+ * Pastel Potion Pearl  #EEFDFF
+ *
+ * SUPPORTING INKS:
+ * Midnight Spell       #233E59
+ * Deep Lagoon          #12687B
+ * Blackberry Ink       #593B71
+ * Raspberry Ink        #A52A70
+ * Tangerine Ink        #854014
+ *
+ * DESIGN FEATURES:
+ * - Layered pearl-glass potion laboratory surface
+ * - CSS-only floating alchemical bubbles and magical orbit rings
+ * - Candy-pink spell seal and turquoise ribbon details
+ * - Lightweight whimsical editorial typography
+ * - Slim enchanted feature rows with isolated icon compartments
+ * - Potion-window media treatment
+ * - Frosted aqua offer plaque with tangerine ornament
+ * - Perforated spell-pass coupon
+ * - Compact laboratory-inspired form controls
+ * - Accessible pink focus states and custom choice controls
+ * - Gradient lagoon CTA with dedicated arrow compartment
+ * - Responsive layouts and reduced-motion support
+ *
+ * GRAPHICS:
+ * CSS gradients, borders, shadows, pseudo-elements and Unicode motifs.
+ * No SVG, images, external fonts or external graphics.
+ *
+ * EXTENDED RAYSLEAD CONTRACT:
+ * 27 primary sections and 42 form subsections.
+ * ========================================================================
+ */
+
+
+/* ========================================================================
+   01. THEME TOKENS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] {
+	--rayslead-theme-micro-size: 0.5625em;
+    --pph-aqua: #39C9D0;
+    --pph-turquoise: #66DFE0;
+    --pph-lagoon: #259BAF;
+    --pph-pink: #F16CAF;
+    --pph-tangerine: #FF9D4B;
+    --pph-pearl: #EEFDFF;
+
+    --pph-midnight: #233E59;
+    --pph-deep-lagoon: #12687B;
+    --pph-blackberry: #593B71;
+    --pph-raspberry: #A52A70;
+    --pph-orange-ink: #854014;
+
+    --pph-white: #FFFFFF;
+    --pph-mist: #F8FFFF;
+    --pph-mint-glass: #E0FAF9;
+    --pph-pink-cloud: #FFF0F8;
+    --pph-orange-cream: #FFF1E3;
+    --pph-lilac-mist: #F5EEFF;
+
+    --pph-border: rgba(37, 155, 175, 0.32);
+    --pph-soft-shadow:
+        0 18px 42px rgba(18, 104, 123, 0.12),
+        0 5px 16px rgba(241, 108, 175, 0.08);
+
+    --rayslead-theme-font:
+        "Avenir Next", "Segoe UI", sans-serif;
+
+    --rayslead-theme-heading-font:
+        "Optima", "Candara", "Trebuchet MS", sans-serif;
+
+    --rayslead-theme-display-font:
+        "Palatino Linotype", "Book Antiqua", Palatino, serif;
+
+    --rayslead-theme-ui-font:
+        "Gill Sans", "Trebuchet MS", sans-serif;
+
+    --rayslead-theme-mono-font:
+        "Lucida Console", Consolas, monospace;
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-bg: #EEFDFF;
+    --rayslead-theme-text: #233E59;
+    --rayslead-theme-primary: #39C9D0;
+    --rayslead-theme-accent: #F16CAF;
+    --rayslead-theme-border: rgba(37, 155, 175, 0.32);
+    --rayslead-theme-success: #187653;
+    --rayslead-theme-error: #A52A70;
+
+    /* Extended form variables */
+
+    --rayslead-form-label-color: #233E59;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 700;
+    --rayslead-form-help-color: #52677A;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #A52A70;
+
+    --rayslead-form-field-bg: #FFFFFF;
+    --rayslead-form-field-text: #233E59;
+    --rayslead-form-field-placeholder: #62788A;
+    --rayslead-form-field-border:
+        1px solid rgba(37, 155, 175, 0.48);
+    --rayslead-form-field-radius: 13px 13px 5px 13px;
+    --rayslead-form-field-shadow:
+        inset 0 -2px 0 rgba(102, 223, 224, 0.38);
+
+    --rayslead-form-hover-border: #259BAF;
+    --rayslead-form-focus-border: #A52A70;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(241, 108, 175, 0.19),
+        inset 0 -2px 0 #F16CAF;
+
+    --rayslead-form-choice-bg: #FFFFFF;
+    --rayslead-form-choice-border: 1px solid #12687B;
+    --rayslead-form-choice-active: #259BAF;
+    --rayslead-form-choice-check: #FFFFFF;
+
+    --rayslead-form-disabled-bg: #E6EEF0;
+    --rayslead-form-disabled-text: #62717B;
+
+    --rayslead-form-error: #A52A70;
+    --rayslead-form-error-bg: #FFF0F8;
+    --rayslead-form-success: #187653;
+    --rayslead-form-success-bg: #E8F9F1;
+    --rayslead-form-warning: #854014;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(112deg, #12687B, #259BAF, #39C9D0);
+    --rayslead-form-submit-text: #FFFFFF;
+    --rayslead-form-submit-border: 1px solid #12687B;
+    --rayslead-form-submit-radius: 13px 13px 5px 13px;
+    --rayslead-form-submit-shadow:
+        0 7px 17px rgba(18, 104, 123, 0.19);
+
+    --rayslead-form-upload-bg: #F8FFFF;
+    --rayslead-form-upload-border:
+        1px dashed rgba(37, 155, 175, 0.82);
+    --rayslead-form-section-border:
+        rgba(37, 155, 175, 0.29);
+
+    box-sizing: border-box;
+    min-width: 0;
+
+    background: var(--pph-pearl);
+    color: var(--pph-midnight);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-font-size);
+
+    color-scheme: light;
+}
+
+
+/* ========================================================================
+   02. UNIVERSAL BOX SIZING
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] *,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] *::before,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ========================================================================
+   03. CAMPAIGN SHELL — ENCHANTED PEARL LABORATORY
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+
+    border: 1px solid rgba(37, 155, 175, 0.46);
+    border-radius: 29px 29px 10px 29px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #39C9D0 0 26%,
+            #F16CAF 26% 48%,
+            #FF9D4B 48% 63%,
+            #66DFE0 63% 100%
+        ) top / 100% 5px no-repeat,
+
+        radial-gradient(
+            circle at 90% 14%,
+            rgba(241, 108, 175, 0.15),
+            transparent 31%
+        ),
+
+        radial-gradient(
+            circle at 8% 92%,
+            rgba(255, 157, 75, 0.13),
+            transparent 34%
+        ),
+
+        repeating-linear-gradient(
+            120deg,
+            rgba(57, 201, 208, 0.035) 0 1px,
+            transparent 1px 23px
+        ),
+
+        linear-gradient(
+            150deg,
+            #FFFFFF,
+            #F8FFFF 48%,
+            #EEFDFF
+        );
+
+    box-shadow:
+        var(--pph-soft-shadow),
+        0 0 0 5px rgba(102, 223, 224, 0.10),
+        inset 0 1px 0 #FFFFFF;
+}
+
+/* Delicate magical orbit and bubble constellation */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    top: 38px;
+    right: -40px;
+
+    width: 225px;
+    height: 225px;
+
+    border: 1px dashed rgba(37, 155, 175, 0.29);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 25% 20%,
+            #FFFFFF 0 4px,
+            #F16CAF 5px 8px,
+            transparent 9px
+        ),
+
+        radial-gradient(
+            circle at 76% 31%,
+            rgba(255, 157, 75, 0.85) 0 6px,
+            transparent 7px
+        ),
+
+        radial-gradient(
+            circle at 45% 70%,
+            rgba(102, 223, 224, 0.8) 0 10px,
+            transparent 11px
+        ),
+
+        radial-gradient(
+            circle at 80% 82%,
+            rgba(241, 108, 175, 0.52) 0 4px,
+            transparent 5px
+        ),
+
+        radial-gradient(
+            circle at 50% 50%,
+            transparent 0 56px,
+            rgba(57, 201, 208, 0.17) 57px 59px,
+            transparent 60px 77px,
+            rgba(241, 108, 175, 0.15) 78px 79px,
+            transparent 80px
+        );
+
+    transform: rotate(-16deg);
+
+    pointer-events: none;
+}
+
+/* Floating potion-glass highlight */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__inner::after {
+    content: "✧";
+
+    position: absolute;
+    z-index: 0;
+
+    top: 106px;
+    right: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+
+    border: 1px solid rgba(241, 108, 175, 0.36);
+    border-radius: 42% 58% 48% 52%;
+
+    background:
+        radial-gradient(
+            circle at 31% 22%,
+            rgba(255, 255, 255, 0.94),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            140deg,
+            rgba(241, 108, 175, 0.34),
+            rgba(102, 223, 224, 0.28)
+        );
+
+    color: #A52A70;
+
+    font-family: Georgia, serif;
+    font-size: 2.625rem;
+    line-height: 1;
+
+    transform: rotate(14deg);
+
+    box-shadow:
+        inset 0 0 0 5px rgba(255, 255, 255, 0.28),
+        0 6px 18px rgba(37, 155, 175, 0.10);
+
+    pointer-events: none;
+}
+
+
+/* ========================================================================
+   04. POPUP / INLINE MODIFIERS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 780px);
+    max-height: min(92vh, 960px);
+
+    margin: 4vh auto;
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+
+/* ========================================================================
+   05. CONTENT LAYERS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+
+/* ========================================================================
+   06. CONTENT — THE SPELLBOOK EDITION
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 53px 44px 41px;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__content::before {
+    content: "THE ENCHANTED EDITION  ✧  13";
+
+    position: absolute;
+    top: 28px;
+    left: 44px;
+
+    padding-left: 22px;
+
+    background:
+        radial-gradient(
+            circle,
+            #F16CAF 0 3px,
+            transparent 3.5px
+        ) 1px center / 7px 7px no-repeat,
+
+        radial-gradient(
+            circle,
+            #39C9D0 0 2px,
+            transparent 2.5px
+        ) 11px center / 6px 6px no-repeat;
+
+    color: #12687B;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.5rem;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.025em;
+}
+
+
+/* ========================================================================
+   07. EYEBROW — PINK SPELL SEAL
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__eyebrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 30px;
+
+    margin: 0;
+    padding: 6px 14px 6px 42px;
+
+    border: 1px solid #A52A70;
+    border-radius: 18px 6px 18px 6px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #F16CAF,
+            #FF9DCA
+        );
+
+    color: #502343;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.065em;
+    text-transform: uppercase;
+
+    box-shadow:
+        3px 3px 0 rgba(57, 201, 208, 0.27);
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__eyebrow::before {
+    content: "✧";
+
+    position: absolute;
+    top: 50%;
+    left: 6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 25px;
+
+    transform: translateY(-50%);
+
+    border: 1px solid #12687B;
+    border-radius: 50%;
+
+    background: #EEFDFF;
+    color: #12687B;
+
+    font-family: Georgia, serif;
+    font-size: 1.1875rem;
+    line-height: 1;
+}
+
+
+/* ========================================================================
+   08. HEADLINE — AIRY MAGICAL TYPOGRAPHY
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 23em;
+    margin: 0;
+    padding-bottom: 24px;
+
+    color: #233E59;
+
+    font-family: var(--rayslead-theme-heading-font);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -0.037em;
+
+    text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__headline strong {
+    color: #12687B;
+    font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__headline em {
+    color: #A52A70;
+    font-family: var(--rayslead-theme-display-font);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__headline::after {
+    content: "✧";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 184px;
+    height: 17px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #39C9D0 0 38%,
+            transparent 38% 47%,
+            #F16CAF 47% 53%,
+            transparent 53% 62%,
+            #FF9D4B 62% 100%
+        ) center / 100% 2px no-repeat,
+
+        radial-gradient(
+            circle at 50% 50%,
+            #FFFFFF 0 11px,
+            transparent 12px
+        );
+
+    color: #A52A70;
+
+    font-family: Georgia, serif;
+    font-size: 0.9375rem;
+    line-height: 1;
+}
+
+
+/* ========================================================================
+   09. BODY COPY — FROSTED SPELL NOTE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__body {
+    position: relative;
+
+    max-width: 70ch;
+    margin: 0;
+    padding: 12px 15px 12px 19px;
+
+    border: 1px solid rgba(37, 155, 175, 0.31);
+    border-radius: 16px 16px 5px 16px;
+
+    background:
+        linear-gradient(
+            115deg,
+            rgba(255, 255, 255, 0.98),
+            rgba(224, 250, 249, 0.87)
+        );
+
+    color: #41586A;
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.6;
+
+    box-shadow:
+        0 5px 14px rgba(18, 104, 123, 0.055);
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__body::before {
+    content: "";
+
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 8px;
+
+    width: 3px;
+
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #39C9D0 0 34%,
+            #F16CAF 34% 69%,
+            #FF9D4B 69% 100%
+        );
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__body strong {
+    color: #12687B;
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__body a {
+    color: #A52A70;
+    text-decoration-color: #39C9D0;
+    text-underline-offset: 3px;
+}
+
+
+/* ========================================================================
+   10. FEATURES — ENCHANTED INGREDIENT TILES
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__features {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+
+    width: 100%;
+    margin: 4px 0 0;
+    padding: 20px 0 0;
+
+    border-top: 1px solid rgba(37, 155, 175, 0.48);
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__features::before {
+    content: "✧  MAGICAL LITTLE EXTRAS";
+
+    position: absolute;
+    top: -9px;
+    left: 0;
+
+    padding-right: 11px;
+
+    background: #EEFDFF;
+    color: #12687B;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 0.055em;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__feature {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 36px;
+    padding: 4px 10px 4px 5px;
+
+    border: 1px solid rgba(37, 155, 175, 0.25);
+    border-radius: 14px 14px 5px 14px;
+
+    background:
+        linear-gradient(
+            125deg,
+            #FFFFFF,
+            #F8FFFF
+        );
+
+    color: #233E59;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 600;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        0 3px 8px rgba(18, 104, 123, 0.045);
+
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+/* Every icon has its own reserved compartment */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__feature::before {
+    content: "✧";
+
+    display: flex;
+    flex: 0 0 27px;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    border: 1px solid rgba(37, 155, 175, 0.45);
+    border-radius: 50% 50% 7px 50%;
+
+    background: #E0FAF9;
+    color: #12687B;
+
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__feature:nth-child(4n + 2)::before {
+    content: "✦";
+
+    border-color: rgba(241, 108, 175, 0.45);
+
+    background: #FFF0F8;
+    color: #A52A70;
+
+    font-size: 0.875rem;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__feature:nth-child(4n + 3)::before {
+    content: "◇";
+
+    border-color: rgba(255, 157, 75, 0.53);
+
+    background: #FFF1E3;
+    color: #854014;
+
+    font-size: 1.0625rem;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__feature:nth-child(4n)::before {
+    content: "✓";
+
+    border-color: rgba(37, 155, 175, 0.45);
+
+    background: #66DFE0;
+    color: #233E59;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-2px);
+
+    border-color: #259BAF;
+
+    box-shadow:
+        0 7px 15px rgba(37, 155, 175, 0.13);
+}
+
+
+/* ========================================================================
+   11. MEDIA — POTION WINDOW DISPLAY
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+    padding: 11px;
+
+    border: 1px solid #259BAF;
+    border-radius: 23px 23px 6px 23px;
+
+    background:
+        radial-gradient(
+            circle at 16px 16px,
+            rgba(241, 108, 175, 0.64) 0 2px,
+            transparent 2.5px
+        ) 0 0 / 30px 30px,
+
+        linear-gradient(
+            90deg,
+            #39C9D0 0 37%,
+            #F16CAF 37% 68%,
+            #FF9D4B 68% 100%
+        ) bottom / 100% 5px no-repeat,
+
+        linear-gradient(
+            140deg,
+            #FFFFFF,
+            #E0FAF9
+        );
+
+    box-shadow:
+        5px 6px 0 rgba(241, 108, 175, 0.15),
+        0 9px 20px rgba(18, 104, 123, 0.10);
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__media::before {
+    content: "✧  POTION PREVIEW";
+
+    position: absolute;
+    z-index: 2;
+
+    top: -11px;
+    left: 18px;
+
+    padding: 6px 11px;
+
+    border: 1px solid #12687B;
+    border-radius: 12px 12px 4px 12px;
+
+    background: #39C9D0;
+    color: #233E59;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.07em;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__media::after {
+    content: "✦";
+
+    position: absolute;
+    z-index: 2;
+
+    right: 15px;
+    bottom: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #F16CAF,
+            #FFB1D6
+        );
+
+    color: #593B71;
+
+    font-family: Georgia, serif;
+    font-size: 1.375rem;
+    line-height: 1;
+
+    box-shadow:
+        0 4px 10px rgba(18, 104, 123, 0.16);
+
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid rgba(37, 155, 175, 0.33);
+    border-radius: 17px 17px 4px 17px;
+}
+
+
+/* ========================================================================
+   12. OFFER — ENCHANTED AQUA ELIXIR PLAQUE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__offer {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    padding: 19px 22px;
+
+    border: 1px solid #12687B;
+    border-radius: 23px 23px 7px 23px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #F16CAF 0 30%,
+            #FF9D4B 30% 46%,
+            #FFFFFF 46% 56%,
+            #259BAF 56% 100%
+        ) top / 100% 4px no-repeat,
+
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(255, 255, 255, 0.9),
+            transparent 39%
+        ),
+
+        radial-gradient(
+            circle at 72% 75%,
+            rgba(255, 255, 255, 0.9) 0 8px,
+            transparent 9px
+        ),
+
+        linear-gradient(
+            120deg,
+            #39C9D0,
+            #66DFE0 64%,
+            #B7F3F0
+        );
+
+    box-shadow:
+        4px 5px 0 rgba(241, 108, 175, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+
+/* ========================================================================
+   13. OFFER VALUE — REFINED ELIXIR TYPOGRAPHY
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	padding-right: 43px;
+	color: #233E59;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.14;
+	letter-spacing: -0.024em;
+	overflow-wrap: normal;
+}
+
+
+/* ========================================================================
+   14. COUPON — SPELLBOOK ADMISSION TOKEN
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__coupon {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+
+    min-height: 51px;
+    overflow: hidden;
+
+    border: 1px dashed #259BAF;
+    border-radius: 17px 17px 5px 17px;
+
+    background:
+        radial-gradient(
+            circle at 100% 50%,
+            #EEFDFF 0 6px,
+            transparent 6.5px
+        ) right center / 13px 100% no-repeat,
+
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(241, 108, 175, 0.9),
+            transparent 34%
+        ),
+
+        #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__coupon::before {
+    content: "✧";
+
+    display: flex;
+    flex: 0 0 49px;
+    align-items: center;
+    justify-content: center;
+
+    width: 49px;
+
+    border-right: 1px dashed #12687B;
+
+    background:
+        linear-gradient(
+            145deg,
+            #F16CAF,
+            #FF9DCA
+        );
+
+    color: #593B71;
+
+    font-family: Georgia, serif;
+    font-size: 1.6875rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__coupon::after {
+    content: "SPELL PASS";
+
+    position: absolute;
+    top: 50%;
+    right: 11px;
+
+    transform: translateY(-50%);
+
+    padding: 5px 7px;
+
+    border: 1px solid #12687B;
+    border-radius: 10px 10px 3px 10px;
+
+    background: #E0FAF9;
+    color: #12687B;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__coupon-code {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    padding: 10px 96px 10px 14px;
+
+    color: #12687B;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.025em;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================================================
+   15. FORM AREA — EXTENDED FORM CONTRACT v1
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+
+    border: 1px solid rgba(37, 155, 175, 0.37);
+    border-radius: 20px 20px 6px 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #39C9D0 0 32%,
+            #F16CAF 32% 58%,
+            #FF9D4B 58% 71%,
+            #66DFE0 71% 100%
+        ) top / 100% 4px no-repeat,
+
+        radial-gradient(
+            circle at 10px 10px,
+            rgba(57, 201, 208, 0.9) 0 1px,
+            transparent 1.5px
+        ) 0 0 / 20px 20px,
+
+        linear-gradient(
+            145deg,
+            #FFFFFF,
+            #F8FFFF
+        );
+
+    color: #233E59;
+
+    box-shadow:
+        0 9px 24px rgba(18, 104, 123, 0.08),
+        inset 0 1px 0 #FFFFFF;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.01 FORM NORMALIZATION
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    color: #233E59 !important;
+    box-shadow: none !important;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.02 FIELD WRAPPERS
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent !important;
+    color: inherit;
+    box-shadow: none;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.03 LABELS / REQUIRED MARKERS
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color) !important;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.3;
+    letter-spacing: 0.025em;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* ------------------------------------------------------------------------
+   15.04 GENERAL TEXT CONTROLS
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 8px 11px;
+
+    border: var(--rayslead-form-field-border) !important;
+    border-radius: var(--rayslead-form-field-radius);
+
+    background: var(--rayslead-form-field-bg) !important;
+    color: var(--rayslead-form-field-text) !important;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease,
+        background-color 160ms ease;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.05 EXPLICIT INPUT TYPES
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="text"],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="email"],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="tel"],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="url"],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="search"],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="password"],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="number"] {
+    border: var(--rayslead-form-field-border) !important;
+    border-radius: var(--rayslead-form-field-radius) !important;
+
+    background: var(--rayslead-form-field-bg) !important;
+    color: var(--rayslead-form-field-text) !important;
+
+    -webkit-text-fill-color: var(--rayslead-form-field-text);
+}
+
+
+/* ------------------------------------------------------------------------
+   15.06 PLACEHOLDERS
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.07 TEXTAREA
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area textarea {
+    min-height: 76px;
+    resize: vertical;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(102, 223, 224, 0.9),
+            transparent
+        ),
+        #FFFFFF !important;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.08 SELECT / MULTIPLE
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: light;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area select option {
+    background: #FFFFFF;
+    color: #233E59;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 96px;
+    padding: 7px;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.09 HOVER
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):hover,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area select:hover,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area textarea:hover {
+    border-color: var(--rayslead-form-hover-border) !important;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.10 FOCUS / FOCUS VISIBLE
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):focus,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: var(--rayslead-form-focus-border) !important;
+    box-shadow: var(--rayslead-form-focus-ring) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid #A52A70;
+    outline-offset: 2px;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.11 CHECKBOX
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 7px 7px 2px 7px;
+
+    background: var(--rayslead-form-choice-bg);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="checkbox"]:hover {
+    border-color: #F16CAF;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #12687B;
+    background: #259BAF;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFFFFF;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.12 RADIO
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 50%;
+
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="radio"]:hover {
+    border-color: #F16CAF;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #12687B;
+    background: #259BAF;
+
+    box-shadow:
+        inset 0 0 0 5px #FFFFFF,
+        0 0 0 2px rgba(57, 201, 208, 0.24);
+}
+
+
+/* ------------------------------------------------------------------------
+   15.13 CHOICE ROWS
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    color: #233E59 !important;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+    margin: 0;
+
+    color: #233E59 !important;
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.14 TOGGLE
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    width: 42px;
+    height: 22px;
+    padding: 2px;
+
+    border: 1px solid #12687B;
+    border-radius: 12px;
+
+    background: #D8F3F3;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    width: 16px;
+    height: 16px;
+
+    border-radius: 50%;
+    background: #FFFFFF;
+
+    box-shadow:
+        0 1px 4px rgba(18, 104, 123, 0.23);
+
+    transition: transform 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+    border-color: #12687B;
+    background: #259BAF;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+    transform: translateX(20px);
+}
+
+
+/* ------------------------------------------------------------------------
+   15.15 FILE INPUT
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 6px 7px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 13px 13px 5px 13px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: #233E59;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.6875rem;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 7px 11px;
+
+    border: 1px solid #12687B;
+    border-radius: 10px 10px 3px 10px;
+
+    background: #66DFE0;
+    color: #233E59;
+
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.16 FILE DROP ZONE
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 12px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 15px 15px 5px 15px;
+
+    background:
+        radial-gradient(
+            circle at 12px 12px,
+            rgba(241, 108, 175, 0.9) 0 3px,
+            transparent 3.5px
+        ) 0 0 / 28px 28px,
+
+        #F8FFFF;
+
+    color: #41586A;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: #A52A70;
+    background-color: #FFF0F8;
+
+    box-shadow:
+        inset 0 0 0 2px rgba(241, 108, 175, 0.18);
+}
+
+
+/* ------------------------------------------------------------------------
+   15.17 RANGE
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="range"] {
+    width: 100%;
+    height: 22px;
+    margin: 0;
+
+    accent-color: #259BAF;
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.18 COLOR INPUT
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 46px;
+    height: 35px;
+    padding: 3px;
+
+    border: 1px solid #259BAF;
+    border-radius: 10px;
+
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.19 NATIVE DATE / TIME
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="date"],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="time"],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="month"],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="week"] {
+    color: #233E59 !important;
+    color-scheme: light;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.20 READONLY
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area textarea[readonly] {
+    border-style: dashed !important;
+
+    background:
+        linear-gradient(
+            115deg,
+            #FFFFFF,
+            #E0FAF9
+        ) !important;
+
+    cursor: default;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.21 DISABLED
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg) !important;
+    color: var(--rayslead-form-disabled-text) !important;
+
+    cursor: not-allowed;
+    opacity: 0.74;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.22 AUTOFILL
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #233E59;
+    caret-color: #12687B;
+
+    -webkit-box-shadow:
+        0 0 0 1000px #FFFFFF inset;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.23 HELP TEXT
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.35;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.24 PREFIX / SUFFIX
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 10px;
+
+    border: 1px solid #12687B;
+    border-radius: 9px;
+
+    background: #E0FAF9;
+    color: #233E59;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.6875rem;
+    font-weight: 700;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.25 FIELDSET / LEGEND
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 10px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 7px;
+    padding: 0 10px 0 0;
+
+    color: #12687B;
+
+    font-family: var(--rayslead-theme-heading-font);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.26 FORM ROWS
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ------------------------------------------------------------------------
+   15.27 BUTTON / IMAGE / ICON CHOICES
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+    padding: 6px 11px;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 12px 12px 4px 12px;
+
+    background: #FFFFFF;
+    color: #233E59;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.25;
+
+    cursor: pointer;
+
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        background-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .button-choice:hover,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .image-choice:hover,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .icon-choice:hover {
+    transform: translateY(-1px);
+    border-color: #A52A70;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: #12687B;
+
+    background: #E0FAF9;
+    color: #12687B;
+
+    box-shadow:
+        inset 0 -3px 0 #39C9D0,
+        0 0 0 2px rgba(57, 201, 208, 0.13);
+}
+
+
+/* ------------------------------------------------------------------------
+   15.28 SUBMIT BUTTONS
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 42px;
+    padding: 9px 22px;
+
+    border: var(--rayslead-form-submit-border) !important;
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg) !important;
+    color: var(--rayslead-form-submit-text) !important;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+
+    box-shadow:
+        0 10px 20px rgba(18, 104, 123, 0.25);
+}
+
+
+/* ------------------------------------------------------------------------
+   15.29 RESET / REPEATER CONTROLS
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    min-height: 32px;
+    padding: 6px 11px;
+
+    border: 1px solid #12687B;
+    border-radius: 9px;
+
+    background: #E0FAF9;
+    color: #233E59;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.6875rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area button[type="reset"]:hover,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="reset"]:hover,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .repeater-add:hover,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .repeater-remove:hover {
+    border-color: #A52A70;
+
+    background: #FFF0F8;
+    color: #A52A70;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.30 VALIDATION STATES
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(241, 108, 175, 0.20) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(24, 118, 83, 0.15) !important;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.31 FIELD MESSAGES
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 3px;
+
+    color: #A52A70;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 3px;
+
+    color: #187653;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.32 FORM MESSAGES
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 9px 11px;
+
+    border-radius: 13px 13px 4px 13px;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid #187653;
+    border-left-width: 4px;
+
+    background: #E8F9F1;
+    color: #187653;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid #A52A70;
+    border-left-width: 4px;
+
+    background: #FFF0F8;
+    color: #A52A70;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid #854014;
+    border-left-width: 4px;
+
+    background: #FFF1E3;
+    color: #854014;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.33 LOADING
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .is-loading,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area [aria-busy="true"] {
+    opacity: 0.65;
+    cursor: wait;
+    pointer-events: none;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.34 RATING
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rating-stars {
+    color: #A52A70;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #C6D9DC;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.35 SIGNATURE PAD
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 98px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: 13px 13px 5px 13px;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(37, 155, 175, 0.9) 0 1px,
+            transparent 1px
+        ) bottom 19px left / 100% 20px no-repeat,
+
+        linear-gradient(
+            135deg,
+            #FFFFFF,
+            #E0FAF9
+        );
+
+    box-shadow: var(--rayslead-form-field-shadow);
+}
+
+
+/* ------------------------------------------------------------------------
+   15.36 CAPTCHA
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    margin: 5px 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.37 CONDITIONAL VISIBILITY
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .is-conditionally-hidden,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area input[type="hidden"] {
+    display: none !important;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.38 REPEATER ROW
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 8px;
+
+    border: 1px dashed rgba(37, 155, 175, 0.59);
+    border-radius: 13px 13px 5px 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #FFFFFF,
+            #E0FAF9
+        );
+}
+
+
+/* ------------------------------------------------------------------------
+   15.39 NUMERIC SCALE / LIKERT
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.40 FILE METADATA
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px 8px;
+
+    border: 1px solid #A52A70;
+    border-radius: 9px;
+
+    background: #FFF0F8;
+    color: #A52A70;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.41 INPUT GROUPS
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+
+/* ------------------------------------------------------------------------
+   15.42 OTP FIELDS
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+
+    max-width: 330px;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+    padding-right: 4px;
+    padding-left: 4px;
+
+    text-align: center;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-weight: 700;
+
+    color: #12687B !important;
+}
+
+
+/* ========================================================================
+   16. CTA — ENCHANTED ACTION
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 10px 69px 10px 23px;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+
+/* ========================================================================
+   17. PRIMARY CTA — DEEP LAGOON / PINK MAGIC BAY
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid #12687B;
+    border-radius: 17px 17px 5px 17px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #12687B,
+            #259BAF 70%,
+            #39C9D0
+        );
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 8px 18px rgba(18, 104, 123, 0.22),
+        0 3px 0 rgba(241, 108, 175, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.27);
+}
+
+/* Arrow is confined to its own compartment */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__cta--primary::after {
+    content: "↗";
+
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
+
+    background:
+        linear-gradient(
+            145deg,
+            #F16CAF,
+            #FF9DCA
+        );
+
+    color: #593B71;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__cta:hover {
+    transform: translateY(-2px);
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__cta--primary:hover {
+    filter: brightness(1.06);
+
+    box-shadow:
+        0 12px 23px rgba(18, 104, 123, 0.28),
+        0 4px 0 rgba(241, 108, 175, 0.50);
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__cta:active {
+    transform: translateY(1px);
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__cta:focus-visible {
+    outline: 2px solid #A52A70;
+    outline-offset: 4px;
+}
+
+
+/* ========================================================================
+   18. FINE PRINT — TINY SPELLBOOK NOTE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 5px 0 0 19px;
+
+    color: #52677A;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-fine-print-size);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__fine-print::before {
+    content: "✧";
+
+    position: absolute;
+    top: 3px;
+    left: 0;
+
+    color: #A52A70;
+
+    font-family: Georgia, serif;
+    font-size: 0.9375rem;
+    line-height: 1;
+}
+
+
+/* ========================================================================
+   19. CLOSE — PEARL BUBBLE CONTROL
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 18px;
+    right: 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    border: 1px solid #12687B;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 28% 23%,
+            #FFFFFF,
+            #66DFE0
+        );
+
+    color: #233E59;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        2px 3px 0 rgba(241, 108, 175, 0.28);
+
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__close:hover {
+    transform: rotate(14deg);
+
+    border-color: #A52A70;
+
+    box-shadow:
+        2px 3px 0 rgba(241, 108, 175, 0.48);
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid #A52A70;
+    outline-offset: 3px;
+}
+
+
+/* ========================================================================
+   20. SUCCESS / ERROR
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-error {
+    padding: 10px 12px;
+
+    border: 1px solid #259BAF;
+    border-radius: 13px 13px 5px 13px;
+
+    background: #FFFFFF;
+    color: #233E59;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-success {
+    border-color: #187653;
+    border-left: 4px solid #187653;
+
+    background: #E8F9F1;
+    color: #187653;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-error {
+    border-color: #A52A70;
+    border-left: 4px solid #F16CAF;
+
+    background: #FFF0F8;
+    color: #A52A70;
+}
+
+
+/* ========================================================================
+   21. CONTRACT COMPATIBILITY
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+[hidden],
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+input[type="hidden"] {
+    display: none !important;
+}
+
+
+/* ========================================================================
+   22. TABLET — MAX 782PX
+   ======================================================================== */
+
+@media (max-width: 782px) {
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] {
+        --rayslead-theme-headline-size: clamp(1.8125rem, 5vw, 2.375rem);
+        --rayslead-theme-offer-size: clamp(1.75rem, 4.5vw, 2.1875rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__content {
+        gap: 10px;
+        padding: 48px 31px 33px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__content::before {
+        top: 24px;
+        left: 31px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__inner::before {
+        opacity: 0.72;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__inner::after {
+        opacity: 0.62;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* ========================================================================
+   23. FORM RESPONSIVE CONTRACT — MAX 560PX
+   ======================================================================== */
+
+@media (max-width: 560px) {
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 205px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area button[type="submit"],
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area input[type="submit"] {
+        width: 100%;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area .file-drop-zone {
+        padding: 10px;
+    }
+}
+
+
+/* ========================================================================
+   24. MOBILE — MAX 480PX
+   ======================================================================== */
+
+@media (max-width: 480px) {
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] {
+        --rayslead-theme-headline-size: 1.8125rem;
+        --rayslead-theme-offer-size: 1.8125rem;
+        --rayslead-theme-body-size: 0.8125em;
+        --rayslead-theme-feature-size: 0.6875em;
+        --rayslead-theme-coupon-size: 0.6875em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__inner {
+        border-radius: 20px 20px 6px 20px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__inner::before {
+        top: 46px;
+        right: -112px;
+
+        opacity: 0.40;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__inner::after {
+        right: -20px;
+        opacity: 0.30;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__content {
+        gap: 9px;
+        padding: 46px 20px 26px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__content::before {
+        top: 23px;
+        left: 20px;
+
+        font-size: 0.4375rem;
+        letter-spacing: 0.01em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__eyebrow {
+        max-width: calc(100% - 35px);
+        padding: 5px 10px 5px 39px;
+
+        letter-spacing: 0.035em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__headline {
+        max-width: 100%;
+        padding-bottom: 20px;
+
+        line-height: 1.19;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__body {
+        padding: 10px 11px 10px 17px;
+        line-height: 1.53;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__features {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__feature {
+        min-height: 33px;
+        padding: 4px 8px 4px 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__media {
+        padding: 8px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__offer {
+        padding: 15px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 42px;
+        width: 42px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__coupon::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__coupon-code {
+        padding: 9px 11px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area {
+        padding: 10px;
+        border-radius: 15px 15px 5px 15px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area select {
+        min-height: 38px;
+        padding: 7px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 70px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__cta {
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 55px 9px 14px;
+
+        letter-spacing: 0.045em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__cta--primary::after {
+        width: 42px;
+        font-size: 1.3125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__close {
+        top: 13px;
+        right: 13px;
+
+        width: 29px;
+        height: 29px;
+    }
+}
+
+
+/* ========================================================================
+   25. VERY SMALL MOBILE — MAX 360PX
+   ======================================================================== */
+
+@media (max-width: 360px) {
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] {
+        --rayslead-theme-headline-size: 1.625rem;
+        --rayslead-theme-offer-size: 1.6875rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__content {
+        padding: 44px 15px 24px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__content::before {
+        left: 15px;
+        max-width: calc(100% - 55px);
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__headline {
+        line-height: 1.21;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__feature {
+        min-height: 32px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__feature::before {
+        flex-basis: 23px;
+        width: 23px;
+        height: 23px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 39px;
+        width: 39px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__cta {
+        min-height: 42px;
+        letter-spacing: 0.025em;
+    }
+}
+
+
+/* ========================================================================
+   26. HIGH CONTRAST
+   ======================================================================== */
+
+@media (prefers-contrast: more) {
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__inner {
+        border-width: 2px;
+        border-color: #12687B;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__headline,
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__feature {
+        color: #172B3F;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__feature,
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__media,
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__coupon {
+        border-color: #12687B;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__form-area textarea {
+        border-width: 2px;
+        border-color: #12687B;
+        color: #172B3F !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__cta--primary {
+        border-width: 2px;
+        border-color: #12687B;
+    }
+}
+
+
+/* ========================================================================
+   27. REDUCED MOTION
+   ======================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] *,
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] *::before,
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__cta:hover,
+    .rayslead-campaign[data-rayslead-style="pastel-potion-halloween"]
+    .rayslead-campaign__close:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] input,
+	.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] select,
+	.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] textarea,
+	.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="pastel-potion-halloween"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 255, 255, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

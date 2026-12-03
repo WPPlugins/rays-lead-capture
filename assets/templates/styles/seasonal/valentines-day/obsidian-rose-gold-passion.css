@@ -1,0 +1,3074 @@
+/**
+ * ======================================================================
+ * RAYSLEAD THEME 06 — OBSIDIAN ROSE GOLD PASSION
+ * ======================================================================
+ *
+ * DESIGN DIRECTION
+ * Luxury / Executive / Dark / Valentine's Day
+ *
+ * CAMPAIGN INSPIRATION
+ * Rose-gold jewelry, black velvet presentation boxes, fine chocolates,
+ * luxury watches, polished precious metals, long-stem roses, private
+ * gifting appointments and sophisticated celebrations for couples.
+ *
+ * OFFICIAL PALETTE
+ * Passion Rose Gold       #D88A89
+ * Radiant Copper Rose     #EFA59D
+ * Heritage Mauve Rose     #B96178
+ * Imperial Champagne      #F1C76C
+ * Jewel Emerald           #3CC69F
+ * Obsidian Passion Black  #201219
+ *
+ * SUPPORTING COLORS
+ * Velvet Black            #120B11
+ * Garnet Velvet           #321923
+ * Rosewood                #482330
+ * Porcelain Blush         #FFF0ED
+ * Soft Champagne          #FFE7B0
+ *
+ * TYPOGRAPHY
+ * Display: "Baskerville", "Libre Baskerville", Georgia, serif
+ * Editorial: "Palatino Linotype", "Book Antiqua", serif
+ * Body: "Gill Sans", "Gill Sans MT", Candara, sans-serif
+ * Details: "Copperplate", "Copperplate Gothic Light", serif
+ * Coupon: "Courier New", Consolas, monospace
+ *
+ * VISUAL SIGNATURE
+ * - Black velvet jewelry-case construction
+ * - Rose-gold metalwork with fine double-edge detailing
+ * - CSS-only guilloché watch-dial and concentric jewel engraving
+ * - Rose-petal inspired radial highlights and diagonal silk sheen
+ * - Small champagne diamond and emerald enamel details
+ * - Refined serif editorial headings with restrained font weights
+ * - Compact numbered gift-collection features
+ * - Velvet-lined showcase media with engraved metal corners
+ * - Rose-gold collector's plaque for the offer
+ * - Perforated champagne gift certificate for the coupon
+ * - Executive rose-gold CTA with separate emerald arrow compartment
+ * - Fine jewelry-inspired form fields and compact control dimensions
+ *
+ * IMPLEMENTATION
+ * CSS-only gradients, borders, shadows, Unicode ornaments and
+ * pseudo-elements. No SVG, external graphics, images, font imports
+ * or external dependencies.
+ *
+ * SCOPE
+ * .rayslead-campaign
+ * [data-rayslead-style="obsidian-rose-gold-passion"]
+ *
+ * ======================================================================
+ */
+
+
+/* ======================================================================
+   01. DESIGN TOKENS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] {
+    --orgp-rose: #D88A89;
+    --orgp-copper: #EFA59D;
+    --orgp-mauve: #B96178;
+    --orgp-champagne: #F1C76C;
+    --orgp-emerald: #3CC69F;
+    --orgp-obsidian: #201219;
+
+    --orgp-black: #120B11;
+    --orgp-garnet: #321923;
+    --orgp-rosewood: #482330;
+    --orgp-blush: #FFF0ED;
+    --orgp-cream: #FFE7B0;
+    --orgp-muted: #E7C0C0;
+
+    --orgp-metal:
+        linear-gradient(
+            118deg,
+            #B96178 0%,
+            #D88A89 24%,
+            #F7BDB0 48%,
+            #D88A89 73%,
+            #A9506C 100%
+        );
+
+    --orgp-velvet:
+        linear-gradient(
+            145deg,
+            #3B202B 0%,
+            #201219 49%,
+            #120B11 100%
+        );
+
+    --orgp-display:
+        Baskerville,
+        "Libre Baskerville",
+        "Times New Roman",
+        Georgia,
+        serif;
+
+    --orgp-editorial:
+        "Palatino Linotype",
+        "Book Antiqua",
+        Palatino,
+        Georgia,
+        serif;
+
+    --orgp-body:
+        "Gill Sans",
+        "Gill Sans MT",
+        Candara,
+        "Segoe UI",
+        sans-serif;
+
+    --orgp-detail:
+        Copperplate,
+        "Copperplate Gothic Light",
+        "Palatino Linotype",
+        serif;
+
+    --orgp-code:
+        "Courier New",
+        Consolas,
+        monospace;
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+    --rayslead-theme-micro-size: 0.5625em;
+
+    --rayslead-theme-bg: #201219;
+    --rayslead-theme-text: #FFF0ED;
+    --rayslead-theme-primary: #D88A89;
+    --rayslead-theme-accent: #F1C76C;
+    --rayslead-theme-border: rgba(216, 138, 137, 0.63);
+    --rayslead-theme-success: #3CC69F;
+    --rayslead-theme-error: #FF9BAF;
+
+    /* Extended form design tokens */
+
+    --rayslead-form-label-color: #FFE7DE;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 600;
+    --rayslead-form-help-color: #DDB5B6;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #F1C76C;
+
+    --rayslead-form-field-bg: #321923;
+    --rayslead-form-field-text: #FFF0ED;
+    --rayslead-form-field-placeholder: #CCA2A6;
+    --rayslead-form-field-border:
+        1px solid rgba(216, 138, 137, 0.56);
+    --rayslead-form-field-radius: 5px;
+    --rayslead-form-field-shadow:
+        inset 0 1px 3px rgba(8, 4, 7, 0.34),
+        inset 0 -1px 0 rgba(239, 165, 157, 0.11);
+
+    --rayslead-form-hover-border: #EFA59D;
+    --rayslead-form-focus-border: #F1C76C;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(241, 199, 108, 0.13),
+        inset 0 0 0 1px rgba(241, 199, 108, 0.29),
+        0 0 15px rgba(216, 138, 137, 0.12);
+
+    --rayslead-form-choice-bg: #321923;
+    --rayslead-form-choice-border:
+        1px solid rgba(239, 165, 157, 0.80);
+    --rayslead-form-choice-active: #D88A89;
+    --rayslead-form-choice-check: #201219;
+
+    --rayslead-form-disabled-bg: #30272B;
+    --rayslead-form-disabled-text: #B5A3A8;
+
+    --rayslead-form-error: #FF9BAF;
+    --rayslead-form-error-bg: #4D2430;
+    --rayslead-form-success: #7AE7BF;
+    --rayslead-form-success-bg: #173D35;
+    --rayslead-form-warning: #F1C76C;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(
+            110deg,
+            #B96178,
+            #D88A89 49%,
+            #EFA59D
+        );
+    --rayslead-form-submit-text: #201219;
+    --rayslead-form-submit-border:
+        1px solid #F8C5B3;
+    --rayslead-form-submit-radius: 5px;
+    --rayslead-form-submit-shadow:
+        0 8px 19px rgba(10, 4, 9, 0.38),
+        inset 0 1px 0 rgba(255, 240, 237, 0.40),
+        inset 0 -2px 0 rgba(107, 40, 62, 0.22);
+
+    --rayslead-form-upload-bg: #321923;
+    --rayslead-form-upload-border:
+        1px dashed rgba(241, 199, 108, 0.72);
+    --rayslead-form-section-border:
+        rgba(216, 138, 137, 0.34);
+
+    position: relative;
+
+    background: var(--orgp-obsidian);
+    color: var(--orgp-blush);
+
+    font-family: var(--orgp-body);
+    font-size: var(--rayslead-theme-font-size);
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] *,
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] *::before,
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ======================================================================
+   02. BLACK VELVET PRESENTATION CASE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid #D88A89;
+    border-radius: 8px;
+
+    background:
+        radial-gradient(
+            ellipse at 91% 11%,
+            rgba(216, 138, 137, 0.20),
+            transparent 37%
+        ),
+        radial-gradient(
+            ellipse at 4% 92%,
+            rgba(185, 97, 120, 0.18),
+            transparent 37%
+        ),
+        repeating-linear-gradient(
+            135deg,
+            transparent 0 3px,
+            rgba(255, 240, 237, 0.012) 4px,
+            transparent 5px 10px
+        ),
+        linear-gradient(
+            145deg,
+            #39212B 0%,
+            #201219 48%,
+            #120B11 100%
+        );
+
+    box-shadow:
+        0 28px 75px rgba(8, 3, 7, 0.66),
+        0 0 0 4px #120B11,
+        0 0 0 5px rgba(241, 199, 108, 0.65),
+        0 0 0 7px rgba(216, 138, 137, 0.15),
+        inset 0 0 0 5px rgba(18, 11, 17, 0.75),
+        inset 0 0 0 6px rgba(216, 138, 137, 0.30),
+        inset 0 0 45px rgba(0, 0, 0, 0.15);
+}
+
+/* Precision-machined jewelry-case upper trim */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    top: 0;
+    right: 0;
+    left: 0;
+
+    height: 7px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(18, 11, 17, 0.62) 0 1px,
+            transparent 1px 22px
+        ),
+        linear-gradient(
+            90deg,
+            #A9506C,
+            #F7BDB0 25%,
+            #F1C76C 50%,
+            #D88A89 74%,
+            #A9506C
+        );
+
+    box-shadow:
+        0 2px 0 rgba(18, 11, 17, 0.90),
+        0 3px 0 rgba(241, 199, 108, 0.36),
+        0 8px 15px rgba(216, 138, 137, 0.13);
+
+    pointer-events: none;
+}
+
+/*
+ * CSS-only guilloché watch dial.
+ * Concentric metal engraving, minute marks and a central rose emblem.
+ * The ornament remains behind content and cannot cover form text.
+ */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__inner::after {
+    content: "✥";
+
+    position: absolute;
+    z-index: 0;
+
+    top: 87px;
+    right: -137px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 360px;
+    height: 360px;
+
+    border: 1px solid rgba(241, 199, 108, 0.32);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(241, 199, 108, 0.13) 0 11%,
+            transparent 11.5% 20%,
+            rgba(216, 138, 137, 0.27) 20.5% 21%,
+            transparent 21.5% 34%,
+            rgba(241, 199, 108, 0.24) 34.5% 35%,
+            transparent 35.5% 46%,
+            rgba(216, 138, 137, 0.22) 46.5% 47%,
+            transparent 47.5%
+        ),
+        repeating-conic-gradient(
+            from 0deg,
+            rgba(241, 199, 108, 0.31) 0deg 0.6deg,
+            transparent 0.6deg 6deg
+        ),
+        radial-gradient(
+            circle,
+            rgba(185, 97, 120, 0.10),
+            transparent 72%
+        );
+
+    color: rgba(239, 165, 157, 0.34);
+
+    font-family: Georgia, serif;
+    font-size: 8.4375rem;
+    font-weight: 400;
+    line-height: 1;
+
+    box-shadow:
+        0 0 0 9px rgba(18, 11, 17, 0.39),
+        0 0 0 10px rgba(216, 138, 137, 0.30),
+        0 0 0 14px rgba(18, 11, 17, 0.28),
+        0 0 0 15px rgba(241, 199, 108, 0.18),
+        inset 0 0 0 11px rgba(18, 11, 17, 0.41),
+        inset 0 0 0 12px rgba(241, 199, 108, 0.29);
+
+    opacity: 0.61;
+    pointer-events: none;
+}
+
+
+/* ======================================================================
+   03. POPUP AND INLINE CONTAINERS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 820px);
+    max-height: min(92vh, 960px);
+
+    margin: 4vh auto;
+
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+}
+
+
+/* ======================================================================
+   04. CONTENT / MAISON SIGNATURE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+:is(
+    .rayslead-campaign__content,
+    .rayslead-campaign__media,
+    .rayslead-campaign__form-area
+) {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+
+    padding: 44px 43px 38px;
+}
+
+/* Elegant maison inscription with jewelry-hall separator */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__content::before {
+    content: "✧   MAISON PASSION   ·   THE VALENTINE COLLECTION";
+
+    display: block;
+
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 0 0 9px;
+
+    border-bottom: 1px solid rgba(241, 199, 108, 0.66);
+
+    color: #F1C76C;
+
+    font-family: var(--orgp-detail);
+    font-size: 0.5625rem;
+    font-weight: 400;
+    line-height: 1.45;
+
+    letter-spacing: 0.105em;
+    text-transform: uppercase;
+}
+
+
+/* ======================================================================
+   05. EYEBROW / ENAMEL SIGNET
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__eyebrow {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 30px;
+
+    margin: 0;
+    padding: 6px 15px 6px 43px;
+
+    border: 1px solid rgba(216, 138, 137, 0.83);
+    border-radius: 3px 16px 3px 16px;
+
+    background:
+        linear-gradient(
+            105deg,
+            #482330,
+            #321923
+        );
+
+    color: #FFF0ED;
+
+    font-family: var(--orgp-detail);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 400;
+    line-height: 1.3;
+
+    letter-spacing: 0.065em;
+    text-transform: uppercase;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 240, 237, 0.075),
+        0 3px 10px rgba(8, 3, 7, 0.17);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__eyebrow::before {
+    content: "❖";
+
+    position: absolute;
+
+    top: 50%;
+    left: 5px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 24px;
+
+    border: 1px solid #F1C76C;
+    border-radius: 2px 10px 2px 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #D88A89,
+            #B96178
+        );
+
+    color: #201219;
+
+    font-family: Georgia, serif;
+    font-size: 0.9375rem;
+    line-height: 1;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 240, 237, 0.26),
+        0 0 9px rgba(241, 199, 108, 0.10);
+}
+
+
+/* ======================================================================
+   06. HEADLINE / REFINED ROMANTIC EDITORIAL
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 19em;
+
+    margin: 0;
+    padding: 0 0 24px;
+
+    color: #FFF0ED;
+
+    font-family: var(--orgp-display);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.15;
+
+    letter-spacing: -0.034em;
+    text-wrap: balance;
+
+    text-shadow: 0 3px 16px rgba(10, 4, 9, 0.25);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__headline strong {
+    color: #F7BDB0;
+    font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__headline em {
+    color: #F1C76C;
+
+    font-family: var(--orgp-editorial);
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* Symmetrical fine-metal divider with diamond setting */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__headline::after {
+    content: "◇";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: min(280px, 100%);
+    height: 15px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #D88A89,
+            #F1C76C
+        ) left center / calc(50% - 15px) 1px no-repeat,
+        linear-gradient(
+            90deg,
+            #F1C76C,
+            rgba(216, 138, 137, 0.08)
+        ) right center / calc(50% - 15px) 1px no-repeat;
+
+    color: #F1C76C;
+
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+
+/* ======================================================================
+   07. BODY / VELVET INVITATION
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__body {
+    max-width: 76ch;
+
+    margin: 0;
+    padding: 11px 15px;
+
+    border: 1px solid rgba(216, 138, 137, 0.37);
+    border-left: 3px solid #D88A89;
+    border-radius: 3px 11px 3px 11px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(72, 35, 48, 0.81),
+            rgba(32, 18, 25, 0.87)
+        );
+
+    color: #F7DBD9;
+
+    font-family: var(--orgp-body);
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.59;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 240, 237, 0.045),
+        inset 0 -1px 0 rgba(241, 199, 108, 0.075);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__body strong {
+    color: #F1C76C;
+    font-weight: 600;
+}
+
+
+/* ======================================================================
+   08. FEATURES / NUMBERED JEWELRY COLLECTION STRIPS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 7px;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    counter-reset: orgp-collection;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__feature {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 39px;
+
+    padding: 5px 10px 5px 5px;
+
+    border: 1px solid rgba(216, 138, 137, 0.49);
+    border-radius: 3px 10px 3px 10px;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(72, 35, 48, 0.94),
+            rgba(38, 20, 29, 0.95)
+        );
+
+    color: #FFE8E3;
+
+    font-family: var(--orgp-body);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 500;
+    line-height: 1.34;
+
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 240, 237, 0.045),
+        inset 0 -2px 0 rgba(216, 138, 137, 0.10);
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        transform 160ms ease;
+
+    counter-increment: orgp-collection;
+}
+
+/* The numeral has its own compartment and never overlays text. */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__feature::before {
+    content: counter(orgp-collection, decimal-leading-zero);
+
+    flex: 0 0 29px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 28px;
+
+    border: 1px solid rgba(241, 199, 108, 0.70);
+    border-radius: 2px 8px 2px 8px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #D88A89,
+            #B96178
+        );
+
+    color: #201219;
+
+    font-family: var(--orgp-detail);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__feature:nth-child(even)::before {
+    border-color: rgba(60, 198, 159, 0.91);
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #215B4D,
+            #16382F
+        );
+
+    color: #8BF2CE;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-1px);
+    border-color: #F1C76C;
+
+    background:
+        linear-gradient(
+            105deg,
+            #542B3A,
+            #321923
+        );
+}
+
+
+/* ======================================================================
+   09. MEDIA / VELVET JEWELRY SHOWCASE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+
+    padding: 32px 13px 30px;
+
+    overflow: hidden;
+
+    border: 1px solid #D88A89;
+    border-radius: 7px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(241, 199, 108, 0.08),
+            transparent 35%,
+            rgba(216, 138, 137, 0.08) 75%
+        ),
+        repeating-linear-gradient(
+            45deg,
+            transparent 0 5px,
+            rgba(255, 240, 237, 0.014) 6px,
+            transparent 7px 12px
+        ),
+        linear-gradient(
+            145deg,
+            #482330,
+            #201219
+        );
+
+    box-shadow:
+        inset 0 0 0 4px rgba(18, 11, 17, 0.73),
+        inset 0 0 0 5px rgba(241, 199, 108, 0.40),
+        0 11px 27px rgba(10, 4, 9, 0.33);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__media::before {
+    content: "✧   PRIVATE COLLECTION   ·   OBJECTS OF AFFECTION";
+
+    position: absolute;
+
+    top: 10px;
+    left: 10px;
+    right: 10px;
+
+    color: #F1C76C;
+
+    font-family: var(--orgp-detail);
+    font-size: 0.5625rem;
+    font-weight: 400;
+    line-height: 1.3;
+
+    letter-spacing: 0.08em;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__media::after {
+    content: "ROSE GOLD   ◇   VELVET   ◇   FOREVER";
+
+    position: absolute;
+
+    bottom: 9px;
+    left: 10px;
+    right: 10px;
+
+    color: #EFA59D;
+
+    font-family: var(--orgp-detail);
+    font-size: 0.5rem;
+    line-height: 1.25;
+
+    letter-spacing: 0.11em;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid rgba(241, 199, 108, 0.79);
+    border-radius: 3px;
+
+    box-shadow:
+        0 0 0 3px #201219,
+        0 0 0 4px rgba(216, 138, 137, 0.66),
+        0 10px 25px rgba(8, 3, 7, 0.41);
+}
+
+
+/* ======================================================================
+   10. OFFER / ROSE-GOLD COLLECTOR'S PLAQUE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 16px 19px;
+	overflow: hidden;
+	border: 1px solid #EFA59D;
+	border-radius: 5px;
+	background: linear-gradient(
+            117deg,
+            rgba(241, 199, 108, 0.9),
+            transparent 30%
+        ),
+        radial-gradient(
+            ellipse at 89% 50%,
+            rgba(216, 138, 137, 0.9),
+            transparent 47%
+        ),
+        linear-gradient(
+            110deg,
+            #482330,
+            #201219 78%
+        );
+	box-shadow: inset 0 0 0 4px rgba(18, 11, 17, 0.70),
+        inset 0 0 0 5px rgba(241, 199, 108, 0.37),
+        0 12px 27px rgba(10, 4, 9, 0.29);
+}
+
+/* Circular rose-gold seal with emerald enamel center */
+
+
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	max-width: 100%;
+	color: #FFF0ED;
+	font-family: var(--orgp-display);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.15;
+	letter-spacing: -0.035em;
+	overflow-wrap: normal;
+	text-shadow: 0 2px 11px rgba(8, 3, 7, 0.32);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__offer-value strong {
+    color: #F7BDB0;
+    font-weight: 500;
+}
+
+
+/* ======================================================================
+   11. COUPON / CHAMPAGNE GIFT CERTIFICATE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: flex;
+    align-items: stretch;
+
+    min-height: 50px;
+
+    overflow: hidden;
+
+    border: 1px dashed rgba(241, 199, 108, 0.85);
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            105deg,
+            #432331,
+            #28151E
+        );
+
+    box-shadow:
+        inset 0 0 0 3px rgba(216, 138, 137, 0.09),
+        0 5px 13px rgba(8, 3, 7, 0.16);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__coupon::before {
+    content: "◇";
+
+    flex: 0 0 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+
+    border-right: 1px dashed rgba(241, 199, 108, 0.83);
+
+    background:
+        linear-gradient(
+            145deg,
+            #D88A89,
+            #B96178
+        );
+
+    color: #201219;
+
+    font-family: Georgia, serif;
+    font-size: 1.8125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__coupon::after {
+    content: "GIFT CODE";
+
+    position: absolute;
+
+    top: 50%;
+    right: 13px;
+
+    transform: translateY(-50%);
+
+    color: #F1C76C;
+
+    font-family: var(--orgp-detail);
+    font-size: 0.5625rem;
+    font-weight: 400;
+    line-height: 1;
+
+    letter-spacing: 0.09em;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 9px 103px 9px 13px;
+
+    color: #FFF0ED;
+
+    font-family: var(--orgp-code);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 600;
+    line-height: 1.35;
+
+    letter-spacing: 0.07em;
+    overflow-wrap: anywhere;
+}
+
+
+/* ======================================================================
+   12. FORM AREA AND PLUGIN WRAPPER RESET
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 3px 0;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    form,
+    .rays-contact-form,
+    .rays-contact-form-form,
+    .rcf-form,
+    .rcf-form-wrapper,
+    .form-container,
+    .form-wrapper
+) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+    color: #FFF0ED;
+
+    box-shadow: none;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .form-field,
+    .field,
+    .form-group,
+    .rays-form-field,
+    .rcf-field,
+    .rays-contact-form-field
+) {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 8px;
+}
+
+
+/* ======================================================================
+   13. LABELS / REQUIRED MARKERS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    label,
+    .form-label,
+    .field-label,
+    .rcf-label
+) {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color);
+
+    font-family: var(--orgp-body);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.35;
+
+    letter-spacing: 0.045em;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .required,
+    .is-required
+) {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* ======================================================================
+   14. TEXT INPUTS / SELECTS / TEXTAREAS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    select,
+    textarea
+) {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 38px;
+
+    padding: 8px 12px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: var(--rayslead-form-field-radius);
+
+    background:
+        linear-gradient(
+            110deg,
+            #321923,
+            #3C202B
+        );
+
+    color: var(--rayslead-form-field-text);
+
+    font-family: var(--orgp-body);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.3;
+
+    caret-color: #F1C76C;
+    color-scheme: dark;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="search"],
+    input[type="password"],
+    input[type="number"]
+) {
+    border: var(--rayslead-form-field-border);
+    border-radius: var(--rayslead-form-field-radius);
+
+    color: var(--rayslead-form-field-text);
+
+    box-shadow: var(--rayslead-form-field-shadow);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    input,
+    textarea
+)::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area textarea {
+    min-height: 68px;
+    resize: vertical;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area select option {
+    background: #321923;
+    color: #FFF0ED;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 96px;
+    padding: 6px;
+}
+
+
+/* ======================================================================
+   15. FIELD HOVER / CHAMPAGNE FOCUS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    select,
+    textarea
+):hover:not(:disabled) {
+    border-color: #EFA59D;
+
+    box-shadow:
+        inset 0 -1px 0 rgba(239, 165, 157, 0.49),
+        0 0 0 2px rgba(216, 138, 137, 0.065);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    select,
+    textarea
+):focus {
+    outline: none;
+
+    border-color: #F1C76C;
+    background: #442532;
+
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    input,
+    select,
+    textarea,
+    button
+):focus-visible {
+    outline: 2px solid #F1C76C;
+    outline-offset: 2px;
+}
+
+
+/* ======================================================================
+   16. CHECKBOX / ROSE-GOLD ENAMEL
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 4px;
+
+    background: var(--rayslead-form-choice-bg);
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #F1C76C;
+
+    background:
+        linear-gradient(
+            135deg,
+            #EFA59D,
+            #D88A89
+        );
+
+    box-shadow: 0 0 9px rgba(216, 138, 137, 0.20);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #201219;
+
+    font-family: Arial, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* ======================================================================
+   17. RADIO / PRECIOUS METAL SETTING
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 50%;
+
+    background: #321923;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #F1C76C;
+    background: #D88A89;
+
+    box-shadow:
+        inset 0 0 0 4px #321923,
+        0 0 9px rgba(241, 199, 108, 0.18);
+}
+
+
+/* ======================================================================
+   18. CHOICE ROWS / CONSENT
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .checkbox-option,
+    .radio-option,
+    .choice-option,
+    .consent-field,
+    .terms-field
+) {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: #F7DBD9;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    input[type="checkbox"] + label,
+    input[type="radio"] + label
+) {
+    display: inline;
+
+    margin: 0;
+
+    cursor: pointer;
+}
+
+
+/* ======================================================================
+   19. TOGGLE / EMERALD ENAMEL SWITCH
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 44px;
+    height: 23px;
+
+    padding: 2px;
+
+    border: 1px solid #D88A89;
+    border-radius: 14px;
+
+    background: #321923;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    width: 17px;
+    height: 17px;
+
+    border: 1px solid rgba(241, 199, 108, 0.73);
+    border-radius: 50%;
+
+    background: #F7DBD9;
+
+    box-shadow: 0 1px 4px rgba(8, 3, 7, 0.32);
+
+    transition: transform 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .rayslead-form-toggle:is(
+    .is-active,
+    [aria-checked="true"]
+) {
+    border-color: #F1C76C;
+    background: #256E58;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .rayslead-form-toggle:is(
+    .is-active,
+    [aria-checked="true"]
+)::after {
+    transform: translateX(20px);
+
+    border-color: #D6FFE9;
+    background: #3CC69F;
+}
+
+
+/* ======================================================================
+   20. FILE UPLOAD / PERSONALIZED GIFT REQUESTS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 5px 7px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 5px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: #F7DBD9;
+
+    font-family: var(--orgp-body);
+    font-size: 0.625rem;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 11px;
+
+    border: 1px solid #F1C76C;
+    border-radius: 4px;
+
+    background: #B96178;
+    color: #FFF0ED;
+
+    font-family: var(--orgp-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 13px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #482330,
+            #321923
+        );
+
+    color: #F7DBD9;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .file-drop-zone:is(
+    .is-drag-active,
+    .is-dragover
+) {
+    border-color: #3CC69F;
+    background: #3F2930;
+
+    box-shadow: 0 0 0 3px rgba(60, 198, 159, 0.12);
+}
+
+
+/* ======================================================================
+   21. RANGE / ROSE-GOLD SLIDER
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    height: 22px;
+
+    margin: 0;
+
+    background: transparent;
+
+    accent-color: #D88A89;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+
+    border: 1px solid rgba(241, 199, 108, 0.64);
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #B96178,
+            #D88A89 52%,
+            #F1C76C
+        );
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 16px;
+    height: 16px;
+
+    margin-top: -6px;
+
+    border: 2px solid #F1C76C;
+    border-radius: 50%;
+
+    background: #D88A89;
+
+    box-shadow: 0 0 9px rgba(216, 138, 137, 0.25);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+    height: 6px;
+
+    border: 1px solid rgba(241, 199, 108, 0.64);
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #B96178,
+            #D88A89 52%,
+            #F1C76C
+        );
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+
+    border: 2px solid #F1C76C;
+    border-radius: 50%;
+
+    background: #D88A89;
+}
+
+
+/* ======================================================================
+   22. COLOR / DATE / TIME
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 46px;
+    height: 34px;
+
+    padding: 3px;
+
+    border: 1px solid #D88A89;
+    border-radius: 5px;
+
+    background: #321923;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    input[type="month"],
+    input[type="week"]
+) {
+    color-scheme: dark;
+}
+
+
+/* ======================================================================
+   23. READONLY / DISABLED / AUTOFILL
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    input[readonly],
+    textarea[readonly]
+) {
+    background: #30272B;
+    color: #C9B4B7;
+
+    cursor: default;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    input,
+    select,
+    textarea,
+    button
+):disabled {
+    background: var(--rayslead-form-disabled-bg);
+    color: var(--rayslead-form-disabled-text);
+
+    cursor: not-allowed;
+    opacity: 0.70;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #FFF0ED;
+
+    caret-color: #F1C76C;
+
+    -webkit-box-shadow: 0 0 0 1000px #321923 inset;
+
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+
+/* ======================================================================
+   24. HELP TEXT / INPUT ADDONS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .field-description,
+    .help-text,
+    .form-description
+) {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-family: var(--orgp-body);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .input-prefix,
+    .input-suffix
+) {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 0 10px;
+
+    border: 1px solid rgba(241, 199, 108, 0.61);
+    border-radius: 4px;
+
+    background: #482330;
+    color: #F1C76C;
+
+    font-family: var(--orgp-body);
+    font-size: 0.625rem;
+}
+
+
+/* ======================================================================
+   25. FIELDSETS / LEGENDS / FORM ROWS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 11px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 5px;
+    padding: 0 11px 0 0;
+
+    color: #F1C76C;
+
+    font-family: var(--orgp-editorial);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ======================================================================
+   26. BUTTON / IMAGE / ICON CHOICES
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+
+    padding: 6px 11px;
+
+    border: 1px solid rgba(216, 138, 137, 0.63);
+    border-radius: 5px;
+
+    background: #482330;
+    color: #FFE7DE;
+
+    font-family: var(--orgp-body);
+    font-size: 0.625rem;
+    font-weight: 500;
+    line-height: 1.3;
+
+    cursor: pointer;
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease,
+        transform 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice
+):hover {
+    transform: translateY(-1px);
+    border-color: #F1C76C;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice
+).is-selected {
+    border-color: #F1C76C;
+
+    background: #B96178;
+    color: #FFFFFF;
+
+    box-shadow:
+        inset 0 -2px 0 #F1C76C,
+        0 0 9px rgba(216, 138, 137, 0.13);
+}
+
+
+/* ======================================================================
+   27. FORM SUBMIT / ROSE-GOLD EXECUTIVE BUTTON
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 42px;
+
+    padding: 9px 21px;
+
+    border: var(--rayslead-form-submit-border);
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg);
+    color: var(--rayslead-form-submit-text);
+
+    font-family: var(--orgp-body);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: 0.065em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+):hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.10);
+
+    box-shadow:
+        0 11px 25px rgba(10, 4, 9, 0.41),
+        0 0 17px rgba(216, 138, 137, 0.20);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+):active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+):focus-visible {
+    outline: 2px solid #F1C76C;
+    outline-offset: 3px;
+}
+
+
+/* ======================================================================
+   28. RESET / REPEATER BUTTONS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    button[type="reset"],
+    input[type="reset"],
+    .repeater-add,
+    .repeater-remove
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+
+    padding: 6px 11px;
+
+    border: 1px solid rgba(241, 199, 108, 0.73);
+    border-radius: 4px;
+
+    background: #482330;
+    color: #F1C76C;
+
+    font-family: var(--orgp-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* ======================================================================
+   29. FIELD VALIDATION
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    input.is-invalid,
+    select.is-invalid,
+    textarea.is-invalid,
+    input[aria-invalid="true"],
+    select[aria-invalid="true"],
+    textarea[aria-invalid="true"]
+) {
+    border-color: #FF9BAF;
+
+    box-shadow:
+        0 0 0 2px rgba(255, 155, 175, 0.13),
+        inset 0 -2px 0 #FF9BAF;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    input.is-valid,
+    select.is-valid,
+    textarea.is-valid
+) {
+    border-color: #3CC69F;
+
+    box-shadow:
+        0 0 0 2px rgba(60, 198, 159, 0.11),
+        inset 0 -2px 0 #3CC69F;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .field-error,
+    .error-message
+) {
+    margin-top: 3px;
+
+    color: #FF9BAF;
+
+    font-family: var(--orgp-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .field-success,
+    .success-message
+) {
+    margin-top: 3px;
+
+    color: #7AE7BF;
+
+    font-family: var(--orgp-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+/* ======================================================================
+   30. FORM FEEDBACK
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .form-success,
+    .form-error,
+    .form-warning
+) {
+    padding: 10px 12px;
+
+    border-radius: 5px;
+
+    font-family: var(--orgp-body);
+    font-size: 0.65625rem;
+    line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid #3CC69F;
+    border-left: 3px solid #7AE7BF;
+
+    background: #173D35;
+    color: #D8FFF0;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid #FF9BAF;
+    border-left: 3px solid #FFC2D0;
+
+    background: #4D2430;
+    color: #FFE4E9;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid #F1C76C;
+    border-left: 3px solid #FFE7B0;
+
+    background: #493624;
+    color: #FFF0CF;
+}
+
+
+/* ======================================================================
+   31. LOADING / RATINGS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: 0.64;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+)[aria-busy="true"] {
+    cursor: wait;
+    filter: saturate(0.72);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .rating,
+    .rating-stars
+) {
+    color: #F1C76C;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .rating,
+    .rating-stars
+) .is-inactive {
+    color: #86646F;
+}
+
+
+/* ======================================================================
+   32. SIGNATURE / CAPTCHA / CONDITIONAL FIELDS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 100px;
+
+    border: 1px solid rgba(216, 138, 137, 0.70);
+    border-radius: 5px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 23px,
+            rgba(241, 199, 108, 0.9) 24px,
+            transparent 25px 48px
+        ),
+        #321923;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+
+    margin: 5px 0;
+    overflow: hidden;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    [hidden],
+    .is-conditionally-hidden
+) {
+    display: none !important;
+}
+
+
+/* ======================================================================
+   33. REPEATERS / NUMERIC SCALES / FILE STATUS
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 9px;
+
+    border: 1px solid rgba(216, 138, 137, 0.43);
+    border-radius: 5px;
+
+    background: #321923;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .numeric-scale,
+    .likert
+) {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 5px;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area :is(
+    .file-name,
+    .upload-status
+) {
+    color: #DDB5B6;
+
+    font-family: var(--orgp-body);
+    font-size: 0.625rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 8px;
+
+    border: 1px solid #FF9BAF;
+    border-radius: 4px;
+
+    background: #643042;
+    color: #FFE4E9;
+
+    font-family: var(--orgp-body);
+    font-size: 0.625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* ======================================================================
+   34. INPUT GROUPS / OTP
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .input-group > :is(
+    input,
+    select
+) {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 5px;
+    max-width: 294px;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 3px;
+    padding-left: 3px;
+
+    font-family: var(--orgp-code);
+    font-weight: 600;
+    text-align: center;
+}
+
+
+/* ======================================================================
+   35. PRIMARY CTA / MAISON PRIVATE INVITATION
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 53px;
+
+    padding: 10px 62px;
+
+    font-family: var(--orgp-body);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.25;
+
+    letter-spacing: 0.09em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform 170ms ease,
+        filter 170ms ease,
+        box-shadow 170ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid #F1C76C;
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            112deg,
+            #B96178 0%,
+            #D88A89 38%,
+            #F7BDB0 65%,
+            #D88A89 100%
+        );
+
+    color: #201219;
+
+    text-shadow: 0 1px 0 rgba(255, 240, 237, 0.18);
+
+    box-shadow:
+        0 12px 26px rgba(10, 4, 9, 0.44),
+        0 0 0 3px rgba(216, 138, 137, 0.09),
+        inset 0 1px 0 rgba(255, 240, 237, 0.52),
+        inset 0 -3px 0 rgba(108, 43, 64, 0.24);
+}
+
+/* Fixed-width champagne signet; separate from CTA text */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__cta--primary::before {
+    content: "❖";
+
+    position: absolute;
+
+    top: 50%;
+    left: 7px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 37px;
+    height: 37px;
+
+    border: 1px solid rgba(241, 199, 108, 0.90);
+    border-radius: 3px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #482330,
+            #201219
+        );
+
+    color: #F1C76C;
+
+    font-family: Georgia, serif;
+    font-size: 1.375rem;
+    line-height: 1;
+
+    box-shadow:
+        inset 0 0 0 3px rgba(216, 138, 137, 0.19),
+        0 2px 7px rgba(10, 4, 9, 0.30);
+}
+
+/* Emerald arrow chamber */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__cta--primary::after {
+    content: "↗";
+
+    position: absolute;
+
+    top: 50%;
+    right: 7px;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 37px;
+    height: 37px;
+
+    border: 1px solid #C2FFE5;
+    border-radius: 3px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #3CC69F,
+            #239977
+        );
+
+    color: #10251E;
+
+    font-family: var(--orgp-body);
+    font-size: 1.4375rem;
+    font-weight: 600;
+    line-height: 1;
+
+    transition: transform 170ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__cta:hover {
+    transform: translateY(-2px);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__cta--primary:hover {
+    filter: brightness(1.09);
+
+    box-shadow:
+        0 15px 31px rgba(10, 4, 9, 0.46),
+        0 0 19px rgba(216, 138, 137, 0.24);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__cta--primary:hover::after {
+    transform: translate(2px, -52%);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__cta:active {
+    transform: translateY(1px);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__cta:focus-visible {
+    outline: 2px solid #F1C76C;
+    outline-offset: 4px;
+}
+
+
+/* ======================================================================
+   36. FINE PRINT / ENGRAVED SIGNATURE
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 5px 0 0 17px;
+
+    color: #DDB5B6;
+
+    font-family: var(--orgp-body);
+    font-size: var(--rayslead-theme-fine-print-size);
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__fine-print::before {
+    content: "◇";
+
+    position: absolute;
+
+    top: 5px;
+    left: 0;
+
+    color: #F1C76C;
+
+    font-family: Georgia, serif;
+    font-size: 0.875rem;
+    line-height: 1;
+}
+
+
+/* ======================================================================
+   37. CLOSE / JEWELRY CASE CLASP
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 19px;
+    right: 19px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    padding: 0;
+
+    border: 1px solid #F1C76C;
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #482330,
+            #201219
+        );
+
+    color: #F1C76C;
+
+    font-family: var(--orgp-body);
+    font-size: 1.1875rem;
+    font-weight: 400;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 0 0 2px rgba(216, 138, 137, 0.21),
+        0 4px 12px rgba(10, 4, 9, 0.28);
+
+    transition:
+        transform 160ms ease,
+        background-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__close:hover {
+    transform: rotate(90deg);
+
+    background: #D88A89;
+    color: #201219;
+
+    box-shadow: 0 0 13px rgba(216, 138, 137, 0.22);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid #F1C76C;
+    outline-offset: 3px;
+}
+
+
+/* ======================================================================
+   38. CAMPAIGN SUCCESS / ERROR
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+:is(
+    .rayslead-success,
+    .rayslead-error
+) {
+    padding: 11px 13px;
+
+    border-radius: 5px;
+
+    font-family: var(--orgp-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-success {
+    border: 1px solid #3CC69F;
+    border-left: 4px solid #7AE7BF;
+
+    background: #173D35;
+    color: #D8FFF0;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-error {
+    border: 1px solid #FF9BAF;
+    border-left: 4px solid #FFC2D0;
+
+    background: #4D2430;
+    color: #FFE4E9;
+}
+
+
+/* ======================================================================
+   39. TYPOGRAPHY NORMALIZATION
+   ====================================================================== */
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__content :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6
+) {
+    font-family: var(--orgp-display);
+    letter-spacing: -0.03em;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__headline:is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6
+) {
+    margin: 0;
+    padding-bottom: 24px;
+
+    color: #FFF0ED;
+
+    font-family: var(--orgp-display);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__content p {
+    max-width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+:is(
+    .rayslead-campaign__content,
+    .rayslead-campaign__form-area
+) small {
+    font-size: var(--rayslead-theme-fine-print-size);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__content strong {
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__headline strong,
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__offer-value strong {
+    font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+.rayslead-campaign__content a:not(.rayslead-campaign__cta) {
+    color: #F1C76C;
+    text-underline-offset: 3px;
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+:is(
+    .rayslead-campaign__content,
+    .rayslead-campaign__form-area
+) button {
+    font-family: var(--orgp-body);
+}
+
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* ======================================================================
+   40. TABLET / 782PX
+   ====================================================================== */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] {
+        --rayslead-theme-headline-size: 2.1875rem;
+        --rayslead-theme-offer-size: 2rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__content {
+        gap: 12px;
+        padding: 41px 30px 33px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__inner::after {
+        right: -165px;
+        opacity: 0.44;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* ======================================================================
+   41. COMPACT FORM LAYOUT / 560PX
+   ====================================================================== */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__form-area :is(
+        .form-row,
+        .form-row--3
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 210px;
+    }
+}
+
+
+/* ======================================================================
+   42. MOBILE / 480PX
+   ====================================================================== */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] {
+        --rayslead-theme-font-size: 0.75rem;
+        --rayslead-theme-eyebrow-size: 0.5625em;
+        --rayslead-theme-headline-size: 1.875rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.65625em;
+        --rayslead-theme-offer-size: 1.6875rem;
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-field-size: 0.75em;
+        --rayslead-theme-cta-size: 0.6875em;
+        --rayslead-theme-fine-print-size: 0.5625em;
+        --rayslead-theme-micro-size: 0.5em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__content {
+        gap: 10px;
+        padding: 37px 17px 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__content::before {
+        font-size: 0.5rem;
+        letter-spacing: 0.035em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__inner::after {
+        top: 65px;
+        right: -213px;
+
+        transform: scale(0.77);
+        transform-origin: top right;
+
+        opacity: 0.25;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__eyebrow {
+        min-height: 27px;
+        padding: 5px 10px 5px 35px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__eyebrow::before {
+        left: 5px;
+
+        width: 23px;
+        height: 21px;
+
+        font-size: 0.8125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__headline,
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__headline:is(
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6
+    ) {
+        max-width: 100%;
+        padding-bottom: 19px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__body {
+        padding: 9px 10px;
+        line-height: 1.55;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__features {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__feature {
+        min-height: 34px;
+        padding: 4px 8px 4px 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__feature::before {
+        flex-basis: 25px;
+
+        width: 25px;
+        height: 25px;
+
+        font-size: 0.5625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__media {
+        padding: 27px 9px 26px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__media::before,
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__media::after {
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__offer {
+	padding: 13px 12px;
+}
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__offer-value {
+	max-width: 100%;
+}
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__coupon {
+        min-height: 44px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 42px;
+        width: 42px;
+
+        font-size: 1.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__coupon::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__coupon-code {
+        padding: 8px 11px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__form-area :is(
+        input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+        select
+    ) {
+        min-height: 36px;
+        padding: 7px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 64px;
+        padding: 7px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__cta {
+        min-height: 47px;
+        padding: 8px 47px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__cta--primary::before,
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__cta--primary::after {
+        width: 31px;
+        height: 31px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__cta--primary::before {
+        left: 5px;
+        font-size: 1.125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__cta--primary::after {
+        right: 5px;
+        font-size: 1.1875rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__close {
+        top: 15px;
+        right: 13px;
+
+        width: 26px;
+        height: 26px;
+    }
+}
+
+
+/* ======================================================================
+   43. SMALL MOBILE / 360PX
+   ====================================================================== */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] {
+        --rayslead-theme-headline-size: 1.6875rem;
+        --rayslead-theme-offer-size: 1.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__content {
+        gap: 9px;
+        padding: 35px 12px 24px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__content::before {
+        font-size: 0.46875rem;
+        letter-spacing: 0.01em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__feature {
+        min-height: 32px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__offer {
+	padding: 11px 10px;
+}
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__cta {
+        min-height: 44px;
+        padding: 8px 42px;
+    }
+}
+
+
+/* ======================================================================
+   44. HIGH-CONTRAST ACCESSIBILITY
+   ====================================================================== */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__inner {
+        border-width: 2px;
+        border-color: #F1C76C;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    :is(
+        .rayslead-campaign__headline,
+        .rayslead-campaign__body,
+        .rayslead-campaign__feature
+    ) {
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__fine-print {
+        color: #FFF0ED;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    :is(
+        .rayslead-campaign__feature,
+        .rayslead-campaign__media,
+        .rayslead-campaign__coupon
+    ) {
+        border-color: #F1C76C;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__form-area :is(
+        input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+        select,
+        textarea
+    ) {
+        border-width: 2px;
+        border-color: #F1C76C;
+
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    .rayslead-campaign__cta--primary {
+        border-width: 2px;
+        border-color: #F1C76C;
+    }
+}
+
+
+/* ======================================================================
+   45. REDUCED MOTION ACCESSIBILITY
+   ====================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] *,
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] *::before,
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"]
+    :is(
+        .rayslead-campaign__feature,
+        .rayslead-campaign__cta,
+        .rayslead-campaign__close
+    ):hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] input,
+	.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] select,
+	.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] textarea,
+	.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="obsidian-rose-gold-passion"] .rayslead-campaign__form-area {
+	background-color: rgba(72, 35, 48, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

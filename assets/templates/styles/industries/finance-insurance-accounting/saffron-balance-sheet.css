@@ -1,0 +1,3309 @@
+/* ==========================================================
+   RAYSLEAD THEME
+   Saffron Balance Sheet — Contemporary / Warm / Light
+   Slug: saffron-balance-sheet
+
+   Bright accounting and financial-reporting theme inspired by
+   balance sheets, monthly reporting, management accounts,
+   reconciliations and clear small-business financial systems.
+
+   Design language:
+   - Crisp balance-sheet columns and accounting rules
+   - Saffron financial highlights
+   - Brick debit markers and coral action accents
+   - Olive equity references
+   - Peacock reconciliation / verified states
+   - Tabular numerals, compact fields and slim report rows
+   - CSS gradients + Unicode accounting motifs only
+   ========================================================== */
+
+
+/* ==========================================================
+   1. THEME TOKENS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+	--rayslead-theme-font:
+		"Segoe UI",
+		"Helvetica Neue",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-heading-font:
+		"Lucida Bright",
+		"Century Schoolbook",
+		Georgia,
+		serif;
+
+	--rayslead-theme-display-font:
+		"Trebuchet MS",
+		"Segoe UI",
+		sans-serif;
+
+	--rayslead-theme-numeric-font:
+		"Courier New",
+		"Lucida Console",
+		monospace;
+
+	--rayslead-theme-font-size: 1rem;
+	--rayslead-theme-eyebrow-size: 0.75em;
+	--rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+	--rayslead-theme-body-size: 1em;
+	--rayslead-theme-feature-size: 0.8125em;
+	--rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+	--rayslead-theme-coupon-size: 0.875em;
+	--rayslead-theme-field-size: 1em;
+	--rayslead-theme-cta-size: 0.875em;
+	--rayslead-theme-fine-print-size: 0.75em;
+
+	/* Supplied palette */
+	--balance-saffron: #DDA326;
+	--statement-brick: #B94A39;
+	--equity-olive: #758536;
+	--ledger-peacock: #238E88;
+	--highlight-coral: #F0644F;
+	--balance-paper: #FFF8DD;
+
+	/* Supporting financial-report tones */
+	--saffron-deep: #A87308;
+	--brick-deep: #873227;
+	--olive-deep: #53651D;
+	--peacock-deep: #126C68;
+	--coral-deep: #C84434;
+
+	--report-white: #FFFEF7;
+	--report-cream: #FFF3CB;
+	--report-rule: #E8D6A3;
+	--report-ink: #35392F;
+	--report-copy: #5D5A45;
+	--report-muted: #837B5C;
+	--report-faint: #AA9D75;
+
+	--rayslead-theme-bg: var(--balance-paper);
+	--rayslead-theme-text: var(--report-ink);
+	--rayslead-theme-primary: var(--balance-saffron);
+	--rayslead-theme-accent: var(--ledger-peacock);
+	--rayslead-theme-border: rgba(168, 115, 8, 0.25);
+	--rayslead-theme-success: var(--equity-olive);
+	--rayslead-theme-error: var(--statement-brick);
+
+	/*
+	 * Financial worksheet surface:
+	 * vertical statement columns + fine horizontal ledger rules.
+	 */
+	--rayslead-theme-shell-background:
+		linear-gradient(
+			90deg,
+			transparent 0 18%,
+			rgba(35, 142, 136, 0.065) 18% calc(18% + 1px),
+			transparent calc(18% + 1px) 72%,
+			rgba(185, 74, 57, 0.055) 72% calc(72% + 1px),
+			transparent calc(72% + 1px)
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 31px,
+			rgba(117, 133, 54, 0.048) 31px 32px
+		),
+		linear-gradient(
+			118deg,
+			rgba(221, 163, 38, 0.10),
+			transparent 24%
+		),
+		linear-gradient(
+			145deg,
+			#FFFEF6 0%,
+			#FFF8DD 53%,
+			#FFF1C8 100%
+		);
+
+	--rayslead-theme-field-background:
+		linear-gradient(
+			180deg,
+			#FFFFFF 0%,
+			#FFFDF3 100%
+		);
+
+	--rayslead-theme-field-border:
+		1px solid rgba(83, 101, 29, 0.25);
+
+	--rayslead-theme-field-text: #363B31;
+
+	--rayslead-theme-cta-background:
+		linear-gradient(
+			90deg,
+			#238E88 0%,
+			#249A91 62%,
+			#31AAA0 100%
+		);
+
+	--rayslead-theme-cta-text: #FFFFFF;
+
+	/* Extended form contract */
+	--rayslead-form-label-color: #5D622D;
+	--rayslead-form-label-size: 0.8125em;
+	--rayslead-form-label-weight: 700;
+	--rayslead-form-help-color: #82795A;
+	--rayslead-form-help-size: 0.75em;
+	--rayslead-form-required-color: #B94A39;
+
+	--rayslead-form-field-bg:
+		linear-gradient(
+			180deg,
+			#FFFFFF 0%,
+			#FFFDF4 100%
+		);
+
+	--rayslead-form-field-text: #363B31;
+	--rayslead-form-field-placeholder: #A49A77;
+	--rayslead-form-field-border: 1px solid rgba(83, 101, 29, 0.27);
+	--rayslead-form-field-radius: 7px 2px 7px 2px;
+
+	--rayslead-form-field-shadow:
+		inset 0 -2px 0 rgba(221, 163, 38, 0.10),
+		0 2px 5px rgba(93, 76, 26, 0.035);
+
+	--rayslead-form-hover-border: rgba(221, 163, 38, 0.72);
+	--rayslead-form-focus-border: #238E88;
+
+	--rayslead-form-focus-ring:
+		0 0 0 2px rgba(35, 142, 136, 0.11),
+		0 3px 0 rgba(221, 163, 38, 0.20);
+
+	--rayslead-form-choice-bg: #FFFFFF;
+	--rayslead-form-choice-border: 1px solid rgba(83, 101, 29, 0.40);
+	--rayslead-form-choice-active: #238E88;
+	--rayslead-form-choice-check: #FFFFFF;
+
+	--rayslead-form-disabled-bg: #EEE9D4;
+	--rayslead-form-disabled-text: #9A947D;
+
+	--rayslead-form-error: #B94A39;
+	--rayslead-form-error-bg: #FCEAE5;
+	--rayslead-form-success: #64782B;
+	--rayslead-form-success-bg: #F0F4D9;
+	--rayslead-form-warning: #A87308;
+
+	--rayslead-form-submit-bg:
+		linear-gradient(
+			90deg,
+			#238E88,
+			#27A198
+		);
+
+	--rayslead-form-submit-text: #FFFFFF;
+	--rayslead-form-submit-border: 1px solid #126C68;
+	--rayslead-form-submit-radius: 3px 11px 3px 11px;
+
+	--rayslead-form-submit-shadow:
+		4px 4px 0 #DDA326,
+		0 8px 18px rgba(35, 142, 136, 0.16);
+
+	--rayslead-form-upload-bg: #FFFDF3;
+	--rayslead-form-upload-border: 1px dashed rgba(35, 142, 136, 0.55);
+	--rayslead-form-section-border: rgba(117, 133, 54, 0.24);
+
+	box-sizing: border-box;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-font-size);
+
+	color: var(--report-ink);
+}
+
+
+/* ==========================================================
+   2. UNIVERSAL BOX SIZING
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] *,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] *::before,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] *::after {
+	box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   3. CAMPAIGN SHELL
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__inner {
+	position: relative;
+	isolation: isolate;
+
+	width: 100%;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(168, 115, 8, 0.32);
+	border-radius: 18px 4px 18px 4px;
+
+	background-color: var(--balance-paper);
+	background-image: var(--rayslead-theme-shell-background);
+
+	color: var(--report-ink);
+
+	box-shadow:
+		inset 0 0 0 4px rgba(255, 255, 248, 0.70),
+		7px 7px 0 rgba(117, 133, 54, 0.12),
+		0 26px 52px rgba(91, 72, 23, 0.15);
+}
+
+
+/* Contemporary accounting status rail. */
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__inner::before {
+	content: "";
+
+	position: absolute;
+	z-index: 0;
+
+	top: 0;
+	left: 0;
+	right: 0;
+
+	height: 8px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--balance-saffron) 0 31%,
+			var(--ledger-peacock) 31% 53%,
+			var(--equity-olive) 53% 72%,
+			var(--highlight-coral) 72% 88%,
+			var(--statement-brick) 88% 100%
+		);
+
+	pointer-events: none;
+}
+
+
+/* Protected statement reference line. */
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__inner::after {
+	content: "BALANCE / REPORTING PERIOD / CURRENT";
+
+	position: absolute;
+	z-index: 3;
+
+	top: 21px;
+	left: 34px;
+
+	color: var(--peacock-deep);
+
+	font-family: var(--rayslead-theme-numeric-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+
+	opacity: 0.82;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] ::selection {
+	background: var(--balance-saffron);
+
+	color: #302B18;
+}
+
+
+/* ==========================================================
+   4. POPUP / INLINE MODIFIERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+	width: min(94vw, 820px);
+	max-height: min(92vh, 960px);
+
+	margin: 4vh auto;
+
+	overflow-y: auto;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+	max-width: 100%;
+
+	margin: 0;
+}
+
+
+/* ==========================================================
+   5. CONTENT LAYERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* ==========================================================
+   6. CONTENT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__content {
+	display: flex;
+	flex-direction: column;
+
+	gap: 11px;
+
+	padding: 53px 42px 38px;
+}
+
+
+/* Decorative accounting total block kept in a reserved corner. */
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__content::before {
+	content: "Σ";
+
+	position: absolute;
+	z-index: -1;
+
+	top: 73px;
+	right: 31px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 67px;
+	height: 67px;
+
+	border: 1px solid rgba(221, 163, 38, 0.20);
+	border-radius: 17px 3px 17px 3px;
+
+	background:
+		linear-gradient(
+			135deg,
+			rgba(221, 163, 38, 0.10),
+			rgba(35, 142, 136, 0.04)
+		);
+
+	color: rgba(168, 115, 8, 0.19);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 1.75rem;
+	font-weight: 400;
+	line-height: 1;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__content::after {
+	content: "ASSETS = LIABILITIES + EQUITY";
+
+	position: absolute;
+
+	top: 148px;
+	right: 29px;
+
+	color: rgba(83, 101, 29, 0.52);
+
+	font-family: var(--rayslead-theme-numeric-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+
+	letter-spacing: 0.06em;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   7. EYEBROW
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__eyebrow {
+	display: inline-grid;
+	grid-template-columns: 32px minmax(0, 1fr);
+	align-items: center;
+
+	gap: 9px;
+
+	width: fit-content;
+	max-width: 100%;
+
+	margin: 0;
+	padding: 3px 11px 3px 3px;
+
+	border: 1px solid rgba(35, 142, 136, 0.25);
+	border-radius: 13px 3px 13px 3px;
+
+	background: rgba(255, 254, 247, 0.88);
+
+	color: var(--peacock-deep);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-eyebrow-size);
+	font-weight: 700;
+	line-height: 1.25;
+
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+
+	box-shadow:
+		3px 3px 0 rgba(221, 163, 38, 0.14);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__eyebrow::before {
+	content: "Σ";
+
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 28px;
+	height: 24px;
+
+	border-radius: 10px 2px 10px 2px;
+
+	background: var(--balance-saffron);
+
+	color: #45350D;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   8. HEADLINE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__headline {
+	position: relative;
+
+	max-width: 15em;
+
+	margin: 0;
+	padding: 0 0 25px;
+
+	color: #3B3C2E;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-headline-size);
+	font-weight: 400;
+	line-height: 1.08;
+
+	letter-spacing: -0.027em;
+
+	text-wrap: balance;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__headline strong {
+	color: var(--statement-brick);
+
+	font-weight: 600;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__headline em {
+	color: var(--ledger-peacock);
+
+	font-weight: 400;
+}
+
+
+/* Double accounting rule with colored reconciliation marker. */
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__headline::before {
+	content: "";
+
+	position: absolute;
+
+	left: 0;
+	bottom: 11px;
+
+	width: min(390px, 100%);
+	height: 5px;
+
+	border-top: 1px solid rgba(83, 101, 29, 0.40);
+	border-bottom: 2px solid var(--balance-saffron);
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--statement-brick) 0 16%,
+			transparent 16% 71%,
+			var(--ledger-peacock) 71% 87%,
+			var(--highlight-coral) 87% 100%
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__headline::after {
+	content: "MONTH-END  •  RECONCILED  •  CLEAR";
+
+	position: absolute;
+
+	left: 0;
+	bottom: -1px;
+
+	color: var(--report-muted);
+
+	font-family: var(--rayslead-theme-numeric-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+
+	letter-spacing: 0.09em;
+}
+
+
+/* ==========================================================
+   9. BODY COPY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__body {
+	position: relative;
+
+	max-width: 68ch;
+
+	margin: 0;
+	padding: 10px 12px 10px 43px;
+
+	border: 1px solid rgba(221, 163, 38, 0.21);
+	border-radius: 4px 12px 4px 12px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(221, 163, 38, 0.9) 0 32px,
+			transparent 32px
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 22px,
+			rgba(117, 133, 54, 0.9) 22px 23px
+		),
+		rgba(255, 254, 247, 0.86);
+
+	color: var(--report-copy);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-body-size);
+	font-weight: 400;
+	line-height: 1.48;
+
+	box-shadow:
+		3px 3px 0 rgba(35, 142, 136, 0.07);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__body::before {
+	content: "=";
+
+	position: absolute;
+
+	left: 9px;
+	top: 10px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 19px;
+	height: 19px;
+
+	border-radius: 50%;
+
+	background: var(--ledger-peacock);
+
+	color: #FFFFFF;
+
+	font-family: var(--rayslead-theme-numeric-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__body strong {
+	color: var(--brick-deep);
+
+	font-weight: 600;
+}
+
+
+/* ==========================================================
+   10. FEATURES
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__features {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px 7px;
+
+	width: 100%;
+
+	margin: 5px 0 0;
+	padding: 15px 0 0;
+
+	border-top: 1px solid rgba(117, 133, 54, 0.30);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__features::before {
+	content: "REPORT LINES / KEY FIGURES";
+
+	position: absolute;
+
+	left: 0;
+	top: -6px;
+
+	padding-right: 9px;
+
+	background: var(--balance-paper);
+
+	color: var(--olive-deep);
+
+	font-family: var(--rayslead-theme-numeric-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+	line-height: 11px;
+
+	letter-spacing: 0.10em;
+}
+
+
+/* Sleek statement rows with dedicated account-code and status cells. */
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__feature {
+	display: grid;
+	grid-template-columns: 35px minmax(0, 1fr) 17px;
+	align-items: center;
+
+	gap: 7px;
+
+	min-width: 0;
+	min-height: 31px;
+
+	padding: 3px 5px 3px 3px;
+
+	border: 1px solid rgba(117, 133, 54, 0.17);
+	border-radius: 8px 2px 8px 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			#FFFFFF,
+			#FFFBEA
+		);
+
+	color: #55583E;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-feature-size);
+	font-weight: 600;
+	line-height: 1.24;
+
+	overflow-wrap: anywhere;
+
+	box-shadow:
+		2px 2px 0 rgba(221, 163, 38, 0.09);
+
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		box-shadow 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__feature::before {
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 33px;
+	height: 23px;
+
+	border-radius: 6px 1px 6px 1px;
+
+	color: #FFFFFF;
+
+	font-family: var(--rayslead-theme-numeric-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__feature::after {
+	content: "✓";
+
+	grid-column: 3;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 15px;
+	height: 15px;
+
+	border: 1px solid rgba(35, 142, 136, 0.35);
+	border-radius: 50%;
+
+	background: rgba(35, 142, 136, 0.08);
+
+	color: var(--peacock-deep);
+
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__feature:nth-child(1)::before {
+	content: "100";
+
+	background: var(--balance-saffron);
+
+	color: #43330B;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__feature:nth-child(2)::before {
+	content: "200";
+
+	background: var(--statement-brick);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__feature:nth-child(3)::before {
+	content: "300";
+
+	background: var(--equity-olive);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__feature:nth-child(4)::before {
+	content: "400";
+
+	background: var(--ledger-peacock);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__feature:hover {
+	transform: translateY(-1px);
+
+	border-color: rgba(221, 163, 38, 0.47);
+
+	box-shadow:
+		0 3px 0 rgba(221, 163, 38, 0.17);
+}
+
+
+/* ==========================================================
+   11. MEDIA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__media {
+	position: relative;
+
+	width: 100%;
+
+	padding: 7px 7px 28px;
+
+	border: 1px solid rgba(35, 142, 136, 0.28);
+	border-radius: 13px 3px 13px 3px;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 48px,
+			rgba(35, 142, 136, 0.055) 48px 49px
+		),
+		#FFFEF7;
+
+	box-shadow:
+		5px 5px 0 rgba(221, 163, 38, 0.16),
+		0 12px 24px rgba(93, 76, 26, 0.09);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__media::before {
+	content: "MANAGEMENT VIEW  /  PERIOD 01";
+
+	position: absolute;
+	z-index: 2;
+
+	left: 13px;
+	bottom: 8px;
+
+	color: var(--peacock-deep);
+
+	font-family: var(--rayslead-theme-numeric-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+
+	letter-spacing: 0.09em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__media::after {
+	content: "Σ";
+
+	position: absolute;
+	z-index: 2;
+
+	right: 10px;
+	bottom: 5px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 19px;
+	height: 19px;
+
+	border-radius: 7px 2px 7px 2px;
+
+	background: var(--balance-saffron);
+
+	color: #49360A;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__image {
+	display: block;
+
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+
+	border: 1px solid rgba(117, 133, 54, 0.17);
+	border-radius: 8px 2px 8px 2px;
+
+
+	filter:
+		saturate(1.05)
+		contrast(1.015);
+}
+
+
+/* ==========================================================
+   12. OFFER
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 6px 8px;
+	border: 1px solid rgba(221, 163, 38, 0.42);
+	border-radius: 13px 3px 13px 3px;
+	background: linear-gradient(
+			102deg,
+			#FFFDF1 0%,
+			#FFF3C6 68%,
+			#FFEAA9 100%
+		);
+	box-shadow: 4px 4px 0 rgba(35, 142, 136, 0.15),
+		0 8px 18px rgba(100, 74, 18, 0.08);
+}
+
+
+/* ==========================================================
+   13. OFFER VALUE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__offer-value {
+	grid-column: 1;
+	min-width: 0;
+	color: var(--brick-deep);
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 500;
+	line-height: 1.08;
+	letter-spacing: -0.02em;
+	overflow-wrap: normal;
+}
+
+
+/* ==========================================================
+   14. COUPON
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__coupon {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: 58px minmax(0, 1fr);
+
+	min-height: 39px;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(35, 142, 136, 0.42);
+	border-radius: 10px 2px 10px 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--ledger-peacock) 0 58px,
+			#FFFFFF 58px
+		);
+
+	box-shadow:
+		3px 3px 0 rgba(221, 163, 38, 0.16);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__coupon::before {
+	content: "%";
+
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 58px;
+
+	border-right: 1px dashed rgba(255, 255, 255, 0.60);
+
+	color: #FFFFFF;
+
+	font-family: var(--rayslead-theme-numeric-font);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__coupon::after {
+	content: "REPORT CODE";
+
+	position: absolute;
+
+	top: 50%;
+	right: 10px;
+
+	transform: translateY(-50%);
+
+	color: var(--olive-deep);
+
+	font-family: var(--rayslead-theme-numeric-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+
+	letter-spacing: 0.10em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__coupon-code {
+	grid-column: 2;
+
+	display: flex;
+	align-items: center;
+
+	min-width: 0;
+
+	padding: 7px 71px 7px 11px;
+
+	color: var(--brick-deep);
+
+	font-family: var(--rayslead-theme-numeric-font);
+	font-size: var(--rayslead-theme-coupon-size);
+	font-weight: 700;
+	line-height: 1.3;
+
+	letter-spacing: 0.075em;
+	text-transform: uppercase;
+
+	overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   15. FORM AREA — EXTENDED FORM CONTRACT v1
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area {
+	display: flex;
+	flex-direction: column;
+
+	gap: 5px;
+
+	width: 100%;
+	min-width: 0;
+
+	padding: 5px 0;
+
+	color: var(--report-ink);
+}
+
+
+/* ----- Form shell normalization ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	border: 0 !important;
+	border-radius: 0 !important;
+
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+
+	color: var(--report-ink) !important;
+
+	box-shadow: none !important;
+}
+
+
+/* ----- Field wrappers ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+	width: 100%;
+	min-width: 0;
+
+	margin: 0 0 5px;
+
+	background: transparent !important;
+
+	color: inherit;
+
+	box-shadow: none;
+}
+
+
+/* ----- Labels ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rcf-label {
+	display: block;
+
+	margin: 0 0 3px;
+
+	color: var(--rayslead-form-label-color) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-form-label-size);
+	font-weight: var(--rayslead-form-label-weight);
+	line-height: 1.3;
+
+	letter-spacing: 0.065em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .is-required {
+	color: var(--rayslead-form-required-color);
+}
+
+
+/* ----- Base controls ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area textarea {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 34px;
+
+	padding: 6px 10px;
+
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius);
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-field-size);
+	font-weight: 400;
+	line-height: 1.3;
+
+	caret-color: var(--ledger-peacock);
+
+	box-shadow: var(--rayslead-form-field-shadow);
+
+	transition:
+		border-color 140ms ease,
+		box-shadow 140ms ease,
+		background 140ms ease;
+}
+
+
+/* ----- Explicit text controls ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="number"] {
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius) !important;
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	box-shadow: var(--rayslead-form-field-shadow) !important;
+
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+}
+
+
+/* Accounting-oriented numeric fields use tabular spacing. */
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="number"] {
+	font-family: var(--rayslead-theme-numeric-font);
+
+	font-variant-numeric: tabular-nums;
+}
+
+
+/* ----- Placeholder ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area textarea::placeholder {
+	color: var(--rayslead-form-field-placeholder);
+
+	opacity: 1;
+}
+
+
+/* ----- Textarea ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area textarea {
+	min-height: 64px;
+
+	resize: vertical;
+
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 20px,
+			rgba(117, 133, 54, 0.9) 20px 21px
+		),
+		#FFFFFF !important;
+}
+
+
+/* ----- Select / multi-select ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area select {
+	appearance: auto;
+	-webkit-appearance: menulist;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area select option {
+	background: #FFFFFF;
+
+	color: var(--report-ink);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area select[multiple] {
+	min-height: 75px;
+
+	padding: 5px 9px;
+}
+
+
+/* ----- Hover ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area textarea:hover {
+	border-color: var(--rayslead-form-hover-border) !important;
+}
+
+
+/* ----- Focus ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area textarea:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border) !important;
+
+	background-color: #FFFFFF !important;
+
+	box-shadow:
+		inset 0 -3px 0 rgba(35, 142, 136, 0.28),
+		var(--rayslead-form-focus-ring) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area :focus-visible {
+	outline: none;
+}
+
+
+/* ----- Checkbox ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	flex: 0 0 15px;
+
+	width: 15px;
+	height: 15px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 5px 1px 5px 1px;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+	border-color: var(--peacock-deep);
+
+	background: var(--rayslead-form-choice-active);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+	content: "✓";
+
+	position: absolute;
+	inset: 0;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	color: var(--rayslead-form-choice-check);
+
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+/* ----- Radio ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	flex: 0 0 15px;
+
+	width: 15px;
+	height: 15px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 50%;
+
+	background: #FFFFFF;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+	border-color: var(--peacock-deep);
+
+	background: var(--ledger-peacock);
+
+	box-shadow:
+		inset 0 0 0 4px #FFFFFF;
+}
+
+
+/* ----- Choice rows ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .terms-field {
+	display: flex;
+	align-items: flex-start;
+
+	gap: 7px;
+
+	color: var(--report-copy) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+	display: inline;
+
+	margin: 0;
+
+	color: var(--report-copy) !important;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.6875rem;
+	font-weight: 400;
+	line-height: 1.38;
+
+	letter-spacing: 0;
+	text-transform: none;
+
+	cursor: pointer;
+}
+
+
+/* ----- Toggle ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: 42px;
+	height: 20px;
+
+	padding: 2px;
+
+	border: 1px solid rgba(117, 133, 54, 0.36);
+	border-radius: 8px 2px 8px 2px;
+
+	background: #E9E5CB;
+
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+	content: "";
+
+	width: 14px;
+	height: 14px;
+
+	border-radius: 5px 1px 5px 1px;
+
+	background: #9B987D;
+
+	transition:
+		transform 140ms ease,
+		background 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+	border-color: var(--peacock-deep);
+
+	background: var(--ledger-peacock);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+	transform: translateX(20px);
+
+	background: #FFFFFF;
+}
+
+
+/* ----- File input ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+
+	padding: 4px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 8px 2px 8px 2px;
+
+	background: var(--rayslead-form-upload-bg);
+
+	color: var(--report-muted);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.5625rem;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+	margin-right: 8px;
+
+	padding: 5px 10px;
+
+	border: 0;
+	border-radius: 6px 1px 6px 1px;
+
+	background: var(--ledger-peacock);
+
+	color: #FFFFFF;
+
+	font: inherit;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+
+/* ----- File drop zone ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .file-drop-zone {
+	padding: 10px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 11px 3px 11px 3px;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 42px,
+			rgba(35, 142, 136, 0.9) 42px 43px
+		),
+		#FFFDF3;
+
+	color: var(--report-muted);
+
+	text-align: center;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+	border-color: var(--ledger-peacock);
+
+	background-color: #F3FFF9;
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* ----- Range ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="range"] {
+	width: 100%;
+
+	accent-color: var(--ledger-peacock);
+
+	cursor: pointer;
+}
+
+
+/* ----- Color ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="color"] {
+	width: 43px;
+	height: 30px;
+
+	padding: 2px;
+
+	border: 1px solid rgba(117, 133, 54, 0.32);
+	border-radius: 7px 2px 7px 2px;
+
+	background: #FFFFFF;
+
+	cursor: pointer;
+}
+
+
+/* ----- Native date / time inputs ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="time"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="week"] {
+	color: var(--rayslead-form-field-text) !important;
+
+	color-scheme: light;
+
+	font-variant-numeric: tabular-nums;
+}
+
+
+/* ----- Readonly / disabled ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area textarea[readonly] {
+	background: #F4F0DB !important;
+
+	color: #85816B !important;
+
+	cursor: default;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area :disabled {
+	background: var(--rayslead-form-disabled-bg) !important;
+
+	color: var(--rayslead-form-disabled-text) !important;
+
+	cursor: not-allowed;
+
+	opacity: 0.78;
+}
+
+
+/* ----- Autofill ----- *
+
+
+/* ----- Help text ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-description {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+/* ----- Prefix / suffix ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .input-suffix {
+	display: flex;
+	align-items: center;
+
+	padding: 0 9px;
+
+	border: 1px solid rgba(117, 133, 54, 0.26);
+
+	background: #FFF0BD;
+
+	color: var(--saffron-deep);
+
+	font-family: var(--rayslead-theme-numeric-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+}
+
+
+/* ----- Fieldsets / legends ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area fieldset {
+	min-width: 0;
+
+	margin: 0;
+	padding: 9px 0;
+
+	border: 0;
+	border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area legend {
+	margin: 0 0 6px;
+	padding: 0 10px 0 0;
+
+	color: var(--brick-deep);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+
+/* ----- Form rows ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 6px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ----- Button / image / icon choices ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .icon-choice {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 29px;
+
+	padding: 5px 10px;
+
+	border: 1px solid rgba(117, 133, 54, 0.24);
+	border-radius: 8px 2px 8px 2px;
+
+	background: #FFFFFF;
+
+	color: var(--report-copy);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.625rem;
+	font-weight: 600;
+
+	cursor: pointer;
+
+	box-shadow:
+		0 2px 0 rgba(221, 163, 38, 0.10);
+
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		background 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+	border-color: var(--ledger-peacock);
+
+	background: #EFFFF8;
+
+	color: var(--peacock-deep);
+
+	box-shadow:
+		inset 0 -3px 0 var(--ledger-peacock);
+}
+
+
+/* ----- Submit ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	max-width: 100%;
+	min-height: 38px;
+
+	padding: 7px 21px;
+
+	border: var(--rayslead-form-submit-border) !important;
+	border-radius: var(--rayslead-form-submit-radius);
+
+	background: var(--rayslead-form-submit-bg) !important;
+
+	color: var(--rayslead-form-submit-text) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.095em;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	box-shadow: var(--rayslead-form-submit-shadow);
+
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+	transform: translateY(-1px);
+
+	filter: saturate(1.08);
+
+	box-shadow:
+		4px 6px 0 var(--balance-saffron),
+		0 11px 21px rgba(35, 142, 136, 0.19);
+}
+
+
+/* ----- Reset / repeater controls ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .repeater-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	min-height: 28px;
+
+	padding: 5px 10px;
+
+	border: 1px solid rgba(117, 133, 54, 0.36);
+	border-radius: 7px 2px 7px 2px;
+
+	background: #FFFFFF;
+
+	color: var(--olive-deep);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+
+/* ----- Validation states ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+	border-color: var(--rayslead-form-error) !important;
+
+	box-shadow:
+		inset 0 -3px 0 var(--rayslead-form-error),
+		0 0 0 2px var(--rayslead-form-error-bg) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .is-valid {
+	border-color: var(--rayslead-form-success) !important;
+
+	box-shadow:
+		inset 0 -3px 0 var(--rayslead-form-success),
+		0 0 0 2px var(--rayslead-form-success-bg) !important;
+}
+
+
+/* ----- Field messages ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .error-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-error);
+
+	font-size: 0.5625rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .success-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-success);
+
+	font-size: 0.5625rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+
+/* ----- Form-level messages ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-warning {
+	padding: 8px 10px;
+
+	border: 1px solid currentColor;
+	border-radius: 8px 2px 8px 2px;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.625rem;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-success {
+	background: var(--rayslead-form-success-bg);
+
+	color: var(--rayslead-form-success);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-error {
+	background: var(--rayslead-form-error-bg);
+
+	color: var(--rayslead-form-error);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .form-warning {
+	background: #FFF2C6;
+
+	color: var(--rayslead-form-warning);
+}
+
+
+/* ----- Loading ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .is-loading {
+	opacity: 0.55;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+	cursor: wait;
+
+	filter: saturate(0.70);
+}
+
+
+/* ----- Rating ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rating-stars {
+	color: var(--balance-saffron);
+
+	font-size: 1rem;
+	line-height: 1;
+
+	letter-spacing: 2px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rating .is-inactive,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+	color: #D7D0AF;
+}
+
+
+/* ----- Signature pad ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .signature-pad {
+	min-height: 92px;
+
+	border: var(--rayslead-form-field-border);
+	border-radius: 10px 2px 10px 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			transparent 0 31px,
+			rgba(240, 100, 79, 0.9) 31px 32px,
+			transparent 32px
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 21px,
+			rgba(117, 133, 54, 0.9) 21px 22px
+		),
+		#FFFFFF;
+}
+
+
+/* ----- CAPTCHA ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .captcha-wrapper {
+	max-width: 100%;
+
+	margin: 6px 0;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(117, 133, 54, 0.24);
+	border-radius: 8px 2px 8px 2px;
+
+	background: #FFFFFF;
+}
+
+
+/* ----- Conditional fields ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+	display: none !important;
+}
+
+
+/* ----- Repeater row ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .repeater-row {
+	padding: 8px;
+
+	border: 1px solid var(--rayslead-form-section-border);
+	border-radius: 10px 2px 10px 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(221, 163, 38, 0.9),
+			#FFFFFF 30%
+		);
+
+	box-shadow:
+		inset 4px 0 0 rgba(221, 163, 38, 0.32);
+}
+
+
+/* ----- Numeric scale / Likert ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .likert {
+	display: flex;
+	flex-wrap: wrap;
+
+	gap: 5px;
+}
+
+
+/* ----- Upload metadata ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .file-name,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .upload-status {
+	color: var(--rayslead-form-help-color);
+
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .file-remove {
+	display: inline-flex;
+
+	padding: 4px 8px;
+
+	border: 1px solid rgba(185, 74, 57, 0.40);
+	border-radius: 6px 2px 6px 2px;
+
+	background: #FCEBE6;
+
+	color: var(--rayslead-form-error);
+
+	font-size: 0.5625rem;
+	font-weight: 600;
+
+	cursor: pointer;
+}
+
+
+/* ----- Input group ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .input-group {
+	display: flex;
+
+	width: 100%;
+	min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .input-group > select {
+	flex: 1 1 auto;
+
+	min-width: 0;
+}
+
+
+/* ----- OTP fields ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .otp-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+
+	gap: 5px;
+
+	max-width: 330px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__form-area .otp-fields input {
+	min-width: 0;
+
+	padding-right: 3px;
+	padding-left: 3px;
+
+	text-align: center;
+
+	font-family: var(--rayslead-theme-numeric-font);
+	font-weight: 700;
+
+	border-radius: 7px 2px 7px 2px !important;
+
+	box-shadow:
+		inset 0 -3px 0 rgba(221, 163, 38, 0.22) !important;
+}
+
+
+/* ==========================================================
+   16. CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__cta {
+	position: relative;
+
+	display: inline-grid;
+	grid-template-columns: 37px minmax(0, 1fr) 31px;
+	align-items: center;
+
+	column-gap: 8px;
+
+	min-height: 44px;
+
+	padding: 4px 7px 4px 4px;
+
+	border-radius: 4px 14px 4px 14px;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.095em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+
+/* ==========================================================
+   17. PRIMARY CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__cta--primary {
+	border: 1px solid var(--peacock-deep);
+
+	background: var(--rayslead-theme-cta-background);
+
+	color: var(--rayslead-theme-cta-text);
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.24),
+		5px 5px 0 var(--balance-saffron),
+		0 12px 23px rgba(35, 142, 136, 0.18);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__cta--primary::before {
+	content: "=";
+
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 35px;
+	height: 34px;
+
+	border: 1px solid rgba(255, 255, 255, 0.38);
+	border-radius: 3px 10px 3px 10px;
+
+	background: rgba(13, 103, 98, 0.44);
+
+	color: #FFF4BE;
+
+	font-family: var(--rayslead-theme-numeric-font);
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__cta--primary::after {
+	content: "›";
+
+	grid-column: 3;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 29px;
+	height: 23px;
+
+	border-left: 1px solid rgba(255, 255, 255, 0.28);
+
+	color: #FFFFFF;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 1.0625rem;
+	font-weight: 400;
+	line-height: 1;
+
+	transition: transform 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__cta--primary:hover {
+	transform: translateY(-1px);
+
+	filter: saturate(1.09);
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.24),
+		5px 7px 0 var(--balance-saffron),
+		0 15px 27px rgba(35, 142, 136, 0.21);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__cta--primary:hover::after {
+	transform: translateX(2px);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__cta:focus-visible {
+	outline: 2px solid var(--highlight-coral);
+	outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   18. FINE PRINT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__fine-print {
+	position: relative;
+
+	margin: 0;
+	padding: 5px 0 0 19px;
+
+	color: var(--report-muted);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-fine-print-size);
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__fine-print::before {
+	content: "†";
+
+	position: absolute;
+
+	left: 4px;
+	top: 4px;
+
+	color: var(--statement-brick);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.625rem;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   19. CLOSE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__close {
+	position: absolute;
+	z-index: 5;
+
+	top: 18px;
+	right: 20px;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 29px;
+	height: 29px;
+
+	padding: 0;
+
+	border: 1px solid rgba(35, 142, 136, 0.35);
+	border-radius: 10px 2px 10px 2px;
+
+	background: rgba(255, 255, 248, 0.95);
+
+	color: var(--peacock-deep);
+
+	cursor: pointer;
+
+	box-shadow:
+		3px 3px 0 rgba(221, 163, 38, 0.22);
+
+	transition:
+		transform 140ms ease,
+		background 140ms ease,
+		color 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__close::before,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__close::after {
+	content: "";
+
+	position: absolute;
+
+	width: 10px;
+	height: 1px;
+
+	background: currentColor;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__close::before {
+	transform: rotate(45deg);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__close::after {
+	transform: rotate(-45deg);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__close:hover {
+	transform: translateY(-1px);
+
+	background: var(--highlight-coral);
+
+	color: #FFFFFF;
+}
+
+
+/* ==========================================================
+   20. SUCCESS / ERROR
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-success,
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-error {
+	position: relative;
+
+	padding: 8px 10px 8px 34px;
+
+	border: 1px solid currentColor;
+	border-radius: 9px 2px 9px 2px;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-success {
+	background: var(--rayslead-form-success-bg);
+
+	color: var(--rayslead-form-success);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-error {
+	background: var(--rayslead-form-error-bg);
+
+	color: var(--rayslead-form-error);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-success::before {
+	content: "✓";
+
+	position: absolute;
+
+	left: 11px;
+	top: 8px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-error::before {
+	content: "−";
+
+	position: absolute;
+
+	left: 12px;
+	top: 8px;
+}
+
+
+/* ==========================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__body p {
+	color: inherit;
+
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__body p:first-child {
+	margin-top: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayslead-campaign__body p:last-child {
+	margin-bottom: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+[hidden] {
+	display: none !important;
+}
+
+
+/* ----- Canonical Rays Contact Form selectors ----- */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayscontact-form {
+	font: inherit;
+
+	color: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayscontact-field {
+	min-width: 0;
+
+	margin: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayscontact-control {
+	box-sizing: border-box;
+
+	width: 100%;
+	max-width: 100%;
+	min-height: 34px;
+
+	padding: 6px 10px;
+
+	border: var(--rayslead-form-field-border);
+	border-radius: var(--rayslead-form-field-radius);
+
+	background: var(--rayslead-form-field-bg);
+
+	color: var(--rayslead-form-field-text);
+
+	font: inherit;
+
+	caret-color: var(--ledger-peacock);
+
+	box-shadow: var(--rayslead-form-field-shadow);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayscontact-control:hover {
+	border-color: var(--rayslead-form-hover-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayscontact-control:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border);
+
+	background: #FFFFFF;
+
+	box-shadow:
+		inset 0 -3px 0 rgba(35, 142, 136, 0.28),
+		var(--rayslead-form-focus-ring);
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayscontact-control:disabled {
+	background: var(--rayslead-form-disabled-bg);
+
+	color: var(--rayslead-form-disabled-text);
+
+	cursor: not-allowed;
+
+	opacity: 0.78;
+}
+
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+.rayscontact-control[readonly] {
+	background: #F4F0DB;
+
+	color: #85816B;
+
+	cursor: default;
+}
+
+
+/* ==========================================================
+   22. TABLET — MAX 782PX
+   ========================================================== */
+
+@media (max-width: 782px) {
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] {
+		--rayslead-theme-headline-size: clamp(1.625rem, 5vw, 2.125rem);
+		--rayslead-theme-offer-size: clamp(1.25rem, 4vw, 1.5625rem);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"].rayslead-campaign--popup
+	.rayslead-campaign__inner {
+		width: calc(100vw - 24px);
+		max-height: calc(100vh - 24px);
+
+		margin: 12px auto;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__content {
+		padding: 52px 29px 32px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__content::before {
+		right: 18px;
+
+		width: 61px;
+		height: 61px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__cta {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   23. FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================== */
+
+@media (max-width: 560px) {
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area textarea {
+		max-width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area .form-row,
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area .form-row--3 {
+		grid-template-columns: 1fr;
+
+		gap: 5px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area .otp-fields {
+		max-width: 100%;
+
+		gap: 4px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area .input-group {
+		max-width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area button[type="submit"],
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area input[type="submit"] {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   24. MOBILE — MAX 480PX
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] {
+		--rayslead-theme-font-size: 0.9375rem;
+		--rayslead-theme-headline-size: clamp(1.5rem, 7vw, 1.8125rem);
+		--rayslead-theme-body-size: 0.8125em;
+		--rayslead-theme-feature-size: 0.6875em;
+		--rayslead-theme-offer-size: clamp(1.1875rem, 6vw, 1.5rem);
+		--rayslead-theme-coupon-size: 0.625em;
+		--rayslead-theme-field-size: 0.8125em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__inner {
+		border-radius: 13px 3px 13px 3px;
+
+		box-shadow:
+			inset 0 0 0 3px rgba(255, 255, 248, 0.66),
+			5px 5px 0 rgba(117, 133, 54, 0.11),
+			0 19px 36px rgba(91, 72, 23, 0.13);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__inner::after {
+		left: 15px;
+
+		content: "BALANCE / CURRENT PERIOD";
+
+		font-size: 0.3125rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__content {
+		gap: 10px;
+
+		padding: 50px 15px 23px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__content::before {
+		top: 77px;
+		right: -27px;
+
+		width: 58px;
+		height: 58px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__content::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__features {
+		grid-template-columns: 1fr;
+
+		gap: 4px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__feature {
+		min-height: 29px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 6px 8px;
+}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__coupon {
+		grid-template-columns: 48px minmax(0, 1fr);
+
+		background:
+			linear-gradient(
+				90deg,
+				var(--ledger-peacock) 0 48px,
+				#FFFFFF 48px
+			);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__coupon::before {
+		width: 48px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__coupon-code {
+		padding-right: 64px;
+		padding-left: 8px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area textarea,
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayscontact-control {
+		min-height: 34px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area textarea {
+		min-height: 60px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__cta {
+		width: 100%;
+		min-height: 41px;
+
+		grid-template-columns: 30px minmax(0, 1fr) 23px;
+
+		column-gap: 6px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__cta--primary::before {
+		width: 29px;
+		height: 29px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__close {
+		top: 17px;
+		right: 13px;
+
+		width: 27px;
+		height: 27px;
+	}
+}
+
+
+/* ==========================================================
+   25. VERY SMALL MOBILE — MAX 360PX
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] {
+		--rayslead-theme-headline-size: clamp(1.375rem, 7vw, 1.6875rem);
+		--rayslead-theme-offer-size: clamp(1.125rem, 6vw, 1.375rem);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__content {
+		padding: 49px 11px 20px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__inner::after {
+		content: "BALANCE / PERIOD 01";
+	}
+
+
+	
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__coupon::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__coupon-code {
+		padding-right: 8px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area .otp-fields {
+		gap: 3px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area .otp-fields input {
+		padding-right: 2px;
+		padding-left: 2px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__cta {
+		column-gap: 5px;
+
+		letter-spacing: 0.065em;
+	}
+}
+
+
+/* ==========================================================
+   26. HIGH CONTRAST
+   ========================================================== */
+
+@media (prefers-contrast: more) {
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__inner {
+		border-width: 2px;
+		border-color: var(--saffron-deep);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__body,
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__feature,
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__offer,
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__coupon {
+		border-color: var(--olive-deep);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area textarea,
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayscontact-control {
+		border-width: 2px !important;
+		border-color: var(--olive-deep) !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area input[type="checkbox"],
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area input[type="radio"] {
+		border-width: 2px;
+		border-color: var(--olive-deep);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__cta--primary {
+		border-width: 2px;
+		border-color: #0B5955;
+	}
+}
+
+
+/* ==========================================================
+   27. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] *,
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] *::before,
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__feature:hover,
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__cta:hover,
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__close:hover,
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area button[type="submit"]:hover,
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"]
+	.rayslead-campaign__form-area input[type="submit"]:hover {
+		transform: none;
+	}
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayscontact-control::placeholder {
+	font-size: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+}
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="saffron-balance-sheet"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 255, 255, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

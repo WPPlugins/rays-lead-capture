@@ -1,0 +1,3855 @@
+/**
+
+ * Campaign Builder admin styles.
+
+ *
+
+ * @package RaysLead
+
+ */
+
+
+
+/* =====================================================
+
+ * Fullscreen Campaign Editor
+
+ * ===================================================== */
+
+
+
+/**
+
+ * The Campaign Editor supports both normal wp-admin mode and a fullscreen
+
+ * application-style editing mode.
+
+ */
+
+body.rayslead-campaign-builder-page {
+
+	background: var(--rayslead-color-background-editor);
+
+}
+
+
+
+/**
+
+ * WordPress reserves space above wp-admin for the admin toolbar on the root
+
+ * element. Remove that space while the Campaign Builder is fullscreen.
+
+ */
+
+html.rayslead-campaign-builder-fullscreen.wp-toolbar {
+
+	padding-top: 0;
+
+}
+
+
+
+/**
+
+ * Prevent the surrounding admin page from scrolling while fullscreen mode
+
+ * is active. The builder manages its own internal scrolling.
+
+ */
+
+body.rayslead-campaign-builder-fullscreen {
+
+	overflow: hidden;
+
+}
+
+
+
+html.rayslead-campaign-builder-fullscreen.wp-toolbar {
+
+	padding-top: 0;
+
+}
+
+
+
+/**
+
+ * Hide WordPress admin chrome only while fullscreen mode is active.
+
+ */
+
+body.rayslead-campaign-builder-fullscreen #wpadminbar,
+
+body.rayslead-campaign-builder-fullscreen #adminmenumain,
+
+body.rayslead-campaign-builder-fullscreen #adminmenuback,
+
+body.rayslead-campaign-builder-fullscreen #adminmenuwrap,
+
+body.rayslead-campaign-builder-fullscreen #wpfooter {
+
+	display: none;
+
+}
+
+
+
+/**
+
+ * Hide the shared Ray's Lead Capture admin navigation while fullscreen.
+
+ *
+
+ * The Campaign Builder has its own task-specific header and workflow
+
+ * navigation, so the global plugin navigation is unnecessary here.
+
+ */
+
+body.rayslead-campaign-builder-fullscreen .rayslead-admin-header {
+
+	display: none;
+
+}
+
+
+
+/**
+
+ * Remove the horizontal space normally reserved for the WordPress sidebar.
+
+ */
+
+body.rayslead-campaign-builder-fullscreen #wpcontent {
+
+	margin-left: 0;
+
+	padding-left: 0;
+
+}
+
+
+
+/**
+
+ * Expand the WordPress admin content containers into the complete viewport.
+
+ */
+
+body.rayslead-campaign-builder-fullscreen #wpwrap,
+
+body.rayslead-campaign-builder-fullscreen #wpcontent,
+
+body.rayslead-campaign-builder-fullscreen #wpbody,
+
+body.rayslead-campaign-builder-fullscreen #wpbody-content {
+
+	width: 100%;
+
+	height: 100%;
+
+	min-height: 0;
+
+	margin: 0;
+
+	padding-top: 0;
+
+}
+
+
+
+/**
+
+ * Remove WordPress footer spacing while fullscreen.
+
+ */
+
+body.rayslead-campaign-builder-fullscreen #wpbody-content {
+
+	padding-bottom: 0;
+
+}
+
+
+
+/**
+
+ * Remove outer Campaign Editor spacing while fullscreen.
+
+ */
+
+body.rayslead-campaign-builder-fullscreen .rayslead-campaign-editor,
+
+body.rayslead-campaign-builder-fullscreen .rayslead-campaign-editor-form {
+
+	width: 100%;
+
+	height: 100%;
+
+	max-width: none;
+
+	margin: 0;
+
+	padding: 0;
+
+}
+
+
+
+/* =====================================================
+
+ * Builder Shell
+
+ * ===================================================== */
+
+
+
+/**
+
+ * Remove the traditional long-page feel from the Campaign Editor and allow
+
+ * the builder to occupy the available wp-admin viewport.
+
+ */
+
+.rayslead-campaign-editor {
+
+	margin: 0;
+
+	max-width: none;
+
+}
+
+
+
+/**
+
+ * Keep the form aligned with the Campaign Builder shell.
+
+ */
+
+.rayslead-campaign-editor-form {
+
+	margin: 0;
+
+}
+
+
+
+/**
+
+ * Main Campaign Builder shell.
+
+ *
+
+ * Layout:
+
+ * - Header
+
+ * - Navigation
+
+ * - Workspace
+
+ * - Footer
+
+ *
+
+ * Normal wp-admin mode reserves space for the desktop WordPress toolbar.
+
+ */
+
+.rayslead-campaign-builder {
+
+	display: flex;
+
+	flex-direction: column;
+
+	width: 100%;
+
+	height: calc(100vh - 32px);
+
+	min-height: 680px;
+
+	background: var(--rayslead-color-background-editor);
+
+	overflow: hidden;
+
+}
+
+
+
+/**
+
+ * Pin the Campaign Builder directly to the browser viewport while
+
+ * application fullscreen mode is active.
+
+ *
+
+ * Using fixed positioning prevents the builder from inheriting the current
+
+ * wp-admin scroll position and prevents surrounding plugin/admin content
+
+ * from appearing above or below it.
+
+ */
+
+body.rayslead-campaign-builder-fullscreen .rayslead-campaign-builder {
+
+	position: fixed;
+
+	z-index: 99999;
+
+	inset: 0;
+
+	width: 100%;
+
+	height: 100dvh;
+
+	min-height: 0;
+
+	margin: 0;
+
+	overflow: hidden;
+
+}
+
+
+
+/* =====================================================
+
+ * Builder Header
+
+ * ===================================================== */
+
+
+
+.rayslead-campaign-builder > .rayslead-editor-header {
+
+	display: flex;
+
+	align-items: center;
+
+	justify-content: space-between;
+
+	gap: 20px;
+
+	flex: 0 0 auto;
+
+	margin: 0;
+
+	padding: 16px 24px;
+
+	border-bottom: 1px solid var(--rayslead-color-border);
+
+	background: var(--rayslead-color-white);
+
+}
+
+
+
+/**
+
+ * Campaign Editor header actions.
+
+ */
+
+.rayslead-editor-actions {
+
+	display: flex;
+
+	align-items: center;
+
+	gap: 10px;
+
+	flex: 0 0 auto;
+
+}
+
+
+
+/**
+
+ * Fullscreen mode toggle.
+
+ *
+
+ * Match the primary Save Campaign action in size and visual treatment.
+
+ */
+
+.rayslead-builder-fullscreen-toggle {
+
+	min-height: 46px;
+
+	padding: 0 28px;
+
+	border: 1px solid var(--rayslead-color-midnight-blue);
+
+	border-radius: 4px;
+
+	background: var(--rayslead-color-midnight-blue);
+
+	color: var(--rayslead-color-white);
+
+	box-shadow: none;
+
+	font-weight: var(--rayslead-font-weight-bold);
+
+	line-height: 1;
+
+	cursor: pointer;
+
+	white-space: nowrap;
+
+}
+
+
+
+.rayslead-builder-fullscreen-toggle:hover,
+
+.rayslead-builder-fullscreen-toggle:focus-visible {
+
+	border-color: var(--rayslead-color-orange);
+
+	background: var(--rayslead-color-orange);
+
+	color: var(--rayslead-color-white);
+
+	box-shadow: none;
+
+}
+
+
+
+/* =====================================================
+
+ * Builder Navigation
+
+ * ===================================================== */
+
+
+
+/**
+
+ * Main navigation ribbon.
+
+ *
+
+ * Workflow steps remain on the left while the preview-device controls sit
+
+ * at the far right of the same row.
+
+ */
+
+.rayslead-builder-navigation {
+
+	flex: 0 0 auto;
+
+	padding: 0 24px;
+
+	border-bottom: 1px solid var(--rayslead-color-border);
+
+	background: var(--rayslead-color-white);
+
+	overflow-x: auto;
+
+}
+
+
+
+/**
+
+ * Horizontal navigation layout.
+
+ */
+
+.rayslead-builder-navigation-inner {
+
+	display: flex;
+
+	align-items: stretch;
+
+	gap: 20px;
+
+	width: 100%;
+
+	min-width: max-content;
+
+}
+
+
+
+/**
+
+ * Sequential Campaign Builder steps.
+
+ */
+
+.rayslead-builder-steps {
+
+	display: flex;
+
+	align-items: stretch;
+
+	gap: 4px;
+
+	flex: 0 0 auto;
+
+	min-width: max-content;
+
+}
+
+
+
+/* =====================================================
+
+ * Builder Navigation — Brand Tokens
+
+ * ===================================================== */
+
+
+
+.rayslead-builder-step-button {
+
+	display: inline-flex;
+
+	align-items: center;
+
+	gap: 8px;
+
+	min-height: 54px;
+
+	padding: 0 14px;
+
+	border: 0;
+
+	border-bottom: 3px solid transparent;
+
+	background: transparent;
+
+	color: var(--rayslead-color-text);
+
+	font: inherit;
+
+	font-weight: var(--rayslead-font-weight-normal);
+
+	cursor: pointer;
+
+}
+
+
+
+.rayslead-builder-step-button:hover {
+
+	color: var(--rayslead-color-orange);
+
+}
+
+
+
+.rayslead-builder-step-button:focus-visible {
+
+	outline: 2px solid var(--rayslead-color-orange);
+
+	outline-offset: -2px;
+
+}
+
+
+
+.rayslead-builder-step-button.is-active {
+
+	border-bottom-color: var(--rayslead-color-orange);
+
+	color: var(--rayslead-color-midnight-blue);
+
+	font-weight: var(--rayslead-font-weight-bold);
+
+}
+
+
+
+.rayslead-builder-step-number {
+
+	display: inline-flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	width: 24px;
+
+	height: 24px;
+
+	border: 1px solid var(--rayslead-color-border);
+
+	border-radius: 50%;
+
+	background: var(--rayslead-color-white);
+
+	color: var(--rayslead-color-text-muted);
+
+	font-size: 12px;
+
+	line-height: 1;
+
+}
+
+
+
+.rayslead-builder-step-button:hover .rayslead-builder-step-number,
+
+.rayslead-builder-step-button:focus-visible .rayslead-builder-step-number {
+
+	border-color: var(--rayslead-color-orange);
+
+	color: var(--rayslead-color-orange);
+
+}
+
+
+
+.rayslead-builder-step-button.is-active .rayslead-builder-step-number {
+
+	border-color: var(--rayslead-color-orange);
+
+	background: var(--rayslead-color-orange);
+
+	color: var(--rayslead-color-white);
+
+}
+
+
+
+/**
+
+ * Preview-device controls.
+
+ *
+
+ * margin-left: auto pushes the controls to the far right after Review.
+
+ */
+
+.rayslead-builder-device-switcher {
+
+	display: flex;
+
+	align-items: center;
+
+	gap: 6px;
+
+	flex: 0 0 auto;
+
+	margin-left: auto;
+
+	padding: 8px 0;
+
+}
+
+
+
+/* =====================================================
+
+ * Preview Device Switcher — Brand Tokens
+
+ * ===================================================== */
+
+
+
+.rayslead-builder-device-switcher .button {
+
+	min-height: 38px;
+
+	padding: 0 16px;
+
+	border-color: var(--rayslead-color-midnight-blue);
+
+	background: var(--rayslead-color-white);
+
+	color: var(--rayslead-color-midnight-blue);
+
+	box-shadow: none;
+
+	font-weight: var(--rayslead-font-weight-medium);
+
+}
+
+
+
+.rayslead-builder-device-switcher .button:hover,
+
+.rayslead-builder-device-switcher .button:focus-visible {
+
+	border-color: var(--rayslead-color-orange);
+
+	background: var(--rayslead-color-white);
+
+	color: var(--rayslead-color-orange);
+
+	box-shadow: none;
+
+}
+
+
+
+.rayslead-builder-device-switcher .button.is-active {
+
+	border-color: var(--rayslead-color-midnight-blue);
+
+	background: var(--rayslead-color-midnight-blue);
+
+	color: var(--rayslead-color-white);
+
+}
+
+
+
+.rayslead-builder-device-switcher .button.is-active:hover,
+
+.rayslead-builder-device-switcher .button.is-active:focus-visible {
+
+	border-color: var(--rayslead-color-orange);
+
+	background: var(--rayslead-color-orange);
+
+	color: var(--rayslead-color-white);
+
+}
+
+
+
+/* =====================================================
+
+ * Main Workspace
+
+ * ===================================================== */
+
+
+
+/**
+
+ * Compact editing controls on the left and a flexible preview workspace on
+
+ * the right.
+
+ */
+
+.rayslead-builder-workspace {
+
+	display: grid;
+
+	grid-template-columns: minmax(320px, 360px) minmax(0, 1fr);
+
+	flex: 1 1 auto;
+
+	min-height: 0;
+
+	overflow: hidden;
+
+}
+
+
+
+/**
+
+ * Left-side editing controls.
+
+ */
+
+.rayslead-builder-controls {
+
+	min-width: 0;
+
+	padding: 20px;
+
+	border-right: 1px solid var(--rayslead-color-border);
+
+	background: var(--rayslead-color-background-soft);
+
+	overflow-x: hidden;
+
+	overflow-y: auto;
+
+}
+
+
+
+/**
+
+ * Builder panels use the complete width of the controls pane.
+
+ */
+
+.rayslead-builder-panel {
+
+	width: 100%;
+
+	max-width: 100%;
+
+	min-width: 0;
+
+	margin: 0;
+
+}
+
+
+
+/**
+
+ * Active builder panel.
+
+ */
+
+.rayslead-builder-panel.is-active {
+
+	display: block;
+
+}
+
+
+
+/**
+
+ * Existing Campaign Editor cards inside builder panels.
+
+ */
+
+.rayslead-builder-controls .rayslead-card {
+
+	width: 100%;
+
+	min-width: 0;
+
+	margin: 0;
+
+	padding: 20px;
+
+	border: 1px solid var(--rayslead-color-border);
+
+	border-radius: 8px;
+
+	background: var(--rayslead-color-white);
+
+	box-sizing: border-box;
+
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+}
+
+
+
+/**
+
+ * Compact card headings.
+
+ */
+
+.rayslead-builder-controls .rayslead-card > h2 {
+
+	margin-top: 0;
+
+}
+
+
+
+/**
+
+ * Prevent ordinary controls from exceeding the controls pane.
+
+ */
+
+.rayslead-builder-controls input[type="text"],
+
+.rayslead-builder-controls input[type="url"],
+
+.rayslead-builder-controls input[type="number"],
+
+.rayslead-builder-controls select,
+
+.rayslead-builder-controls textarea {
+
+	max-width: 100%;
+
+	box-sizing: border-box;
+
+}
+
+
+
+/* =====================================================
+
+ * Vertical Builder Forms
+
+ * ===================================================== */
+
+
+
+/**
+
+ * Content, Design, and Settings use the same compact single-column layout.
+
+ *
+
+ * WordPress form-table defaults are designed for wide two-column admin
+
+ * screens, so those defaults are intentionally neutralized inside these
+
+ * builder steps.
+
+ */
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) .form-table {
+
+	display: block;
+
+	width: 100%;
+
+	margin: 18px 0 0;
+
+	border: 0;
+
+	border-collapse: collapse;
+
+	border-spacing: 0;
+
+}
+
+
+
+/**
+
+ * Remove native table layout from the form structure.
+
+ */
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) .form-table tbody,
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) .form-table tr,
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) .form-table th,
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) .form-table td {
+
+	display: block;
+
+	width: 100%;
+
+	height: auto;
+
+	min-height: 0;
+
+	box-sizing: border-box;
+
+}
+
+
+
+/**
+
+ * Each row becomes one vertical field group.
+
+ */
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) .form-table tr {
+
+	margin: 0 0 18px;
+
+	padding: 0;
+
+}
+
+
+
+/**
+
+ * Explicitly override legacy Campaign Editor form-table spacing.
+
+ *
+
+ * campaign-editor.css applies desktop two-column padding directly to th
+
+ * elements. This more specific builder rule removes that spacing without
+
+ * affecting other admin forms.
+
+ */
+
+body.rayslead-admin
+
+.rayslead-campaign-editor
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+)
+
+.form-table th {
+
+	display: block;
+
+	width: 100%;
+
+	height: auto;
+
+	min-height: 0;
+
+	margin: 0;
+
+	padding: 0 0 6px;
+
+	vertical-align: initial;
+
+	font-weight: var(--rayslead-font-weight-bold);
+
+	line-height: 1.4;
+
+	box-sizing: border-box;
+
+}
+
+
+
+/**
+
+ * Reset legacy Campaign Editor field-cell spacing.
+
+ */
+
+body.rayslead-admin
+
+.rayslead-campaign-editor
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+)
+
+.form-table td {
+
+	display: block;
+
+	width: 100%;
+
+	height: auto;
+
+	min-height: 0;
+
+	margin: 0;
+
+	padding: 0;
+
+	vertical-align: initial;
+
+	box-sizing: border-box;
+
+}
+
+
+
+/**
+
+ * Labels add no extra spacing of their own.
+
+ */
+
+body.rayslead-admin
+
+.rayslead-campaign-editor
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+)
+
+.form-table th label {
+
+	display: block;
+
+	margin: 0;
+
+	padding: 0;
+
+}
+
+
+
+/**
+
+ * Standard text-based controls fill the complete controls column.
+
+ */
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) input[type="text"],
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) input[type="url"],
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) input[type="number"],
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) select,
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) textarea,
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) .regular-text,
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) .large-text {
+
+	display: block;
+
+	width: 100%;
+
+	max-width: 100%;
+
+	margin: 0;
+
+	box-sizing: border-box;
+
+}
+
+
+
+/**
+
+ * Descriptions sit directly beneath their associated field.
+
+ */
+
+.rayslead-builder-panel:is(
+
+	[data-rayslead-builder-panel="content"],
+
+	[data-rayslead-builder-panel="design"],
+
+	[data-rayslead-builder-panel="colors"],
+
+	[data-rayslead-builder-panel="settings"]
+
+) .form-table td > .description {
+
+	margin: 6px 0 0;
+
+}
+
+
+
+/**
+
+ * Keep selected-style metadata visually grouped beneath the Design selector.
+
+ */
+
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+
+.rayslead-selected-style-summary {
+
+	width: 100%;
+
+	max-width: 100%;
+
+	margin-top: 12px;
+
+}
+
+
+
+/* =====================================================
+
+ * Media Controls
+
+ * ===================================================== */
+
+
+
+/**
+
+ * Keep image previews inside the compact controls pane.
+
+ */
+
+.rayslead-builder-controls .rayslead-media-preview img {
+
+	display: block;
+
+	max-width: 100%;
+
+	height: auto;
+
+}
+
+
+
+/* =====================================================
+
+ * Review Step
+
+ * ===================================================== */
+
+
+
+/**
+
+ * Stack Review labels and values vertically.
+
+ */
+
+.rayslead-builder-review-list {
+
+	display: block;
+
+	width: 100%;
+
+	margin: 24px 0 0;
+
+}
+
+
+
+/**
+
+ * Review labels.
+
+ */
+
+.rayslead-builder-review-list dt {
+
+	display: block;
+
+	width: 100%;
+
+	margin: 0 0 5px;
+
+	font-weight: var(--rayslead-font-weight-bold);
+
+}
+
+
+
+/**
+
+ * Review values.
+
+ */
+
+.rayslead-builder-review-list dd {
+
+	display: block;
+
+	width: 100%;
+
+	margin: 0 0 18px;
+
+	color: var(--rayslead-color-text);
+
+	overflow-wrap: break-word;
+
+}
+
+
+
+/**
+
+ * Remove unnecessary spacing after the final Review value.
+
+ */
+
+.rayslead-builder-review-list dd:last-child {
+
+	margin-bottom: 0;
+
+}
+
+
+
+/* =====================================================
+
+ * Contextual Pro Features
+
+ * ===================================================== */
+
+
+
+/**
+
+ * Contextual Pro feature list.
+
+ */
+
+.rayslead-builder-pro-options {
+
+	display: grid;
+
+	gap: 10px;
+
+	margin-top: 18px;
+
+}
+
+
+
+/**
+
+ * Disabled informational Pro capability row.
+
+ */
+
+.rayslead-pro-option {
+
+	display: flex;
+
+	align-items: center;
+
+	justify-content: space-between;
+
+	gap: 12px;
+
+	padding: 12px 14px;
+
+	border: 1px solid var(--rayslead-color-border);
+
+	border-radius: 6px;
+
+	background: var(--rayslead-color-background-soft);
+
+	color: var(--rayslead-color-text-muted);
+
+}
+
+
+
+/**
+
+ * Small Pro indicator.
+
+ */
+
+.rayslead-pro-badge {
+
+	display: inline-flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	padding: 3px 7px;
+
+	border-radius: 999px;
+
+	background: var(--rayslead-color-border);
+
+	color: var(--rayslead-color-brownish-black);
+
+	font-size: 11px;
+
+	font-weight: var(--rayslead-font-weight-bold);
+
+	line-height: 1.3;
+
+	text-transform: uppercase;
+
+}
+
+
+
+/* =====================================================
+
+ * Preview Workspace
+
+ * ===================================================== */
+
+
+
+/**
+
+ * Persistent campaign preview workspace.
+
+ */
+
+.rayslead-builder-preview {
+
+	display: flex;
+
+	flex-direction: column;
+
+	min-width: 0;
+
+	min-height: 0;
+
+	background: var(--rayslead-color-background-editor);
+
+	overflow: hidden;
+
+}
+
+
+
+/**
+
+ * Preview canvas.
+
+ *
+
+ * The canvas occupies the full preview pane beneath the navigation ribbon.
+
+ */
+
+.rayslead-builder-preview-canvas {
+
+	display: flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	flex: 1 1 auto;
+
+	min-height: 0;
+
+	padding: 14px 18px;
+
+	overflow: auto;
+
+}
+
+
+
+/**
+
+ * Empty preview state.
+
+ */
+
+.rayslead-builder-preview-empty {
+
+	display: flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	width: min(100%, 900px);
+
+	min-height: 420px;
+
+	padding: 32px;
+
+	border: 1px dashed var(--rayslead-color-border);
+
+	border-radius: 10px;
+
+	background: var(--rayslead-color-white);
+
+	color: var(--rayslead-color-text-muted);
+
+	text-align: center;
+
+}
+
+
+
+/**
+
+ * Rendered campaign preview wrapper.
+
+ */
+
+.rayslead-campaign-preview {
+
+	display: flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	width: 100%;
+
+	min-width: 0;
+
+}
+
+
+
+/**
+
+ * Actual rendered-template stage.
+
+ *
+
+ * Desktop preview uses all available width up to 1200px.
+
+ */
+
+.rayslead-campaign-preview-stage {
+
+	width: 100%;
+
+	max-width: 1200px;
+
+	min-width: 0;
+
+	margin: 0 auto;
+
+	border-radius: 10px;
+
+	background: var(--rayslead-color-white);
+
+	box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+
+	overflow: hidden;
+
+	transition:
+
+		width 180ms ease,
+
+		max-width 180ms ease;
+
+}
+
+
+
+/**
+
+ * Desktop device preview.
+
+ */
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="desktop"]
+
+.rayslead-campaign-preview-stage {
+
+	width: 100%;
+
+	max-width: 1200px;
+
+}
+
+
+
+/**
+
+ * Tablet device preview.
+
+ */
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="tablet"]
+
+.rayslead-campaign-preview-stage {
+
+	width: min(100%, 768px);
+
+	max-width: 768px;
+
+}
+
+
+
+/**
+
+ * Mobile device preview.
+
+ */
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+
+.rayslead-campaign-preview-stage {
+
+	width: min(100%, 390px);
+
+	max-width: 390px;
+
+}
+
+
+
+/**
+
+ * Constrain popup campaigns to the Campaign Builder preview viewport.
+
+ *
+
+ * Production popup CSS uses browser viewport units. Inside the builder the
+
+ * campaign exists inside a smaller preview frame, so this admin-only rule
+
+ * provides a safe local width constraint.
+
+ */
+
+.rayslead-campaign-preview-stage
+
+.rayslead-campaign--popup
+
+.rayslead-campaign__inner {
+
+	width: 100%;
+
+	max-width: 680px;
+
+	margin: 0 auto;
+	height: auto !important;
+	min-height: 0 !important;
+	max-height: none !important;
+	overflow: visible !important;
+	overflow-x: visible !important;
+	overflow-y: visible !important;
+}
+
+
+
+/**
+
+ * Prevent campaign content from exceeding the selected device frame.
+
+ */
+
+.rayslead-campaign-preview-stage .rayslead-campaign {
+
+	width: 100%;
+
+	max-width: 100%;
+
+	min-width: 0;
+
+}
+
+
+
+/**
+
+ * Keep primary campaign containers within the preview stage.
+
+ */
+
+.rayslead-campaign-preview-stage .rayslead-campaign__inner,
+
+.rayslead-campaign-preview-stage .rayslead-campaign__content {
+
+	max-width: 100%;
+
+	min-width: 0;
+
+}
+
+
+
+/**
+
+ * Allow campaign text to wrap naturally.
+
+ */
+
+.rayslead-campaign-preview-stage .rayslead-campaign__headline,
+
+.rayslead-campaign-preview-stage .rayslead-campaign__body,
+
+.rayslead-campaign-preview-stage .rayslead-campaign__coupon-code {
+
+	max-width: 100%;
+
+	overflow-wrap: break-word;
+
+	word-break: normal;
+
+}
+
+
+
+/* =====================================================
+
+ * Builder Footer
+
+ * ===================================================== */
+
+
+
+/**
+
+ * Persistent builder footer.
+
+ */
+
+.rayslead-builder-footer {
+
+	display: flex;
+
+	align-items: center;
+
+	justify-content: space-between;
+
+	gap: 16px;
+
+	flex: 0 0 auto;
+
+	padding: 14px 24px;
+
+	border-top: 1px solid var(--rayslead-color-border);
+
+	background: var(--rayslead-color-white);
+
+}
+
+
+
+.rayslead-builder-footer-actions {
+
+	display: flex;
+
+	align-items: center;
+
+	gap: 10px;
+
+}
+
+
+
+/**
+
+ * Secondary footer actions.
+
+ */
+
+.rayslead-builder-footer .button {
+
+	border-color: var(--rayslead-color-midnight-blue);
+
+	background: var(--rayslead-color-white);
+
+	color: var(--rayslead-color-midnight-blue);
+
+	box-shadow: none;
+
+	font-weight: var(--rayslead-font-weight-medium);
+
+}
+
+
+
+.rayslead-builder-footer .button:hover,
+
+.rayslead-builder-footer .button:focus-visible {
+
+	border-color: var(--rayslead-color-orange);
+
+	background: var(--rayslead-color-white);
+
+	color: var(--rayslead-color-orange);
+
+	box-shadow: none;
+
+}
+
+
+
+/**
+
+ * Primary footer action.
+
+ */
+
+.rayslead-builder-footer .button.button-primary {
+
+	border-color: var(--rayslead-color-midnight-blue);
+
+	background: var(--rayslead-color-midnight-blue);
+
+	color: var(--rayslead-color-white);
+
+}
+
+
+
+.rayslead-builder-footer .button.button-primary:hover,
+
+.rayslead-builder-footer .button.button-primary:focus-visible {
+
+	border-color: var(--rayslead-color-orange);
+
+	background: var(--rayslead-color-orange);
+
+	color: var(--rayslead-color-white);
+
+}
+
+
+
+/**
+
+ * Disabled footer controls.
+
+ */
+
+.rayslead-builder-footer .button:disabled,
+
+.rayslead-builder-footer .button[disabled] {
+
+	border-color: var(--rayslead-color-border);
+
+	background: var(--rayslead-color-background-soft);
+
+	color: var(--rayslead-color-text-muted);
+
+	opacity: 1;
+
+	cursor: not-allowed;
+
+}
+
+
+
+/**
+
+ * Prevent disabled controls from inheriting hover or focus styling.
+
+ */
+
+.rayslead-builder-footer .button:disabled:hover,
+
+.rayslead-builder-footer .button:disabled:focus-visible,
+
+.rayslead-builder-footer .button[disabled]:hover,
+
+.rayslead-builder-footer .button[disabled]:focus-visible {
+
+	border-color: var(--rayslead-color-border);
+
+	background: var(--rayslead-color-background-soft);
+
+	color: var(--rayslead-color-text-muted);
+
+	box-shadow: none;
+
+}
+
+
+
+/* =====================================================
+
+ * Full-Size Campaign Preview
+
+ * ===================================================== */
+
+
+
+/**
+
+ * Prevent the editor behind the live preview from scrolling.
+
+ */
+
+body.rayslead-builder-preview-modal-open {
+
+	overflow: hidden;
+
+}
+
+
+
+/**
+
+ * Full viewport campaign preview.
+
+ *
+
+ * There is intentionally no dialog card, title bar, white wrapper, or
+
+ * artificial preview frame. The campaign is displayed directly against a
+
+ * dark overlay so it more closely represents its real frontend appearance.
+
+ */
+
+.rayslead-builder-preview-modal {
+
+	position: fixed;
+
+	z-index: 100000;
+
+	inset: 0;
+
+	display: flex;
+
+	align-items: flex-start;
+
+	justify-content: center;
+
+	overflow: auto;
+
+}
+
+
+
+/**
+
+ * Respect the native hidden attribute.
+
+ */
+
+.rayslead-builder-preview-modal[hidden] {
+
+	display: none;
+
+}
+
+
+
+/**
+
+ * Dark viewport backdrop.
+
+ */
+
+.rayslead-builder-preview-modal-backdrop {
+
+	position: fixed;
+
+	z-index: 0;
+
+	inset: 0;
+
+	background: rgba(0, 0, 0, 0.8);
+
+}
+
+
+
+/**
+
+ * Floating close control.
+
+ *
+
+ * This is intentionally independent from the campaign so the rendered
+
+ * template remains untouched.
+
+ */
+
+.rayslead-builder-preview-modal-close {
+
+	position: fixed;
+
+	z-index: 3;
+
+	top: 20px;
+
+	right: 20px;
+
+	display: inline-flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	width: 44px;
+
+	height: 44px;
+
+	padding: 0;
+
+	border: 0;
+
+	border-radius: 50%;
+
+	background: rgba(0, 0, 0, 0.55);
+
+	color: #fff;
+
+	box-shadow: none;
+
+	font-size: 30px;
+
+	font-weight: 300;
+
+	line-height: 1;
+
+	cursor: pointer;
+
+}
+
+
+
+.rayslead-builder-preview-modal-close:hover,
+
+.rayslead-builder-preview-modal-close:focus-visible {
+
+	background: var(--rayslead-color-orange);
+
+	color: #fff;
+
+	outline: none;
+
+}
+
+
+
+/**
+
+ * Live campaign viewport.
+
+ *
+
+ * This container performs positioning only. It deliberately has no visual
+
+ * presentation of its own.
+
+ */
+
+.rayslead-builder-preview-modal-content {
+
+	position: relative;
+
+	z-index: 1;
+
+	display: flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	width: 100%;
+
+	min-width: 0;
+
+	min-height: 100vh;
+
+	padding: 48px;
+
+	box-sizing: border-box;
+
+	background: transparent;
+
+	overflow: visible;
+
+}
+
+
+
+/**
+
+ * The builder preview stage temporarily receives this class while opened in
+
+ * full preview.
+
+ *
+
+ * Do not introduce campaign sizing, backgrounds, borders, radius, or shadow
+
+ * here. The registered RAYSLEAD style must remain the source of truth.
+
+ */
+
+.rayslead-campaign-live-preview {
+
+	margin: auto;
+
+	background: transparent;
+
+	box-shadow: none;
+
+}
+
+
+
+/**
+
+ * Footer Preview action.
+
+ */
+
+.rayslead-builder-preview-open {
+
+	border-color: var(--rayslead-color-midnight-blue);
+
+	background: var(--rayslead-color-white);
+
+	color: var(--rayslead-color-midnight-blue);
+
+}
+
+
+
+.rayslead-builder-preview-open:hover,
+
+.rayslead-builder-preview-open:focus-visible {
+
+	border-color: var(--rayslead-color-orange);
+
+	background: var(--rayslead-color-white);
+
+	color: var(--rayslead-color-orange);
+
+}
+
+
+
+/**
+
+ * Reduce only viewport breathing room on smaller screens.
+
+ *
+
+ * Campaign sizing remains controlled by the campaign stylesheet.
+
+ */
+
+@media screen and (max-width: 782px) {
+
+
+
+	.rayslead-builder-preview-modal-content {
+
+		padding: 24px;
+
+	}
+
+
+
+	.rayslead-builder-preview-modal-close {
+
+		top: 14px;
+
+		right: 14px;
+
+		width: 40px;
+
+		height: 40px;
+
+	}
+
+}
+
+
+
+/* =====================================================
+
+ * Responsive Admin Layout
+
+ * ===================================================== */
+
+
+
+/**
+
+ * Collapse the controls and preview into rows on smaller admin viewports.
+
+ *
+
+ * Normal wp-admin mode becomes document-height based so the stacked layout
+
+ * can scroll naturally.
+
+ */
+
+@media screen and (max-width: 1200px) {
+
+
+
+	.rayslead-campaign-builder {
+
+		height: auto;
+
+		min-height: calc(100vh - 32px);
+
+		overflow: visible;
+
+	}
+
+
+
+	.rayslead-builder-workspace {
+
+		grid-template-columns: 1fr;
+
+		overflow: visible;
+
+	}
+
+
+
+	.rayslead-builder-controls {
+
+		border-right: 0;
+
+		border-bottom: 1px solid var(--rayslead-color-border);
+
+		overflow: visible;
+
+	}
+
+
+
+	.rayslead-builder-preview {
+
+		min-height: 600px;
+
+	}
+
+
+
+	.rayslead-builder-preview-canvas {
+
+		min-height: 500px;
+
+	}
+
+
+
+	/**
+
+	 * Fullscreen mode still owns the complete viewport.
+
+	 *
+
+	 * The controls pane and preview remain independently scrollable rather
+
+	 * than allowing WordPress itself to scroll behind the builder.
+
+	 */
+
+	body.rayslead-campaign-builder-fullscreen .rayslead-builder-workspace {
+
+		min-height: 0;
+
+		overflow: auto;
+
+	}
+
+
+
+	body.rayslead-campaign-builder-fullscreen .rayslead-builder-controls {
+
+		overflow: visible;
+
+	}
+
+}
+
+
+
+/**
+
+ * Narrow WordPress admin screens.
+
+ */
+
+@media screen and (max-width: 782px) {
+
+
+
+	.rayslead-campaign-builder {
+
+		min-height: calc(100vh - 46px);
+
+	}
+
+
+
+	.rayslead-campaign-builder > .rayslead-editor-header,
+
+	.rayslead-builder-controls,
+
+	.rayslead-builder-footer {
+
+		padding-left: 16px;
+
+		padding-right: 16px;
+
+	}
+
+
+
+	.rayslead-campaign-builder > .rayslead-editor-header {
+
+		align-items: stretch;
+
+		flex-direction: column;
+
+	}
+
+
+
+	.rayslead-editor-actions {
+
+		width: 100%;
+
+		flex-wrap: wrap;
+
+	}
+
+
+
+	.rayslead-editor-actions > * {
+
+		flex: 1 1 auto;
+
+	}
+
+
+
+	/**
+
+	 * Keep the navigation ribbon horizontally scrollable.
+
+	 */
+
+	.rayslead-builder-navigation {
+
+		padding: 0 12px;
+
+	}
+
+
+
+	.rayslead-builder-navigation-inner {
+
+		gap: 12px;
+
+	}
+
+
+
+	.rayslead-builder-device-switcher {
+
+		padding-right: 4px;
+
+	}
+
+
+
+	.rayslead-builder-device-switcher .button {
+
+		min-height: 36px;
+
+		padding: 0 12px;
+
+	}
+
+
+
+	.rayslead-builder-preview-canvas {
+
+		padding: 16px;
+
+	}
+
+
+
+	.rayslead-builder-footer {
+
+		align-items: stretch;
+
+		flex-direction: column-reverse;
+
+	}
+
+
+
+	.rayslead-builder-footer-actions {
+
+		justify-content: space-between;
+
+	}
+
+}
+
+/* =====================================================
+ * Colors / Theme Single-Column Layout
+ * ===================================================== */
+
+/**
+ * Keep every Theme and Colors control in one vertical column.
+ *
+ * Campaign Editor legacy form-table styles use a wide two-column label/value
+ * layout. The builder's narrow controls pane needs labels, fields,
+ * descriptions, and theme metadata stacked instead.
+ */
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.form-table,
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.form-table tbody,
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.form-table tr,
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.form-table th,
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.form-table td {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.form-table {
+	margin: 18px 0 0;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.form-table tr {
+	margin: 0 0 18px;
+	padding: 0;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.form-table th {
+	margin: 0;
+	padding: 0 0 7px;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.form-table td {
+	margin: 0;
+	padding: 0;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.form-table select,
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.form-table input,
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.form-table textarea,
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.regular-text,
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.large-text,
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.rayslead-selected-style-summary {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	margin-left: 0;
+	margin-right: 0;
+	box-sizing: border-box;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.form-table td > .description,
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-builder-panel[data-rayslead-builder-panel="colors"]
+.rayslead-selected-style-summary {
+	margin-top: 8px;
+}
+
+
+
+/* =====================================================
+ * Full Preview — Render Campaign at Actual Design Size
+ *
+ * The live preview stage is moved from the builder grid into a flex modal.
+ * Without an explicit width, that flex item can shrink to its content width,
+ * making a 700px campaign appear around 500px wide.
+ *
+ * Give the moved stage the full modal width. The campaign's own
+ * --rayslead-campaign-width value then controls the rendered popup width.
+ * ===================================================== */
+
+.rayslead-builder-preview-modal-content {
+	align-items: flex-start;
+	min-height: 100vh;
+	height: auto;
+	overflow: visible;
+}
+
+.rayslead-campaign-live-preview {
+	display: block;
+	flex: 0 0 100%;
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	margin: auto;
+	background: transparent;
+	box-shadow: none;
+}
+
+.rayslead-campaign-live-preview .rayslead-campaign {
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	margin: 0 auto;
+}
+
+.rayslead-campaign-live-preview .rayslead-campaign--popup .rayslead-campaign__inner {
+	width: min(
+		100%,
+		var(--rayslead-campaign-width, 680px)
+	);
+	max-width: none;
+	margin: 0 auto;
+}
+
+/*
+ * In the embedded desktop builder preview, respect the campaign's configured
+ * width instead of the old hard-coded 680px cap.
+ */
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="desktop"]
+.rayslead-campaign-preview-stage
+.rayslead-campaign--popup
+.rayslead-campaign__inner {
+	width: min(
+		100%,
+		var(--rayslead-campaign-width, 680px)
+	);
+	max-width: none;
+}
+
+/*
+ * Keep tall campaigns fully reachable. The modal itself scrolls, so the
+ * campaign should retain its natural height rather than being vertically
+ * clipped or scaled.
+ */
+.rayslead-campaign-live-preview .rayslead-campaign__inner {
+	height: auto;
+	max-height: none;
+}
+
+/* Preserve practical viewport breathing room on smaller screens. */
+@media screen and (max-width: 782px) {
+	.rayslead-builder-preview-modal-content {
+		padding: 24px;
+	}
+}
+
+
+/* =====================================================
+ * Full Preview — Natural Campaign Height
+ *
+ * Keep the campaign at its assigned width, but let its
+ * content determine height. Do not force the preview stage
+ * or popup inner to fill the viewport.
+ *
+ * The actual frontend popup may use overflow-y:auto as a
+ * safety fallback for short browser viewports. In the Builder
+ * lightbox, however, that creates an unnecessary scrollbar
+ * inside the campaign. The lightbox itself is allowed to
+ * scroll when the complete campaign is taller than the screen.
+ * ===================================================== */
+
+.rayslead-builder-preview-modal-content {
+	min-height: 0;
+	height: auto;
+	padding-top: 32px;
+	padding-bottom: 32px;
+}
+
+.rayslead-campaign-live-preview {
+	height: auto;
+	min-height: 0;
+	overflow: visible;
+}
+
+.rayslead-campaign-live-preview .rayslead-campaign {
+	height: auto;
+	min-height: 0;
+	max-height: none !important;
+	overflow: visible !important;
+}
+
+.rayslead-campaign-live-preview .rayslead-campaign--popup .rayslead-campaign__inner {
+	height: auto !important;
+	min-height: 0 !important;
+	max-height: none !important;
+	overflow: visible !important;
+	overflow-x: visible !important;
+	overflow-y: visible !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+}
+
+/* =====================================================
+ * Mobile Device Preview — Structural Responsiveness
+ *
+ * The builder's Mobile preview is a 390px container inside a desktop
+ * browser viewport. Viewport media queries therefore do not fire.
+ * Mirror the shared mobile structure using the selected preview device.
+ * ===================================================== */
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-campaign-preview-stage
+.rayslead-campaign__features {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) !important;
+	gap: 8px !important;
+	width: 100% !important;
+}
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-campaign-preview-stage
+.rayslead-campaign__feature {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	min-width: 0 !important;
+	width: auto !important;
+	max-width: 100% !important;
+	padding: 8px 10px !important;
+	font-size: 12px !important;
+	line-height: 1.35 !important;
+	white-space: normal !important;
+	word-break: normal !important;
+	overflow-wrap: normal !important;
+	hyphens: none !important;
+	text-align: left !important;
+}
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-campaign-preview-stage
+.rayslead-campaign__feature-text {
+	display: block !important;
+	flex: 1 1 auto !important;
+	min-width: 0 !important;
+	max-width: 100% !important;
+	white-space: normal !important;
+	word-break: normal !important;
+	overflow-wrap: normal !important;
+	hyphens: none !important;
+}
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-campaign-preview-stage
+.rayslead-campaign__feature::after {
+	display: none !important;
+}
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-layout--coupon-offer
+.rayslead-layout-offer__deal {
+	grid-template-columns: minmax(0, 1fr) !important;
+	gap: 14px !important;
+	width: 100% !important;
+}
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-layout--coupon-offer
+.rayslead-layout-offer__offer-block {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) !important;
+	gap: 10px !important;
+	width: 100% !important;
+	justify-items: start !important;
+}
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-campaign__offer,
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-campaign__coupon,
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-campaign__form-area {
+	min-width: 0 !important;
+	max-width: 100% !important;
+}
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-campaign__offer-value {
+	max-width: 100% !important;
+	white-space: normal !important;
+	word-break: normal !important;
+	overflow-wrap: normal !important;
+}
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-campaign__coupon {
+	width: fit-content !important;
+	max-width: 100% !important;
+}
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-campaign__coupon-code {
+	min-width: 0 !important;
+	max-width: 100% !important;
+	white-space: normal !important;
+	word-break: break-word !important;
+	overflow-wrap: anywhere !important;
+}
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-campaign__cta {
+	width: fit-content !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	white-space: normal !important;
+	word-break: normal !important;
+	overflow-wrap: normal !important;
+	line-height: 1.25 !important;
+}
+
+.rayslead-builder-preview-canvas[data-rayslead-preview-device="mobile"]
+.rayslead-campaign__form-area {
+	width: 100% !important;
+}
+
+/* RAYSLEAD DESKTOP BUILDER SCROLL OWNERSHIP — APPLIED */
+
+/* =====================================================
+ * Desktop Builder — Scroll Ownership
+ *
+ * The desktop Campaign Builder owns the available viewport. Only the
+ * controls pane and preview canvas scroll; the surrounding wp-admin page
+ * must not create a third vertical scrollbar.
+ * ===================================================== */
+
+@media screen and (min-width: 901px) {
+	body.rayslead-campaign-builder-page {
+		overflow: hidden;
+	}
+
+	body.rayslead-campaign-builder-page #wpbody-content {
+		padding-bottom: 0;
+		overflow: hidden;
+	}
+
+	.rayslead-campaign-builder {
+		/*
+		 * The builder starts below the plugin header, so calc(100vh - 32px)
+		 * can be taller than the actual remaining viewport and clip the
+		 * persistent footer. JavaScript measures the builder's real top
+		 * position and supplies the remaining viewport height.
+		 */
+		height: var(
+			--rayslead-builder-available-height,
+			calc(100vh - 32px)
+		);
+		max-height: var(
+			--rayslead-builder-available-height,
+			calc(100vh - 32px)
+		);
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	.rayslead-builder-workspace {
+		grid-template-columns: minmax(320px, 360px) minmax(0, 1fr);
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	.rayslead-builder-controls {
+		min-height: 0;
+		border-right: 1px solid var(--rayslead-color-border);
+		border-bottom: 0;
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+
+	.rayslead-builder-preview {
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	.rayslead-builder-preview-canvas {
+		min-height: 0;
+		overflow: auto;
+		overscroll-behavior: contain;
+	}
+}
+
+/* =====================================================
+ * Campaign Layout Style Selector
+ * ===================================================== */
+
+.rayslead-builder-layout-options {
+	container-type: inline-size;
+}
+
+.rayslead-builder-layout-options .rayslead-layout-source-select {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.rayslead-layout-options-heading {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.rayslead-layout-options-heading h2 {
+	margin: 0;
+}
+
+.rayslead-layout-help-icon {
+	width: 18px;
+	height: 18px;
+	color: #526078;
+	font-size: 18px;
+	line-height: 18px;
+	cursor: help;
+}
+
+.rayslead-layout-option-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 16px;
+}
+
+.rayslead-layout-option {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	padding: 12px 10px 11px;
+	border: 1px solid #d9e0e9;
+	border-radius: 8px;
+	background: #ffffff;
+	color: #0b1736;
+	box-shadow: 0 1px 2px rgba(3, 14, 39, 0.03);
+	cursor: pointer;
+	text-align: center;
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease,
+		transform 0.15s ease;
+}
+
+.rayslead-layout-option:hover {
+	border-color: rgba(253, 93, 20, 0.7);
+	box-shadow: 0 4px 12px rgba(3, 14, 39, 0.08);
+	transform: translateY(-1px);
+}
+
+.rayslead-layout-option:focus-visible {
+	outline: none;
+	border-color: #fd5d14;
+	box-shadow: 0 0 0 3px rgba(253, 93, 20, 0.16);
+}
+
+.rayslead-layout-option.is-selected {
+	border: 2px solid #fd5d14;
+	padding: 11px 9px 10px;
+	box-shadow: 0 0 0 1px rgba(253, 93, 20, 0.08);
+}
+
+.rayslead-layout-option-preview {
+	position: relative;
+	display: grid;
+	width: 100%;
+	aspect-ratio: 1.75 / 1;
+	min-height: 64px;
+	overflow: hidden;
+	border-radius: 6px;
+	background:
+		linear-gradient(135deg, #f4f7fa, #eef2f6);
+	box-shadow:
+		inset 0 0 0 1px rgba(3, 14, 39, 0.04);
+}
+
+.rayslead-layout-mini {
+	position: absolute;
+	display: block;
+	border-radius: 2px;
+	background: #c9d3df;
+}
+
+.rayslead-layout-mini--headline {
+	height: 7px;
+}
+
+.rayslead-layout-mini--body {
+	height: 4px;
+	opacity: 0.88;
+}
+
+.rayslead-layout-mini--features {
+	background:
+		repeating-linear-gradient(
+			to bottom,
+			#bfcbd8 0 5px,
+			transparent 5px 9px
+		);
+}
+
+.rayslead-layout-mini--offer {
+	background: #aebdcc;
+}
+
+.rayslead-layout-mini--cta {
+	height: 7px;
+	background: #92a6ba;
+}
+
+.rayslead-layout-mini--form {
+	display: none;
+	border: 1px solid #bac6d3;
+	background:
+		repeating-linear-gradient(
+			to bottom,
+			#d4dce5 0 6px,
+			transparent 6px 11px
+		);
+}
+
+/* Classic Stack */
+.rayslead-layout-option-preview--classic-stack .rayslead-layout-mini--headline {
+	top: 13%;
+	left: 18%;
+	width: 64%;
+}
+.rayslead-layout-option-preview--classic-stack .rayslead-layout-mini--body {
+	top: 29%;
+	left: 24%;
+	width: 52%;
+}
+.rayslead-layout-option-preview--classic-stack .rayslead-layout-mini--features {
+	top: 43%;
+	left: 17%;
+	width: 66%;
+	height: 18%;
+}
+.rayslead-layout-option-preview--classic-stack .rayslead-layout-mini--offer {
+	top: 66%;
+	left: 33%;
+	width: 34%;
+	height: 7px;
+}
+.rayslead-layout-option-preview--classic-stack .rayslead-layout-mini--cta {
+	top: 80%;
+	left: 36%;
+	width: 28%;
+}
+
+/* Centered Stack */
+.rayslead-layout-option-preview--centered-stack .rayslead-layout-mini--headline {
+	top: 15%;
+	left: 25%;
+	width: 50%;
+}
+.rayslead-layout-option-preview--centered-stack .rayslead-layout-mini--body {
+	top: 31%;
+	left: 31%;
+	width: 38%;
+}
+.rayslead-layout-option-preview--centered-stack .rayslead-layout-mini--features {
+	top: 45%;
+	left: 28%;
+	width: 44%;
+	height: 17%;
+}
+.rayslead-layout-option-preview--centered-stack .rayslead-layout-mini--offer {
+	top: 67%;
+	left: 38%;
+	width: 24%;
+	height: 7px;
+}
+.rayslead-layout-option-preview--centered-stack .rayslead-layout-mini--cta {
+	top: 81%;
+	left: 39%;
+	width: 22%;
+}
+
+/* Split Left */
+.rayslead-layout-option-preview--split-left .rayslead-layout-mini--headline {
+	top: 19%;
+	left: 10%;
+	width: 47%;
+}
+.rayslead-layout-option-preview--split-left .rayslead-layout-mini--body {
+	top: 35%;
+	left: 10%;
+	width: 39%;
+}
+.rayslead-layout-option-preview--split-left .rayslead-layout-mini--features {
+	top: 48%;
+	left: 10%;
+	width: 45%;
+	height: 27%;
+}
+.rayslead-layout-option-preview--split-left .rayslead-layout-mini--offer {
+	top: 27%;
+	right: 10%;
+	width: 25%;
+	height: 15%;
+}
+.rayslead-layout-option-preview--split-left .rayslead-layout-mini--cta {
+	top: 55%;
+	right: 10%;
+	width: 25%;
+}
+
+/* Split Right */
+.rayslead-layout-option-preview--split-right .rayslead-layout-mini--headline {
+	top: 19%;
+	right: 10%;
+	width: 47%;
+}
+.rayslead-layout-option-preview--split-right .rayslead-layout-mini--body {
+	top: 35%;
+	right: 10%;
+	width: 39%;
+}
+.rayslead-layout-option-preview--split-right .rayslead-layout-mini--features {
+	top: 48%;
+	right: 10%;
+	width: 45%;
+	height: 27%;
+}
+.rayslead-layout-option-preview--split-right .rayslead-layout-mini--offer {
+	top: 27%;
+	left: 10%;
+	width: 25%;
+	height: 15%;
+}
+.rayslead-layout-option-preview--split-right .rayslead-layout-mini--cta {
+	top: 55%;
+	left: 10%;
+	width: 25%;
+}
+
+/* Features Left */
+.rayslead-layout-option-preview--features-left .rayslead-layout-mini--features {
+	top: 15%;
+	left: 9%;
+	width: 28%;
+	height: 67%;
+}
+.rayslead-layout-option-preview--features-left .rayslead-layout-mini--headline {
+	top: 18%;
+	right: 9%;
+	width: 45%;
+}
+.rayslead-layout-option-preview--features-left .rayslead-layout-mini--body {
+	top: 35%;
+	right: 13%;
+	width: 41%;
+}
+.rayslead-layout-option-preview--features-left .rayslead-layout-mini--offer {
+	top: 51%;
+	right: 29%;
+	width: 25%;
+	height: 7px;
+}
+.rayslead-layout-option-preview--features-left .rayslead-layout-mini--cta {
+	top: 69%;
+	right: 28%;
+	width: 26%;
+}
+
+/* Features Right */
+.rayslead-layout-option-preview--features-right .rayslead-layout-mini--features {
+	top: 15%;
+	right: 9%;
+	width: 28%;
+	height: 67%;
+}
+.rayslead-layout-option-preview--features-right .rayslead-layout-mini--headline {
+	top: 18%;
+	left: 9%;
+	width: 45%;
+}
+.rayslead-layout-option-preview--features-right .rayslead-layout-mini--body {
+	top: 35%;
+	left: 13%;
+	width: 41%;
+}
+.rayslead-layout-option-preview--features-right .rayslead-layout-mini--offer {
+	top: 51%;
+	left: 29%;
+	width: 25%;
+	height: 7px;
+}
+.rayslead-layout-option-preview--features-right .rayslead-layout-mini--cta {
+	top: 69%;
+	left: 28%;
+	width: 26%;
+}
+
+/* Feature Showcase */
+.rayslead-layout-option-preview--feature-showcase .rayslead-layout-mini--headline {
+	top: 10%;
+	left: 17%;
+	width: 66%;
+}
+.rayslead-layout-option-preview--feature-showcase .rayslead-layout-mini--body {
+	top: 24%;
+	left: 24%;
+	width: 52%;
+}
+.rayslead-layout-option-preview--feature-showcase .rayslead-layout-mini--features {
+	top: 42%;
+	left: 9%;
+	width: 48%;
+	height: 42%;
+	background:
+		repeating-linear-gradient(
+			to bottom,
+			#c1ccd8 0 7px,
+			transparent 7px 11px
+		);
+}
+.rayslead-layout-option-preview--feature-showcase .rayslead-layout-mini--offer {
+	top: 48%;
+	right: 9%;
+	width: 25%;
+	height: 15%;
+	background: #aebdcc;
+}
+.rayslead-layout-option-preview--feature-showcase .rayslead-layout-mini--cta {
+	top: 70%;
+	right: 9%;
+	width: 25%;
+}
+
+/* Offer Hero */
+.rayslead-layout-option-preview--offer-hero .rayslead-layout-mini--headline {
+	top: 12%;
+	left: 24%;
+	width: 52%;
+}
+.rayslead-layout-option-preview--offer-hero .rayslead-layout-mini--body {
+	top: 27%;
+	left: 31%;
+	width: 38%;
+}
+.rayslead-layout-option-preview--offer-hero .rayslead-layout-mini--offer {
+	top: 43%;
+	left: 29%;
+	width: 42%;
+	height: 16%;
+	background: #a9b9c9;
+}
+.rayslead-layout-option-preview--offer-hero .rayslead-layout-mini--cta {
+	top: 66%;
+	left: 35%;
+	width: 30%;
+}
+.rayslead-layout-option-preview--offer-hero .rayslead-layout-mini--features {
+	top: 79%;
+	left: 17%;
+	width: 66%;
+	height: 9%;
+}
+
+/* Header + Lower Split */
+.rayslead-layout-option-preview--header-lower-split .rayslead-layout-mini--headline {
+	top: 12%;
+	left: 18%;
+	width: 64%;
+}
+.rayslead-layout-option-preview--header-lower-split .rayslead-layout-mini--body {
+	top: 27%;
+	left: 25%;
+	width: 50%;
+}
+.rayslead-layout-option-preview--header-lower-split .rayslead-layout-mini--features {
+	top: 47%;
+	left: 10%;
+	width: 45%;
+	height: 34%;
+}
+.rayslead-layout-option-preview--header-lower-split .rayslead-layout-mini--offer {
+	top: 49%;
+	right: 10%;
+	width: 27%;
+	height: 14%;
+}
+.rayslead-layout-option-preview--header-lower-split .rayslead-layout-mini--cta {
+	top: 71%;
+	right: 10%;
+	width: 27%;
+}
+
+/* Form Split */
+.rayslead-layout-option-preview--form-split .rayslead-layout-mini--headline {
+	top: 18%;
+	left: 9%;
+	width: 45%;
+}
+.rayslead-layout-option-preview--form-split .rayslead-layout-mini--body {
+	top: 35%;
+	left: 9%;
+	width: 38%;
+}
+.rayslead-layout-option-preview--form-split .rayslead-layout-mini--features {
+	top: 49%;
+	left: 9%;
+	width: 43%;
+	height: 28%;
+}
+.rayslead-layout-option-preview--form-split .rayslead-layout-mini--offer,
+.rayslead-layout-option-preview--form-split .rayslead-layout-mini--cta {
+	display: none;
+}
+.rayslead-layout-option-preview--form-split .rayslead-layout-mini--form {
+	display: block;
+	top: 13%;
+	right: 9%;
+	width: 31%;
+	height: 68%;
+}
+
+.rayslead-layout-option-label {
+	display: block;
+	min-height: 32px;
+	color: #111827;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.25;
+	text-align: center;
+}
+
+.rayslead-layout-option-radio {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	border: 2px solid #8e9bad;
+	border-radius: 50%;
+	background: #ffffff;
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.rayslead-layout-option-radio > span {
+	display: block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: transparent;
+}
+
+.rayslead-layout-option.is-selected .rayslead-layout-option-radio {
+	border-color: #fd5d14;
+	box-shadow: 0 0 0 2px rgba(253, 93, 20, 0.08);
+}
+
+.rayslead-layout-option.is-selected .rayslead-layout-option-radio > span {
+	background: #fd5d14;
+}
+
+/*
+ * If the controls pane gets wider in Fullscreen or a future builder layout,
+ * automatically move to a three-column selector similar to the reference UI.
+ */
+@container (min-width: 500px) {
+	.rayslead-layout-option-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@container (max-width: 275px) {
+	.rayslead-layout-option-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* =====================================================
+ * Theme Browser Accordion
+ * ===================================================== */
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-browser {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+	margin-top: 10px;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-browser__current {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-width: 0;
+	padding: 10px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #f6f7f7;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-browser__current-label {
+	flex: 0 0 auto;
+	color: #646970;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-browser__current-name {
+	min-width: 0;
+	overflow: hidden;
+	color: #1d2327;
+	font-size: 13px;
+	font-weight: 700;
+	text-align: right;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-browser__search,
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-browser__search input[type="search"] {
+	display: block;
+	width: 100%;
+	max-width: none;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-browser__search input[type="search"] {
+	min-height: 38px;
+	margin: 0;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-browser__groups {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: 100%;
+	max-height: 460px;
+	padding-right: 2px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-gutter: stable;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-group {
+	width: 100%;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+	overflow: hidden;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-group__toggle {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 42px;
+	margin: 0;
+	padding: 9px 11px;
+	border: 0;
+	background: #fff;
+	color: #1d2327;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-group__toggle:hover,
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-group__toggle:focus-visible {
+	background: #f6f7f7;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-group.is-open .rayslead-theme-group__toggle {
+	border-bottom: 1px solid #dcdcde;
+	background: #f6f7f7;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-group__title {
+	min-width: 0;
+	overflow: hidden;
+	font-size: 13px;
+	font-weight: 700;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-group__count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 24px;
+	height: 22px;
+	padding: 0 7px;
+	border-radius: 999px;
+	background: #e9e9ea;
+	color: #50575e;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-group__chevron {
+	width: 8px;
+	height: 8px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg) translateY(-2px);
+	transform-origin: center;
+	transition: transform 140ms ease;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-group.is-open .rayslead-theme-group__chevron {
+	transform: rotate(225deg) translate(-1px, -1px);
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-group__panel {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 5px;
+	background: #fff;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-option {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	min-height: 38px;
+	margin: 0;
+	padding: 8px 10px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background: transparent;
+	color: #2c3338;
+	font: inherit;
+	font-size: 13px;
+	line-height: 1.3;
+	text-align: left;
+	cursor: pointer;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-option:hover,
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-option:focus-visible {
+	border-color: #c3c4c7;
+	background: #f6f7f7;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-option.is-selected {
+	border-color: #2271b1;
+	background: #f0f6fc;
+	color: #0a4b78;
+	font-weight: 700;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-option__name {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-option__check {
+	visibility: hidden;
+	color: #2271b1;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-option.is-selected .rayslead-theme-option__check {
+	visibility: visible;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-option--default {
+	border: 1px dashed #c3c4c7;
+	background: #fcfcfc;
+}
+
+body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-browser__empty {
+	margin: 2px 0 0;
+	padding: 10px 12px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 6px;
+	color: #646970;
+	font-size: 12px;
+	text-align: center;
+}
+
+@media (max-width: 782px) {
+	body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-browser__groups {
+		max-height: 380px;
+	}
+
+	body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-browser__current {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 3px;
+	}
+
+	body.rayslead-admin .rayslead-campaign-editor .rayslead-theme-browser__current-name {
+		width: 100%;
+		text-align: left;
+	}
+}
+
+/* =====================================================
+ * Theme Browser Accordion — Display/Reset Fix
+ * ===================================================== */
+
+/*
+ * WordPress/admin button styles and the native [hidden] behavior can collide
+ * with the custom accordion. These rules make accordion sizing explicit and
+ * ensure closed panels are genuinely removed from layout.
+ */
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-theme-browser [hidden] {
+	display: none !important;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-theme-group__panel {
+	display: none !important;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-theme-group.is-open
+.rayslead-theme-group__panel:not([hidden]) {
+	display: flex !important;
+	flex-direction: column;
+	gap: 2px;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+button.rayslead-theme-group__toggle {
+	-webkit-appearance: none !important;
+	appearance: none !important;
+
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) auto auto !important;
+	align-items: center !important;
+	gap: 8px !important;
+
+	width: 100% !important;
+	height: auto !important;
+	min-height: 42px !important;
+	max-height: none !important;
+
+	margin: 0 !important;
+	padding: 9px 11px !important;
+
+	overflow: visible !important;
+
+	border: 0 !important;
+	border-radius: 0 !important;
+
+	background: #fff !important;
+	color: #1d2327 !important;
+
+	font-family: inherit !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	line-height: 1.35 !important;
+
+	text-align: left !important;
+	white-space: normal !important;
+
+	box-shadow: none !important;
+	cursor: pointer !important;
+	box-sizing: border-box !important;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-theme-group.is-open
+button.rayslead-theme-group__toggle {
+	border-bottom: 1px solid #dcdcde !important;
+	background: #f6f7f7 !important;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+button.rayslead-theme-option {
+	-webkit-appearance: none !important;
+	appearance: none !important;
+
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) auto !important;
+	align-items: center !important;
+	gap: 10px !important;
+
+	width: 100% !important;
+	height: auto !important;
+	min-height: 38px !important;
+	max-height: none !important;
+
+	margin: 0 !important;
+	padding: 8px 10px !important;
+
+	overflow: visible !important;
+
+	border: 1px solid transparent !important;
+	border-radius: 4px !important;
+
+	background: transparent !important;
+	color: #2c3338 !important;
+
+	font-family: inherit !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	line-height: 1.35 !important;
+
+	text-align: left !important;
+	white-space: normal !important;
+
+	box-shadow: none !important;
+	cursor: pointer !important;
+	box-sizing: border-box !important;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+button.rayslead-theme-option:hover,
+body.rayslead-admin
+.rayslead-campaign-editor
+button.rayslead-theme-option:focus-visible {
+	border-color: #c3c4c7 !important;
+	background: #f6f7f7 !important;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+button.rayslead-theme-option.is-selected {
+	border-color: #2271b1 !important;
+	background: #f0f6fc !important;
+	color: #0a4b78 !important;
+	font-weight: 700 !important;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-theme-option__name,
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-theme-group__title {
+	display: block !important;
+	min-width: 0 !important;
+	height: auto !important;
+	min-height: 0 !important;
+
+	overflow: visible !important;
+
+	color: inherit !important;
+	font-size: inherit !important;
+	line-height: inherit !important;
+
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-theme-group__count {
+	flex: 0 0 auto;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-theme-browser__groups {
+	align-items: stretch !important;
+}
+
+body.rayslead-admin
+.rayslead-campaign-editor
+.rayslead-theme-group {
+	flex: 0 0 auto !important;
+	height: auto !important;
+	min-height: 0 !important;
+}
+
+
+
+/* Keep the beginning of tall campaign previews reachable.
+ * "safe center" retains centering when content fits, but falls back to
+ * start alignment when the campaign exceeds the available scroll viewport.
+ * This is admin preview-only; live theme styles remain untouched.
+ */
+.rayslead-builder-preview-canvas {
+	align-items: safe center;
+	justify-content: safe center;
+}
+
+.rayslead-builder-preview-canvas .rayslead-campaign-preview {
+	align-items: safe center;
+	justify-content: safe center;
+}
+
+.rayslead-builder-preview-canvas .rayslead-campaign-preview-stage {
+	flex-shrink: 0;
+}

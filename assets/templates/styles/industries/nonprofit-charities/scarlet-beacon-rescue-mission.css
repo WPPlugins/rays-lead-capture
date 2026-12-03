@@ -1,0 +1,3011 @@
+/**
+ * ========================================================================
+ * RAYSLEAD THEME 20 — SCARLET BEACON RESCUE MISSION
+ * ========================================================================
+ *
+ * INDUSTRY:
+ * Nonprofit Organizations / Humanitarian Relief / Emergency Assistance
+ *
+ * STYLE:
+ * Bold / Warm / Dark
+ *
+ * DESIGN DIRECTION:
+ * Emergency shelters, homelessness assistance, disaster relief appeals,
+ * rescue missions, crisis intervention and urgent donation drives.
+ *
+ * An emotionally compelling, high-visibility fundraising identity
+ * inspired by emergency-response signage, illuminated shelter entrances,
+ * rescue coordination boards and humanitarian mission credentials.
+ *
+ * PRIMARY PALETTE:
+ * Beacon Scarlet      #E7403E
+ * Rescue Vermilion    #ED6336
+ * Mission Carmine     #C92B50
+ *
+ * ACCENT PALETTE:
+ * Beacon Yellow       #FFD643
+ * Rescue Flame        #FFA15D
+ *
+ * BACKGROUND:
+ * Beacon Night        #29131A
+ *
+ * DESIGN SIGNATURE:
+ * - Rich aubergine-black surfaces with vibrant scarlet illumination
+ * - Asymmetric emergency-response ribbons and signal-strip detailing
+ * - Warm beacon-yellow highlights for important actions
+ * - CSS-only beacon rays, directional chevrons and rescue markers
+ * - Slim illuminated feature strips with separate icon compartments
+ * - Humanitarian dispatch-card offer and donation-code treatments
+ * - Bold but proportionate editorial typography
+ * - Compact, accessible, fully styled form controls
+ * - Responsive popup and inline campaign layouts
+ *
+ * TYPOGRAPHY:
+ * Headlines: "Trebuchet MS", "Arial Narrow", Arial, sans-serif
+ * Body:      "Verdana", "Segoe UI", Arial, sans-serif
+ * Codes:     "Lucida Console", Consolas, monospace
+ *
+ * IMPLEMENTATION:
+ * Extended RAYSLEAD CSS Contract
+ * Standard Form Contract v1
+ *
+ * GRAPHICS:
+ * Pure CSS only — no SVG, images, external assets or font imports.
+ * ========================================================================
+ */
+
+
+/* ========================================================================
+   01. ROOT TOKENS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+    --sb-scarlet: #E7403E;
+    --sb-vermilion: #ED6336;
+    --sb-carmine: #C92B50;
+    --sb-yellow: #FFD643;
+    --sb-flame: #FFA15D;
+    --sb-night: #29131A;
+
+    --sb-blackberry: #1B0D14;
+    --sb-deep: #220F17;
+    --sb-panel: #381A24;
+    --sb-panel-bright: #4B202C;
+    --sb-panel-warm: #59252B;
+
+    --sb-cream: #FFF2E5;
+    --sb-white: #FFF9F2;
+    --sb-soft: #F8D6C9;
+    --sb-muted: #D8AFA8;
+
+    --sb-line: rgba(255, 161, 93, .30);
+    --sb-line-strong: rgba(255, 214, 67, .65);
+
+    --sb-success: #9EE7A9;
+    --sb-error: #FF8295;
+    --sb-warning: #FFD643;
+
+    --sb-display-font:
+        "Trebuchet MS", "Arial Narrow", Arial, sans-serif;
+
+    --sb-body-font:
+        Verdana, "Segoe UI", Arial, sans-serif;
+
+    --sb-code-font:
+        "Lucida Console", Consolas, "Courier New", monospace;
+
+    --rayslead-theme-font: var(--sb-body-font);
+    --rayslead-theme-heading-font: var(--sb-display-font);
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-bg: var(--sb-night);
+    --rayslead-theme-text: var(--sb-cream);
+    --rayslead-theme-border: var(--sb-line);
+    --rayslead-theme-primary: var(--sb-scarlet);
+    --rayslead-theme-accent: var(--sb-yellow);
+    --rayslead-theme-success: var(--sb-success);
+    --rayslead-theme-error: var(--sb-error);
+
+    --rayslead-theme-shell-background:
+        radial-gradient(
+            ellipse at 92% 12%,
+            rgba(237, 99, 54, .27),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 4% 90%,
+            rgba(201, 43, 80, .23),
+            transparent 43%
+        ),
+        linear-gradient(
+            135deg,
+            #3C1924 0%,
+            #29131A 48%,
+            #1D0E15 100%
+        );
+
+    --rayslead-theme-field-background: #321923;
+    --rayslead-theme-field-border: 1px solid #91514C;
+    --rayslead-theme-field-text: #FFF5EC;
+
+    --rayslead-theme-cta-background:
+        linear-gradient(105deg, #E7403E, #ED6336);
+
+    --rayslead-theme-cta-text: #FFFFFF;
+
+    /* Standard Form Contract v1 */
+
+    --rayslead-form-label-color: #FFE4D5;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 650;
+
+    --rayslead-form-help-color: #E2B8A9;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #FFD643;
+
+    --rayslead-form-field-bg: #321923;
+    --rayslead-form-field-text: #FFF5EC;
+    --rayslead-form-field-placeholder: #D4A69D;
+    --rayslead-form-field-border: 1px solid #91514C;
+    --rayslead-form-field-radius: 8px 3px 8px 3px;
+
+    --rayslead-form-field-shadow:
+        inset 3px 0 0 rgba(237, 99, 54, .18),
+        inset 0 1px 3px rgba(0, 0, 0, .18);
+
+    --rayslead-form-hover-border: #FFA15D;
+    --rayslead-form-focus-border: #FFD643;
+
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(255, 214, 67, .18);
+
+    --rayslead-form-choice-bg: #44202B;
+    --rayslead-form-choice-border: 1px solid #E38A69;
+    --rayslead-form-choice-active: #E7403E;
+    --rayslead-form-choice-check: #FFFFFF;
+
+    --rayslead-form-disabled-bg: #432D32;
+    --rayslead-form-disabled-text: #B99595;
+
+    --rayslead-form-error: #FF8295;
+    --rayslead-form-error-bg: #54202E;
+
+    --rayslead-form-success: #9EE7A9;
+    --rayslead-form-success-bg: #233F30;
+
+    --rayslead-form-warning: #FFD643;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(105deg, #E7403E, #ED6336);
+
+    --rayslead-form-submit-text: #FFFFFF;
+    --rayslead-form-submit-border: 1px solid #FFB16C;
+    --rayslead-form-submit-radius: 8px 3px 8px 3px;
+
+    --rayslead-form-submit-shadow:
+        0 3px 0 #A92E34,
+        0 11px 23px rgba(0, 0, 0, .27);
+
+    --rayslead-form-upload-bg: #391C26;
+    --rayslead-form-upload-border: 1px dashed #E58A61;
+    --rayslead-form-section-border: #8D4B46;
+
+    background: var(--sb-night);
+    color: var(--sb-cream);
+
+    font-family: var(--sb-body-font);
+    font-size: var(--rayslead-theme-font-size);
+    line-height: 1.5;
+
+    color-scheme: dark;
+}
+
+
+/* ========================================================================
+   02. UNIVERSAL BOX SIZING
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] *,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] *::before,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ========================================================================
+   03. SHELL — EMERGENCY RESPONSE BOARD
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 161, 93, .48);
+    border-top: 5px solid var(--sb-scarlet);
+    border-radius: 15px 4px 15px 4px;
+
+    background: var(--rayslead-theme-shell-background);
+
+    color: var(--sb-cream);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 214, 67, .12),
+        inset 0 0 0 5px rgba(255, 161, 93, .025),
+        0 5px 0 rgba(201, 43, 80, .30),
+        0 25px 65px rgba(12, 3, 8, .50);
+}
+
+/* Beacon illumination — radial light, not an illustration */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    top: -155px;
+    right: -125px;
+
+    width: 460px;
+    height: 460px;
+
+    border-radius: 50%;
+
+    background:
+        repeating-conic-gradient(
+            from 9deg,
+            rgba(255, 214, 67, .12) 0deg 4deg,
+            transparent 4deg 29deg
+        ),
+        radial-gradient(
+            circle,
+            rgba(255, 214, 67, .18) 0 10%,
+            rgba(237, 99, 54, .11) 23%,
+            transparent 66%
+        );
+
+    mask-image:
+        radial-gradient(
+            circle,
+            #000 0 56%,
+            transparent 77%
+        );
+
+    opacity: .75;
+    pointer-events: none;
+}
+
+/* Emergency signal strip */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__inner::after {
+    content: "";
+
+    position: absolute;
+    z-index: 1;
+
+    top: 0;
+    right: 0;
+    left: 0;
+
+    height: 5px;
+
+    background:
+        repeating-linear-gradient(
+            105deg,
+            #E7403E 0 26px,
+            #FFD643 26px 36px,
+            #ED6336 36px 62px,
+            #C92B50 62px 77px
+        );
+
+    pointer-events: none;
+}
+
+
+/* ========================================================================
+   04. POPUP / INLINE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 900px);
+    max-height: min(92vh, 980px);
+
+    margin: 4vh auto;
+
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+
+/* ========================================================================
+   05. CONTENT LAYERS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+
+/* ========================================================================
+   06. CONTENT — MISSION DISPATCH LAYOUT
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+
+    padding: 75px 47px 48px;
+}
+
+/* Dispatch identifier */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__content::before {
+    content: "MISSION DISPATCH   /   HELP IS NEEDED";
+
+    position: absolute;
+
+    top: 26px;
+    left: 47px;
+
+    padding: 0 0 9px 21px;
+
+    border-bottom: 1px solid rgba(255, 161, 93, .43);
+
+    color: #FFD9B0;
+
+    font-family: var(--sb-code-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: .035em;
+
+    pointer-events: none;
+}
+
+/* Distinctive alert indicator */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__content::after {
+    content: "!";
+
+    position: absolute;
+
+    top: 24px;
+    left: 47px;
+
+    display: grid;
+    place-items: center;
+
+    width: 15px;
+    height: 15px;
+
+    border-radius: 50%;
+
+    background: var(--sb-yellow);
+    color: #542219;
+
+    font-family: var(--sb-body-font);
+    font-size: 0.625rem;
+    font-weight: 800;
+    line-height: 1;
+
+    box-shadow: 0 0 0 3px rgba(255, 214, 67, .12);
+
+    pointer-events: none;
+}
+
+
+/* ========================================================================
+   07. EYEBROW — RESCUE MISSION RIBBON
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__eyebrow {
+    display: inline-grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: center;
+
+    align-self: flex-start;
+
+    gap: 9px;
+
+    max-width: 100%;
+    min-height: 29px;
+
+    margin: 0;
+    padding: 3px 13px 3px 3px;
+
+    border: 1px solid rgba(255, 214, 67, .45);
+    border-radius: 10px 2px 10px 2px;
+
+    background:
+        linear-gradient(
+            105deg,
+            #A92B37,
+            #6C2430
+        );
+
+    color: #FFF2D4;
+
+    font-family: var(--sb-body-font);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: .065em;
+    text-transform: uppercase;
+
+    box-shadow: 2px 2px 0 rgba(255, 214, 67, .14);
+}
+
+/* Rescue marker with dedicated space */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__eyebrow::before {
+    content: "+";
+
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 23px;
+
+    border-radius: 7px 1px 7px 1px;
+
+    background: var(--sb-yellow);
+    color: #762624;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* ========================================================================
+   08. HEADLINE — HUMANITARIAN APPEAL
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 19em;
+
+    margin: 0;
+    padding-bottom: 20px;
+
+    color: #FFF4E9;
+
+    font-family: var(--sb-display-font);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 450;
+    line-height: 1.14;
+    letter-spacing: -.032em;
+
+    text-wrap: balance;
+
+    text-shadow: 0 3px 16px rgba(231, 64, 62, .11);
+}
+
+/* Warm response-line separator */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__headline::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: min(100%, 390px);
+    height: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #FFD643 0 17%,
+            #ED6336 17% 51%,
+            #E7403E 51% 78%,
+            rgba(201, 43, 80, .35) 78% 100%
+        ) left bottom / 100% 3px no-repeat,
+        linear-gradient(
+            90deg,
+            rgba(255, 214, 67, .35),
+            transparent
+        ) left top / 100% 1px no-repeat;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__headline strong {
+    color: var(--sb-yellow);
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__headline em {
+    color: #FFB386;
+    font-style: normal;
+    font-weight: 450;
+
+    text-decoration: underline;
+    text-decoration-color: var(--sb-vermilion);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+
+/* ========================================================================
+   09. BODY — CRISIS RESPONSE MESSAGE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__body {
+    position: relative;
+
+    max-width: 75ch;
+
+    margin: 0;
+    padding: 13px 16px 13px 18px;
+
+    border: 1px solid rgba(255, 161, 93, .32);
+    border-left: 4px solid var(--sb-vermilion);
+    border-radius: 2px 10px 2px 10px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(231, 64, 62, 0.9),
+            rgba(57, 25, 35, .89) 67%
+        );
+
+    color: #F6D9CE;
+
+    font-family: var(--sb-body-font);
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.7;
+
+    box-shadow: inset 0 1px 0 rgba(255, 214, 67, .06);
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__body::before {
+    content: "";
+
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--sb-yellow);
+
+    box-shadow:
+        0 0 0 4px rgba(255, 214, 67, .13),
+        0 0 12px rgba(255, 214, 67, .34);
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__body strong {
+    color: #FFE49C;
+    font-weight: 700;
+}
+
+
+/* ========================================================================
+   10. FEATURES — COMPACT RESCUE RESPONSE STRIPS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__features {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 7px 9px;
+
+    width: 100%;
+
+    margin: 7px 0 0;
+    padding: 19px 0 0;
+
+    border-top: 1px solid rgba(255, 161, 93, .40);
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__features::before {
+    content: "WHERE YOUR SUPPORT REACHES";
+
+    position: absolute;
+
+    top: -8px;
+    left: 0;
+
+    padding-right: 12px;
+
+    background: #321720;
+    color: #FFCA9B;
+
+    font-family: var(--sb-code-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 15px;
+    letter-spacing: .035em;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__feature {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 10px;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 38px;
+
+    padding: 4px 9px 4px 4px;
+
+    border: 1px solid rgba(255, 161, 93, .34);
+    border-radius: 9px 2px 9px 2px;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(111, 38, 43, 0.9),
+            rgba(57, 25, 34, .94)
+        );
+
+    color: #FFE5D8;
+
+    font-family: var(--sb-body-font);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 600;
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+
+    box-shadow: inset 0 1px 0 rgba(255, 214, 67, .055);
+
+    transition:
+        border-color .16s ease,
+        transform .16s ease,
+        background .16s ease;
+}
+
+/* Dedicated icon compartment */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__feature::before {
+    display: grid;
+    place-items: center;
+
+    width: 31px;
+    height: 28px;
+
+    border: 1px solid rgba(255, 214, 67, .36);
+    border-radius: 7px 1px 7px 1px;
+
+    background: #AE343B;
+    color: #FFF4D8;
+
+    font-family: var(--sb-display-font);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Directional chevron in its own grid cell */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__feature::after {
+    content: "›";
+
+    justify-self: center;
+
+    color: var(--sb-yellow);
+
+    font-family: Arial, sans-serif;
+    font-size: 1.1875rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+/* Shelter access */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__feature:nth-child(1)::before {
+    content: "⌂";
+    background: #BD343A;
+}
+
+/* Emergency meals */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__feature:nth-child(2)::before {
+    content: "✚";
+
+    background: #D65331;
+    color: #FFF6E7;
+}
+
+/* Immediate crisis response */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__feature:nth-child(3)::before {
+    content: "!";
+    background: #C92B50;
+}
+
+/* Community care */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__feature:nth-child(4)::before {
+    content: "♥";
+
+    background: #A72B49;
+    color: #FFE3A7;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__feature:hover {
+    transform: translateX(2px);
+
+    border-color: var(--sb-yellow);
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(147, 46, 47, .89),
+            rgba(72, 27, 37, .97)
+        );
+}
+
+
+/* ========================================================================
+   11. MEDIA — RESCUE FIELD REPORT FRAME
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+
+    padding: 7px 7px 31px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 214, 67, .50);
+    border-radius: 12px 3px 12px 3px;
+
+    background:
+        repeating-linear-gradient(
+            110deg,
+            #E7403E 0 16px,
+            #FFD643 16px 21px,
+            #ED6336 21px 37px
+        ) left bottom / 100% 4px no-repeat,
+        linear-gradient(
+            140deg,
+            #632A30,
+            #301620
+        );
+
+    box-shadow:
+        4px 4px 0 rgba(231, 64, 62, .22),
+        0 15px 30px rgba(0, 0, 0, .28);
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__media::before {
+    content: "FIELD REPORT   /   RESCUE MISSION";
+
+    position: absolute;
+
+    right: 11px;
+    bottom: 11px;
+    left: 11px;
+
+    overflow: hidden;
+
+    color: #FFE3BA;
+
+    font-family: var(--sb-code-font);
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid rgba(255, 214, 67, .34);
+    border-radius: 8px 2px 8px 2px;
+
+    filter: saturate(1.08) contrast(1.04);
+
+    box-shadow: 0 0 0 2px rgba(29, 9, 16, .80);
+}
+
+
+/* ========================================================================
+   12. OFFER — EMERGENCY RELIEF PLEDGE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 15px 17px;
+	overflow: hidden;
+	border: 1px solid rgba(255, 214, 67, .56);
+	border-left: 5px solid var(--sb-yellow);
+	border-radius: 3px 12px 3px 12px;
+	background: radial-gradient(
+            ellipse at 95% 5%,
+            rgba(255, 214, 67, 0.9),
+            transparent 60%
+        ),
+        linear-gradient(
+            105deg,
+            #8F2D35,
+            #67232E 56%,
+            #431D29
+        );
+	box-shadow: inset 0 1px 0 rgba(255, 214, 67, .16),
+        3px 3px 0 rgba(231, 64, 62, .20);
+}
+
+/* Beacon signal — CSS-only concentric circles */
+
+
+
+
+/* ========================================================================
+   13. OFFER VALUE — BRIGHT RELIEF HIGHLIGHT
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	color: #FFF2C5;
+	font-family: var(--sb-display-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 450;
+	line-height: 1.14;
+	letter-spacing: -.025em;
+	overflow-wrap: normal;
+	text-shadow: 0 2px 13px rgba(255, 214, 67, .15);
+}
+
+
+/* ========================================================================
+   14. COUPON — RESCUE SUPPORT PASS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: flex;
+    align-items: stretch;
+
+    min-height: 47px;
+
+    overflow: hidden;
+
+    border: 1px dashed rgba(255, 214, 67, .65);
+    border-radius: 10px 2px 10px 2px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 23px,
+            rgba(255, 214, 67, 0.9) 23px 24px
+        ),
+        #3B1B27;
+
+    box-shadow: inset 0 1px 0 rgba(255, 214, 67, .06);
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__coupon::before {
+    content: "✚";
+
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 53px;
+
+    width: 53px;
+
+    border-right: 1px dashed rgba(255, 214, 67, .62);
+
+    background:
+        linear-gradient(
+            145deg,
+            #E7403E,
+            #B52D41
+        );
+
+    color: #FFE6A6;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.4375rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__coupon::after {
+    content: "SUPPORT PASS";
+
+    position: absolute;
+
+    top: 50%;
+    right: 10px;
+
+    transform: translateY(-50%);
+
+    padding: 5px 7px;
+
+    border: 1px solid rgba(255, 214, 67, .47);
+    border-radius: 6px 2px 6px 2px;
+
+    background: rgba(255, 214, 67, .10);
+    color: #FFE39D;
+
+    font-family: var(--sb-code-font);
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: .025em;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 8px 113px 8px 13px;
+
+    color: #FFF2DB;
+
+    font-family: var(--sb-code-font);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================================================
+   15. FORM AREA — STANDARD FORM CONTRACT v1
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 7px 0;
+}
+
+
+/* ------------------------------------------------------------------------
+   Embedded form normalization
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    color: var(--sb-cream) !important;
+
+    box-shadow: none !important;
+}
+
+
+/* ------------------------------------------------------------------------
+   Field wrappers
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent !important;
+    color: inherit;
+
+    box-shadow: none;
+}
+
+
+/* ------------------------------------------------------------------------
+   Labels
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color) !important;
+
+    font-family: var(--sb-body-font);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.35;
+    letter-spacing: .02em;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* ------------------------------------------------------------------------
+   Text controls
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 36px;
+
+    padding: 7px 12px;
+
+    border: var(--rayslead-form-field-border) !important;
+    border-radius: var(--rayslead-form-field-radius);
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(231, 64, 62, 0.9),
+            rgba(50, 25, 35, .97) 44%
+        ) !important;
+
+    color: var(--rayslead-form-field-text) !important;
+
+    font-family: var(--sb-body-font);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.3;
+
+    caret-color: var(--sb-yellow);
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color .16s ease,
+        box-shadow .16s ease,
+        background .16s ease;
+}
+
+
+/* ------------------------------------------------------------------------
+   Explicit text types
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="text"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="email"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="tel"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="url"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="search"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="password"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="number"] {
+    color: var(--rayslead-form-field-text) !important;
+    -webkit-text-fill-color: var(--rayslead-form-field-text);
+}
+
+
+/* ------------------------------------------------------------------------
+   Placeholder
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+
+/* ------------------------------------------------------------------------
+   Textarea
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area textarea {
+    min-height: 74px;
+    resize: vertical;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 24px,
+            rgba(255, 161, 93, 0.9) 24px 25px
+        ),
+        #321923 !important;
+}
+
+
+/* ------------------------------------------------------------------------
+   Select
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 88px;
+    padding: 7px 10px;
+}
+
+
+/* ------------------------------------------------------------------------
+   Hover
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area select:hover,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area textarea:hover {
+    border-color: var(--rayslead-form-hover-border) !important;
+
+    box-shadow:
+        inset 3px 0 0 rgba(255, 161, 93, .43),
+        0 0 0 1px rgba(255, 161, 93, .11);
+}
+
+
+/* ------------------------------------------------------------------------
+   Focus
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: var(--rayslead-form-focus-border) !important;
+
+    box-shadow:
+        inset 3px 0 0 var(--sb-yellow),
+        var(--rayslead-form-focus-ring) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid var(--sb-yellow);
+    outline-offset: 2px;
+}
+
+
+/* ------------------------------------------------------------------------
+   Checkbox
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 5px 1px 5px 1px;
+
+    background: var(--rayslead-form-choice-bg);
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: var(--sb-yellow);
+    background: var(--rayslead-form-choice-active);
+
+    box-shadow: 0 0 0 2px rgba(255, 214, 67, .16);
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--rayslead-form-choice-check);
+
+    font-family: Arial, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* ------------------------------------------------------------------------
+   Radio
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: 1px solid #EAA276;
+    border-radius: 50%;
+
+    background: #44202B;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: var(--sb-yellow);
+    background: var(--sb-yellow);
+
+    box-shadow:
+        inset 0 0 0 4px #44202B,
+        0 0 0 2px rgba(255, 214, 67, .18);
+}
+
+
+/* ------------------------------------------------------------------------
+   Choice rows
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: #F3D5C8 !important;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+    margin: 0;
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   Toggle
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 64px;
+    height: 24px;
+    padding: 2px;
+
+    border: 1px solid #B96C57;
+    border-radius: 10px 2px 10px 2px;
+
+    background: #472530;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "OFF";
+
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 18px;
+
+    border-radius: 7px 1px 7px 1px;
+
+    background: #93615C;
+    color: #FFFFFF;
+
+    font-family: var(--sb-code-font);
+    font-size: 0.5rem;
+    font-weight: 700;
+
+    transition: transform .16s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+    border-color: var(--sb-yellow);
+    background: #81343B;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+    content: "ON";
+
+    transform: translateX(31px);
+
+    background: var(--sb-scarlet);
+}
+
+
+/* ------------------------------------------------------------------------
+   File input
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 4px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 8px 2px 8px 2px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: #E6BEB1;
+
+    font-family: var(--sb-body-font);
+    font-size: 0.625rem;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 11px;
+
+    border: 1px solid #FFBB77;
+    border-radius: 6px 2px 6px 2px;
+
+    background: #BA383B;
+    color: #FFFFFF;
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   File drop zone
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 13px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 10px 3px 10px 3px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(255, 214, 67, 0.9) 0 2px,
+            transparent 2px 17px
+        ),
+        #391C26;
+
+    color: #E5C2B5;
+
+    font-size: 0.6875rem;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: var(--sb-yellow);
+
+    background-color: #672D33;
+
+    box-shadow: inset 0 0 0 2px rgba(255, 214, 67, .13);
+}
+
+
+/* ------------------------------------------------------------------------
+   Range
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="range"] {
+    width: 100%;
+    accent-color: var(--sb-vermilion);
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   Color
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 46px;
+    height: 32px;
+
+    padding: 2px;
+
+    border: 1px solid #B87561;
+    border-radius: 7px 2px 7px 2px;
+
+    background: #3B1B27;
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   Date and time
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="date"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="time"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="month"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="week"] {
+    color: var(--rayslead-form-field-text) !important;
+    color-scheme: dark;
+}
+
+
+/* ------------------------------------------------------------------------
+   Readonly
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #433039 !important;
+    color: #C3A7A2 !important;
+
+    cursor: default;
+}
+
+
+/* ------------------------------------------------------------------------
+   Disabled
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg) !important;
+    color: var(--rayslead-form-disabled-text) !important;
+
+    cursor: not-allowed;
+    opacity: .75;
+}
+
+
+/* ------------------------------------------------------------------------
+   Autofill
+   ------------------------------------------------------------------------ *
+
+
+/* ------------------------------------------------------------------------
+   Help text
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+
+/* ------------------------------------------------------------------------
+   Input prefix / suffix
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    min-width: 36px;
+    padding: 0 9px;
+
+    border: 1px solid #A96754;
+
+    background: #642B34;
+    color: #FFE1A5;
+
+    font-family: var(--sb-code-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+}
+
+
+/* ------------------------------------------------------------------------
+   Fieldset / legend
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 11px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 6px;
+    padding: 0 11px 0 0;
+
+    color: #FFDBA7;
+
+    font-family: var(--sb-code-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+}
+
+
+/* ------------------------------------------------------------------------
+   Compact form rows
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ------------------------------------------------------------------------
+   Button / image / icon choices
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 11px;
+
+    border: 1px solid #99584E;
+    border-left: 3px solid #ED6336;
+    border-radius: 8px 2px 8px 2px;
+
+    background: #47202D;
+    color: #FFE0D1;
+
+    font-family: var(--sb-body-font);
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: var(--sb-yellow);
+    border-left-color: var(--sb-yellow);
+
+    background: #8E3036;
+    color: #FFFFFF;
+
+    box-shadow: inset 0 0 0 1px rgba(255, 214, 67, .12);
+}
+
+
+/* ------------------------------------------------------------------------
+   Submit controls
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 41px;
+
+    padding: 9px 23px;
+
+    border: var(--rayslead-form-submit-border) !important;
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg) !important;
+    color: var(--rayslead-form-submit-text) !important;
+
+    font-family: var(--sb-display-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform .16s ease,
+        filter .16s ease,
+        box-shadow .16s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.12);
+
+    box-shadow:
+        0 5px 0 #A92E34,
+        0 15px 27px rgba(0, 0, 0, .29);
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+    outline: 2px solid var(--sb-yellow);
+    outline-offset: 4px;
+}
+
+
+/* ------------------------------------------------------------------------
+   Reset / repeater controls
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 31px;
+    padding: 6px 11px;
+
+    border: 1px solid #A76758;
+    border-radius: 7px 2px 7px 2px;
+
+    background: #5D2A35;
+    color: #FFE0CF;
+
+    font-family: var(--sb-body-font);
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   Validation
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        inset 3px 0 0 var(--rayslead-form-error),
+        0 0 0 2px rgba(255, 130, 149, .15) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        inset 3px 0 0 var(--rayslead-form-success),
+        0 0 0 2px rgba(158, 231, 169, .12) !important;
+}
+
+
+/* ------------------------------------------------------------------------
+   Field messages
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-error);
+
+    font-size: 0.625rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-success);
+
+    font-size: 0.625rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+
+/* ------------------------------------------------------------------------
+   Form-level notices
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 10px 12px;
+
+    border: 1px solid #87504C;
+    border-left-width: 4px;
+    border-radius: 2px 9px 2px 9px;
+
+    font-size: 0.6875rem;
+    line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-success {
+    border-left-color: var(--sb-success);
+
+    background: var(--rayslead-form-success-bg);
+    color: #C8F8D1;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-error {
+    border-left-color: var(--sb-error);
+
+    background: var(--rayslead-form-error-bg);
+    color: #FFD4DD;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .form-warning {
+    border-left-color: var(--sb-yellow);
+
+    background: #544027;
+    color: #FFE7A3;
+}
+
+
+/* ------------------------------------------------------------------------
+   Loading
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: .55;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+    cursor: wait;
+    filter: saturate(.55);
+}
+
+
+/* ------------------------------------------------------------------------
+   Rating
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rating-stars {
+    color: var(--sb-yellow);
+
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #865D58;
+}
+
+
+/* ------------------------------------------------------------------------
+   Signature pad
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 94px;
+
+    border: 1px solid #A56958;
+    border-bottom: 2px solid var(--sb-yellow);
+
+    border-radius: 9px 2px 9px 2px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 25px,
+            rgba(255, 161, 93, 0.9) 25px 26px
+        ),
+        #321923;
+}
+
+
+/* ------------------------------------------------------------------------
+   Captcha
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 5px 0;
+    overflow: hidden;
+}
+
+
+/* ------------------------------------------------------------------------
+   Conditional visibility
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+
+/* ------------------------------------------------------------------------
+   Repeater
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 10px;
+
+    border: 1px solid #8E544B;
+    border-left: 3px solid var(--sb-vermilion);
+    border-radius: 8px 2px 8px 2px;
+
+    background: #46202B;
+}
+
+
+/* ------------------------------------------------------------------------
+   Numeric scale / Likert
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+
+/* ------------------------------------------------------------------------
+   Upload metadata
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 9px;
+
+    border: 1px solid #A46B59;
+    border-radius: 7px 2px 7px 2px;
+
+    background: #632B35;
+    color: #FFE0D0;
+
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* ------------------------------------------------------------------------
+   Input group
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+
+/* ------------------------------------------------------------------------
+   OTP fields
+   ------------------------------------------------------------------------ */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 6px;
+    max-width: 315px;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 2px;
+    padding-left: 2px;
+
+    font-family: var(--sb-code-font);
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* ========================================================================
+   FORM RESPONSIVE CONTRACT — MAX 560PX
+   ======================================================================== */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area textarea {
+        width: 100%;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 195px;
+    }
+}
+
+
+/* ========================================================================
+   16. CTA BASE — RESCUE RESPONSE ACTION
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-grid;
+    grid-template-columns: 45px minmax(0, 1fr) 48px;
+    align-items: center;
+
+    min-height: 49px;
+    padding: 0;
+
+    font-family: var(--sb-display-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .055em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform .16s ease,
+        filter .16s ease,
+        box-shadow .16s ease;
+}
+
+
+/* ========================================================================
+   17. PRIMARY CTA — ILLUMINATED RESCUE BUTTON
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid #FFB65D;
+    border-radius: 11px 3px 11px 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #FFD643 0 45px,
+            #E7403E 45px 56%,
+            #ED6336 56% calc(100% - 48px),
+            #B72D3E calc(100% - 48px)
+        );
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 4px 0 #A32A37,
+        0 15px 29px rgba(0, 0, 0, .29);
+}
+
+/* Dedicated rescue icon cell */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__cta--primary::before {
+    content: "✚";
+
+    grid-column: 1;
+
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 100%;
+
+    border-right: 1px solid rgba(88, 34, 23, .18);
+
+    color: #762623;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.4375rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Dedicated forward-action cell */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__cta--primary::after {
+    content: "➜";
+
+    grid-column: 3;
+
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 100%;
+
+    border-left: 1px solid rgba(255, 255, 255, .25);
+
+    color: #FFE9B3;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__cta--primary:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.10);
+
+    box-shadow:
+        0 6px 0 #A32A37,
+        0 19px 33px rgba(0, 0, 0, .33);
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__cta--primary:hover::after {
+    color: #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__cta--primary:active {
+    transform: translateY(3px);
+
+    box-shadow:
+        0 1px 0 #A32A37,
+        0 5px 13px rgba(0, 0, 0, .22);
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__cta--primary:focus-visible {
+    outline: 2px solid var(--sb-yellow);
+    outline-offset: 5px;
+}
+
+
+/* ========================================================================
+   18. FINE PRINT — DONATION DISCLOSURE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 5px 0 0 22px;
+
+    color: #D9AFA6;
+
+    font-family: var(--sb-body-font);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__fine-print::before {
+    content: "i";
+
+    position: absolute;
+
+    top: 4px;
+    left: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 16px;
+    height: 16px;
+
+    border: 1px solid rgba(255, 214, 67, .58);
+    border-radius: 50%;
+
+    background: rgba(255, 214, 67, .12);
+    color: var(--sb-yellow);
+
+    font-family: Georgia, serif;
+    font-size: 0.6875rem;
+    font-style: italic;
+    font-weight: 700;
+}
+
+
+/* ========================================================================
+   19. CLOSE — COMPACT DISMISS CONTROL
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 9px;
+    right: 9px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    border: 1px solid rgba(255, 214, 67, .53);
+    border-radius: 9px 2px 9px 2px;
+
+    background: #54232E;
+    color: #FFE4B0;
+
+    font-family: var(--sb-display-font);
+    font-size: 0.875rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: inset 0 1px 0 rgba(255, 214, 67, .09);
+
+    transition:
+        background .16s ease,
+        color .16s ease,
+        transform .16s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__close:hover {
+    transform: translateY(-1px);
+
+    border-color: var(--sb-yellow);
+
+    background: var(--sb-scarlet);
+    color: #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid var(--sb-yellow);
+    outline-offset: 3px;
+}
+
+
+/* ========================================================================
+   20. SUCCESS / ERROR
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-error {
+    padding: 11px 13px;
+
+    border: 1px solid #955C53;
+    border-left-width: 4px;
+    border-radius: 2px 9px 2px 9px;
+
+    background: #3D2029;
+    color: #FFEBDD;
+
+    font-size: 0.6875rem;
+    line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-success {
+    border-left-color: var(--sb-success);
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-error {
+    border-left-color: var(--sb-error);
+}
+
+
+/* ========================================================================
+   21. COMPATIBILITY
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================================================
+   22. TABLET — MAX 782PX
+   ======================================================================== */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] {
+        --rayslead-theme-headline-size: clamp(1.8125rem, 5vw, 2.625rem);
+        --rayslead-theme-offer-size: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__content {
+        gap: 11px;
+        padding: 66px 31px 42px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__content::before,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__content::after {
+        left: 31px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* ========================================================================
+   23. MOBILE — MAX 480PX
+   ======================================================================== */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] {
+        --rayslead-theme-font-size: 0.8125rem;
+        --rayslead-theme-headline-size: 1.8125rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.625em;
+        --rayslead-theme-offer-size: 1.4375rem;
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-field-size: 0.75em;
+        --rayslead-theme-cta-size: 0.6875em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__inner {
+        border-radius: 11px 3px 11px 3px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__inner::before {
+        top: -95px;
+        right: -105px;
+
+        width: 290px;
+        height: 290px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__content {
+        gap: 9px;
+        padding: 52px 15px 29px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__content::before {
+        top: 19px;
+        left: 15px;
+
+        font-size: 0.5rem;
+        letter-spacing: .01em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__content::after {
+        top: 18px;
+        left: 15px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__eyebrow {
+        min-height: 27px;
+        font-size: 0.5625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__headline {
+        max-width: 100%;
+        padding-bottom: 18px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__body {
+        padding: 11px 13px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__features {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 5px;
+        padding-top: 19px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__feature {
+        min-height: 35px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__media {
+        padding-bottom: 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__media::before {
+        font-size: 0.4375rem;
+        letter-spacing: .015em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__offer {
+	padding: 12px;
+}
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 44px;
+        width: 44px;
+
+        font-size: 1.25rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__coupon::after {
+        right: 7px;
+
+        padding: 4px 5px;
+
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 94px;
+        padding-left: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 35px;
+        padding: 7px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 65px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__cta {
+        grid-template-columns: 38px minmax(0, 1fr) 40px;
+
+        width: 100%;
+        min-height: 45px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                90deg,
+                #FFD643 0 38px,
+                #E7403E 38px 56%,
+                #ED6336 56% calc(100% - 40px),
+                #B72D3E calc(100% - 40px)
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__cta--primary::before {
+        width: 38px;
+        font-size: 1.25rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__cta--primary::after {
+        width: 40px;
+        font-size: 1.125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__close {
+        top: 7px;
+        right: 7px;
+
+        width: 27px;
+        height: 27px;
+    }
+}
+
+
+/* ========================================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ======================================================================== */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] {
+        --rayslead-theme-headline-size: 1.5625rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-offer-size: 1.3125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__content {
+        padding: 50px 10px 26px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__content::before,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__content::after {
+        left: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__content::before {
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__features::before {
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__offer {
+        padding-right: 45px;
+        padding-left: 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__coupon::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__cta {
+        grid-template-columns: 34px minmax(0, 1fr) 34px;
+        min-height: 43px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                90deg,
+                #FFD643 0 34px,
+                #E7403E 34px 56%,
+                #ED6336 56% calc(100% - 34px),
+                #B72D3E calc(100% - 34px)
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__cta--primary::before,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__cta--primary::after {
+        width: 34px;
+    }
+}
+
+
+/* ========================================================================
+   25. HIGH CONTRAST
+   ======================================================================== */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__inner {
+        border: 2px solid var(--sb-yellow);
+        border-top-width: 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__headline {
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__feature {
+        border-color: #FFD68C;
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area textarea {
+        border: 2px solid #FFD68C !important;
+        color: #FFFFFF !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area input[type="checkbox"],
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area input[type="radio"] {
+        border: 2px solid #FFD68C;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__cta--primary {
+        border: 2px solid #FFE8B4;
+    }
+}
+
+
+/* ========================================================================
+   26. REDUCED MOTION
+   ======================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] *,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] *::before,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__cta--primary:hover,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__close:hover,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+    .rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none;
+    }
+}
+
+/* RAYSLEAD FORM + TYPOGRAPHY CONTRACT COMPATIBILITY */
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayscontact-form {
+	display: grid;
+	gap: 5px;
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text, inherit);
+}
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayscontact-field { min-width: 0; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayscontact-control,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area textarea {
+	box-sizing: border-box;
+	max-width: 100%;
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area input[type="checkbox"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area input[type="radio"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area input[type="range"] {
+	accent-color: var(--rayslead-theme-primary, currentColor);
+}
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area input[type="file"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area input[type="color"] { max-width: 100%; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayscontact-control:focus,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area input:focus,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area textarea:focus { outline-offset: 2px; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayscontact-control:disabled,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area input:disabled,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area select:disabled,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area textarea:disabled { cursor: not-allowed; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayscontact-control:read-only,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area textarea[readonly] { cursor: default; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayscontact-control::placeholder { font-size: inherit; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] { font-size: var(--rayslead-theme-font-size, 1rem); line-height: 1.5; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__eyebrow { font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em); line-height: 1.3; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__headline { font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem); line-height: 1.1; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__body p { font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em); line-height: 1.55; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__feature { font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em); line-height: 1.45; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem); line-height: 1.05; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__coupon-code { font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em); line-height: 1.35; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__fine-print { font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em); line-height: 1.45; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayscontact-field > legend { font-size: clamp(0.75em, 0.8125em, 0.875em); line-height: 1.35; font-weight: 600; }
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area input[type="submit"],
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__cta {
+	width: auto;
+	max-width: 100%;
+	min-height: 42px;
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	font-weight: 650;
+}
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__headline { font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem); }
+	.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem); }
+}
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__headline { font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem); }
+	.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__offer-value { font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem); }
+	.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayscontact-control,
+	.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area textarea { font-size: 1rem; }
+}
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__headline { font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem); }
+	.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__offer-value { font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem); }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="scarlet-beacon-rescue-mission"] .rayslead-campaign__form-area {
+	background-color: rgba(111, 38, 43, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

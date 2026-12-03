@@ -1,0 +1,2562 @@
+
+/*
+===============================================================================
+RAYSLEAD THEME 07 — HAUNTED ROSE MASQUERADE
+===============================================================================
+Theme slug: haunted-rose-masquerade
+Design direction: Classic / Warm / Light
+Occasion: Halloween / Masquerade Ball / Enchanted Autumn Celebration
+
+COLOR PALETTE
+  Haunted Rose          #D85186
+  Masquerade Raspberry  #EF73A4
+  Enchanted Berry       #B73970
+  Antique Pumpkin Gold  #EBAE45
+  Haunted Emerald       #43B98A
+  Haunted Rose Ivory    #FFF0F5
+
+DESIGN CONCEPT
+  An elegant Halloween invitation inspired by rose-colored masquerade
+  masks, antique costume jewelry, enchanted floral arrangements,
+  theatrical velvet ribbons, and candlelit autumn costume balls.
+
+SIGNATURE DETAILS
+  • Ornamental rose-petal gradients and fine filigree-like borders
+  • A luminous antique-gold invitation crest
+  • Delicate dotted masquerade-bead dividers
+  • Slender editorial serif typography with balanced proportions
+  • Compact ribbon-tab feature tiles with separate icon compartments
+  • Vintage cameo-inspired offer treatment
+  • Perforated masquerade admission coupon
+  • Berry-and-gold theatrical CTA with a reserved arrow compartment
+  • Complete compact form system with accessible interaction states
+
+TYPOGRAPHY
+  Heading: Palatino Linotype / Book Antiqua / Palatino
+  Display: Baskerville / Georgia / Times New Roman
+  Body:    Candara / Segoe UI / Arial
+  UI:      Optima / Candara / Segoe UI
+  Mono:    Consolas / Courier New
+
+IMPLEMENTATION
+  Extended RAYSLEAD CSS contract V1.
+  Scope:
+  .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+
+  All ornamentation is generated with CSS gradients, borders,
+  shadows, pseudo-elements, and Unicode symbols.
+  No SVG, external images, external fonts, or canvas graphics.
+===============================================================================
+*/
+
+
+/* ============================================================================
+   01. THEME TOKENS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] {
+	--rayslead-theme-micro-size: 0.5625em;
+    --rayslead-theme-font:
+        Candara, "Segoe UI", Arial, sans-serif;
+    --rayslead-theme-heading-font:
+        "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    --rayslead-theme-display-font:
+        Baskerville, Georgia, "Times New Roman", serif;
+    --rayslead-theme-ui-font:
+        Optima, Candara, "Segoe UI", sans-serif;
+    --rayslead-theme-mono-font:
+        Consolas, "Courier New", monospace;
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --masque-rose: #D85186;
+    --masque-raspberry: #EF73A4;
+    --masque-berry: #B73970;
+    --masque-gold: #EBAE45;
+    --masque-emerald: #43B98A;
+    --masque-ivory: #FFF0F5;
+
+    --masque-ink: #642344;
+    --masque-plum: #812B55;
+    --masque-muted: #8C5970;
+    --masque-dark-gold: #986019;
+    --masque-deep-green: #18744F;
+    --masque-white: #FFFFFF;
+
+    --masque-rose-gradient:
+        linear-gradient(125deg, #B73970 0%, #D85186 54%, #EF73A4 100%);
+
+    --masque-gold-gradient:
+        linear-gradient(125deg, #C98725 0%, #EBAE45 58%, #F6CE78 100%);
+
+    --masque-emerald-gradient:
+        linear-gradient(120deg, #238B64, #43B98A);
+
+    --masque-shell:
+        radial-gradient(
+            ellipse at 90% 11%,
+            rgba(239, 115, 164, 0.24),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 7% 91%,
+            rgba(235, 174, 69, 0.16),
+            transparent 42%
+        ),
+        linear-gradient(
+            148deg,
+            #FFFDFC 0%,
+            #FFF0F5 58%,
+            #FFE6EF 100%
+        );
+
+    --rayslead-theme-bg: #FFF0F5;
+    --rayslead-theme-text: #642344;
+    --rayslead-theme-border: rgba(183, 57, 112, 0.33);
+    --rayslead-theme-primary: #D85186;
+    --rayslead-theme-accent: #EBAE45;
+    --rayslead-theme-success: #18744F;
+    --rayslead-theme-error: #BC3155;
+
+    --rayslead-theme-shell-background: var(--masque-shell);
+    --rayslead-theme-field-background: #FFFCFD;
+    --rayslead-theme-field-border: 1px solid rgba(183, 57, 112, 0.39);
+    --rayslead-theme-field-text: #642344;
+    --rayslead-theme-cta-background: var(--masque-rose-gradient);
+    --rayslead-theme-cta-text: #FFFFFF;
+
+    --rayslead-form-label-color: #812B55;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 700;
+    --rayslead-form-help-color: #8C5970;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #BC3155;
+
+    --rayslead-form-field-bg: #FFFCFD;
+    --rayslead-form-field-text: #642344;
+    --rayslead-form-field-placeholder: #AC8295;
+    --rayslead-form-field-border: 1px solid rgba(183, 57, 112, 0.39);
+    --rayslead-form-field-radius: 4px 10px 4px 10px;
+    --rayslead-form-field-shadow:
+        inset 0 -2px 0 rgba(239, 115, 164, 0.10),
+        0 2px 7px rgba(100, 35, 68, 0.035);
+
+    --rayslead-form-hover-border: #B73970;
+    --rayslead-form-focus-border: #B73970;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(239, 115, 164, 0.22);
+
+    --rayslead-form-choice-bg: #FFFFFF;
+    --rayslead-form-choice-border: 1px solid #B73970;
+    --rayslead-form-choice-active: #B73970;
+    --rayslead-form-choice-check: #FFFFFF;
+
+    --rayslead-form-disabled-bg: #F2E5EB;
+    --rayslead-form-disabled-text: #A18C97;
+
+    --rayslead-form-error: #BC3155;
+    --rayslead-form-error-bg: #FFF0F2;
+    --rayslead-form-success: #18744F;
+    --rayslead-form-success-bg: #E9F9F1;
+    --rayslead-form-warning: #986019;
+
+    --rayslead-form-submit-bg: var(--masque-rose-gradient);
+    --rayslead-form-submit-text: #FFFFFF;
+    --rayslead-form-submit-border: 1px solid #982A60;
+    --rayslead-form-submit-radius: 5px 13px 5px 13px;
+    --rayslead-form-submit-shadow:
+        0 3px 0 #982A60,
+        0 9px 17px rgba(183, 57, 112, 0.20);
+
+    --rayslead-form-upload-bg:
+        linear-gradient(130deg, #FFFFFF, #FFF0F5);
+    --rayslead-form-upload-border:
+        1px dashed rgba(183, 57, 112, 0.62);
+    --rayslead-form-section-border:
+        rgba(183, 57, 112, 0.25);
+
+    box-sizing: border-box;
+    background: var(--masque-ivory);
+    color: var(--masque-ink);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-font-size);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] *,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] *::before,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================================
+   02. MAIN SHELL — ENCHANTED BALL INVITATION
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    overflow: hidden;
+
+    border: 1px solid rgba(183, 57, 112, 0.46);
+    border-radius: 26px 6px 26px 6px;
+
+    background: var(--rayslead-theme-shell-background);
+    color: var(--masque-ink);
+
+    box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.94),
+        0 0 0 5px rgba(235, 174, 69, 0.39),
+        0 23px 48px rgba(100, 35, 68, 0.15);
+}
+
+/* Antique-gold and raspberry ribbon trim */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__inner::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+
+    height: 12px;
+
+    background:
+        repeating-linear-gradient(
+            115deg,
+            #B73970 0 11px,
+            #EF73A4 11px 18px,
+            #EBAE45 18px 21px,
+            #FFF0F5 21px 25px
+        );
+
+    border-bottom: 2px solid rgba(152, 96, 25, 0.35);
+    pointer-events: none;
+}
+
+/* Enchanted petal geometry: decorative, never text-bearing */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__inner::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+
+    top: 34px;
+    right: -93px;
+
+    width: 290px;
+    height: 290px;
+
+    border: 1px solid rgba(183, 57, 112, 0.12);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse 25% 42% at 50% 15%,
+            rgba(239, 115, 164, 0.19),
+            transparent 95%
+        ),
+        radial-gradient(
+            ellipse 25% 42% at 85% 50%,
+            rgba(216, 81, 134, 0.16),
+            transparent 95%
+        ),
+        radial-gradient(
+            ellipse 25% 42% at 50% 85%,
+            rgba(235, 174, 69, 0.13),
+            transparent 95%
+        ),
+        radial-gradient(
+            ellipse 25% 42% at 15% 50%,
+            rgba(67, 185, 138, 0.12),
+            transparent 95%
+        ),
+        repeating-conic-gradient(
+            from 15deg,
+            transparent 0deg 25deg,
+            rgba(183, 57, 112, 0.065) 25deg 28deg,
+            transparent 28deg 45deg
+        );
+
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 770px);
+    max-height: min(92vh, 960px);
+    margin: 4vh auto;
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+
+/* ============================================================================
+   03. CONTENT STRUCTURE AND PEARL-CHAIN SEPARATOR
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 47px 39px 34px;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__content::before {
+    content: "✦  ❦  ✦";
+    position: absolute;
+    top: 23px;
+    right: 25px;
+
+    color: var(--masque-berry);
+    font-family: var(--rayslead-theme-display-font);
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+
+    pointer-events: none;
+}
+
+/* Delicate beaded divider */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__content::after {
+    content: "";
+    display: block;
+    align-self: stretch;
+
+    height: 10px;
+    margin-top: 3px;
+
+    background:
+        radial-gradient(
+            circle,
+            #EBAE45 0 2px,
+            transparent 2.5px
+        ) left center / 13px 8px repeat-x,
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(183, 57, 112, 0.40),
+            transparent
+        ) center center / 100% 1px no-repeat;
+
+    pointer-events: none;
+}
+
+
+/* ============================================================================
+   04. EYEBROW — GOLD MASQUERADE CREST
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__eyebrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 30px;
+
+    margin: 0;
+    padding: 6px 14px 6px 39px;
+
+    border: 1px solid rgba(152, 96, 25, 0.47);
+    border-radius: 3px 16px 3px 16px;
+
+    background:
+        linear-gradient(
+            115deg,
+            #FFF4DB,
+            #FFFFFF 65%,
+            #FFE9F0
+        );
+
+    color: var(--masque-plum);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.84),
+        3px 3px 0 rgba(216, 81, 134, 0.19);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__eyebrow::before {
+    content: "❦";
+    position: absolute;
+    top: 50%;
+    left: 7px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    border: 1px solid rgba(152, 96, 25, 0.45);
+    border-radius: 50%;
+
+    background: var(--masque-gold-gradient);
+    color: #642344;
+
+    font-family: Georgia, serif;
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+
+
+/* ============================================================================
+   05. HEADLINE — CLASSIC MASQUERADE EDITORIAL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__headline {
+    position: relative;
+    max-width: 18em;
+
+    margin: 0;
+    padding-bottom: 19px;
+
+    color: var(--masque-ink);
+
+    font-family: var(--rayslead-theme-heading-font);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.13;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__headline strong {
+    color: var(--masque-berry);
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__headline em {
+    color: #A76A19;
+    font-weight: 400;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__headline::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: min(226px, 87%);
+    height: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #B73970 0 44%,
+            #EF73A4 44% 66%,
+            #EBAE45 66% 85%,
+            #43B98A 85% 100%
+        ) left top / 100% 2px no-repeat,
+        radial-gradient(
+            circle,
+            #D85186 0 1.4px,
+            transparent 2px
+        ) left bottom / 11px 5px repeat-x;
+}
+
+
+/* ============================================================================
+   06. BODY — VINTAGE INVITATION NOTE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__body {
+    position: relative;
+
+    margin: 0;
+    padding: 12px 15px;
+
+    border: 1px solid rgba(183, 57, 112, 0.24);
+    border-left: 3px solid var(--masque-gold);
+    border-radius: 3px 13px 3px 13px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(216, 81, 134, 0.9) 0 1px,
+            transparent 1px 15px
+        ),
+        linear-gradient(
+            120deg,
+            #FFFFFF,
+            #FFF3F7
+        );
+
+    color: var(--masque-ink);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.56;
+
+    box-shadow: 0 5px 13px rgba(100, 35, 68, 0.045);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__body strong {
+    color: var(--masque-berry);
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__body p {
+    color: inherit;
+    font: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================================
+   07. FEATURES — COMPACT MASQUERADE RIBBON TABS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__feature {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 36px;
+
+    padding: 4px 9px 4px 5px;
+
+    border: 1px solid rgba(183, 57, 112, 0.29);
+    border-radius: 4px 12px 4px 12px;
+
+    background:
+        linear-gradient(
+            115deg,
+            #FFFFFF,
+            #FFF0F5
+        );
+
+    color: var(--masque-ink);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(239, 115, 164, 0.12),
+        0 3px 8px rgba(100, 35, 68, 0.035);
+
+    transition:
+        border-color 160ms ease,
+        transform 160ms ease;
+}
+
+/* Icons occupy their own grid column; never overlap feature text. */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__feature::before {
+    content: "✦";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+
+    border: 1px solid rgba(255, 255, 255, 0.60);
+    border-radius: 50% 50% 3px 50%;
+
+    background: var(--masque-rose-gradient);
+    color: #FFFFFF;
+
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__feature:nth-child(3n + 2)::before {
+    content: "❦";
+    border-radius: 50% 3px 50% 50%;
+    background: var(--masque-gold-gradient);
+    color: var(--masque-ink);
+    font-size: 0.9375rem;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__feature:nth-child(3n)::before {
+    content: "✓";
+    border-radius: 3px 50% 50% 50%;
+    background: var(--masque-emerald-gradient);
+    font-size: 0.6875rem;
+    font-weight: 800;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-2px);
+    border-color: var(--masque-berry);
+}
+
+
+/* ============================================================================
+   08. MEDIA — ANTIQUE PORTRAIT FRAME
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__media {
+    padding: 9px;
+
+    border: 1px solid rgba(152, 96, 25, 0.62);
+    border-radius: 30px 5px 30px 5px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #EBAE45,
+            #FFF0D1 31%,
+            #D85186 63%,
+            #B73970
+        );
+
+    box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.90),
+        0 15px 27px rgba(100, 35, 68, 0.15);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__media::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 14px;
+
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-radius: 24px 3px 24px 3px;
+
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__media::after {
+    content: "❦  MASQUERADE";
+    position: absolute;
+    z-index: 3;
+    right: 13px;
+    bottom: -10px;
+
+    padding: 7px 12px;
+
+    border: 1px solid #982A60;
+    border-radius: 3px 12px 3px 12px;
+
+    background: var(--masque-rose-gradient);
+    color: #FFFFFF;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.05em;
+
+    box-shadow: 3px 3px 0 rgba(235, 174, 69, 0.55);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border-radius: 24px 3px 24px 3px;
+}
+
+
+/* ============================================================================
+   09. OFFER — VINTAGE CAMEO PLAQUE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__offer {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 10px 14px 10px 9px;
+	border: 1px solid rgba(183, 57, 112, 0.42);
+	border-radius: 21px 4px 21px 4px;
+	background: radial-gradient(
+            ellipse at 93% 17%,
+            rgba(235, 174, 69, 0.9),
+            transparent 43%
+        ),
+        linear-gradient(
+            120deg,
+            #FFE5EF,
+            #FFFFFF 60%,
+            #FFF0F5
+        );
+	box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.83),
+        0 7px 16px rgba(100, 35, 68, 0.075);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: var(--masque-ink);
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.12;
+	letter-spacing: -0.035em;
+	overflow-wrap: normal;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__offer-value strong {
+    color: var(--masque-berry);
+    font-weight: 600;
+}
+
+
+/* ============================================================================
+   10. COUPON — MASQUERADE ADMISSION TICKET
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__coupon {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+
+    min-height: 47px;
+    overflow: hidden;
+
+    border: 1px dashed rgba(183, 57, 112, 0.67);
+    border-radius: 4px 14px 4px 14px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(239, 115, 164, 0.9) 0 12px,
+            transparent 12px 24px
+        ),
+        #FFFFFF;
+
+    box-shadow: 0 4px 11px rgba(100, 35, 68, 0.055);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__coupon::before {
+    content: "✦";
+    display: flex;
+    flex: 0 0 47px;
+    align-items: center;
+    justify-content: center;
+
+    border-right: 1px dashed rgba(255, 255, 255, 0.60);
+
+    background: var(--masque-rose-gradient);
+    color: #FFFFFF;
+
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__coupon::after {
+    content: "❦";
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    color: #A76A19;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    padding: 8px 34px 8px 13px;
+
+    color: var(--masque-ink);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================================
+   11. FORM AREA AND WRAPPER RESETS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    width: 100%;
+    padding: 3px 0;
+
+    color: var(--masque-ink);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    background-image: none !important;
+
+    color: var(--masque-ink) !important;
+    box-shadow: none !important;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+
+    background: transparent;
+    box-shadow: none;
+}
+
+
+/* ============================================================================
+   12. FORM LABELS AND REQUIRED MARKERS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+    margin: 0 0 3px;
+
+    color: var(--rayslead-form-label-color);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.3;
+    letter-spacing: 0.035em;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* ============================================================================
+   13. TEXT INPUTS, SELECTS AND TEXTAREAS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 39px;
+
+    padding: 7px 11px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: var(--rayslead-form-field-radius);
+
+    background: var(--rayslead-form-field-bg);
+    color: var(--rayslead-form-field-text);
+    -webkit-text-fill-color: var(--rayslead-form-field-text);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease,
+        background-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input:is(
+    [type="text"],
+    [type="email"],
+    [type="tel"],
+    [type="url"],
+    [type="search"],
+    [type="password"],
+    [type="number"]
+) {
+    caret-color: var(--masque-berry);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area select option {
+    background: #FFFFFF;
+    color: var(--masque-ink);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 88px;
+    padding: 6px 9px;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area select:hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area textarea:hover:not(:disabled) {
+    border-color: var(--rayslead-form-hover-border);
+    background-color: #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):focus,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+    border-color: var(--rayslead-form-focus-border);
+
+    background-color: #FFFFFF;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(235, 174, 69, 0.68),
+        var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid var(--masque-berry);
+    outline-offset: 2px;
+}
+
+
+/* ============================================================================
+   14. CHECKBOXES AND RADIO BUTTONS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+    flex: 0 0 17px;
+
+    width: 17px;
+    height: 17px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 3px 7px 3px 7px;
+
+    background: var(--rayslead-form-choice-bg);
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="checkbox"]:hover {
+    border-color: var(--masque-berry);
+    background: #FFE9F1;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #982A60;
+    background: var(--masque-rose-gradient);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFFFFF;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 17px;
+
+    width: 17px;
+    height: 17px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 50%;
+
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="radio"]:hover {
+    border-color: var(--masque-berry);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: var(--masque-berry);
+    background: var(--masque-berry);
+
+    box-shadow: inset 0 0 0 4px #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input:is(
+    [type="checkbox"],
+    [type="radio"]
+):focus-visible {
+    outline: none;
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+
+    color: var(--masque-ink);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+    margin: 0;
+    cursor: pointer;
+}
+
+
+/* ============================================================================
+   15. CUSTOM TOGGLE SWITCH
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    width: 44px;
+    height: 23px;
+    padding: 2px;
+
+    border: 1px solid rgba(183, 57, 112, 0.52);
+    border-radius: 13px;
+
+    background: #F2D7E2;
+    cursor: pointer;
+
+    transition:
+        background 160ms ease,
+        border-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    width: 17px;
+    height: 17px;
+
+    border-radius: 50%;
+
+    background: #FFFFFF;
+    box-shadow: 0 2px 5px rgba(100, 35, 68, 0.19);
+
+    transition: transform 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rayslead-form-toggle:hover {
+    border-color: var(--masque-berry);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"] {
+    border-color: var(--masque-berry);
+    background: var(--masque-rose-gradient);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"]::after {
+    transform: translateX(21px);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rayslead-form-toggle:focus-visible {
+    outline: none;
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* ============================================================================
+   16. FILE UPLOAD AND DROP ZONES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 6px 8px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 4px 11px 4px 11px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: var(--masque-ink);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 10px;
+
+    border: 1px solid #982A60;
+    border-radius: 4px 9px 4px 9px;
+
+    background: var(--masque-rose-gradient);
+    color: #FFFFFF;
+
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button:hover {
+    background: var(--masque-berry);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="file"]:hover {
+    border-color: var(--masque-berry);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 12px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 4px 12px 4px 12px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(239, 115, 164, 0.9) 0 12px,
+            transparent 12px 24px
+        ),
+        #FFFFFF;
+
+    color: var(--masque-ink);
+
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    text-align: center;
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .file-drop-zone:hover,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: var(--masque-berry);
+    background: #FFE6EF;
+
+    box-shadow: 0 0 0 3px rgba(235, 174, 69, 0.20);
+}
+
+
+/* ============================================================================
+   17. RANGE, COLOR, DATE AND TIME CONTROLS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    height: 18px;
+    margin: 4px 0;
+
+    background: transparent;
+    accent-color: var(--masque-berry);
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 6px;
+
+    background: linear-gradient(
+        90deg,
+        #B73970,
+        #EF73A4 65%,
+        #EBAE45
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 16px;
+    height: 16px;
+    margin-top: -5px;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    background: var(--masque-berry);
+    box-shadow: 0 0 0 1px var(--masque-berry);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 6px;
+
+    background: linear-gradient(
+        90deg,
+        #B73970,
+        #EF73A4 65%,
+        #EBAE45
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    background: var(--masque-berry);
+    box-shadow: 0 0 0 1px var(--masque-berry);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 45px;
+    height: 34px;
+    padding: 2px;
+
+    border: 1px solid rgba(183, 57, 112, 0.45);
+    border-radius: 7px;
+
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input:is(
+    [type="date"],
+    [type="time"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"]
+) {
+    color-scheme: light;
+}
+
+
+/* ============================================================================
+   18. READONLY, DISABLED AND AUTOFILL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #F5E8EE;
+    cursor: default;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area :disabled {
+    color: var(--rayslead-form-disabled-text);
+    -webkit-text-fill-color: var(--rayslead-form-disabled-text);
+
+    cursor: not-allowed;
+    opacity: 0.72;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input:disabled:not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area select:disabled,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area textarea:disabled {
+    background: var(--rayslead-form-disabled-bg);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--masque-ink);
+    caret-color: var(--masque-berry);
+    -webkit-box-shadow: 0 0 0 1000px #FFFCFD inset;
+}
+
+
+/* ============================================================================
+   19. HELP TEXT, PREFIXES, SUFFIXES AND INPUT GROUPS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-help-color);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 10px;
+
+    border: 1px solid rgba(183, 57, 112, 0.39);
+
+    background: #FCE0EB;
+    color: var(--masque-ink);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .input-group > .input-prefix:first-child {
+    border-radius: 4px 0 0 9px;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .input-group > .input-suffix:last-child {
+    border-radius: 0 9px 4px 0;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .input-group > .input-prefix + input,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .input-group > .input-prefix + select {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .input-group > input:not(:last-child),
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .input-group > select:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+
+/* ============================================================================
+   20. FIELDSETS, LEGENDS AND COMPACT ROWS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 9px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 6px;
+    padding: 0 10px 0 0;
+
+    color: var(--masque-plum);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 8px;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ============================================================================
+   21. BUTTON, IMAGE AND ICON CHOICES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(183, 57, 112, 0.42);
+    border-radius: 4px 11px 4px 11px;
+
+    background: linear-gradient(115deg, #FFFFFF, #FFE9F1);
+    color: var(--masque-ink);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    cursor: pointer;
+
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        background 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .button-choice:hover,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .image-choice:hover,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .icon-choice:hover {
+    transform: translateY(-1px);
+    border-color: var(--masque-berry);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: #982A60;
+    background: var(--masque-rose-gradient);
+    color: #FFFFFF;
+
+    box-shadow: 3px 3px 0 rgba(235, 174, 69, 0.47);
+}
+
+
+/* ============================================================================
+   22. FORM SUBMIT, RESET AND REPEATER BUTTONS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 41px;
+
+    padding: 9px 21px;
+
+    border: var(--rayslead-form-submit-border);
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg);
+    color: var(--rayslead-form-submit-text);
+    -webkit-text-fill-color: var(--rayslead-form-submit-text);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area button[type="submit"]:hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="submit"]:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.055);
+
+    box-shadow:
+        0 4px 0 #982A60,
+        0 12px 20px rgba(183, 57, 112, 0.25);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area button[type="submit"]:active:not(:disabled),
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="submit"]:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #982A60;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 10px;
+
+    border: 1px solid rgba(183, 57, 112, 0.43);
+    border-radius: 7px;
+
+    background: #FBE3ED;
+    color: var(--masque-ink);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    cursor: pointer;
+}
+
+
+/* ============================================================================
+   23. VALIDATION AND FEEDBACK STATES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(188, 49, 85, 0.68),
+        0 0 0 2px rgba(188, 49, 85, 0.13) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(67, 185, 138, 0.84),
+        0 0 0 2px rgba(67, 185, 138, 0.17) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-error);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-success);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 9px 11px;
+
+    border-radius: 4px 11px 4px 11px;
+
+    font-size: 0.6875rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid rgba(24, 116, 79, 0.42);
+    background: var(--rayslead-form-success-bg);
+    color: #18744F;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid rgba(188, 49, 85, 0.42);
+    background: var(--rayslead-form-error-bg);
+    color: #9B2848;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid rgba(152, 96, 25, 0.42);
+    background: #FFF5DF;
+    color: #986019;
+}
+
+
+/* ============================================================================
+   24. LOADING, RATINGS, SIGNATURE AND CAPTCHA
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: 0.64;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area [aria-busy="true"] {
+    cursor: wait;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rating-stars {
+    color: #A76A19;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #E8CBD8;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 100px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: 4px 11px 4px 11px;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent 78%,
+            rgba(183, 57, 112, 0.9) 78% 79%,
+            transparent 79%
+        ),
+        #FFFFFF;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 4px 0;
+    overflow: hidden;
+}
+
+
+/* ============================================================================
+   25. CONDITIONAL FIELDS, REPEATERS, SCALES AND OTP
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 8px;
+
+    border: 1px dashed var(--rayslead-form-section-border);
+    border-radius: 4px 10px 4px 10px;
+
+    background: linear-gradient(115deg, #FFFFFF, #FFF0F5);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    padding: 4px 7px;
+
+    border: 1px solid rgba(188, 49, 85, 0.34);
+    border-radius: 6px;
+
+    background: #FFF0F2;
+    color: #9B2848;
+
+    font-size: 0.625rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+
+    max-width: 320px;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+    padding-right: 3px;
+    padding-left: 3px;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-weight: 700;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__form-area input[type="hidden"] {
+    display: none !important;
+}
+
+
+/* ============================================================================
+   26. PRIMARY CTA — THEATRICAL ROSE AND GOLD
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+    padding: 10px 63px;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.055em;
+
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid #982A60;
+    border-radius: 5px 17px 5px 17px;
+
+    background: var(--rayslead-theme-cta-background);
+    color: var(--rayslead-theme-cta-text);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        0 4px 0 #982A60,
+        0 13px 23px rgba(183, 57, 112, 0.23);
+}
+
+/* Left decorative crest occupies reserved padding */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__cta--primary::before {
+    content: "❦";
+    position: absolute;
+    top: 50%;
+    left: 11px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.13);
+    color: #FFFFFF;
+
+    font-family: Georgia, serif;
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+
+/* Gold arrow compartment occupies its own right-hand region */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__cta--primary::after {
+    content: "→";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+
+    border-left: 1px solid rgba(255, 255, 255, 0.40);
+    border-radius: 0 15px 4px 0;
+
+    background: var(--masque-gold-gradient);
+    color: var(--masque-ink);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__cta:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.055);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__cta--primary:hover {
+    box-shadow:
+        0 5px 0 #982A60,
+        0 16px 28px rgba(183, 57, 112, 0.29);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__cta:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #982A60;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__cta:focus-visible {
+    outline: 3px solid #986019;
+    outline-offset: 4px;
+}
+
+
+/* ============================================================================
+   27. FINE PRINT AND CLOSE BUTTON
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 3px 0 0 18px;
+
+    color: var(--masque-muted);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__fine-print::before {
+    content: "✦";
+    position: absolute;
+    top: 3px;
+    left: 0;
+
+    color: var(--masque-deep-green);
+    font-size: 0.75rem;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+    top: 18px;
+    right: 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    padding: 0;
+
+    border: 1px solid rgba(183, 57, 112, 0.51);
+    border-radius: 4px 13px 4px 13px;
+
+    background: #FFFFFF;
+    color: var(--masque-ink);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow: 3px 3px 0 rgba(235, 174, 69, 0.43);
+
+    transition:
+        background 160ms ease,
+        border-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__close:hover {
+    border-color: var(--masque-berry);
+    background: #FFE9F1;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-campaign__close:focus-visible {
+    outline: 3px solid #986019;
+    outline-offset: 3px;
+}
+
+
+/* ============================================================================
+   28. CAMPAIGN SUCCESS AND ERROR PANELS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-error {
+    padding: 11px 13px;
+
+    border-radius: 4px 13px 4px 13px;
+
+    font-family: var(--rayslead-theme-font);
+    font-size: 0.75rem;
+    line-height: 1.45;
+
+    box-shadow: 0 5px 13px rgba(100, 35, 68, 0.05);
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-success {
+    border: 1px solid rgba(24, 116, 79, 0.42);
+    border-left: 4px solid #43B98A;
+
+    background: #E9F9F1;
+    color: #18744F;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+.rayslead-error {
+    border: 1px solid rgba(188, 49, 85, 0.42);
+    border-left: 4px solid #BC3155;
+
+    background: #FFF0F2;
+    color: #9B2848;
+}
+
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* ============================================================================
+   29. TABLET RESPONSIVENESS
+   ============================================================================ */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] {
+        --rayslead-theme-headline-size: clamp(1.6875rem, 5vw, 2.4375rem);
+        --rayslead-theme-offer-size: clamp(1.5625rem, 4.5vw, 2.1875rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__content {
+        gap: 11px;
+        padding: 47px 27px 30px;
+    }
+}
+
+
+/* ============================================================================
+   30. COMPACT FORM RESPONSIVENESS
+   ============================================================================ */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 70px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area .file-drop-zone {
+        padding: 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area .otp-fields {
+        gap: 3px;
+    }
+}
+
+
+/* ============================================================================
+   31. MOBILE CAMPAIGN LAYOUT
+   ============================================================================ */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] {
+        --rayslead-theme-eyebrow-size: 0.5625em;
+        --rayslead-theme-headline-size: clamp(1.5625rem, 7vw, 2.1875rem);
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.6875em;
+        --rayslead-theme-offer-size: clamp(1.4375rem, 6vw, 2rem);
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-cta-size: 0.6875em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__inner {
+        border-radius: 18px 5px 18px 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__inner::before {
+        height: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__inner::after {
+        width: 210px;
+        height: 210px;
+        opacity: 0.43;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__content {
+        gap: 10px;
+        padding: 48px 18px 24px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__content::before {
+        top: 19px;
+        right: 13px;
+        font-size: 0.625rem;
+        letter-spacing: 3px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__headline {
+        padding-bottom: 15px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__body {
+        padding: 10px 11px;
+        line-height: 1.52;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__features {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__feature {
+        min-height: 32px;
+        padding: 4px 8px 4px 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 9px;
+}
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__coupon {
+        min-height: 42px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 42px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__coupon-code {
+        padding: 7px 30px 7px 10px;
+        letter-spacing: 0.025em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__cta {
+        width: 100%;
+        min-height: 49px;
+        padding: 9px 51px;
+        letter-spacing: 0.025em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__cta--primary::before {
+        left: 9px;
+        width: 24px;
+        height: 24px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__cta--primary::after {
+        width: 41px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__close {
+        top: 14px;
+        right: 12px;
+        width: 30px;
+        height: 30px;
+    }
+}
+
+
+/* ============================================================================
+   32. EXTRA-SMALL DEVICES
+   ============================================================================ */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] {
+        --rayslead-theme-headline-size: clamp(1.4375rem, 7.2vw, 1.875rem);
+        --rayslead-theme-offer-size: clamp(1.3125rem, 6.2vw, 1.75rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__content {
+        padding: 47px 12px 21px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__feature {
+        grid-template-columns: 22px minmax(0, 1fr);
+        gap: 7px;
+        min-height: 31px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__feature::before {
+        width: 22px;
+        height: 22px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__coupon-code {
+        font-size: 0.625rem;
+        letter-spacing: 0.015em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__cta {
+        min-height: 46px;
+        padding: 8px 44px;
+        font-size: 0.625rem;
+    }
+}
+
+
+/* ============================================================================
+   33. HIGH-CONTRAST ACCESSIBILITY
+   ============================================================================ */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__inner {
+        border-width: 2px;
+        border-color: var(--masque-ink);
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__feature {
+        border-color: var(--masque-ink);
+        color: #642344;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area textarea {
+        border-width: 2px;
+        border-color: var(--masque-ink);
+        color: #642344;
+        -webkit-text-fill-color: #642344;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area input[type="checkbox"],
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area input[type="radio"],
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area .rayslead-form-toggle {
+        border-width: 2px;
+        border-color: var(--masque-ink);
+    }
+}
+
+
+/* ============================================================================
+   34. REDUCED-MOTION ACCESSIBILITY
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] *,
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] *::before,
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__cta:hover,
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area .button-choice:hover,
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area .image-choice:hover,
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area .icon-choice:hover,
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+    .rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] input,
+	.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] select,
+	.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] textarea,
+	.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="haunted-rose-masquerade"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 255, 255, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

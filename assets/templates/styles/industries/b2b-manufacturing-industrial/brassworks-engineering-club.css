@@ -1,0 +1,3496 @@
+/**
+ * Ray's Lead Capture — Style: Brassworks Engineering Club
+ * RAYSLEAD Extended CSS Contract: v1
+ */
+
+/* ==========================================================
+   1. THEME TOKENS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+	--rayslead-theme-font:
+		"Franklin Gothic Book",
+		"Arial",
+		sans-serif;
+
+	--rayslead-theme-heading-font:
+		"Rockwell",
+		"Courier New",
+		Georgia,
+		serif;
+
+	--rayslead-theme-display-font:
+		"Trebuchet MS",
+		"Arial Narrow",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-ui-font:
+		"Verdana",
+		"Geneva",
+		sans-serif;
+
+	--rayslead-theme-mono-font:
+		"Consolas",
+		"Lucida Console",
+		monospace;
+
+	--rayslead-theme-font-size: 1rem;
+	--rayslead-theme-eyebrow-size: 0.75em;
+	--rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+	--rayslead-theme-body-size: 1em;
+	--rayslead-theme-feature-size: 0.8125em;
+	--rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+	--rayslead-theme-coupon-size: 0.875em;
+	--rayslead-theme-field-size: 1em;
+	--rayslead-theme-cta-size: 0.875em;
+	--rayslead-theme-fine-print-size: 0.75em;
+
+	--engineering-brass: #C0913C;
+	--engineering-brass-dark: #91672A;
+	--engineering-brass-light: #D8AA4D;
+
+	--burnished-bronze: #936437;
+	--burnished-bronze-dark: #6F472A;
+	--burnished-bronze-light: #B47B40;
+
+	--machine-walnut: #6E4C39;
+	--machine-walnut-dark: #4D342A;
+	--machine-walnut-light: #8C6043;
+
+	--polished-gold: #E2B94F;
+	--polished-gold-light: #F0CF69;
+	--polished-gold-dark: #B8892E;
+
+	--copper-glow: #DE713B;
+	--copper-glow-light: #EF8950;
+	--copper-glow-dark: #AC4F29;
+
+	--workshop-espresso: #30231F;
+	--workshop-espresso-deep: #211715;
+	--workshop-espresso-black: #17100F;
+	--workshop-espresso-soft: #443029;
+
+	--machined-cream: #F0DDAE;
+	--machined-paper: #E7CF98;
+	--machined-ink: #39271F;
+
+	--rayslead-theme-bg: var(--workshop-espresso);
+	--rayslead-theme-text: #F0DDAE;
+	--rayslead-theme-border: rgba(226, 185, 79, 0.48);
+	--rayslead-theme-primary: var(--engineering-brass);
+	--rayslead-theme-accent: var(--copper-glow);
+	--rayslead-theme-success: #9CB85A;
+	--rayslead-theme-error: #E36A51;
+
+	--rayslead-theme-shell-background:
+		radial-gradient(
+			circle at 82% 12%,
+			rgba(226, 185, 79, 0.19) 0 2px,
+			transparent 3px
+		),
+		radial-gradient(
+			circle at 14% 83%,
+			rgba(222, 113, 59, 0.18) 0 2px,
+			transparent 3px
+		),
+		repeating-linear-gradient(
+			135deg,
+			rgba(192, 145, 60, 0.035) 0 1px,
+			transparent 1px 13px
+		),
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 57px,
+			rgba(226, 185, 79, 0.035) 57px 58px
+		),
+		linear-gradient(
+			115deg,
+			#382821 0%,
+			#30231F 47%,
+			#251A18 100%
+		);
+
+	--rayslead-theme-field-background: #F0DDAE;
+	--rayslead-theme-field-border: 1px solid #936437;
+	--rayslead-theme-field-text: #39271F;
+	--rayslead-theme-cta-background: var(--engineering-brass);
+	--rayslead-theme-cta-text: #241714;
+
+	/* FORM STYLING CONTRACT V1 */
+
+	--rayslead-form-label-color: #F0DDAE;
+	--rayslead-form-label-size: 0.8125em;
+	--rayslead-form-label-weight: 600;
+	--rayslead-form-help-color: #D0AF74;
+	--rayslead-form-help-size: 0.75em;
+	--rayslead-form-required-color: #EF8950;
+
+	--rayslead-form-field-bg: #E9D39F;
+	--rayslead-form-field-text: #39271F;
+	--rayslead-form-field-placeholder: #80644D;
+	--rayslead-form-field-border: 1px solid #936437;
+	--rayslead-form-field-radius: 2px;
+	--rayslead-form-field-shadow:
+		inset 0 1px 0 rgba(255, 248, 218, 0.65),
+		inset 4px 0 0 rgba(192, 145, 60, 0.18),
+		2px 2px 0 rgba(23, 16, 15, 0.30);
+
+	--rayslead-form-hover-border: #C0913C;
+	--rayslead-form-focus-border: #E2B94F;
+	--rayslead-form-focus-ring: 0 0 0 3px rgba(226, 185, 79, 0.15);
+
+	--rayslead-form-choice-bg: #E9D39F;
+	--rayslead-form-choice-border: 1px solid #936437;
+	--rayslead-form-choice-active: #DE713B;
+	--rayslead-form-choice-check: #FFF1C9;
+
+	--rayslead-form-disabled-bg: #8D765D;
+	--rayslead-form-disabled-text: #554338;
+
+	--rayslead-form-error: #E36A51;
+	--rayslead-form-error-bg: rgba(227, 106, 81, 0.13);
+	--rayslead-form-success: #9CB85A;
+	--rayslead-form-success-bg: rgba(156, 184, 90, 0.13);
+	--rayslead-form-warning: #E2B94F;
+
+	--rayslead-form-submit-bg:
+		linear-gradient(
+			90deg,
+			#6E4C39 0 43px,
+			#C0913C 43px calc(100% - 42px),
+			#DE713B calc(100% - 42px)
+		);
+
+	--rayslead-form-submit-text: #241714;
+	--rayslead-form-submit-border: 1px solid #E2B94F;
+	--rayslead-form-submit-radius: 2px;
+	--rayslead-form-submit-shadow:
+		0 4px 0 #6F472A,
+		0 8px 0 #211715,
+		0 13px 22px rgba(18, 10, 8, 0.27);
+
+	--rayslead-form-upload-bg: rgba(192, 145, 60, 0.07);
+	--rayslead-form-upload-border: 1px dashed rgba(226, 185, 79, 0.66);
+	--rayslead-form-section-border: rgba(192, 145, 60, 0.30);
+
+	box-sizing: border-box;
+
+	background: var(--workshop-espresso);
+	color: var(--rayslead-theme-text);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-font-size);
+}
+
+
+/* ==========================================================
+   2. UNIVERSAL BOX SIZING
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] *,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] *::before,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] *::after {
+	box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   3. CAMPAIGN SHELL
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__inner {
+	position: relative;
+	isolation: isolate;
+
+	width: 100%;
+
+	overflow: hidden;
+
+	border: 1px solid var(--engineering-brass);
+	border-radius: 3px;
+
+	background-color: var(--workshop-espresso);
+	background-image: var(--rayslead-theme-shell-background);
+
+	color: var(--rayslead-theme-text);
+
+	box-shadow:
+		inset 0 0 0 4px var(--workshop-espresso-deep),
+		inset 0 0 0 5px rgba(226, 185, 79, 0.34),
+		inset 0 0 0 8px rgba(110, 76, 57, 0.38),
+		7px 7px 0 var(--machine-walnut-dark),
+		11px 11px 0 var(--workshop-espresso-black),
+		0 26px 48px rgba(16, 8, 7, 0.37);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__inner::before {
+	content: "BW";
+
+	position: absolute;
+	z-index: 1;
+
+	top: 18px;
+	right: 21px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 48px;
+	height: 48px;
+
+	border: 2px solid var(--polished-gold);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			var(--workshop-espresso-deep) 0 35%,
+			transparent 36% 45%,
+			var(--burnished-bronze) 46% 52%,
+			var(--engineering-brass) 53% 67%,
+			var(--workshop-espresso-deep) 68%
+		);
+
+	color: var(--polished-gold-light);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.08em;
+
+	box-shadow:
+		inset 0 0 0 2px var(--workshop-espresso-deep),
+		0 0 0 2px rgba(147, 100, 55, 0.58),
+		0 4px 0 var(--workshop-espresso-black);
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__inner::after {
+	content: "BRASSWORKS ENGINEERING CLUB • PRECISION DIVISION • WORKS NO. 01";
+
+	position: absolute;
+	z-index: 1;
+
+	right: 22px;
+	bottom: 9px;
+	left: 22px;
+
+	overflow: hidden;
+
+	color: rgba(226, 185, 79, 0.47);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	line-height: 1;
+
+	letter-spacing: 0.13em;
+	text-align: center;
+	text-overflow: ellipsis;
+	text-transform: uppercase;
+	white-space: nowrap;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   4. POPUP / INLINE MODIFIERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+	width: min(94vw, 820px);
+	max-height: min(92vh, 980px);
+
+	margin: 4vh auto;
+
+	overflow-y: auto;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+	max-width: 100%;
+
+	margin: 0;
+}
+
+
+/* ==========================================================
+   5. CONTENT LAYERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* ==========================================================
+   6. CONTENT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__content {
+	position: relative;
+
+	display: flex;
+	flex-direction: column;
+
+	gap: 11px;
+
+	padding: 59px 55px 50px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__content::before {
+	content: "";
+
+	position: absolute;
+	z-index: -1;
+
+	top: 22px;
+	left: 25px;
+
+	width: 168px;
+	height: 72px;
+
+	border-top: 1px solid rgba(226, 185, 79, 0.35);
+	border-left: 1px solid rgba(222, 113, 59, 0.28);
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--engineering-brass) 0 35px,
+			transparent 35px 40px,
+			var(--copper-glow) 40px 72px,
+			transparent 72px 77px,
+			var(--burnished-bronze) 77px 117px,
+			transparent 117px
+		)
+		left 8px / 117px 2px no-repeat,
+		repeating-linear-gradient(
+			90deg,
+			rgba(226, 185, 79, 0.11) 0 1px,
+			transparent 1px 12px
+		);
+
+	opacity: 0.82;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__content::after {
+	content: "CAL. 01 / BRASS / PRESSURE / FITTING";
+
+	position: absolute;
+
+	top: 31px;
+	left: 55px;
+
+	color: var(--polished-gold);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	line-height: 1;
+
+	letter-spacing: 0.13em;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   7. EYEBROW
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__eyebrow {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: 29px minmax(0, auto);
+	align-items: center;
+
+	align-self: flex-start;
+
+	width: fit-content;
+	max-width: 100%;
+	min-height: 28px;
+
+	margin: 0;
+	padding: 0 13px 0 0;
+
+	border-top: 1px solid var(--engineering-brass);
+	border-right: 1px solid var(--machine-walnut-light);
+	border-bottom: 3px solid var(--burnished-bronze);
+	border-left: 1px solid var(--engineering-brass);
+
+	border-radius: 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--engineering-brass-dark) 0 29px,
+			var(--workshop-espresso-deep) 29px
+		);
+
+	color: var(--machined-cream);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-eyebrow-size);
+	font-weight: 600;
+	line-height: 1.2;
+
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+
+	box-shadow:
+		3px 3px 0 rgba(23, 16, 15, 0.72);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__eyebrow::before {
+	content: "⌾";
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 29px;
+	height: 24px;
+
+	margin-right: 9px;
+
+	color: var(--polished-gold-light);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.75rem;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   8. HEADLINE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__headline {
+	position: relative;
+
+	max-width: 15em;
+
+	margin: 0;
+	padding: 0 0 28px;
+
+	color: #F3DDA9;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-headline-size);
+	font-weight: 400;
+	line-height: 1.08;
+
+	letter-spacing: -0.025em;
+
+	text-wrap: balance;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__headline::after {
+	content: "01    •    PRECISION WORKS    •    1924";
+
+	position: absolute;
+
+	left: 0;
+	bottom: 4px;
+
+	width: min(475px, 96%);
+	height: 16px;
+
+	padding-top: 6px;
+
+	border-top: 1px solid var(--engineering-brass);
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--polished-gold) 0 16%,
+			transparent 16% 19%,
+			var(--copper-glow) 19% 40%,
+			transparent 40% 43%,
+			var(--engineering-brass) 43% 75%,
+			transparent 75% 78%,
+			var(--machine-walnut-light) 78% 100%
+		)
+		left bottom / 100% 2px no-repeat;
+
+	color: rgba(226, 185, 79, 0.78);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.3125rem;
+	font-weight: 400;
+	line-height: 1;
+
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__headline strong {
+	color: var(--polished-gold-light);
+
+	font-weight: 500;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__headline em {
+	color: var(--copper-glow-light);
+
+	font-style: normal;
+	font-weight: 400;
+}
+
+
+/* ==========================================================
+   9. BODY COPY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__body {
+	position: relative;
+
+	max-width: 68ch;
+
+	margin: 0;
+	padding: 10px 45px 10px 13px;
+
+	border-top: 1px solid rgba(226, 185, 79, 0.20);
+	border-right: 1px solid rgba(192, 145, 60, 0.22);
+	border-bottom: 1px solid rgba(222, 113, 59, 0.36);
+	border-left: 5px solid var(--engineering-brass);
+
+	border-radius: 2px;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			rgba(226, 185, 79, 0.9) 0 1px,
+			transparent 1px 18px
+		),
+		linear-gradient(
+			105deg,
+			rgba(110, 76, 57, 0.9),
+			rgba(33, 23, 21, 0.9)
+		);
+
+	color: #E8D1A4;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-body-size);
+	font-weight: 400;
+	line-height: 1.5;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__body::before {
+	content: "PSI";
+
+	position: absolute;
+
+	right: 10px;
+	top: 50%;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 28px;
+	height: 28px;
+
+	transform: translateY(-50%);
+
+	border: 1px solid var(--burnished-bronze);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#30231F 0 49%,
+			#936437 50% 53%,
+			#211715 54%
+		);
+
+	color: var(--polished-gold);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.3125rem;
+	line-height: 1;
+
+	letter-spacing: 0.06em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__body strong {
+	color: var(--polished-gold-light);
+
+	font-weight: 600;
+}
+
+
+/* ==========================================================
+   10. FEATURES
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__features {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px 7px;
+
+	width: 100%;
+
+	margin: 7px 0 0;
+	padding: 21px 0 0;
+
+	border-top: 1px solid rgba(226, 185, 79, 0.38);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__features::before {
+	content: "ENGINEERING SPECIFICATION";
+
+	position: absolute;
+
+	top: -7px;
+	left: 0;
+
+	padding-right: 12px;
+
+	background: var(--workshop-espresso);
+
+	color: var(--polished-gold);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	line-height: 14px;
+
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__feature {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: 35px minmax(0, 1fr) 14px;
+	align-items: center;
+
+	gap: 7px;
+
+	min-width: 0;
+	min-height: 31px;
+
+	padding: 3px 5px 3px 3px;
+
+	border: 1px solid rgba(192, 145, 60, 0.30);
+	border-bottom: 2px solid var(--machine-walnut);
+
+	border-radius: 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(192, 145, 60, 0.9),
+			rgba(48, 35, 31, 0.80)
+		);
+
+	color: #E9D3A6;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-feature-size);
+	font-weight: 400;
+	line-height: 1.2;
+
+	overflow-wrap: anywhere;
+
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		background 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__feature::before {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 30px;
+	height: 23px;
+
+	border: 1px solid var(--engineering-brass);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			var(--workshop-espresso-deep) 0 38%,
+			var(--burnished-bronze) 39% 44%,
+			var(--engineering-brass-dark) 45% 100%
+		);
+
+	color: var(--polished-gold-light);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	box-shadow:
+		inset 0 0 0 2px var(--workshop-espresso-deep);
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__feature::after {
+	content: "›";
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 14px;
+
+	color: var(--copper-glow);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.8125rem;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__feature:nth-child(1)::before {
+	content: "01";
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__feature:nth-child(2)::before {
+	content: "02";
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__feature:nth-child(3)::before {
+	content: "03";
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__feature:nth-child(4)::before {
+	content: "04";
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__feature:hover {
+	transform: translateX(2px);
+
+	border-color: var(--engineering-brass);
+	border-bottom-color: var(--copper-glow);
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(192, 145, 60, 0.24),
+			rgba(110, 76, 57, 0.40)
+		);
+}
+
+
+/* ==========================================================
+   11. MEDIA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__media {
+	position: relative;
+
+	width: 100%;
+
+	padding: 8px 8px 29px;
+
+	border-top: 6px solid var(--engineering-brass);
+	border-right: 2px solid var(--burnished-bronze);
+	border-bottom: 6px solid var(--machine-walnut);
+	border-left: 2px solid var(--polished-gold);
+
+	border-radius: 2px;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			#30231F 0 8px,
+			#3B2924 8px 9px
+		);
+
+	box-shadow:
+		inset 0 0 0 2px var(--workshop-espresso-black),
+		5px 5px 0 var(--burnished-bronze-dark),
+		9px 9px 0 rgba(23, 16, 15, 0.80);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__media::before {
+	content: "INSTRUMENT WORKS • CALIBRATED ASSEMBLY • BW–01";
+
+	position: absolute;
+	z-index: 2;
+
+	left: 50%;
+	bottom: 9px;
+
+	width: calc(100% - 24px);
+
+	transform: translateX(-50%);
+
+	color: var(--engineering-brass-light);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	line-height: 1;
+
+	letter-spacing: 0.08em;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__image {
+	display: block;
+
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+
+	border: 1px solid #6E4C39;
+	border-radius: 1px;
+
+	filter:
+		saturate(0.92)
+		sepia(0.16)
+		contrast(1.08)
+		brightness(0.90);
+
+	box-shadow:
+		inset 0 0 0 1px rgba(226, 185, 79, 0.16),
+		0 5px 14px rgba(16, 8, 7, 0.42);
+}
+
+
+/* ==========================================================
+   12. OFFER
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 12px 16px;
+	overflow: hidden;
+	border-top: 2px solid var(--polished-gold);
+	border-right: 1px solid var(--engineering-brass);
+	border-bottom: 5px solid var(--burnished-bronze-dark);
+	border-left: 8px solid var(--copper-glow);
+	border-radius: 2px;
+	background: repeating-linear-gradient(
+			135deg,
+			rgba(226, 185, 79, 0.9) 0 2px,
+			transparent 2px 8px
+		),
+		linear-gradient(
+			105deg,
+			#6E4C39,
+			#4A3026 50%,
+			#30231F
+		);
+	box-shadow: 5px 5px 0 var(--engineering-brass-dark),
+		9px 9px 0 var(--workshop-espresso-black);
+}
+
+
+/* ==========================================================
+   13. OFFER VALUE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	color: #F1D89B;
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.08;
+	letter-spacing: -0.02em;
+	overflow-wrap: normal;
+}
+
+
+/* ==========================================================
+   14. COUPON
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__coupon {
+	position: relative;
+
+	display: flex;
+	align-items: stretch;
+
+	min-height: 45px;
+
+	overflow: hidden;
+
+	border: 1px solid var(--engineering-brass-dark);
+	border-radius: 2px;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			rgba(110, 76, 57, 0.9) 0 1px,
+			transparent 1px 11px
+		),
+		linear-gradient(
+			180deg,
+			#F1DDAE,
+			#E1C382
+		);
+
+	color: var(--machined-ink);
+
+	box-shadow:
+		4px 4px 0 var(--copper-glow-dark),
+		7px 7px 0 var(--workshop-espresso-black);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__coupon::before {
+	content: "BWC";
+
+	flex: 0 0 53px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 53px;
+
+	border-right: 2px dotted var(--polished-gold);
+
+	background:
+		linear-gradient(
+			145deg,
+			var(--burnished-bronze),
+			var(--machine-walnut)
+		);
+
+	color: var(--polished-gold-light);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.06em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__coupon::after {
+	content: "WORKS CREDENTIAL";
+
+	position: absolute;
+
+	right: 11px;
+	top: 50%;
+
+	transform: translateY(-50%);
+
+	padding-left: 9px;
+
+	border-left: 1px solid var(--burnished-bronze);
+
+	color: var(--machine-walnut);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__coupon-code {
+	position: relative;
+	z-index: 1;
+
+	display: flex;
+	align-items: center;
+
+	min-width: 0;
+
+	padding: 8px 122px 8px 13px;
+
+	color: var(--machined-ink);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-theme-coupon-size);
+	font-weight: 700;
+	line-height: 1.3;
+
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+
+	overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   15. FORM AREA — STANDARD FORM CONTRACT v1
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area {
+	display: flex;
+	flex-direction: column;
+
+	gap: 5px;
+
+	width: 100%;
+	min-width: 0;
+
+	padding: 7px 0;
+}
+
+
+/* Embedded shell normalization */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	border: 0 !important;
+	border-radius: 0 !important;
+
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+
+	color: var(--machined-cream) !important;
+
+	box-shadow: none !important;
+}
+
+
+/* Field wrappers */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+	width: 100%;
+	min-width: 0;
+
+	background: transparent !important;
+
+	color: inherit;
+
+	box-shadow: none;
+}
+
+
+/* Labels */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rcf-label {
+	display: block;
+
+	margin: 0 0 3px;
+
+	color: var(--rayslead-form-label-color) !important;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-label-size);
+	font-weight: var(--rayslead-form-label-weight);
+	line-height: 1.3;
+
+	letter-spacing: 0.035em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .is-required {
+	color: var(--rayslead-form-required-color);
+}
+
+
+/* Text controls */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area textarea {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 35px;
+
+	padding: 6px 10px 6px 13px;
+
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius);
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--engineering-brass) 0 4px,
+			transparent 4px
+		),
+		repeating-linear-gradient(
+			90deg,
+			rgba(110, 76, 57, 0.9) 0 1px,
+			transparent 1px 17px
+		),
+		linear-gradient(
+			180deg,
+			#F2E0B4,
+			#E4CA90
+		) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-field-size);
+	font-weight: 400;
+	line-height: 1.3;
+
+	caret-color: var(--copper-glow-dark);
+
+	box-shadow: var(--rayslead-form-field-shadow);
+
+	transition:
+		border-color 130ms ease,
+		box-shadow 130ms ease,
+		background 130ms ease;
+}
+
+
+/* Explicit inputs */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="number"] {
+	color: var(--rayslead-form-field-text) !important;
+
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+}
+
+
+/* Placeholder */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area textarea::placeholder {
+	color: var(--rayslead-form-field-placeholder);
+
+	opacity: 0.86;
+}
+
+
+/* Textarea */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area textarea {
+	min-height: 62px;
+
+	resize: vertical;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--engineering-brass) 0 4px,
+			transparent 4px 23px,
+			rgba(222, 113, 59, 0.9) 23px 24px,
+			transparent 24px
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 19px,
+			rgba(110, 76, 57, 0.9) 19px 20px
+		),
+		#E9D39F !important;
+}
+
+
+/* Select */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area select {
+	appearance: auto;
+	-webkit-appearance: menulist;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area select[multiple] {
+	min-height: 78px;
+
+	padding: 6px 9px;
+}
+
+
+/* Hover */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area textarea:hover {
+	border-color: var(--rayslead-form-hover-border) !important;
+
+	box-shadow:
+		inset 4px 0 0 rgba(222, 113, 59, 0.25),
+		2px 2px 0 rgba(23, 16, 15, 0.34);
+}
+
+
+/* Focus */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area textarea:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border) !important;
+
+	background-color: #F3DFAB !important;
+
+	box-shadow:
+		inset 5px 0 0 var(--copper-glow),
+		inset 0 -3px 0 var(--polished-gold),
+		3px 3px 0 var(--machine-walnut-dark),
+		var(--rayslead-form-focus-ring) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area :focus-visible {
+	outline: none;
+}
+
+
+/* Checkbox */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	flex: 0 0 16px;
+
+	width: 16px;
+	height: 16px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 1px;
+
+	background:
+		linear-gradient(
+			135deg,
+			#F1DDAE,
+			#DAB979
+		);
+
+	cursor: pointer;
+
+	box-shadow:
+		2px 2px 0 var(--machine-walnut-dark);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+	border-color: var(--polished-gold);
+
+	background:
+		linear-gradient(
+			135deg,
+			var(--copper-glow),
+			var(--engineering-brass)
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+	content: "✓";
+
+	position: absolute;
+	inset: 0;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	color: var(--rayslead-form-choice-check);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+/* Radio */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	flex: 0 0 16px;
+
+	width: 16px;
+	height: 16px;
+
+	margin: 0;
+
+	border: 1px solid var(--engineering-brass);
+	border-radius: 50%;
+
+	background: #E9D39F;
+
+	cursor: pointer;
+
+	box-shadow:
+		0 0 0 2px rgba(110, 76, 57, 0.28);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+	border-color: var(--polished-gold);
+
+	background: var(--copper-glow);
+
+	box-shadow:
+		inset 0 0 0 4px #E9D39F,
+		0 0 0 2px var(--burnished-bronze);
+}
+
+
+/* Choice rows */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .terms-field {
+	display: flex;
+	align-items: flex-start;
+
+	gap: 7px;
+
+	color: var(--rayslead-form-label-color) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+	display: inline;
+
+	margin: 0;
+
+	cursor: pointer;
+}
+
+
+/* Toggle */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: 51px;
+	height: 20px;
+
+	padding: 2px;
+
+	border: 1px solid var(--engineering-brass);
+	border-radius: 2px;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			#4D342A 0 6px,
+			#5C3D2F 6px 7px
+		);
+
+	cursor: pointer;
+
+	box-shadow:
+		inset 0 0 0 2px #211715,
+		2px 2px 0 #17100F;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+	content: "⌾";
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 17px;
+	height: 14px;
+
+	border: 1px solid var(--polished-gold);
+	border-radius: 1px;
+
+	background: var(--engineering-brass);
+
+	color: var(--workshop-espresso-deep);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5rem;
+	line-height: 1;
+
+	box-shadow:
+		1px 1px 0 var(--workshop-espresso-black);
+
+	transition:
+		transform 130ms ease,
+		background 130ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+	background:
+		repeating-linear-gradient(
+			90deg,
+			#936437 0 6px,
+			#C0913C 6px 7px
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+	transform: translateX(29px);
+
+	background: var(--copper-glow);
+}
+
+
+/* File input */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+
+	padding: 4px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 2px;
+
+	background: var(--rayslead-form-upload-bg);
+
+	color: #D5B97E;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+	margin-right: 9px;
+
+	padding: 6px 10px;
+
+	border: 1px solid var(--engineering-brass);
+	border-radius: 1px;
+
+	background: var(--machine-walnut);
+
+	color: var(--polished-gold-light);
+
+	font: inherit;
+	font-weight: 600;
+
+	cursor: pointer;
+
+	box-shadow:
+		2px 2px 0 var(--workshop-espresso-black);
+}
+
+
+/* Drop zone */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .file-drop-zone {
+	padding: 9px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 2px;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(192, 145, 60, 0.9) 0 2px,
+			transparent 2px 8px
+		),
+		rgba(110, 76, 57, 0.9);
+
+	color: #D9BD82;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	text-align: center;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+	border-color: var(--polished-gold);
+
+	background: rgba(192, 145, 60, 0.9);
+
+	box-shadow:
+		inset 0 0 0 2px rgba(222, 113, 59, 0.18),
+		var(--rayslead-form-focus-ring);
+}
+
+
+/* Range */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="range"] {
+	width: 100%;
+
+	accent-color: var(--copper-glow);
+
+	cursor: pointer;
+}
+
+
+/* Color */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="color"] {
+	width: 41px;
+	height: 29px;
+
+	padding: 2px;
+
+	border: 1px solid var(--engineering-brass);
+	border-radius: 1px;
+
+	background: var(--machined-paper);
+
+	cursor: pointer;
+
+	box-shadow:
+		2px 2px 0 var(--machine-walnut-dark);
+}
+
+
+/* Date / time */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="time"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="week"] {
+	color: var(--rayslead-form-field-text) !important;
+
+	color-scheme: light;
+}
+
+
+/* Readonly */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area textarea[readonly] {
+	background: #CDB17C !important;
+
+	color: #705642 !important;
+
+	cursor: default;
+}
+
+
+/* Disabled */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area :disabled {
+	background: var(--rayslead-form-disabled-bg) !important;
+
+	color: var(--rayslead-form-disabled-text) !important;
+
+	cursor: not-allowed;
+
+	opacity: 0.68;
+}
+
+
+/* WebKit autofill *
+
+
+/* Help */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-description {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+/* Prefix / suffix */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .input-suffix {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	flex: 0 0 auto;
+
+	min-width: 34px;
+
+	padding: 0 8px;
+
+	border-top: 1px solid var(--engineering-brass);
+	border-bottom: 1px solid var(--engineering-brass);
+
+	background:
+		linear-gradient(
+			180deg,
+			var(--burnished-bronze),
+			var(--machine-walnut)
+		);
+
+	color: var(--polished-gold-light);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+}
+
+
+/* Fieldset / legend */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area fieldset {
+	min-width: 0;
+
+	margin: 0;
+	padding: 9px 0;
+
+	border: 0;
+	border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area legend {
+	margin: 0 0 6px;
+	padding: 0 11px 0 0;
+
+	color: var(--polished-gold);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5rem;
+	font-weight: 600;
+	line-height: 1.3;
+
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+
+/* Form rows */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* Button / image / icon choices */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .icon-choice {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 29px;
+
+	padding: 5px 10px;
+
+	border: 1px solid var(--burnished-bronze);
+	border-radius: 2px;
+
+	background:
+		linear-gradient(
+			180deg,
+			#51382E,
+			#392722
+		);
+
+	color: var(--machined-cream);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 500;
+
+	cursor: pointer;
+
+	box-shadow:
+		2px 2px 0 var(--workshop-espresso-black);
+
+	transition:
+		background 130ms ease,
+		border-color 130ms ease,
+		box-shadow 130ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+	border-color: var(--polished-gold);
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--burnished-bronze),
+			var(--copper-glow)
+		);
+
+	color: #FFF0C7;
+
+	box-shadow:
+		inset 0 -2px 0 var(--polished-gold),
+		2px 2px 0 var(--workshop-espresso-black);
+}
+
+
+/* Submit */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	max-width: 100%;
+	min-height: 38px;
+
+	padding: 7px 18px;
+
+	border: var(--rayslead-form-submit-border) !important;
+	border-radius: var(--rayslead-form-submit-radius);
+
+	background: var(--rayslead-form-submit-bg) !important;
+
+	color: var(--rayslead-form-submit-text) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.11em;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	box-shadow: var(--rayslead-form-submit-shadow);
+
+	transition:
+		transform 130ms ease,
+		box-shadow 130ms ease,
+		filter 130ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+	transform: translateY(-2px);
+
+	filter: saturate(1.12) brightness(1.07);
+
+	box-shadow:
+		0 6px 0 var(--burnished-bronze-dark),
+		0 10px 0 var(--workshop-espresso-black),
+		0 16px 24px rgba(18, 10, 8, 0.31);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+	outline: 2px solid var(--polished-gold-light);
+	outline-offset: 4px;
+}
+
+
+/* Reset / secondary / repeater */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .repeater-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	min-height: 28px;
+
+	padding: 5px 10px;
+
+	border: 1px solid var(--burnished-bronze);
+	border-radius: 1px;
+
+	background: var(--machine-walnut);
+
+	color: var(--machined-cream);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+
+	cursor: pointer;
+
+	box-shadow:
+		2px 2px 0 var(--workshop-espresso-black);
+}
+
+
+/* Validation */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+	border-color: var(--rayslead-form-error) !important;
+
+	box-shadow:
+		inset 5px 0 0 var(--rayslead-form-error),
+		0 0 0 3px var(--rayslead-form-error-bg) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .is-valid {
+	border-color: var(--rayslead-form-success) !important;
+
+	box-shadow:
+		inset 5px 0 0 var(--rayslead-form-success),
+		0 0 0 3px var(--rayslead-form-success-bg) !important;
+}
+
+
+/* Field messages */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .error-message {
+	margin-top: 3px;
+
+	color: #FF9276;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .success-message {
+	margin-top: 3px;
+
+	color: #BBD270;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+
+/* Form messages */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-warning {
+	padding: 7px 9px;
+
+	border: 1px solid rgba(192, 145, 60, 0.28);
+	border-left-width: 5px;
+	border-radius: 2px;
+
+	background: rgba(33, 23, 21, 0.82);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-success {
+	border-left-color: var(--rayslead-form-success);
+
+	color: #C3D982;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-error {
+	border-left-color: var(--rayslead-form-error);
+
+	color: #FF967D;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .form-warning {
+	border-left-color: var(--rayslead-form-warning);
+
+	color: var(--polished-gold-light);
+}
+
+
+/* Loading */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .is-loading {
+	opacity: 0.56;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+	cursor: wait;
+}
+
+
+/* Rating */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rating-stars {
+	color: var(--polished-gold);
+
+	font-size: 0.9375rem;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rating .is-inactive,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+	color: rgba(192, 145, 60, 0.30);
+}
+
+
+/* Signature pad */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .signature-pad {
+	min-height: 90px;
+
+	border: var(--rayslead-form-field-border);
+	border-radius: 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			transparent 0 22px,
+			rgba(222, 113, 59, 0.9) 22px 23px,
+			transparent 23px
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 22px,
+			rgba(110, 76, 57, 0.9) 22px 23px
+		),
+		#E9D39F;
+
+	box-shadow:
+		3px 3px 0 var(--machine-walnut-dark);
+}
+
+
+/* CAPTCHA */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .captcha-wrapper {
+	margin: 5px 0;
+
+	max-width: 100%;
+
+	overflow: hidden;
+}
+
+
+/* Conditional */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+	display: none !important;
+}
+
+
+/* Repeater */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .repeater-row {
+	padding: 7px;
+
+	border: 1px solid var(--rayslead-form-section-border);
+	border-left: 4px solid var(--engineering-brass);
+	border-radius: 2px;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(192, 145, 60, 0.9) 0 2px,
+			transparent 2px 9px
+		),
+		rgba(110, 76, 57, 0.9);
+}
+
+
+/* Numeric scale / Likert */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .likert {
+	display: flex;
+	flex-wrap: wrap;
+
+	gap: 4px;
+}
+
+
+/* File metadata */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .file-name,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .upload-status {
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .file-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	padding: 4px 8px;
+
+	border: 1px solid var(--copper-glow);
+	border-radius: 1px;
+
+	background: rgba(222, 113, 59, 0.9);
+
+	color: #FF9A6D;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+
+	cursor: pointer;
+}
+
+
+/* Input group */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .input-group {
+	display: flex;
+
+	width: 100%;
+	min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .input-group > select {
+	flex: 1 1 auto;
+
+	min-width: 0;
+}
+
+
+/* OTP */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .otp-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+
+	gap: 4px;
+
+	max-width: 300px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__form-area .otp-fields input {
+	min-width: 0;
+
+	padding-right: 2px;
+	padding-left: 2px;
+
+	text-align: center;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-weight: 700;
+}
+
+
+/* ==========================================================
+   FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================== */
+
+@media (max-width: 560px) {
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area textarea {
+		width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area .form-row,
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area .form-row--3 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area .input-group {
+		flex-wrap: wrap;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area .otp-fields {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+
+		max-width: 180px;
+	}
+}
+
+
+/* ==========================================================
+   16. CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__cta {
+	position: relative;
+
+	display: inline-grid;
+	grid-template-columns: 47px minmax(0, 1fr) 41px;
+	align-items: center;
+
+	min-height: 44px;
+
+	padding: 0;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.12em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	transition:
+		transform 130ms ease,
+		box-shadow 130ms ease,
+		filter 130ms ease;
+}
+
+
+/* ==========================================================
+   17. PRIMARY CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__cta--primary {
+	overflow: hidden;
+
+	border: 1px solid var(--polished-gold);
+	border-bottom: 3px solid var(--burnished-bronze-dark);
+	border-radius: 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--machine-walnut) 0 47px,
+			var(--engineering-brass) 47px calc(100% - 41px),
+			var(--copper-glow) calc(100% - 41px)
+		);
+
+	color: #261815;
+
+	box-shadow:
+		0 5px 0 var(--burnished-bronze-dark),
+		0 9px 0 var(--workshop-espresso-black),
+		6px 12px 0 rgba(222, 113, 59, 0.16),
+		0 17px 26px rgba(17, 8, 6, 0.28);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__cta--primary::before {
+	content: "⌾";
+
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 47px;
+	height: 100%;
+
+	border-right: 1px solid rgba(226, 185, 79, 0.58);
+
+	color: var(--polished-gold-light);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__cta--primary::after {
+	content: "→";
+
+	grid-column: 3;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 41px;
+	height: 100%;
+
+	border-left: 1px solid rgba(48, 35, 31, 0.35);
+
+	color: #2C1B17;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.875rem;
+	font-weight: 700;
+	line-height: 1;
+
+	transition: transform 130ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__cta--primary:hover {
+	transform: translateY(-2px);
+
+	filter: saturate(1.14) brightness(1.07);
+
+	box-shadow:
+		0 7px 0 var(--burnished-bronze-dark),
+		0 11px 0 var(--workshop-espresso-black),
+		7px 14px 0 rgba(222, 113, 59, 0.18),
+		0 20px 30px rgba(17, 8, 6, 0.31);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__cta--primary:hover::after {
+	transform: translateX(3px);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__cta--primary:active {
+	transform: translateY(4px);
+
+	box-shadow:
+		0 2px 0 var(--burnished-bronze-dark),
+		0 4px 0 var(--workshop-espresso-black);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__cta--primary:focus-visible {
+	outline: 2px solid var(--polished-gold-light);
+	outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   18. FINE PRINT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__fine-print {
+	position: relative;
+
+	margin: 0;
+	padding: 5px 0 0 18px;
+
+	color: #C9A76C;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-fine-print-size);
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__fine-print::before {
+	content: "⌾";
+
+	position: absolute;
+
+	left: 0;
+	top: 5px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 12px;
+	height: 12px;
+
+	color: var(--copper-glow);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5625rem;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   19. CLOSE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__close {
+	position: absolute;
+	z-index: 5;
+
+	top: 13px;
+	right: 13px;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 29px;
+	height: 29px;
+
+	padding: 0;
+
+	border: 1px solid var(--engineering-brass);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			var(--machine-walnut) 0 46%,
+			var(--burnished-bronze-dark) 47% 62%,
+			var(--workshop-espresso-deep) 63%
+		);
+
+	color: var(--polished-gold-light);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1;
+
+	cursor: pointer;
+
+	box-shadow:
+		0 0 0 2px var(--workshop-espresso-deep),
+		3px 3px 0 var(--workshop-espresso-black);
+
+	transition:
+		transform 130ms ease,
+		border-color 130ms ease,
+		background 130ms ease,
+		box-shadow 130ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__close:hover {
+	transform: rotate(8deg);
+
+	border-color: var(--polished-gold);
+
+	background:
+		radial-gradient(
+			circle,
+			var(--copper-glow) 0 46%,
+			var(--engineering-brass-dark) 47% 62%,
+			var(--workshop-espresso-deep) 63%
+		);
+
+	box-shadow:
+		0 0 0 2px var(--workshop-espresso-deep),
+		4px 4px 0 var(--engineering-brass-dark);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__close:focus-visible {
+	outline: 2px solid var(--polished-gold-light);
+	outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   20. SUCCESS / ERROR
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-success,
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-error {
+	padding: 7px 9px;
+
+	border: 1px solid rgba(192, 145, 60, 0.28);
+	border-left-width: 5px;
+	border-radius: 2px;
+
+	background: rgba(33, 23, 21, 0.84);
+
+	color: var(--machined-cream);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-success {
+	border-left-color: var(--rayslead-theme-success);
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-error {
+	border-left-color: var(--rayslead-theme-error);
+}
+
+
+/* ==========================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__body p {
+	color: inherit;
+
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__body p:first-child {
+	margin-top: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+.rayslead-campaign__body p:last-child {
+	margin-bottom: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+[hidden] {
+	display: none !important;
+}
+
+
+/* ==========================================================
+   22. TABLET — MAX 782PX
+   ========================================================== */
+
+@media (max-width: 782px) {
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] {
+		--rayslead-theme-headline-size: clamp(1.6875rem, 5vw, 2.25rem);
+		--rayslead-theme-offer-size: clamp(1.375rem, 4.2vw, 1.8125rem);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"].rayslead-campaign--popup
+	.rayslead-campaign__inner {
+		width: calc(100vw - 24px);
+		max-height: calc(100vh - 24px);
+
+		margin: 12px auto;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__content {
+		gap: 10px;
+
+		padding: 54px 32px 43px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__content::after {
+		left: 32px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__cta {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   23. MOBILE — MAX 480PX
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] {
+		--rayslead-theme-font-size: 0.9375rem;
+		--rayslead-theme-eyebrow-size: 0.5em;
+		--rayslead-theme-headline-size: 1.625rem;
+		--rayslead-theme-body-size: 0.8125em;
+		--rayslead-theme-feature-size: 0.625em;
+		--rayslead-theme-offer-size: 1.3125rem;
+		--rayslead-theme-coupon-size: 0.625em;
+		--rayslead-theme-field-size: 0.75em;
+		--rayslead-theme-cta-size: 0.5625em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__inner {
+		box-shadow:
+			inset 0 0 0 3px var(--workshop-espresso-deep),
+			inset 0 0 0 4px rgba(226, 185, 79, 0.32),
+			5px 5px 0 var(--machine-walnut-dark),
+			8px 8px 0 var(--workshop-espresso-black);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__inner::before {
+		top: 10px;
+		right: 10px;
+
+		width: 39px;
+		height: 39px;
+
+		font-size: 0.375rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__inner::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__content {
+		gap: 9px;
+
+		padding: 46px 15px 28px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__content::before {
+		left: 10px;
+
+		width: 130px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__content::after {
+		top: 24px;
+		left: 15px;
+
+		font-size: 0.3125rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__headline {
+		max-width: 100%;
+
+		padding-bottom: 25px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__headline::after {
+		font-size: 0.25rem;
+
+		letter-spacing: 0.07em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__body {
+		padding: 9px 37px 9px 10px;
+
+		line-height: 1.46;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__body::before {
+		right: 7px;
+
+		width: 24px;
+		height: 24px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__features {
+		grid-template-columns: 1fr;
+
+		gap: 4px;
+
+		padding-top: 19px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__feature {
+		grid-template-columns: 33px minmax(0, 1fr) 13px;
+
+		min-height: 29px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__feature::before {
+		width: 27px;
+		height: 21px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__media {
+		padding: 6px 6px 26px;
+
+		border-top-width: 4px;
+		border-bottom-width: 4px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__media::before {
+		font-size: 0.3125rem;
+
+		letter-spacing: 0.05em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__offer {
+	padding: 11px 10px;
+	border-left-width: 5px;
+	box-shadow: 4px 4px 0 var(--engineering-brass-dark),
+			7px 7px 0 var(--workshop-espresso-black);
+}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__coupon {
+		min-height: 42px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 43px;
+
+		width: 43px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__coupon::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__coupon-code {
+		padding: 8px 10px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area textarea {
+		min-height: 34px;
+
+		padding: 6px 9px 6px 12px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area textarea {
+		min-height: 57px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__cta {
+		grid-template-columns: 40px minmax(0, 1fr) 34px;
+
+		width: 100%;
+		min-height: 41px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__cta--primary {
+		background:
+			linear-gradient(
+				90deg,
+				var(--machine-walnut) 0 40px,
+				var(--engineering-brass) 40px calc(100% - 34px),
+				var(--copper-glow) calc(100% - 34px)
+			);
+
+		box-shadow:
+			0 4px 0 var(--burnished-bronze-dark),
+			0 7px 0 var(--workshop-espresso-black);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__cta--primary::before {
+		width: 40px;
+
+		font-size: 0.75rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__cta--primary::after {
+		width: 34px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__close {
+		top: 7px;
+		right: 7px;
+
+		width: 27px;
+		height: 27px;
+	}
+}
+
+
+/* ==========================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] {
+		--rayslead-theme-headline-size: 1.5rem;
+		--rayslead-theme-body-size: 0.75em;
+		--rayslead-theme-offer-size: 1.1875rem;
+		--rayslead-theme-coupon-size: 0.5625em;
+		--rayslead-theme-cta-size: 0.5625em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__content {
+		padding: 44px 11px 24px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__content::after {
+		left: 11px;
+
+		letter-spacing: 0.06em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__inner::before {
+		width: 34px;
+		height: 34px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__eyebrow {
+		letter-spacing: 0.07em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__features::before {
+		font-size: 0.3125rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__media::before {
+		font-size: 0.28125rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__offer {
+		padding-right: 44px;
+		padding-left: 8px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 37px;
+
+		width: 37px;
+
+		font-size: 0.375rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__coupon-code {
+		padding: 7px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__cta {
+		grid-template-columns: 35px minmax(0, 1fr) 30px;
+
+		min-height: 39px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__cta--primary {
+		background:
+			linear-gradient(
+				90deg,
+				var(--machine-walnut) 0 35px,
+				var(--engineering-brass) 35px calc(100% - 30px),
+				var(--copper-glow) calc(100% - 30px)
+			);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__cta--primary::before {
+		width: 35px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__cta--primary::after {
+		width: 30px;
+	}
+}
+
+
+/* ==========================================================
+   25. HIGH CONTRAST
+   ========================================================== */
+
+@media (prefers-contrast: more) {
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__inner {
+		border-width: 2px;
+		border-color: var(--polished-gold-light);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__headline,
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__body,
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__feature {
+		color: #FFF0C7;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__feature,
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__media,
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__coupon {
+		border-color: var(--polished-gold-light);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area textarea {
+		border-width: 2px !important;
+		border-color: #5A371F !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area input[type="checkbox"],
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area input[type="radio"] {
+		border-width: 2px;
+		border-color: var(--polished-gold-light);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__cta--primary {
+		border-width: 2px;
+		border-color: var(--polished-gold-light);
+	}
+}
+
+
+/* ==========================================================
+   26. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] *,
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] *::before,
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__feature:hover,
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__cta--primary:hover,
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__close:hover,
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area button[type="submit"]:hover,
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"]
+	.rayslead-campaign__form-area input[type="submit"]:hover {
+		transform: none;
+	}
+}
+
+/* ==========================================================
+   RAYSLEAD FORM STYLING CONTRACT — COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayscontact-form {
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text);
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayscontact-field {
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayscontact-control {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayscontact-control:focus {
+	outline-offset: 2px;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayscontact-control:disabled {
+	cursor: not-allowed;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayscontact-control:read-only {
+	cursor: default;
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   Enforces semantic readability limits while preserving each
+   theme's existing font families and in-range visual character.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayscontact-control::placeholder {
+	font-size: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+}
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="brassworks-engineering-club"] .rayslead-campaign__form-area {
+	background-color: rgba(192, 145, 60, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

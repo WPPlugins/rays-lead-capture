@@ -1,0 +1,3521 @@
+/**
+ * Ray's Lead Capture — Style: Bullion & Bordeaux Wealth Office
+ * RAYSLEAD Style CSS Contract: v1
+ * Extended Form Styling Contract: v1
+ *
+ * Theme:
+ * Luxury / Warm / Dark
+ *
+ * Design direction:
+ * A private-wealth and family-office visual system inspired by bullion,
+ * engraved investment certificates, leather portfolios, discreet private
+ * banking rooms, estate documents, and premium financial stationery.
+ *
+ * All decorative work is pure CSS. No SVGs or external graphics are used.
+ */
+
+
+/* ==========================================================
+   1. THEME TOKENS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+	--rayslead-theme-font:
+		"Gill Sans",
+		"Gill Sans MT",
+		Calibri,
+		sans-serif;
+
+	--rayslead-theme-heading-font:
+		"Baskerville",
+		"Palatino Linotype",
+		"Book Antiqua",
+		Georgia,
+		serif;
+
+	--rayslead-theme-display-font:
+		"Copperplate",
+		"Copperplate Gothic Light",
+		"Times New Roman",
+		serif;
+
+	--rayslead-theme-ui-font:
+		"Trebuchet MS",
+		"Segoe UI",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-mono-font:
+		"Courier New",
+		Courier,
+		monospace;
+
+	--rayslead-theme-font-size: 1rem;
+	--rayslead-theme-eyebrow-size: 0.75em;
+	--rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+	--rayslead-theme-body-size: 1em;
+	--rayslead-theme-feature-size: 0.8125em;
+	--rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+	--rayslead-theme-coupon-size: 0.875em;
+	--rayslead-theme-field-size: 1em;
+	--rayslead-theme-cta-size: 0.875em;
+	--rayslead-theme-fine-print-size: 0.75em;
+
+	/* Bullion Bronze */
+	--bullion-bronze: #B9822F;
+	--bullion-bronze-light: #D19B42;
+	--bullion-bronze-bright: #E2AE50;
+	--bullion-bronze-soft: #E9C77D;
+	--bullion-bronze-dark: #94621D;
+	--bullion-bronze-deep: #704611;
+
+	/* Portfolio Bordeaux */
+	--portfolio-bordeaux: #7C2639;
+	--portfolio-bordeaux-light: #9B334A;
+	--portfolio-bordeaux-bright: #B83E58;
+	--portfolio-bordeaux-soft: #D16D7F;
+	--portfolio-bordeaux-dark: #60192B;
+	--portfolio-bordeaux-deep: #430F1D;
+
+	/* Leather Cognac */
+	--leather-cognac: #9C5130;
+	--leather-cognac-light: #B9673E;
+	--leather-cognac-bright: #D27B49;
+	--leather-cognac-soft: #E29A6D;
+	--leather-cognac-dark: #77391F;
+	--leather-cognac-deep: #542416;
+
+	/* Minted Gold */
+	--minted-gold: #F0C43C;
+	--minted-gold-light: #F7D45E;
+	--minted-gold-bright: #FFE477;
+	--minted-gold-soft: #F8E4A2;
+	--minted-gold-dark: #C99A1C;
+	--minted-gold-deep: #99700C;
+
+	/* Certificate Jade */
+	--certificate-jade: #42B47D;
+	--certificate-jade-light: #5CCB91;
+	--certificate-jade-bright: #76DDA5;
+	--certificate-jade-soft: #A9EAC8;
+	--certificate-jade-dark: #2D9462;
+	--certificate-jade-deep: #1C7048;
+
+	/* Wealth Chocolate */
+	--wealth-chocolate: #261B19;
+	--wealth-chocolate-light: #342421;
+	--wealth-chocolate-soft: #412A26;
+	--wealth-chocolate-warm: #4B2E28;
+	--wealth-chocolate-dark: #1C1211;
+	--wealth-chocolate-deep: #120B0A;
+
+	/* Supporting private-office colors */
+	--banking-cream: #FFF1CF;
+	--certificate-paper: #F5DEAD;
+	--ledger-tan: #D9B67D;
+	--portfolio-brown: #5E3427;
+	--mahogany: #48221E;
+	--ink-brown: #2C1715;
+	--wealth-text: #F7E7C5;
+	--wealth-muted: #D8B98A;
+	--wealth-faint: #A98566;
+	--wealth-rule: rgba(240, 196, 60, 0.25);
+
+	--rayslead-theme-bg: var(--wealth-chocolate);
+	--rayslead-theme-text: var(--wealth-text);
+	--rayslead-theme-border: rgba(240, 196, 60, 0.28);
+	--rayslead-theme-primary: var(--bullion-bronze);
+	--rayslead-theme-accent: var(--minted-gold);
+	--rayslead-theme-success: var(--certificate-jade);
+	--rayslead-theme-error: #E66B72;
+
+	/*
+	 * Private banking room:
+	 * subtle certificate guilloche-like lines, warm bullion illumination,
+	 * bordeaux depth, and leather-toned lower ambience.
+	 */
+	--rayslead-theme-shell-background:
+		repeating-linear-gradient(
+			62deg,
+			transparent 0 31px,
+			rgba(240, 196, 60, 0.025) 31px 32px,
+			transparent 32px 63px
+		),
+		repeating-linear-gradient(
+			118deg,
+			transparent 0 39px,
+			rgba(66, 180, 125, 0.018) 39px 40px,
+			transparent 40px 79px
+		),
+		radial-gradient(
+			ellipse at 87% 6%,
+			rgba(240, 196, 60, 0.17) 0%,
+			rgba(185, 130, 47, 0.07) 22%,
+			transparent 48%
+		),
+		radial-gradient(
+			ellipse at 6% 91%,
+			rgba(124, 38, 57, 0.28) 0%,
+			transparent 44%
+		),
+		linear-gradient(
+			145deg,
+			#34231F 0%,
+			#261B19 48%,
+			#1B1110 100%
+		);
+
+	--rayslead-theme-field-background:
+		linear-gradient(
+			180deg,
+			#3B2823 0%,
+			#2F201D 100%
+		);
+
+	--rayslead-theme-field-border:
+		1px solid rgba(217, 154, 50, 0.36);
+
+	--rayslead-theme-field-text: #FFF0D0;
+
+	--rayslead-theme-cta-background:
+		linear-gradient(
+			102deg,
+			#7C2639 0%,
+			#9C5130 34%,
+			#B9822F 68%,
+			#F0C43C 100%
+		);
+
+	--rayslead-theme-cta-text: #21130E;
+
+	/* Extended form contract */
+	--rayslead-form-label-color: #E9C98E;
+	--rayslead-form-label-size: 0.8125em;
+	--rayslead-form-label-weight: 600;
+	--rayslead-form-help-color: #BA9978;
+	--rayslead-form-help-size: 0.75em;
+	--rayslead-form-required-color: #F0807F;
+
+	--rayslead-form-field-bg: var(--rayslead-theme-field-background);
+	--rayslead-form-field-text: var(--rayslead-theme-field-text);
+	--rayslead-form-field-placeholder: #A88770;
+	--rayslead-form-field-border: var(--rayslead-theme-field-border);
+	--rayslead-form-field-radius: 2px 2px 9px 2px;
+	--rayslead-form-field-shadow:
+		inset 0 1px 0 rgba(255, 226, 167, 0.045),
+		inset 3px 0 0 rgba(124, 38, 57, 0.18),
+		0 5px 13px rgba(9, 5, 4, 0.14);
+
+	--rayslead-form-hover-border: rgba(240, 196, 60, 0.62);
+	--rayslead-form-focus-border: var(--minted-gold);
+	--rayslead-form-focus-ring:
+		0 0 0 3px rgba(240, 196, 60, 0.11),
+		0 7px 18px rgba(8, 4, 3, 0.22);
+
+	--rayslead-form-choice-bg:
+		linear-gradient(
+			180deg,
+			#443029,
+			#2D1D1A
+		);
+
+	--rayslead-form-choice-border:
+		1px solid rgba(217, 154, 50, 0.50);
+
+	--rayslead-form-choice-active: var(--bullion-bronze);
+	--rayslead-form-choice-check: #1D100B;
+
+	--rayslead-form-disabled-bg: #302522;
+	--rayslead-form-disabled-text: #806E62;
+
+	--rayslead-form-error: #E66B72;
+	--rayslead-form-error-bg: rgba(230, 107, 114, 0.10);
+	--rayslead-form-success: #55CA8D;
+	--rayslead-form-success-bg: rgba(66, 180, 125, 0.11);
+	--rayslead-form-warning: #F0C43C;
+
+	--rayslead-form-submit-bg:
+		linear-gradient(
+			100deg,
+			#7C2639 0%,
+			#A44B35 38%,
+			#B9822F 72%,
+			#E1AC2B 100%
+		);
+
+	--rayslead-form-submit-text: #FFF3D4;
+	--rayslead-form-submit-border: 1px solid rgba(240, 196, 60, 0.46);
+	--rayslead-form-submit-radius: 2px 2px 11px 2px;
+	--rayslead-form-submit-shadow:
+		0 3px 0 #5C301C,
+		0 10px 21px rgba(10, 5, 4, 0.28);
+
+	--rayslead-form-upload-bg:
+		linear-gradient(
+			135deg,
+			#39241F 0%,
+			#2C1C19 100%
+		);
+
+	--rayslead-form-upload-border:
+		1px dashed rgba(240, 196, 60, 0.48);
+
+	--rayslead-form-section-border:
+		rgba(240, 196, 60, 0.18);
+
+	box-sizing: border-box;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-font-size);
+
+	color: var(--rayslead-theme-text);
+}
+
+
+/* ==========================================================
+   2. UNIVERSAL BOX SIZING
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] *,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] *::before,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] *::after {
+	box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   3. CAMPAIGN SHELL
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__inner {
+	position: relative;
+	isolation: isolate;
+
+	width: 100%;
+
+	overflow: hidden;
+
+	background-color: var(--wealth-chocolate);
+	background-image: var(--rayslead-theme-shell-background);
+
+	border: 1px solid rgba(240, 196, 60, 0.31);
+	border-radius: 5px 25px 5px 25px;
+
+	color: var(--wealth-text);
+
+	box-shadow:
+		inset 0 0 0 1px rgba(185, 130, 47, 0.10),
+		inset 0 0 55px rgba(0, 0, 0, 0.16),
+		0 28px 66px rgba(15, 7, 6, 0.36);
+}
+
+/* Bullion assay-style top rail */
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__inner::before {
+	content: "";
+
+	position: absolute;
+	z-index: 1;
+
+	left: 0;
+	right: 0;
+	top: 0;
+
+	height: 8px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--portfolio-bordeaux) 0 13%,
+			var(--minted-gold) 13% 29%,
+			var(--bullion-bronze) 29% 49%,
+			var(--leather-cognac) 49% 65%,
+			var(--certificate-jade) 65% 76%,
+			var(--minted-gold) 76% 100%
+		);
+
+	box-shadow:
+		0 2px 12px rgba(240, 196, 60, 0.16);
+
+	pointer-events: none;
+}
+
+/* Engraved wealth-office monogram motif */
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__inner::after {
+	content: "◇";
+
+	position: absolute;
+	z-index: 1;
+
+	left: 28px;
+	top: 27px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 44px;
+	height: 44px;
+
+	border: 1px solid rgba(240, 196, 60, 0.48);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#3D2923 0 48%,
+			#291A17 49% 63%,
+			#B9822F 64% 67%,
+			#251714 68%
+		);
+
+	color: var(--minted-gold);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 1.25rem;
+	font-weight: 400;
+	line-height: 1;
+
+	box-shadow:
+		0 0 0 4px rgba(185, 130, 47, 0.07),
+		0 9px 20px rgba(8, 4, 3, 0.27);
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   4. POPUP / INLINE MODIFIERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+	width: min(94vw, 760px);
+	max-height: min(92vh, 960px);
+
+	margin: 4vh auto;
+
+	overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+	max-width: 100%;
+
+	margin: 0;
+}
+
+
+/* ==========================================================
+   5. CONTENT LAYERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* ==========================================================
+   6. CONTENT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__content {
+	position: relative;
+
+	display: flex;
+	flex-direction: column;
+
+	gap: 12px;
+
+	padding: 80px 59px 55px 61px;
+}
+
+/*
+ * Certificate corner-line pattern.
+ * Kept deliberately faint so it reads as financial stationery,
+ * rather than a literal illustration.
+ */
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__content::before {
+	content: "";
+
+	position: absolute;
+	z-index: -1;
+
+	right: 31px;
+	top: 78px;
+
+	width: 156px;
+	height: 116px;
+
+	border-top: 1px solid rgba(240, 196, 60, 0.16);
+	border-right: 1px solid rgba(240, 196, 60, 0.16);
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 15px,
+			rgba(240, 196, 60, 0.055) 15px 16px
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 15px,
+			rgba(124, 38, 57, 0.07) 15px 16px
+		);
+
+	opacity: 0.8;
+
+	pointer-events: none;
+}
+
+/* Fine certificate-rule footer */
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__content::after {
+	content: "";
+
+	position: absolute;
+	z-index: -1;
+
+	left: 61px;
+	right: 59px;
+	bottom: 21px;
+
+	height: 7px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--portfolio-bordeaux) 0 15%,
+			transparent 15% 17%,
+			var(--bullion-bronze) 17% 49%,
+			transparent 49% 51%,
+			var(--minted-gold) 51% 76%,
+			transparent 76% 78%,
+			var(--certificate-jade) 78% 100%
+		)
+		left top / 100% 2px no-repeat,
+		linear-gradient(
+			90deg,
+			rgba(240, 196, 60, 0.11),
+			transparent
+		)
+		left 5px / 100% 1px no-repeat;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   7. EYEBROW
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__eyebrow {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: fit-content;
+	max-width: 100%;
+
+	margin: 0;
+
+	padding: 5px 14px 5px 33px;
+
+	border: 1px solid rgba(240, 196, 60, 0.30);
+	border-radius: 1px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(124, 38, 57, 0.9),
+			rgba(185, 130, 47, 0.9)
+		);
+
+	color: var(--minted-gold-light);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-eyebrow-size);
+	font-weight: 400;
+	line-height: 1.2;
+
+	letter-spacing: 0.13em;
+	text-transform: uppercase;
+
+	box-shadow:
+		inset 0 0 0 1px rgba(255, 225, 151, 0.025),
+		4px 4px 0 rgba(124, 38, 57, 0.14);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__eyebrow::before {
+	content: "◆";
+
+	position: absolute;
+
+	left: 11px;
+	top: 50%;
+
+	transform: translateY(-50%);
+
+	color: var(--certificate-jade);
+
+	font-size: 0.5625rem;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   8. HEADLINE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__headline {
+	position: relative;
+
+	max-width: 14em;
+
+	margin: 0;
+
+	padding: 0 0 20px;
+
+	color: #FFF0CF;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-headline-size);
+	font-weight: 400;
+	line-height: 1.045;
+
+	letter-spacing: -0.026em;
+
+	text-wrap: balance;
+
+	text-shadow:
+		0 2px 18px rgba(0, 0, 0, 0.20);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__headline::after {
+	content: "";
+
+	position: absolute;
+
+	left: 0;
+	bottom: 4px;
+
+	width: min(385px, 88%);
+	height: 8px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--portfolio-bordeaux) 0 18%,
+			transparent 18% 20%,
+			var(--bullion-bronze) 20% 54%,
+			transparent 54% 56%,
+			var(--minted-gold) 56% 82%,
+			transparent 82% 84%,
+			var(--certificate-jade) 84% 100%
+		)
+		left top / 100% 3px no-repeat,
+		linear-gradient(
+			90deg,
+			rgba(240, 196, 60, 0.30),
+			transparent
+		)
+		left 6px / 100% 1px no-repeat;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__headline strong {
+	color: var(--minted-gold);
+
+	font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__headline em {
+	color: var(--certificate-jade-light);
+
+	font-style: normal;
+	font-weight: 400;
+}
+
+
+/* ==========================================================
+   9. BODY COPY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__body {
+	position: relative;
+
+	max-width: 68ch;
+
+	margin: 0;
+
+	padding: 11px 43px 11px 15px;
+
+	border: 1px solid rgba(185, 130, 47, 0.20);
+	border-left: 3px solid var(--portfolio-bordeaux);
+	border-radius: 2px 10px 2px 2px;
+
+	background:
+		linear-gradient(
+			105deg,
+			rgba(77, 43, 34, 0.9),
+			rgba(42, 27, 24, 0.9)
+		);
+
+	color: #E8CEAA;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-body-size);
+	font-weight: 400;
+	line-height: 1.5;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 227, 171, 0.04),
+		0 7px 17px rgba(8, 4, 3, 0.14);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__body::after {
+	content: "◆";
+
+	position: absolute;
+
+	right: 15px;
+	top: 50%;
+
+	transform: translateY(-50%);
+
+	color: var(--bullion-bronze-light);
+
+	font-size: 0.625rem;
+	line-height: 1;
+
+	opacity: 0.92;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__body strong {
+	color: var(--minted-gold-light);
+
+	font-weight: 600;
+}
+
+
+/* ==========================================================
+   10. FEATURES
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__features {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px 7px;
+
+	width: 100%;
+
+	margin: 1px 0 0;
+	padding: 0;
+
+	counter-reset: wealth-feature;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__feature {
+	counter-increment: wealth-feature;
+
+	position: relative;
+
+	display: grid;
+	grid-template-columns: 26px minmax(0, 1fr);
+	align-items: center;
+
+	column-gap: 8px;
+
+	min-width: 0;
+	min-height: 33px;
+
+	padding: 4px 30px 4px 4px;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(185, 130, 47, 0.20);
+	border-radius: 1px 8px 1px 8px;
+
+	background:
+		linear-gradient(
+			110deg,
+			rgba(79, 43, 34, 0.80),
+			rgba(44, 28, 25, 0.90)
+		);
+
+	color: #E5C89E;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-feature-size);
+	font-weight: 500;
+	line-height: 1.2;
+
+	overflow-wrap: anywhere;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 223, 158, 0.035),
+		0 4px 10px rgba(7, 4, 3, 0.12);
+
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		background 140ms ease;
+}
+
+/* Fixed icon column prevents decorative marks from touching copy */
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__feature::before {
+	content: "◇";
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	grid-column: 1;
+
+	width: 26px;
+	height: 23px;
+
+	border: 1px solid rgba(240, 196, 60, 0.38);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#A16D26 0%,
+			#805018 70%,
+			#513014 100%
+		);
+
+	color: var(--minted-gold-bright);
+
+	font-size: 0.625rem;
+	font-weight: 400;
+	line-height: 1;
+
+	box-shadow:
+		inset 0 0 0 2px rgba(255, 225, 143, 0.06);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__feature::after {
+	content: counter(wealth-feature, decimal-leading-zero);
+
+	position: absolute;
+
+	right: 8px;
+	top: 50%;
+
+	transform: translateY(-50%);
+
+	color: var(--certificate-jade-light);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.02em;
+
+	opacity: 0.78;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__feature:hover {
+	transform: translateX(2px);
+
+	border-color: rgba(240, 196, 60, 0.45);
+
+	background:
+		linear-gradient(
+			110deg,
+			rgba(102, 51, 39, 0.84),
+			rgba(48, 30, 27, 0.94)
+		);
+}
+
+
+/* ==========================================================
+   11. MEDIA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__media {
+	position: relative;
+
+	width: 100%;
+
+	padding: 7px 7px 11px;
+
+	border: 1px solid rgba(240, 196, 60, 0.38);
+	border-radius: 3px 18px 3px 18px;
+
+	background:
+		linear-gradient(
+			115deg,
+			#55231F 0%,
+			#7C2639 19%,
+			#9C5130 42%,
+			#B9822F 69%,
+			#F0C43C 100%
+		);
+
+	box-shadow:
+		8px 8px 0 rgba(124, 38, 57, 0.20),
+		0 18px 35px rgba(9, 4, 3, 0.27);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__media::before {
+	content: "";
+
+	position: absolute;
+	z-index: 2;
+
+
+	inset: 12px 12px 16px;
+
+	border: 1px solid rgba(255, 230, 169, 0.46);
+	border-radius: 1px 11px 1px 11px;
+
+	box-shadow:
+		inset 0 0 0 3px rgba(38, 27, 25, 0.17);
+
+	pointer-events: none;
+}
+
+/* Small certificate seal */
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__media::after {
+	content: "◆";
+
+	position: absolute;
+	z-index: 3;
+
+	right: 18px;
+	bottom: -12px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 38px;
+	height: 38px;
+
+	border: 1px solid var(--minted-gold-dark);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#F0C43C 0 34%,
+			#B9822F 35% 58%,
+			#6F4515 59% 100%
+		);
+
+	color: #321B12;
+
+	font-size: 0.6875rem;
+	line-height: 1;
+
+	box-shadow:
+		0 0 0 4px rgba(240, 196, 60, 0.08),
+		0 7px 15px rgba(7, 3, 3, 0.27);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__image {
+	display: block;
+
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+
+	border-radius: 1px 12px 1px 12px;
+
+	filter:
+		saturate(1.05)
+		contrast(1.035)
+		sepia(0.04);
+}
+
+
+/* ==========================================================
+   12. OFFER
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 10px;
+	overflow: hidden;
+	border: 1px solid rgba(240, 196, 60, 0.28);
+	border-radius: 2px 14px 2px 14px;
+	background: linear-gradient(
+			105deg,
+			rgba(89, 38, 36, 0.93) 0%,
+			rgba(66, 35, 29, 0.95) 48%,
+			rgba(45, 28, 25, 0.97) 100%
+		);
+	color: var(--wealth-text);
+	box-shadow: inset 4px 0 0 var(--portfolio-bordeaux),
+		0 8px 20px rgba(8, 4, 3, 0.18);
+}
+
+/* Vertical certificate perforation */
+
+
+
+/* ==========================================================
+   13. OFFER VALUE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: #FFE9BA;
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.022em;
+	overflow-wrap: normal;
+	text-shadow: 0 2px 13px rgba(0, 0, 0, 0.20);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__offer-value strong {
+	color: var(--minted-gold);
+
+	font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__offer-value em {
+	color: var(--certificate-jade-light);
+
+	font-style: normal;
+	font-weight: 400;
+}
+
+
+/* ==========================================================
+   14. COUPON
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__coupon {
+	position: relative;
+
+	display: flex;
+	align-items: stretch;
+
+	min-height: 44px;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(240, 196, 60, 0.45);
+	border-radius: 1px 10px 1px 10px;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 20px,
+			rgba(113, 70, 17, 0.9) 20px 21px
+		),
+		linear-gradient(
+			105deg,
+			#F9D76B 0%,
+			#F0C43C 47%,
+			#D99A32 100%
+		);
+
+	box-shadow:
+		0 4px 0 #704416,
+		0 10px 21px rgba(7, 3, 2, 0.24);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__coupon::before {
+	content: "VIP";
+
+	flex: 0 0 52px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 52px;
+
+	border-right: 1px dashed rgba(255, 237, 177, 0.60);
+
+	background:
+		linear-gradient(
+			145deg,
+			#7C2639,
+			#541526
+		);
+
+	color: #FFD968;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5rem;
+	font-weight: 400;
+	line-height: 1;
+
+	letter-spacing: 0.10em;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__coupon::after {
+	content: "◆";
+
+	position: absolute;
+
+	right: 11px;
+	top: 50%;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 21px;
+	height: 21px;
+
+	transform: translateY(-50%);
+
+	border-radius: 50%;
+
+	background: var(--certificate-jade-deep);
+
+	color: var(--certificate-jade-bright);
+
+	font-size: 0.5rem;
+	line-height: 1;
+
+	box-shadow:
+		0 0 0 2px rgba(28, 112, 72, 0.13);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__coupon-code {
+	display: flex;
+	align-items: center;
+
+	min-width: 0;
+
+	padding: 8px 42px 8px 14px;
+
+	color: #40200F;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-theme-coupon-size);
+	font-weight: 700;
+	line-height: 1.3;
+
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+
+	overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   15. FORM AREA — EXTENDED FORM STYLING CONTRACT V1
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area {
+	display: flex;
+	flex-direction: column;
+
+	gap: 4px;
+
+	width: 100%;
+	min-width: 0;
+
+	padding: 4px 0;
+}
+
+
+/* Embedded form shell normalization */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	border: 0 !important;
+	border-radius: 0 !important;
+
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+
+	color: var(--wealth-text) !important;
+
+	box-shadow: none !important;
+}
+
+
+/* Generic field wrappers */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+	width: 100%;
+	min-width: 0;
+
+	margin: 0;
+
+	background: transparent !important;
+
+	color: inherit;
+
+	box-shadow: none;
+}
+
+
+/* Labels */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rcf-label {
+	display: block;
+
+	margin: 0 0 3px;
+
+	color: var(--rayslead-form-label-color) !important;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-label-size);
+	font-weight: var(--rayslead-form-label-weight);
+	line-height: 1.2;
+
+	letter-spacing: 0.025em;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .is-required {
+	color: var(--rayslead-form-required-color);
+}
+
+
+/* Standard text-like controls */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area textarea {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 40px;
+
+	padding: 7px 11px;
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius);
+
+	color: var(--rayslead-form-field-text) !important;
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-field-size);
+	font-weight: 400;
+	line-height: 1.3;
+
+	box-shadow: var(--rayslead-form-field-shadow);
+
+	transition:
+		border-color 140ms ease,
+		box-shadow 140ms ease,
+		background 140ms ease;
+}
+
+
+/* Explicit text controls */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="number"] {
+	background: var(--rayslead-form-field-bg) !important;
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius) !important;
+	color: var(--rayslead-form-field-text) !important;
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+	box-shadow: var(--rayslead-form-field-shadow) !important;
+}
+
+
+/* Placeholder */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area textarea::placeholder {
+	color: var(--rayslead-form-field-placeholder);
+
+	opacity: 0.94;
+}
+
+
+/* Textarea */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area textarea {
+	min-height: 74px;
+
+	resize: vertical;
+}
+
+
+/* Select / multiple select */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area select {
+	appearance: auto;
+	-webkit-appearance: menulist;
+
+	cursor: pointer;
+
+	color-scheme: dark;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area select[multiple] {
+	min-height: 88px;
+
+	padding: 7px 10px;
+}
+
+
+/* Hover */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area textarea:hover {
+	border-color: var(--rayslead-form-hover-border) !important;
+}
+
+
+/* Focus */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area textarea:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border) !important;
+
+	background:
+		linear-gradient(
+			180deg,
+			#463028,
+			#34211E
+		) !important;
+
+	box-shadow:
+		inset 3px 0 0 var(--portfolio-bordeaux),
+		var(--rayslead-form-focus-ring) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area :focus-visible {
+	outline: none;
+}
+
+
+/* Checkbox */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	flex: 0 0 17px;
+
+	width: 17px;
+	height: 17px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 2px;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+	vertical-align: middle;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 226, 164, 0.06);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="checkbox"]:hover {
+	border-color: var(--minted-gold);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="checkbox"]:focus-visible {
+	border-color: var(--minted-gold);
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+	border-color: var(--minted-gold);
+
+	background:
+		linear-gradient(
+			135deg,
+			var(--minted-gold),
+			var(--bullion-bronze)
+		);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+	content: "✓";
+
+	position: absolute;
+	inset: 0;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	color: var(--rayslead-form-choice-check);
+
+	font-size: 0.6875rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+/* Radio */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	flex: 0 0 17px;
+
+	width: 17px;
+	height: 17px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 50%;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 226, 164, 0.06);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="radio"]:hover {
+	border-color: var(--minted-gold);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="radio"]:focus-visible {
+	border-color: var(--minted-gold);
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+	border-color: var(--minted-gold);
+
+	background: var(--minted-gold);
+
+	box-shadow:
+		inset 0 0 0 4px var(--wealth-chocolate),
+		0 0 0 1px rgba(240, 196, 60, 0.28);
+}
+
+
+/* Choice rows */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .terms-field {
+	display: flex;
+	align-items: flex-start;
+
+	gap: 7px;
+
+	color: var(--rayslead-form-label-color) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+	display: inline;
+
+	margin: 0;
+
+	cursor: pointer;
+}
+
+
+/* Toggle */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: 40px;
+	height: 21px;
+
+	padding: 2px;
+
+	border: 1px solid rgba(185, 130, 47, 0.48);
+	border-radius: 2px 8px 2px 8px;
+
+	background: #34231F;
+
+	cursor: pointer;
+
+	transition:
+		background 140ms ease,
+		border-color 140ms ease,
+		box-shadow 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+	content: "";
+
+	width: 15px;
+	height: 15px;
+
+	border: 1px solid rgba(240, 196, 60, 0.22);
+	border-radius: 50%;
+
+	background:
+		linear-gradient(
+			135deg,
+			#E5C078,
+			#9B6725
+		);
+
+	box-shadow:
+		0 2px 5px rgba(8, 4, 3, 0.26);
+
+	transition: transform 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rayslead-form-toggle:hover {
+	border-color: var(--minted-gold);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rayslead-form-toggle:focus-visible {
+	border-color: var(--minted-gold);
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+	border-color: var(--certificate-jade);
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--portfolio-bordeaux),
+			var(--certificate-jade-deep)
+		);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+	transform: translateX(19px);
+
+	background:
+		linear-gradient(
+			135deg,
+			var(--minted-gold-bright),
+			var(--minted-gold)
+		);
+}
+
+
+/* File input */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+
+	padding: 6px 8px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 2px 9px 2px 9px;
+
+	background: var(--rayslead-form-upload-bg);
+
+	color: var(--wealth-muted);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	line-height: 1.25;
+
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="file"]:hover {
+	border-color: var(--minted-gold);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="file"]:focus-visible {
+	border-color: var(--minted-gold);
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+	margin-right: 8px;
+
+	padding: 6px 11px;
+
+	border: 1px solid rgba(240, 196, 60, 0.34);
+	border-radius: 1px 7px 1px 7px;
+
+	background:
+		linear-gradient(
+			135deg,
+			var(--portfolio-bordeaux),
+			var(--leather-cognac)
+		);
+
+	color: #FFE7B0;
+
+	font: inherit;
+	font-weight: 700;
+
+	cursor: pointer;
+
+	box-shadow:
+		2px 2px 0 rgba(185, 130, 47, 0.23);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button:hover {
+	background:
+		linear-gradient(
+			135deg,
+			var(--leather-cognac),
+			var(--bullion-bronze)
+		);
+}
+
+
+/* File drop zone */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .file-drop-zone {
+	padding: 11px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 2px 10px 2px 10px;
+
+	background:
+		repeating-linear-gradient(
+			45deg,
+			transparent 0 14px,
+			rgba(240, 196, 60, 0.9) 14px 15px
+		),
+		var(--rayslead-form-upload-bg);
+
+	color: var(--wealth-muted);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	line-height: 1.4;
+	text-align: center;
+
+	transition:
+		border-color 140ms ease,
+		box-shadow 140ms ease,
+		background 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+	border-color: var(--certificate-jade);
+
+	background:
+		linear-gradient(
+			135deg,
+			#3B2A23,
+			#26352C
+		);
+
+	box-shadow:
+		0 0 0 3px rgba(66, 180, 125, 0.11);
+}
+
+
+/* Range */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="range"] {
+	width: 100%;
+
+	accent-color: var(--minted-gold);
+
+	cursor: pointer;
+}
+
+
+/* Color */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="color"] {
+	width: 43px;
+	height: 33px;
+
+	padding: 2px;
+
+	border: 1px solid rgba(240, 196, 60, 0.38);
+	border-radius: 2px 7px 2px 7px;
+
+	background: #35231F;
+
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="color"]:focus-visible {
+	border-color: var(--minted-gold);
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* Native date / time */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="time"],
+
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="week"] {
+	color: var(--rayslead-form-field-text) !important;
+
+	color-scheme: dark;
+}
+
+
+/* Readonly */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area textarea[readonly] {
+	background:
+		linear-gradient(
+			180deg,
+			#352722,
+			#2A201D
+		) !important;
+
+	cursor: default;
+}
+
+
+/* Disabled */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area :disabled {
+	background: var(--rayslead-form-disabled-bg) !important;
+	color: var(--rayslead-form-disabled-text) !important;
+	-webkit-text-fill-color: var(--rayslead-form-disabled-text) !important;
+
+	cursor: not-allowed;
+
+	opacity: 0.82;
+}
+
+
+/* Autofill *
+
+
+/* Help text */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-description {
+	margin-top: 2px;
+
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.3;
+}
+
+
+/* Prefix / suffix */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .input-suffix {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	padding: 0 9px;
+
+	border: 1px solid rgba(185, 130, 47, 0.35);
+
+	background:
+		linear-gradient(
+			180deg,
+			#533326,
+			#3C251F
+		);
+
+	color: var(--minted-gold-light);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .input-group > .input-prefix:first-child {
+	border-radius: 2px 0 0 9px;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .input-group > .input-suffix:last-child {
+	border-radius: 0 2px 9px 0;
+}
+
+
+/* Fieldset / legend */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area fieldset {
+	min-width: 0;
+
+	margin: 0;
+	padding: 9px 0;
+
+	border: 0;
+	border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area legend {
+	margin: 0 0 6px;
+	padding: 0 10px 0 0;
+
+	color: var(--minted-gold-light);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5625rem;
+	font-weight: 400;
+	line-height: 1.2;
+
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+}
+
+
+/* Compact multi-column rows */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px 7px;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* Button / image / icon choices */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .icon-choice {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 33px;
+
+	padding: 6px 11px;
+
+	border: 1px solid rgba(185, 130, 47, 0.28);
+	border-radius: 1px 8px 1px 8px;
+
+	background:
+		linear-gradient(
+			145deg,
+			#422B25,
+			#2D1D1A
+		);
+
+	color: #E5C69C;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.2;
+
+	cursor: pointer;
+
+	box-shadow:
+		0 4px 9px rgba(7, 3, 3, 0.13);
+
+	transition:
+		border-color 140ms ease,
+		background 140ms ease,
+		color 140ms ease,
+		transform 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .button-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .image-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .icon-choice:hover {
+	transform: translateY(-1px);
+
+	border-color: var(--minted-gold);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+	border-color: var(--minted-gold);
+
+	background:
+		linear-gradient(
+			135deg,
+			var(--portfolio-bordeaux),
+			var(--leather-cognac),
+			var(--bullion-bronze)
+		);
+
+	color: #FFF1CE;
+
+	box-shadow:
+		3px 3px 0 rgba(240, 196, 60, 0.18);
+}
+
+
+/* Submit controls */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	max-width: 100%;
+	min-height: 41px;
+
+	padding: 8px 21px;
+
+	border: var(--rayslead-form-submit-border) !important;
+	border-radius: var(--rayslead-form-submit-radius);
+
+	background: var(--rayslead-form-submit-bg) !important;
+
+	color: var(--rayslead-form-submit-text) !important;
+	-webkit-text-fill-color: var(--rayslead-form-submit-text) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.625rem;
+	font-weight: 400;
+	line-height: 1.2;
+
+	letter-spacing: 0.095em;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	box-shadow: var(--rayslead-form-submit-shadow);
+
+	transition:
+		filter 140ms ease,
+		transform 140ms ease,
+		box-shadow 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+	filter: brightness(1.08) saturate(1.08);
+
+	transform: translateY(-1px);
+
+	box-shadow:
+		0 4px 0 #5C301C,
+		0 13px 24px rgba(8, 4, 3, 0.31);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area button[type="submit"]:active,
+
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="submit"]:active {
+	transform: translateY(2px);
+
+	box-shadow:
+		0 1px 0 #5C301C;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+	box-shadow:
+		var(--rayslead-form-submit-shadow),
+		0 0 0 3px rgba(240, 196, 60, 0.18);
+}
+
+
+/* Reset / repeater controls */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .repeater-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	min-height: 32px;
+
+	padding: 6px 10px;
+
+	border: 1px solid rgba(185, 130, 47, 0.33);
+	border-radius: 1px 7px 1px 7px;
+
+	background:
+		linear-gradient(
+			145deg,
+			#443027,
+			#30201C
+		);
+
+	color: var(--minted-gold-light);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1.2;
+
+	cursor: pointer;
+}
+
+
+/* Validation */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+	border-color: var(--rayslead-form-error) !important;
+
+	box-shadow:
+		inset 3px 0 0 var(--rayslead-form-error),
+		0 0 0 2px var(--rayslead-form-error-bg) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .is-valid {
+	border-color: var(--rayslead-form-success) !important;
+
+	box-shadow:
+		inset 3px 0 0 var(--rayslead-form-success),
+		0 0 0 2px var(--rayslead-form-success-bg) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .error-message {
+	margin-top: 2px;
+
+	color: var(--rayslead-form-error);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .success-message {
+	margin-top: 2px;
+
+	color: var(--rayslead-form-success);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+
+/* Form-level messages */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-warning {
+	padding: 8px 10px;
+
+	border-radius: 2px 9px 2px 9px;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-success {
+	border: 1px solid var(--rayslead-form-success);
+
+	background: var(--rayslead-form-success-bg);
+
+	color: #79DCAA;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-error {
+	border: 1px solid var(--rayslead-form-error);
+
+	background: var(--rayslead-form-error-bg);
+
+	color: #F09398;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .form-warning {
+	border: 1px solid var(--rayslead-form-warning);
+
+	background: rgba(240, 196, 60, 0.9);
+
+	color: #F5D46B;
+}
+
+
+/* Loading */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .is-loading {
+	opacity: 0.62;
+
+	pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area [aria-busy="true"] {
+	cursor: wait;
+}
+
+
+/* Rating */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rating-stars {
+	color: var(--minted-gold);
+
+	font-size: 1.0625rem;
+	line-height: 1;
+
+	text-shadow:
+		0 2px 8px rgba(240, 196, 60, 0.15);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rating .is-inactive,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+	color: #71584A;
+
+	text-shadow: none;
+}
+
+
+/* Signature */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .signature-pad {
+	min-height: 98px;
+
+	border: var(--rayslead-form-field-border);
+	border-radius: 2px 9px 2px 9px;
+
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 23px,
+			rgba(185, 130, 47, 0.9) 23px 24px
+		),
+		linear-gradient(
+			180deg,
+			#3C2923,
+			#2D1E1B
+		);
+
+	box-shadow: var(--rayslead-form-field-shadow);
+}
+
+
+/* CAPTCHA */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .captcha-wrapper {
+	margin: 4px 0;
+
+	max-width: 100%;
+
+	overflow: hidden;
+}
+
+
+/* Conditional fields */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+	display: none !important;
+}
+
+
+/* Repeater */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .repeater-row {
+	padding: 8px;
+
+	border: 1px solid var(--rayslead-form-section-border);
+	border-radius: 2px 9px 2px 9px;
+
+	background:
+		linear-gradient(
+			105deg,
+			rgba(74, 43, 34, 0.9),
+			rgba(42, 27, 24, 0.84)
+		);
+}
+
+
+/* Numeric scale / Likert */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .likert {
+	display: flex;
+	flex-wrap: wrap;
+
+	gap: 4px;
+}
+
+
+/* File information */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .file-name,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .upload-status {
+	color: var(--rayslead-form-help-color);
+
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .file-remove {
+	display: inline-flex;
+
+	padding: 4px 7px;
+
+	border: 1px solid var(--rayslead-form-error);
+	border-radius: 1px 6px 1px 6px;
+
+	background: var(--rayslead-form-error-bg);
+
+	color: var(--rayslead-form-error);
+
+	font-size: 0.625rem;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+
+/* Composite groups */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .input-group {
+	display: flex;
+
+	width: 100%;
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .input-group > select {
+	flex: 1 1 auto;
+
+	min-width: 0;
+}
+
+/* Prefix owns left exterior corners */
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .input-group > .input-prefix:first-child {
+	border-top-left-radius: 2px;
+	border-bottom-left-radius: 9px;
+}
+
+/* Suffix owns right exterior corners */
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .input-group > .input-suffix:last-child {
+	border-top-right-radius: 2px;
+	border-bottom-right-radius: 9px;
+}
+
+/* Input after prefix joins seamlessly */
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .input-group > .input-prefix + input,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .input-group > .input-prefix + select {
+	border-top-left-radius: 0 !important;
+	border-bottom-left-radius: 0 !important;
+}
+
+/* Non-final inputs leave their right corners open for suffixes */
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .input-group > input:not(:last-child),
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .input-group > select:not(:last-child) {
+	border-top-right-radius: 0 !important;
+	border-bottom-right-radius: 0 !important;
+}
+
+
+/* OTP */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .otp-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+
+	gap: 4px;
+
+	max-width: 320px;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__form-area .otp-fields input {
+	min-width: 0;
+
+	padding-right: 3px;
+	padding-left: 3px;
+
+	text-align: center;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-weight: 700;
+}
+
+
+/* ==========================================================
+   FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================== */
+
+@media (max-width: 560px) {
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area select {
+		min-height: 39px;
+
+		padding-top: 7px;
+		padding-bottom: 7px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area textarea {
+		min-height: 70px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area .form-row,
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area .form-row--3 {
+		grid-template-columns: 1fr;
+
+		gap: 5px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area .otp-fields {
+		gap: 3px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area .file-drop-zone {
+		padding: 9px;
+	}
+}
+
+
+/* ==========================================================
+   16. CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__cta {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 49px;
+
+	padding: 10px 67px;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 400;
+	line-height: 1.2;
+
+	letter-spacing: 0.085em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+
+/* ==========================================================
+   17. PRIMARY CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__cta--primary {
+	overflow: hidden;
+
+	border: 1px solid rgba(240, 196, 60, 0.52);
+	border-radius: 2px 2px 15px 2px;
+
+	background: var(--rayslead-theme-cta-background);
+
+	color: var(--rayslead-theme-cta-text);
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 239, 188, 0.26),
+		0 4px 0 #64321C,
+		0 14px 27px rgba(8, 4, 3, 0.31);
+}
+
+/* Bullion coin motif */
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__cta--primary::before {
+	content: "◆";
+
+	position: absolute;
+
+	left: 14px;
+	top: 50%;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 30px;
+	height: 30px;
+
+	transform: translateY(-50%);
+
+	border: 1px solid rgba(63, 31, 14, 0.30);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#FFE274 0 34%,
+			#D9A42C 35% 69%,
+			#8D5917 70%
+		);
+
+	color: #4A2613;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5625rem;
+	line-height: 1;
+
+	box-shadow:
+		inset 0 0 0 2px rgba(255, 239, 178, 0.22);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__cta--primary::after {
+	content: "›";
+
+	position: absolute;
+
+	right: 19px;
+	top: 50%;
+
+	transform: translateY(-54%);
+
+	color: #321A0E;
+
+	font-family: Georgia, serif;
+	font-size: 1.4375rem;
+	font-weight: 400;
+	line-height: 1;
+
+	transition: transform 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__cta:hover {
+	transform: translateY(-1px);
+
+	filter: brightness(1.07) saturate(1.08);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__cta--primary:hover {
+	box-shadow:
+		inset 0 1px 0 rgba(255, 239, 188, 0.29),
+		0 5px 0 #64321C,
+		0 17px 31px rgba(8, 4, 3, 0.35);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__cta--primary:hover::after {
+	transform: translate(4px, -54%);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__cta:active {
+	transform: translateY(3px);
+
+	box-shadow:
+		0 1px 0 #64321C,
+		0 5px 12px rgba(8, 4, 3, 0.23);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__cta:focus-visible {
+	outline: 3px solid rgba(240, 196, 60, 0.24);
+	outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   18. FINE PRINT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__fine-print {
+	position: relative;
+
+	margin: 0;
+
+	padding: 4px 0 0 18px;
+
+	color: var(--wealth-faint);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-fine-print-size);
+	font-weight: 400;
+	line-height: 1.44;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__fine-print::before {
+	content: "◆";
+
+	position: absolute;
+
+	left: 2px;
+	top: 7px;
+
+	color: var(--certificate-jade);
+
+	font-size: 0.4375rem;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   19. CLOSE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__close {
+	position: absolute;
+	z-index: 5;
+
+	top: 21px;
+	right: 20px;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 35px;
+	height: 35px;
+
+	padding: 0;
+
+	border: 1px solid rgba(240, 196, 60, 0.38);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#482D26 0%,
+			#2D1D1A 72%
+		);
+
+	color: var(--minted-gold-light);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1;
+
+	cursor: pointer;
+
+	box-shadow:
+		inset 0 0 0 3px rgba(185, 130, 47, 0.07),
+		0 8px 17px rgba(7, 3, 3, 0.25);
+
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		background 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__close:hover {
+	transform: rotate(5deg);
+
+	border-color: var(--minted-gold);
+
+	background:
+		radial-gradient(
+			circle,
+			#62362C,
+			#34201D
+		);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__close:focus-visible {
+	outline: 3px solid rgba(240, 196, 60, 0.18);
+	outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   20. SUCCESS / ERROR
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-success,
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-error {
+	padding: 8px 10px;
+
+	border-radius: 2px 9px 2px 9px;
+
+	background:
+		linear-gradient(
+			105deg,
+			#3D2923,
+			#2B1D1A
+		);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-success {
+	border: 1px solid rgba(66, 180, 125, 0.44);
+	border-left: 4px solid var(--certificate-jade);
+
+	color: var(--certificate-jade-bright);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-error {
+	border: 1px solid rgba(230, 107, 114, 0.42);
+	border-left: 4px solid var(--rayslead-form-error);
+
+	color: #F29398;
+}
+
+
+/* ==========================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__body p {
+	color: inherit;
+
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__body p:first-child {
+	margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+.rayslead-campaign__body p:last-child {
+	margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+[hidden] {
+	display: none !important;
+}
+
+
+/* ==========================================================
+   22. TABLET — MAX 782PX
+   ========================================================== */
+
+@media (max-width: 782px) {
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] {
+		--rayslead-theme-headline-size: clamp(1.875rem, 5vw, 2.4375rem);
+		--rayslead-theme-offer-size: clamp(1.625rem, 4.5vw, 2.125rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"].rayslead-campaign--popup
+	.rayslead-campaign__inner {
+		width: calc(100vw - 24px);
+		max-height: calc(100vh - 24px);
+
+		margin: 12px auto;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__content {
+		gap: 11px;
+
+		padding: 69px 34px 43px 38px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__content::after {
+		left: 38px;
+		right: 34px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__content::before {
+		right: -45px;
+
+		opacity: 0.48;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__feature {
+		grid-template-columns: 24px minmax(0, 1fr);
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__feature::before {
+		width: 24px;
+		height: 22px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__cta {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   23. MOBILE — MAX 480PX
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] {
+		--rayslead-theme-font-size: 0.9375rem;
+		--rayslead-theme-eyebrow-size: 0.5625em;
+		--rayslead-theme-headline-size: clamp(1.6875rem, 7vw, 2.0625rem);
+		--rayslead-theme-body-size: 0.875em;
+		--rayslead-theme-feature-size: 0.75em;
+		--rayslead-theme-offer-size: clamp(1.5rem, 6.2vw, 1.875rem);
+		--rayslead-theme-coupon-size: 0.75em;
+		--rayslead-theme-field-size: 0.875em;
+		--rayslead-theme-cta-size: 0.6875em;
+		--rayslead-theme-fine-print-size: 0.625em;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__inner {
+		border-radius: 4px 18px 4px 18px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__inner::before {
+		height: 6px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__inner::after {
+		left: 17px;
+		top: 19px;
+
+		width: 36px;
+		height: 36px;
+
+		font-size: 1rem;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__content {
+		gap: 10px;
+
+		padding: 59px 17px 29px 20px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__content::before,
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__content::after {
+		display: none;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__eyebrow {
+		padding-right: 11px;
+
+		letter-spacing: 0.09em;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__headline {
+		max-width: 100%;
+
+		padding-bottom: 18px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__body {
+		padding: 9px 34px 9px 11px;
+
+		line-height: 1.44;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__features {
+		grid-template-columns: 1fr;
+
+		gap: 4px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__feature {
+		grid-template-columns: 22px minmax(0, 1fr);
+
+		column-gap: 7px;
+
+		min-height: 30px;
+
+		padding: 4px 23px 4px 4px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__feature::before {
+		width: 22px;
+		height: 20px;
+
+		font-size: 0.5rem;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__media {
+		padding: 5px 5px 9px;
+
+		border-radius: 2px 13px 2px 13px;
+
+		box-shadow:
+			5px 5px 0 rgba(124, 38, 57, 0.18),
+			0 13px 25px rgba(8, 4, 3, 0.25);
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__media::after {
+		right: 11px;
+
+		width: 32px;
+		height: 32px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 8px;
+}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__coupon {
+		min-height: 41px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 43px;
+
+		width: 43px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__coupon-code {
+		padding: 8px 36px 8px 10px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__cta {
+		width: 100%;
+		min-height: 46px;
+
+		padding: 9px 49px;
+
+		letter-spacing: 0.065em;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__cta--primary::before {
+		left: 10px;
+
+		width: 26px;
+		height: 26px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__close {
+		top: 14px;
+		right: 12px;
+
+		width: 32px;
+		height: 32px;
+	}
+}
+
+
+/* ==========================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] {
+		--rayslead-theme-headline-size: clamp(1.5rem, 7.7vw, 1.8125rem);
+		--rayslead-theme-offer-size: clamp(1.375rem, 6.5vw, 1.6875rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__content {
+		padding: 52px 13px 25px 17px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__inner::after {
+		display: none;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__feature {
+		grid-template-columns: 20px minmax(0, 1fr);
+
+		column-gap: 7px;
+
+		min-height: 29px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__feature::before {
+		width: 20px;
+		height: 19px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 8px;
+}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 37px;
+
+		width: 37px;
+
+		font-size: 0.4375rem;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__coupon-code {
+		padding: 7px 32px 7px 8px;
+
+		font-size: 0.6875rem;
+
+		letter-spacing: 0.035em;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__cta {
+		min-height: 44px;
+
+		padding: 8px 42px;
+
+		font-size: 0.625rem;
+
+		letter-spacing: 0.055em;
+	}
+}
+
+
+/* ==========================================================
+   25. HIGH CONTRAST
+   ========================================================== */
+
+@media (prefers-contrast: more) {
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__inner {
+		border-width: 2px;
+		border-color: var(--minted-gold);
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__headline {
+		color: #FFF6DE;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__body,
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__feature {
+		color: #FFF0D0;
+
+		border-color: var(--bullion-bronze-light);
+	}
+
+	/*
+	 * Special controls remain excluded from generic field overrides
+	 * so checkbox, radio, file, range, color, and action controls
+	 * retain their intended interaction affordances.
+	 */
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area textarea {
+		border-width: 2px !important;
+		border-color: var(--minted-gold) !important;
+
+		color: #FFF5DD !important;
+		-webkit-text-fill-color: #FFF5DD;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area input[type="checkbox"],
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area input[type="radio"],
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area input[type="file"],
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area input[type="color"],
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area .rayslead-form-toggle {
+		border-width: 2px;
+		border-color: var(--minted-gold);
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__cta--primary {
+		outline: 1px solid var(--minted-gold-bright);
+	}
+}
+
+
+/* ==========================================================
+   26. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] *,
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] *::before,
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__feature:hover,
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__cta:hover,
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__close:hover,
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area .button-choice:hover,
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area .image-choice:hover,
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area .icon-choice:hover,
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area button[type="submit"]:hover,
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"]
+	.rayslead-campaign__form-area input[type="submit"]:hover {
+		transform: none;
+	}
+}
+
+/* ==========================================================
+   RAYSLEAD FORM STYLING CONTRACT — COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayscontact-form {
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text);
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayscontact-field {
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayscontact-control {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayscontact-control:focus {
+	outline-offset: 2px;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayscontact-control:disabled {
+	cursor: not-allowed;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayscontact-control:read-only {
+	cursor: default;
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayscontact-control::placeholder {
+	font-size: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+}
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="bullion-bordeaux-wealth-office"] .rayslead-campaign__form-area {
+	background-color: rgba(79, 43, 34, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

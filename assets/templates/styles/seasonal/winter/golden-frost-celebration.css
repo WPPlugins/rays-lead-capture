@@ -1,0 +1,3016 @@
+
+/* ==========================================================================
+   RAYSLEAD THEME 19 — GOLDEN FROST CELEBRATION
+   ==========================================================================
+
+   DESIGN DIRECTION
+   Executive / Warm / Light
+
+   INDUSTRIES & CAMPAIGNS
+   Luxury winter celebrations, seasonal gifting, executive holiday events,
+   premium festive experiences, champagne receptions, winter hospitality,
+   corporate celebrations, seasonal promotions and exclusive invitations.
+
+   PRIMARY COLORS
+   Frosted Gold       #DCAC36
+   Winter Champagne   #EEC961
+   Celebration Honey  #C99129
+
+   ACCENT COLORS
+   Frosted Ruby       #CD4D69
+   Winter Orchid      #A276DA
+
+   BACKGROUND
+   Golden Frost Ivory #FFFAE9
+
+   DESIGN LANGUAGE
+   Champagne-colored snowfall, fine gold foil, crystalline ivory,
+   illuminated seasonal decorations, ruby invitation seals, delicate
+   orchid highlights, executive stationery and festive elegance.
+
+   DISTINCTIVE CSS DETAILS
+   - Champagne-ivory background with dispersed CSS snowfall points
+   - Offset gold-foil perimeter and delicate corner detailing
+   - Ruby-and-orchid ceremonial accents
+   - Refined editorial typography with restrained font weights
+   - Compact gilded feature strips with individual crystal markers
+   - Champagne-glass offer panel and ruby celebration coupon
+   - Underlined invitation-style form controls with ivory fill
+   - Asymmetric executive CTA with a separate arrow compartment
+   - Gold confetti separators, luminous highlights and subtle shadows
+   - Responsive popup and inline layouts
+
+   TYPOGRAPHY
+   Headings: Georgia, "Iowan Old Style", serif
+   Body:     "Segoe UI", "Helvetica Neue", sans-serif
+   Labels:   "Avenir Next", "Segoe UI", sans-serif
+   Numbers:  "Baskerville", Georgia, serif
+   Codes:    "Lucida Console", monospace
+
+   IMPLEMENTATION
+   Extended RAYSLEAD selector and form-element contract.
+   Fully scoped to the theme attribute.
+   CSS-only graphics, gradients, Unicode symbols and pseudo-elements.
+   No SVG, image URLs, external assets or imported fonts.
+
+   THEME SELECTOR
+   .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. THEME TOKENS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"] {
+	--rayslead-theme-micro-size: 0.5625em;
+    --gfc-gold: #DCAC36;
+    --gfc-champagne: #EEC961;
+    --gfc-honey: #C99129;
+    --gfc-ruby: #CD4D69;
+    --gfc-orchid: #A276DA;
+    --gfc-ivory: #FFFAE9;
+
+    --gfc-white: #FFFFFF;
+    --gfc-snow: #FFFDF5;
+    --gfc-cream: #FFF4D7;
+    --gfc-vanilla: #FFE9B3;
+    --gfc-pearl: #F9F0DC;
+
+    --gfc-ink: #46351C;
+    --gfc-deep: #352818;
+    --gfc-text: #59452B;
+    --gfc-muted: #796344;
+    --gfc-soft: #907653;
+
+    --gfc-line: rgba(201, 145, 41, 0.34);
+    --gfc-line-strong: rgba(201, 145, 41, 0.65);
+
+    --gfc-ruby-light: #FFF0F2;
+    --gfc-orchid-light: #F6F0FF;
+
+    --gfc-success: #237F5A;
+    --gfc-error: #C23855;
+    --gfc-warning: #946019;
+
+    --gfc-font-heading:
+        Georgia, "Iowan Old Style", "Baskerville", serif;
+
+    --gfc-font-body:
+        "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+    --gfc-font-label:
+        "Avenir Next", "Segoe UI", Arial, sans-serif;
+
+    --gfc-font-display:
+        "Baskerville", Georgia, serif;
+
+    --gfc-font-code:
+        "Lucida Console", "Courier New", monospace;
+
+    --rayslead-theme-font: var(--gfc-font-body);
+    --rayslead-theme-heading-font: var(--gfc-font-heading);
+    --rayslead-theme-display-font: var(--gfc-font-display);
+    --rayslead-theme-mono-font: var(--gfc-font-code);
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-bg: var(--gfc-ivory);
+    --rayslead-theme-text: var(--gfc-text);
+    --rayslead-theme-primary: var(--gfc-gold);
+    --rayslead-theme-accent: var(--gfc-ruby);
+    --rayslead-theme-error: var(--gfc-error);
+    --rayslead-theme-success: var(--gfc-success);
+
+    --rayslead-theme-field-background: #FFFDF5;
+    --rayslead-theme-field-text: #46351C;
+    --rayslead-theme-field-border: #D6B76C;
+
+    --rayslead-theme-cta-background:
+        linear-gradient(105deg, #EEC961, #DCAC36 58%, #C99129);
+
+    --rayslead-theme-cta-text: #352818;
+
+    /* Extended form design tokens */
+
+    --rayslead-form-label-color: #59452B;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 650;
+
+    --rayslead-form-help-color: #796344;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #CD4D69;
+
+    --rayslead-form-field-bg: #FFFDF5;
+    --rayslead-form-field-text: #46351C;
+    --rayslead-form-field-placeholder: #967E5E;
+    --rayslead-form-field-border: 1px solid #D6B76C;
+    --rayslead-form-field-radius: 5px;
+
+    --rayslead-form-field-shadow:
+        inset 0 -2px 0 rgba(220, 172, 54, 0.13),
+        0 2px 8px rgba(116, 82, 23, 0.035);
+
+    --rayslead-form-hover-border: #C99129;
+    --rayslead-form-focus-border: #A276DA;
+
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(162, 118, 218, 0.15);
+
+    --rayslead-form-choice-bg: #FFF8E6;
+    --rayslead-form-choice-border: #D6B76C;
+    --rayslead-form-choice-active: #DCAC36;
+    --rayslead-form-choice-check: #352818;
+
+    --rayslead-form-disabled-bg: #F0E9D9;
+    --rayslead-form-disabled-text: #827565;
+
+    --rayslead-form-error: #C23855;
+    --rayslead-form-error-bg: #FFF0F2;
+
+    --rayslead-form-success: #237F5A;
+    --rayslead-form-success-bg: #EAF8F0;
+
+    --rayslead-form-warning: #946019;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(105deg, #EEC961, #DCAC36 58%, #C99129);
+
+    --rayslead-form-submit-text: #352818;
+    --rayslead-form-submit-border: 1px solid #C99129;
+    --rayslead-form-submit-radius: 5px;
+
+    --rayslead-form-submit-shadow:
+        0 7px 17px rgba(201, 145, 41, 0.19),
+        inset 0 1px 0 rgba(255, 255, 255, 0.57);
+
+    --rayslead-form-upload-bg: #FFFDF5;
+    --rayslead-form-upload-border: 1px dashed #C99129;
+    --rayslead-form-section-border: rgba(201, 145, 41, 0.36);
+
+    background: var(--gfc-ivory);
+    color: var(--gfc-text);
+
+    font-family: var(--gfc-font-body);
+    font-size: var(--rayslead-theme-font-size);
+
+    color-scheme: light;
+}
+
+
+/* ==========================================================================
+   02. UNIVERSAL BOX SIZING
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"] *,
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"] *::before,
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================================
+   03. CAMPAIGN SHELL — CHAMPAGNE SNOWFALL
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(201, 145, 41, 0.57);
+    border-radius: 9px 27px 9px 27px;
+
+    background:
+        radial-gradient(
+            ellipse at 89% 8%,
+            rgba(238, 201, 97, 0.30),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 5% 80%,
+            rgba(162, 118, 218, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 92% 86%,
+            rgba(205, 77, 105, 0.09),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle,
+            rgba(220, 172, 54, 0.56) 0 1px,
+            transparent 1.6px
+        )
+        11px 19px / 69px 87px,
+        radial-gradient(
+            circle,
+            rgba(162, 118, 218, 0.29) 0 1px,
+            transparent 1.6px
+        )
+        35px 44px / 113px 97px,
+        radial-gradient(
+            circle,
+            rgba(205, 77, 105, 0.25) 0 1px,
+            transparent 1.6px
+        )
+        17px 61px / 151px 137px,
+        linear-gradient(
+            132deg,
+            #FFFFFF 0%,
+            #FFFAE9 49%,
+            #FFF1D0 100%
+        );
+
+    box-shadow:
+        0 23px 65px rgba(121, 82, 22, 0.13),
+        0 0 0 5px rgba(220, 172, 54, 0.065),
+        inset 0 0 0 5px rgba(255, 255, 255, 0.56),
+        inset 0 1px 0 #FFFFFF;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    top: 17px;
+    right: 17px;
+    bottom: 17px;
+    left: 17px;
+
+    border: 1px solid rgba(201, 145, 41, 0.25);
+    border-radius: 3px 18px 3px 18px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #DCAC36,
+            #EEC961,
+            transparent
+        )
+        left top / 108px 2px no-repeat,
+        linear-gradient(
+            180deg,
+            #DCAC36,
+            transparent
+        )
+        left top / 2px 79px no-repeat,
+        linear-gradient(
+            270deg,
+            #CD4D69,
+            #A276DA,
+            transparent
+        )
+        right bottom / 109px 2px no-repeat,
+        linear-gradient(
+            0deg,
+            #A276DA,
+            transparent
+        )
+        right bottom / 2px 78px no-repeat;
+
+    pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__inner::after {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    top: -105px;
+    right: -90px;
+
+    width: 325px;
+    height: 325px;
+
+    border: 1px solid rgba(220, 172, 54, 0.24);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.65) 0 23%,
+            rgba(238, 201, 97, 0.16) 24% 45%,
+            transparent 67%
+        );
+
+    box-shadow:
+        0 0 0 24px rgba(220, 172, 54, 0.045),
+        0 0 0 52px rgba(162, 118, 218, 0.025);
+
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   04. POPUP / INLINE MODIFIERS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 850px);
+    max-height: min(92vh, 960px);
+
+    margin: 4vh auto;
+
+    overflow-y: auto;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+}
+
+
+/* ==========================================================================
+   05. CONTENT LAYERS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__cta {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ==========================================================================
+   06. CONTENT — EXECUTIVE FESTIVE STATIONERY
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+
+    min-width: 0;
+
+    padding: 49px 52px 47px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__content::before {
+    content: "✧  THE WINTER EDITION  ✧";
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    align-self: flex-start;
+
+    max-width: 100%;
+
+    padding: 8px 15px;
+
+    border: 1px solid rgba(201, 145, 41, 0.52);
+    border-radius: 3px 15px 3px 15px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #FFF7DD,
+            #FFFFFF 65%,
+            #F8F0FF
+        );
+
+    color: #91601D;
+
+    font-family: var(--gfc-font-label);
+    font-size: 0.625rem;
+    font-weight: 750;
+    line-height: 1.25;
+
+    letter-spacing: 0.13em;
+
+    box-shadow:
+        3px 3px 0 rgba(220, 172, 54, 0.12),
+        inset 0 1px 0 #FFFFFF;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__content::after {
+    content: none;
+    display: none;
+}
+
+
+/* ==========================================================================
+   07. EYEBROW — GILDED INVITATION LABEL
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    align-self: flex-start;
+
+    max-width: 100%;
+
+    margin: 0;
+    padding: 4px 0;
+
+    color: #9B681D;
+
+    font-family: var(--gfc-font-label);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 750;
+    line-height: 1.4;
+
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__eyebrow::before {
+    content: "✳";
+
+    flex: 0 0 auto;
+
+    color: var(--gfc-ruby);
+
+    font-size: 1.1875rem;
+    line-height: 1;
+}
+
+
+/* ==========================================================================
+   08. HEADLINE — CHAMPAGNE EDITORIAL
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 20em;
+
+    margin: 0;
+    padding-bottom: 21px;
+
+    color: var(--gfc-deep);
+
+    font-family: var(--gfc-font-heading);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.13;
+
+    letter-spacing: -0.038em;
+
+    text-wrap: balance;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__headline strong {
+    color: #B17A20;
+
+    font-weight: 600;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__headline em {
+    color: var(--gfc-ruby);
+
+    font-weight: 400;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__headline::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: min(258px, 100%);
+    height: 9px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--gfc-gold) 0 42%,
+            transparent 42% 46%,
+            var(--gfc-ruby) 46% 58%,
+            transparent 58% 62%,
+            var(--gfc-orchid) 62% 100%
+        )
+        left top / 100% 2px no-repeat,
+        radial-gradient(
+            circle,
+            rgba(201, 145, 41, 0.76) 0 1px,
+            transparent 1.5px
+        )
+        left bottom / 12px 4px repeat-x;
+}
+
+
+/* ==========================================================================
+   09. BODY COPY — IVORY INVITATION PANEL
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__body {
+    max-width: 70ch;
+
+    margin: 0;
+    padding: 13px 17px;
+
+    border: 1px solid rgba(220, 172, 54, 0.34);
+    border-left: 3px solid var(--gfc-gold);
+    border-radius: 2px 13px 13px 2px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(255, 255, 255, 0.91),
+            rgba(255, 245, 215, 0.9)
+        );
+
+    color: var(--gfc-text);
+
+    font-family: var(--gfc-font-body);
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.57;
+
+    box-shadow:
+        0 5px 17px rgba(155, 112, 38, 0.06),
+        inset 0 1px 0 #FFFFFF;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__body strong {
+    color: #A56C19;
+
+    font-weight: 650;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__body a {
+    color: #B73454;
+
+    text-decoration-color: var(--gfc-gold);
+    text-underline-offset: 3px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__body p {
+    margin: 0 0 0.75em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================================
+   10. FEATURES — COMPACT CELEBRATION RIBBONS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 7px;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__feature {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+    min-height: 39px;
+
+    margin: 0;
+    padding: 6px 11px 6px 8px;
+
+    border: 1px solid rgba(201, 145, 41, 0.35);
+    border-radius: 3px 11px 3px 11px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #FFFFFF,
+            #FFF5D9
+        );
+
+    color: var(--gfc-text);
+
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 550;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        0 3px 10px rgba(148, 103, 24, 0.055),
+        inset 0 1px 0 #FFFFFF;
+
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__feature::before {
+    content: "✧";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 25px;
+
+    width: 25px;
+    height: 25px;
+
+    border: 1px solid rgba(201, 145, 41, 0.48);
+    border-radius: 3px 9px 3px 9px;
+
+    background: #FFF0BF;
+
+    color: #A76F1D;
+
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__feature::after {
+    content: "";
+
+    flex: 0 0 5px;
+
+    width: 5px;
+    height: 5px;
+
+    margin-left: auto;
+
+    border-radius: 50%;
+
+    background: var(--gfc-ruby);
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__feature:nth-child(even)::before {
+    border-color: rgba(162, 118, 218, 0.40);
+
+    background: #F2E8FF;
+
+    color: #8758C4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__feature:nth-child(even)::after {
+    background: var(--gfc-orchid);
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-1px);
+
+    border-color: var(--gfc-gold);
+
+    box-shadow:
+        0 6px 15px rgba(148, 103, 24, 0.12),
+        inset 0 1px 0 #FFFFFF;
+}
+
+
+/* ==========================================================================
+   11. MEDIA — EXECUTIVE CELEBRATION FRAME
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+
+    padding: 7px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(201, 145, 41, 0.64);
+    border-radius: 5px 20px 5px 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #FFFDF5,
+            #EEC961 48%,
+            #FFFFFF
+        );
+
+    box-shadow:
+        0 12px 29px rgba(148, 103, 24, 0.13),
+        inset 0 1px 0 #FFFFFF;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__media::before {
+    content: "✦  SEASONAL COLLECTION";
+
+    position: absolute;
+    z-index: 2;
+
+    top: 16px;
+    left: 16px;
+
+    padding: 7px 12px;
+
+    border: 1px solid rgba(201, 145, 41, 0.64);
+    border-radius: 3px 10px 3px 10px;
+
+    background: rgba(255, 253, 245, 0.96);
+
+    color: #9B681D;
+
+    font-family: var(--gfc-font-label);
+    font-size: 0.625rem;
+    font-weight: 750;
+    line-height: 1.2;
+
+    letter-spacing: 0.075em;
+
+    pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__media::after {
+    content: "";
+
+    position: absolute;
+    z-index: 2;
+
+    right: 17px;
+    bottom: 17px;
+
+    width: 64px;
+    height: 64px;
+
+    border-right: 2px solid rgba(238, 201, 97, 0.94);
+    border-bottom: 2px solid rgba(238, 201, 97, 0.94);
+    border-radius: 0 0 3px 0;
+
+    background:
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(238, 201, 97, 0.21),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border-radius: 2px 15px 2px 15px;
+
+    filter: saturate(1.07) contrast(1.025);
+}
+
+
+/* ==========================================================================
+   12. OFFER — CHAMPAGNE PRESENTATION PLAQUE
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__offer {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 10px 16px 10px 10px;
+	border: 1px solid rgba(201, 145, 41, 0.63);
+	border-radius: 3px 18px 3px 18px;
+	background: radial-gradient(
+            ellipse at 10% 15%,
+            rgba(255, 255, 255, 0.91),
+            transparent 53%
+        ),
+        linear-gradient(
+            110deg,
+            #FFF0BF,
+            #FFE5A0 57%,
+            #FFF7DD
+        );
+	box-shadow: 0 9px 22px rgba(166, 115, 26, 0.13),
+        inset 0 1px 0 #FFFFFF,
+        inset 0 -3px 0 rgba(201, 145, 41, 0.09);
+}
+
+
+/* ==========================================================================
+   13. OFFER VALUE — REFINED FESTIVE NUMERALS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: #8D5913;
+	font-family: var(--gfc-font-display);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.15;
+	letter-spacing: -0.035em;
+	font-variant-numeric: lining-nums tabular-nums;
+	overflow-wrap: normal;
+}
+
+
+/* ==========================================================================
+   14. COUPON — RUBY CELEBRATION INVITATION
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__coupon {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+
+    min-height: 46px;
+
+    overflow: hidden;
+
+    border: 1px dashed rgba(205, 77, 105, 0.70);
+    border-radius: 4px 13px 4px 13px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #FFF0F2,
+            #FFFDF5 57%,
+            #F8F1FF
+        );
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__coupon::before {
+    content: "✳";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+
+    border-right: 1px dashed rgba(205, 77, 105, 0.57);
+
+    background:
+        linear-gradient(
+            145deg,
+            #FFE2E8,
+            #F5E8FF
+        );
+
+    color: var(--gfc-ruby);
+
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 9px 14px;
+
+    color: #9B3150;
+
+    font-family: var(--gfc-font-code);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.3;
+
+    letter-spacing: 0.065em;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================================
+   15. FORM AREA — EXTENDED RAYSLEAD FORM CONTRACT
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 9px 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.1 Form shell normalization
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    box-shadow: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.2 Field wrappers
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 5px;
+
+    background: transparent !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.3 Labels
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color) !important;
+
+    font-family: var(--gfc-font-label);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.3;
+
+    letter-spacing: 0.025em;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.4 Required indicators
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--gfc-ruby);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.5 Standard form controls
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 9px 13px;
+
+    border: var(--rayslead-form-field-border) !important;
+    border-bottom: 2px solid #DCAC36 !important;
+    border-radius: var(--rayslead-form-field-radius) !important;
+
+    background: var(--rayslead-form-field-bg) !important;
+
+    color: var(--rayslead-form-field-text) !important;
+    -webkit-text-fill-color: var(--rayslead-form-field-text);
+
+    font-family: var(--gfc-font-body);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    caret-color: var(--gfc-ruby);
+
+    box-shadow: var(--rayslead-form-field-shadow) !important;
+
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease,
+        background 150ms ease;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.6 Explicit input types
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="number"] {
+    background: #FFFDF5 !important;
+
+    color: var(--gfc-ink) !important;
+    -webkit-text-fill-color: var(--gfc-ink);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.7 Placeholder
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+
+    opacity: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.8 Textarea
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area textarea {
+    min-height: 92px;
+
+    resize: vertical;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.9 Select
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: light;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area select option {
+    background: #FFFDF5;
+
+    color: var(--gfc-ink);
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 108px;
+
+    padding: 8px 10px;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.10 Hover
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):hover,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area textarea:hover {
+    border-color: var(--gfc-honey) !important;
+
+    border-bottom-color: var(--gfc-ruby) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.11 Focus
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):focus,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: var(--gfc-orchid) !important;
+    border-bottom-color: var(--gfc-ruby) !important;
+
+    background: #FFFFFF !important;
+
+    box-shadow:
+        0 0 0 3px rgba(162, 118, 218, 0.15),
+        inset 0 -2px 0 rgba(205, 77, 105, 0.10) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid var(--gfc-orchid);
+    outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.12 Checkbox
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 20px;
+
+    width: 20px;
+    height: 20px;
+
+    margin: 0;
+
+    border: 1px solid #C99129;
+    border-radius: 3px;
+
+    background: #FFFDF5;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: var(--gfc-honey);
+
+    background: var(--gfc-gold);
+
+    box-shadow: 0 0 0 2px rgba(220, 172, 54, 0.13);
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #352818;
+
+    font-size: 0.875rem;
+    font-weight: 800;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.13 Radio
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 20px;
+
+    width: 20px;
+    height: 20px;
+
+    margin: 0;
+
+    border: 1px solid #C99129;
+    border-radius: 50%;
+
+    background: #FFFDF5;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: var(--gfc-ruby);
+
+    background: var(--gfc-ruby);
+
+    box-shadow:
+        inset 0 0 0 5px #FFFDF5,
+        0 0 0 2px rgba(205, 77, 105, 0.12);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.14 Choice rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: var(--gfc-text);
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .checkbox-option label,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .radio-option label,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .consent-field label,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .terms-field label {
+    margin-bottom: 0;
+
+    line-height: 1.4;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.15 Toggle
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    width: 46px;
+    height: 26px;
+
+    padding: 2px;
+
+    border: 1px solid #D6B76C;
+    border-radius: 15px;
+
+    background: #F0E5CD;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+
+    background: #FFFFFF;
+
+    box-shadow: 0 2px 5px rgba(90, 62, 22, 0.16);
+
+    transition: transform 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+    border-color: var(--gfc-honey);
+
+    background: var(--gfc-gold);
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+    transform: translateX(20px);
+
+    background: #FFFDF5;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.16 File input
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 9px 10px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 6px;
+
+    background: #FFFDF5;
+
+    color: var(--gfc-text);
+
+    font-family: var(--gfc-font-body);
+    font-size: 0.8125rem;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 10px;
+
+    padding: 7px 13px;
+
+    border: 1px solid #C99129;
+    border-radius: 4px;
+
+    background: #EEC961;
+
+    color: #352818;
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.17 File drop zone
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 17px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 7px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(220, 172, 54, 0.9) 0 1px,
+            transparent 1.5px
+        )
+        0 0 / 22px 22px,
+        #FFFDF5;
+
+    color: var(--gfc-muted);
+
+    text-align: center;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: var(--gfc-orchid);
+
+    background: #F8F1FF;
+
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.18 Range
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="range"] {
+    width: 100%;
+
+    accent-color: var(--gfc-ruby);
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.19 Color input
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 50px;
+    height: 40px;
+
+    padding: 3px;
+
+    border: 1px solid #D6B76C;
+    border-radius: 5px;
+
+    background: #FFFDF5;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.20 Date and time
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="time"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="week"] {
+    color-scheme: light;
+
+    color: var(--gfc-ink) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.21 Readonly
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area textarea[readonly] {
+    border-style: dashed !important;
+
+    background: #F7F0E2 !important;
+
+    cursor: default;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.22 Disabled
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg) !important;
+
+    color: var(--rayslead-form-disabled-text) !important;
+    -webkit-text-fill-color: var(--rayslead-form-disabled-text) !important;
+
+    cursor: not-allowed;
+
+    opacity: 0.8;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.23 Autofill
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--gfc-ink) !important;
+
+    -webkit-box-shadow:
+        0 0 0 1000px #FFFDF5 inset !important;
+
+    caret-color: var(--gfc-ruby);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.24 Help text
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 3px;
+
+    color: var(--gfc-muted);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.35;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.25 Prefix and suffix
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+
+    padding: 0 10px;
+
+    border: 1px solid #D6B76C;
+    border-radius: 4px;
+
+    background: #FFF0C6;
+
+    color: #92601C;
+
+    font-family: var(--gfc-font-code);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.26 Fieldset and legend
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 13px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 7px;
+    padding: 0 12px 0 0;
+
+    color: #946019;
+
+    font-family: var(--gfc-font-heading);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.27 Form rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 7px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* --------------------------------------------------------------------------
+   15.28 Choice buttons
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 36px;
+
+    padding: 7px 13px;
+
+    border: 1px solid rgba(201, 145, 41, 0.49);
+    border-radius: 4px 11px 4px 11px;
+
+    background: #FFF8E6;
+
+    color: var(--gfc-text);
+
+    font-family: var(--gfc-font-label);
+    font-size: 0.8125rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: var(--gfc-honey);
+
+    background:
+        linear-gradient(
+            110deg,
+            #F9DC85,
+            #EEC961
+        );
+
+    color: #352818;
+
+    box-shadow: 0 0 0 2px rgba(220, 172, 54, 0.13);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.29 Submit button
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 46px;
+
+    padding: 10px 27px;
+
+    border: var(--rayslead-form-submit-border) !important;
+    border-radius: var(--rayslead-form-submit-radius) !important;
+
+    background: var(--rayslead-form-submit-bg) !important;
+
+    color: var(--rayslead-form-submit-text) !important;
+    -webkit-text-fill-color: var(--rayslead-form-submit-text) !important;
+
+    font-family: var(--gfc-font-label);
+    font-size: 1rem;
+    font-weight: 750;
+    line-height: 1.2;
+
+    letter-spacing: 0.035em;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform 150ms ease,
+        filter 150ms ease,
+        box-shadow 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.04);
+
+    box-shadow:
+        0 11px 25px rgba(201, 145, 41, 0.25),
+        0 0 0 3px rgba(220, 172, 54, 0.12);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.30 Reset and repeater controls
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+
+    padding: 7px 14px;
+
+    border: 1px solid rgba(162, 118, 218, 0.59);
+    border-radius: 5px;
+
+    background: #F5EDFF;
+
+    color: #7645B3;
+
+    font-family: var(--gfc-font-label);
+    font-size: 0.75rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.31 Validation
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--gfc-error) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(205, 77, 105, 0.13) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--gfc-success) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(35, 127, 90, 0.11) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.32 Field messages
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 3px;
+
+    color: var(--gfc-error);
+
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 3px;
+
+    color: var(--gfc-success);
+
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.33 Form-level feedback
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 10px 12px;
+
+    border-radius: 5px;
+
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid rgba(35, 127, 90, 0.40);
+
+    background: #EAF8F0;
+
+    color: #176344;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid rgba(205, 77, 105, 0.45);
+
+    background: #FFF0F2;
+
+    color: #A72B48;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid rgba(201, 145, 41, 0.50);
+
+    background: #FFF3CF;
+
+    color: #81531A;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.34 Loading states
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: 0.65;
+
+    pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+    cursor: wait;
+
+    filter: saturate(0.7);
+}
+
+
+/* --------------------------------------------------------------------------
+   15.35 Rating
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rating-stars {
+    color: var(--gfc-gold);
+
+    font-size: 1.4375rem;
+    line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rating .is-inactive,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #C9BDA5;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.36 Signature pad
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 130px;
+
+    border: 1px solid #D6B76C;
+    border-radius: 5px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #FFFDF5 0 30px,
+            #F2E3C4 30px 31px
+        );
+}
+
+
+/* --------------------------------------------------------------------------
+   15.37 CAPTCHA
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+
+    margin: 5px 0;
+
+    overflow: hidden;
+
+    border: 1px solid #D6B76C;
+    border-radius: 5px;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.38 Hidden and conditional fields
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.39 Repeater rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 10px;
+
+    border: 1px solid rgba(201, 145, 41, 0.37);
+    border-left: 3px solid var(--gfc-orchid);
+    border-radius: 5px;
+
+    background: #FFF8E7;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.40 Numeric and Likert scales
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.41 File status
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .file-name,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--gfc-muted);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 10px;
+
+    border: 1px solid rgba(205, 77, 105, 0.52);
+    border-radius: 5px;
+
+    background: #FFF0F2;
+
+    color: #A72B48;
+
+    font-size: 0.75rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.42 Input groups
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+
+    min-width: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   15.43 OTP
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 6px;
+
+    max-width: 370px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 4px;
+    padding-left: 4px;
+
+    text-align: center;
+
+    font-family: var(--gfc-font-code);
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================================
+   16. CTA BASE
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 49px;
+
+    padding: 11px 32px;
+
+    font-family: var(--gfc-font-label);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 750;
+    line-height: 1.2;
+
+    letter-spacing: 0.025em;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 150ms ease,
+        box-shadow 150ms ease,
+        filter 150ms ease;
+}
+
+
+/* ==========================================================================
+   17. PRIMARY CTA — EXECUTIVE GOLD INVITATION
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__cta--primary {
+    position: relative;
+
+    padding-right: 63px;
+    padding-left: 27px;
+
+    border: 1px solid #B98020;
+    border-radius: 4px 16px 4px 16px;
+
+    background:
+        linear-gradient(
+            105deg,
+            #F8DD87,
+            #EEC961 48%,
+            #DCAC36
+        );
+
+    color: #352818;
+
+    box-shadow:
+        0 10px 24px rgba(201, 145, 41, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        inset 0 -2px 0 rgba(148, 95, 15, 0.12);
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__cta--primary::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    right: 43px;
+    bottom: 0;
+
+    width: 1px;
+
+    background: rgba(121, 78, 16, 0.28);
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__cta--primary::after {
+    content: "↗";
+
+    position: absolute;
+
+    top: 50%;
+    right: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.34);
+
+    color: #654015;
+
+    font-size: 1.25rem;
+    line-height: 1;
+
+    transform: translateY(-50%);
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__cta--primary:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.045);
+
+    box-shadow:
+        0 15px 31px rgba(201, 145, 41, 0.30),
+        0 0 0 3px rgba(220, 172, 54, 0.11);
+}
+
+
+/* ==========================================================================
+   18. SECONDARY CTA — ORCHID INVITATION OUTLINE
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__cta--secondary {
+    min-height: 43px;
+
+    padding: 9px 22px;
+
+    border: 1px solid rgba(162, 118, 218, 0.67);
+    border-radius: 4px 13px 4px 13px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #FFFFFF,
+            #F5EDFF
+        );
+
+    color: #7446AD;
+
+    box-shadow: 0 5px 13px rgba(118, 74, 174, 0.08);
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__cta--secondary:hover {
+    transform: translateY(-1px);
+
+    border-color: var(--gfc-ruby);
+
+    background: #FFF0F2;
+
+    color: #A72B48;
+}
+
+
+/* ==========================================================================
+   19. CLOSE BUTTON — RUBY SEAL
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 10;
+
+    top: 15px;
+    right: 15px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    border: 1px solid rgba(205, 77, 105, 0.54);
+    border-radius: 3px 10px 3px 10px;
+
+    background: rgba(255, 247, 248, 0.97);
+
+    color: #B63453;
+
+    font-family: var(--gfc-font-label);
+    font-size: 1.0625rem;
+    font-weight: 750;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 12px rgba(156, 73, 92, 0.11),
+        inset 0 1px 0 #FFFFFF;
+
+    transition:
+        transform 150ms ease,
+        border-color 150ms ease,
+        background 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__close:hover {
+    transform: scale(1.06);
+
+    border-color: var(--gfc-ruby);
+
+    background: var(--gfc-ruby);
+
+    color: #FFFFFF;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid var(--gfc-orchid);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   20. FINE PRINT — GILDED FOOTNOTE
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 3px 0 0;
+
+    padding: 14px 0 0;
+
+    border-top: 1px solid rgba(201, 145, 41, 0.36);
+
+    color: var(--gfc-muted);
+
+    font-size: var(--rayslead-theme-fine-print-size);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__fine-print::before {
+    content: "✧  CELEBRATE BEAUTIFULLY";
+
+    position: absolute;
+
+    top: -8px;
+    right: 0;
+
+    padding: 0 9px;
+
+    background: var(--gfc-ivory);
+
+    color: #A66E1C;
+
+    font-family: var(--gfc-font-label);
+    font-size: 0.5625rem;
+    font-weight: 750;
+    line-height: 1.3;
+
+    letter-spacing: 0.07em;
+}
+
+
+/* ==========================================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__content > * {
+    min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__headline,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__body,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__offer-value,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__coupon-code,
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+.rayslead-campaign__fine-print {
+	overflow-wrap: normal;
+}
+
+
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"] [hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================================================
+   22. FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================================== */
+
+@media (max-width: 560px) {
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area select,
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area textarea {
+        width: 100%;
+
+        font-size: 1rem;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area .form-row,
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: 1fr;
+
+        gap: 4px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 5px;
+
+        max-width: 225px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area .file-drop-zone {
+        padding: 14px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area .numeric-scale,
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area .likert {
+        gap: 5px;
+    }
+}
+
+
+/* ==========================================================================
+   23. TABLET RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 760px) {
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"] {
+        --rayslead-theme-headline-size:
+            clamp(2.1875rem, 7.3vw, 2.75rem);
+
+        --rayslead-theme-body-size: 1.0625em;
+        --rayslead-theme-feature-size: 0.9375em;
+
+        --rayslead-theme-offer-size:
+            clamp(1.9375rem, 6.8vw, 2.5rem);
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__content {
+        gap: 10px;
+
+        padding: 40px 35px 38px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__features {
+        grid-template-columns: 1fr;
+    }
+
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__cta {
+        min-height: 47px;
+
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__inner::after {
+        width: 260px;
+        height: 260px;
+
+        top: -95px;
+        right: -110px;
+    }
+}
+
+
+/* ==========================================================================
+   24. MOBILE / EXTRA-SMALL RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 560px) {
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"] {
+        --rayslead-theme-font-size: 1rem;
+        --rayslead-theme-eyebrow-size: 0.6875em;
+
+        --rayslead-theme-headline-size:
+            clamp(1.9375rem, 9vw, 2.375rem);
+
+        --rayslead-theme-body-size: 1em;
+        --rayslead-theme-feature-size: 0.875em;
+
+        --rayslead-theme-offer-size:
+            clamp(1.75rem, 8vw, 2.1875rem);
+
+        --rayslead-theme-coupon-size: 0.875em;
+        --rayslead-theme-cta-size: 1em;
+        --rayslead-theme-fine-print-size: 0.75em;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__inner {
+        border-radius: 7px 19px 7px 19px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__inner::before {
+        top: 10px;
+        right: 10px;
+        bottom: 10px;
+        left: 10px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__content {
+        gap: 9px;
+
+        padding: 43px 22px 33px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__content::before {
+        padding: 6px 11px;
+
+        font-size: 0.5625rem;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__headline {
+        padding-bottom: 17px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__body {
+        padding: 10px 12px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__feature {
+        min-height: 37px;
+
+        padding: 5px 9px 5px 6px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 7px 10px 7px 7px;
+}
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__coupon {
+        grid-template-columns: 40px minmax(0, 1fr);
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__coupon::before {
+        width: 40px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__cta {
+        min-height: 45px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__cta--primary {
+        padding-right: 56px;
+        padding-left: 20px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__close {
+        top: 11px;
+        right: 11px;
+
+        width: 29px;
+        height: 29px;
+
+        font-size: 0.875rem;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__inner::after {
+        width: 215px;
+        height: 215px;
+
+        top: -90px;
+        right: -115px;
+
+        opacity: 0.7;
+    }
+}
+
+
+@media (max-width: 390px) {
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"] {
+        --rayslead-theme-headline-size: 1.875rem;
+        --rayslead-theme-body-size: 1em;
+        --rayslead-theme-feature-size: 0.8125em;
+        --rayslead-theme-offer-size: 1.75rem;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__content {
+        padding-right: 17px;
+        padding-left: 17px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__feature {
+        gap: 7px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__feature::before {
+        flex-basis: 22px;
+
+        width: 22px;
+        height: 22px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area .otp-fields {
+        max-width: 216px;
+    }
+}
+
+
+/* ==========================================================================
+   25. HIGH CONTRAST
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__inner {
+        border-width: 2px;
+
+        border-color: var(--gfc-honey);
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__headline {
+        color: #21170D;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__body,
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__feature,
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__fine-print {
+        color: #352818;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__feature,
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__media,
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__coupon {
+        border-color: var(--gfc-honey);
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area select,
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__form-area textarea {
+        border-width: 2px !important;
+
+        border-color: var(--gfc-honey) !important;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"]
+    .rayslead-campaign__cta--primary {
+        border-width: 2px;
+
+        border-color: #654015;
+    }
+}
+
+
+/* ==========================================================================
+   26. REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"] *,
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"] *::before,
+    .rayslead-campaign[data-rayslead-style="golden-frost-celebration"] *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="golden-frost-celebration"] input,
+	.rayslead-campaign[data-rayslead-style="golden-frost-celebration"] select,
+	.rayslead-campaign[data-rayslead-style="golden-frost-celebration"] textarea,
+	.rayslead-campaign[data-rayslead-style="golden-frost-celebration"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="golden-frost-celebration"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 255, 255, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

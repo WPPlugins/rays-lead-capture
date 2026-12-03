@@ -1,0 +1,2437 @@
+
+/*
+===============================================================================
+RAYSLEAD THEME 17 — SKYBOUND GRADUATION DREAMS
+===============================================================================
+Slug: skybound-graduation-dreams
+Direction: Contemporary / Vibrant / Light
+
+INSPIRATION
+  Graduation ceremonies, flying mortarboard tassels, achievement ribbons,
+  scholarship celebrations, confetti bursts, rising career trajectories,
+  energetic student communities and bright opportunities ahead.
+
+COLOR SYSTEM
+  Graduation Violet      #9251DF
+  Celebration Purple      #B16AF0
+  Achievement Grape       #763BC5
+  Graduation Tangerine    #FF963B
+  Success Lime            #A7DD42
+  Graduation Violet Mist  #F8F0FF
+
+TYPOGRAPHY
+  Heading: Trebuchet MS / Arial
+  Body:    Arial / Helvetica Neue
+  Display: Gill Sans / Trebuchet MS
+  UI:      Tahoma / Arial
+  Code:    Lucida Console / Consolas
+
+DESIGN LANGUAGE
+  • Ascending diagonal bands and crisp confetti punctuation
+  • Contemporary white-violet glass surfaces with energetic color
+  • Fine graduation-cap and achievement-star Unicode motifs
+  • Compact two-column achievement highlights with isolated icon cells
+  • Scholarship award plaque and detachable celebration coupon
+  • Angular violet CTA with a tangerine directional end cap
+  • Rounded-square controls with lime focus/validation accents
+  • Responsive layouts, accessible states, no external assets
+
+All graphics are created using CSS backgrounds, borders, pseudo-elements,
+shadows, gradients and Unicode motifs. No SVG, images or external fonts.
+===============================================================================
+*/
+
+
+/* ============================================================================
+   01. THEME TOKENS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] {
+	--rayslead-theme-micro-size: 0.5625em;
+    --rayslead-theme-font:
+        Arial, "Helvetica Neue", Helvetica, sans-serif;
+    --rayslead-theme-heading-font:
+        "Trebuchet MS", Arial, sans-serif;
+    --rayslead-theme-display-font:
+        "Gill Sans", "Trebuchet MS", Arial, sans-serif;
+    --rayslead-theme-ui-font:
+        Tahoma, Arial, sans-serif;
+    --rayslead-theme-mono-font:
+        "Lucida Console", Consolas, monospace;
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --sky-violet: #9251DF;
+    --sky-purple: #B16AF0;
+    --sky-grape: #763BC5;
+    --sky-tangerine: #FF963B;
+    --sky-lime: #A7DD42;
+    --sky-mist: #F8F0FF;
+
+    --sky-ink: #35204E;
+    --sky-muted: #715A87;
+    --sky-deep: #5D28AC;
+    --sky-lime-ink: #3E6510;
+    --sky-orange-ink: #8C3900;
+    --sky-white: #FFFFFF;
+    --sky-border: rgba(146, 81, 223, 0.29);
+
+    --sky-gradient:
+        linear-gradient(115deg, #763BC5, #9251DF 57%, #B16AF0);
+
+    --sky-orange-gradient:
+        linear-gradient(125deg, #FF8532, #FFAB48);
+
+    --sky-lime-gradient:
+        linear-gradient(125deg, #A7DD42, #D0F477);
+
+    --sky-surface:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(177, 106, 240, 0.24),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(167, 221, 66, 0.15),
+            transparent 38%
+        ),
+        linear-gradient(
+            145deg,
+            #FFFFFF 0%,
+            #F8F0FF 63%,
+            #F0DFFF 100%
+        );
+
+    --rayslead-theme-bg: #F8F0FF;
+    --rayslead-theme-text: #35204E;
+    --rayslead-theme-border: rgba(146, 81, 223, 0.29);
+    --rayslead-theme-primary: #9251DF;
+    --rayslead-theme-accent: #FF963B;
+    --rayslead-theme-success: #477916;
+    --rayslead-theme-error: #BC345E;
+
+    --rayslead-theme-shell-background: var(--sky-surface);
+    --rayslead-theme-field-background: #FFFFFF;
+    --rayslead-theme-field-border: 1px solid rgba(146, 81, 223, 0.35);
+    --rayslead-theme-field-text: #35204E;
+    --rayslead-theme-cta-background: var(--sky-gradient);
+    --rayslead-theme-cta-text: #FFFFFF;
+
+    --rayslead-form-label-color: #593389;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 700;
+    --rayslead-form-help-color: #715A87;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #C34260;
+
+    --rayslead-form-field-bg: #FFFFFF;
+    --rayslead-form-field-text: #35204E;
+    --rayslead-form-field-placeholder: #A18DB5;
+    --rayslead-form-field-border: 1px solid rgba(146, 81, 223, 0.35);
+    --rayslead-form-field-radius: 9px;
+    --rayslead-form-field-shadow:
+        inset 0 -2px 0 rgba(177, 106, 240, 0.09),
+        0 2px 7px rgba(118, 59, 197, 0.04);
+
+    --rayslead-form-hover-border: #9251DF;
+    --rayslead-form-focus-border: #763BC5;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(167, 221, 66, 0.30);
+
+    --rayslead-form-choice-bg: #FFFFFF;
+    --rayslead-form-choice-border: 1px solid #9251DF;
+    --rayslead-form-choice-active: #763BC5;
+    --rayslead-form-choice-check: #FFFFFF;
+
+    --rayslead-form-disabled-bg: #EEE5F5;
+    --rayslead-form-disabled-text: #9788A5;
+
+    --rayslead-form-error: #BC345E;
+    --rayslead-form-error-bg: #FFF0F4;
+    --rayslead-form-success: #477916;
+    --rayslead-form-success-bg: #F0FAD8;
+    --rayslead-form-warning: #995000;
+
+    --rayslead-form-submit-bg: var(--sky-gradient);
+    --rayslead-form-submit-text: #FFFFFF;
+    --rayslead-form-submit-border: 1px solid #5D28AC;
+    --rayslead-form-submit-radius: 9px;
+    --rayslead-form-submit-shadow:
+        0 3px 0 #5D28AC,
+        0 9px 18px rgba(118, 59, 197, 0.17);
+
+    --rayslead-form-upload-bg:
+        linear-gradient(130deg, #FFFFFF, #F3E7FF);
+    --rayslead-form-upload-border:
+        1px dashed rgba(146, 81, 223, 0.64);
+    --rayslead-form-section-border:
+        rgba(146, 81, 223, 0.23);
+
+    box-sizing: border-box;
+    background: var(--sky-mist);
+    color: var(--sky-ink);
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-font-size);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] *,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] *::before,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================================
+   02. SKYBOUND CAMPAIGN SHELL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    overflow: hidden;
+
+    border: 1px solid rgba(146, 81, 223, 0.39);
+    border-radius: 23px 10px 23px 10px;
+
+    background: var(--rayslead-theme-shell-background);
+    color: var(--sky-ink);
+
+    box-shadow:
+        0 0 0 5px rgba(255, 255, 255, 0.77),
+        0 0 0 6px rgba(146, 81, 223, 0.10),
+        0 24px 54px rgba(99, 48, 169, 0.17);
+}
+
+/* Ascending graduation-color runway */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__inner::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    height: 9px;
+
+    background:
+        repeating-linear-gradient(
+            115deg,
+            #763BC5 0 33px,
+            #9251DF 33px 61px,
+            #B16AF0 61px 87px,
+            #FF963B 87px 102px,
+            #A7DD42 102px 118px
+        );
+
+    pointer-events: none;
+}
+
+/* Abstract confetti — CSS-only scattered dots and tiny lozenges */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__inner::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 24px;
+    right: 0;
+    width: min(47%, 310px);
+    height: 240px;
+
+    background:
+        radial-gradient(circle, #FF963B 0 3px, transparent 3.5px)
+            10% 16% / 85px 77px no-repeat,
+        radial-gradient(circle, #A7DD42 0 3px, transparent 3.5px)
+            75% 13% / 98px 75px no-repeat,
+        radial-gradient(circle, #9251DF 0 2px, transparent 2.5px)
+            45% 68% / 80px 85px no-repeat,
+        radial-gradient(circle, #FF963B 0 2px, transparent 2.5px)
+            92% 77% / 75px 88px no-repeat,
+        linear-gradient(42deg, transparent 43%, #B16AF0 43% 57%, transparent 57%)
+            72% 46% / 15px 15px no-repeat,
+        linear-gradient(135deg, transparent 43%, #A7DD42 43% 57%, transparent 57%)
+            25% 87% / 17px 17px no-repeat,
+        linear-gradient(58deg, transparent 42%, #FF963B 42% 58%, transparent 58%)
+            92% 19% / 13px 13px no-repeat;
+
+    opacity: 0.76;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 770px);
+    max-height: min(92vh, 960px);
+    margin: 4vh auto;
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+
+/* ============================================================================
+   03. CONTENT COMPOSITION
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 51px 39px 37px;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__content::before {
+    content: "✦  ✧  ✦";
+    position: absolute;
+    top: 19px;
+    right: 29px;
+
+    color: var(--sky-grape);
+    font-size: 0.9375rem;
+    letter-spacing: 7px;
+    opacity: 0.80;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__content::after {
+    content: "";
+    align-self: stretch;
+    height: 6px;
+    margin-top: 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #763BC5 0 27%,
+            #FF963B 27% 41%,
+            #A7DD42 41% 54%,
+            transparent 54%
+        ) left center / 100% 3px no-repeat;
+
+    border-radius: 4px;
+}
+
+
+/* ============================================================================
+   04. EYEBROW — CELEBRATION LABEL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__eyebrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 29px;
+    margin: 0;
+    padding: 6px 13px 6px 36px;
+
+    border: 1px solid rgba(118, 59, 197, 0.30);
+    border-radius: 15px 6px 15px 6px;
+
+    background: linear-gradient(105deg, #E4D0FF, #F4E8FF);
+    color: var(--sky-deep);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+
+    box-shadow: 3px 3px 0 rgba(167, 221, 66, 0.28);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__eyebrow::before {
+    content: "★";
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+
+    border-radius: 6px 2px 6px 2px;
+    background: var(--sky-orange-gradient);
+    color: #FFFFFF;
+
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+
+/* ============================================================================
+   05. HEADLINE — ASCENDING OPTIMISM
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__headline {
+    position: relative;
+    max-width: 18em;
+    margin: 0;
+    padding-bottom: 15px;
+
+    color: var(--sky-deep);
+    font-family: var(--rayslead-theme-heading-font);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__headline strong {
+    color: var(--sky-violet);
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__headline em {
+    color: #C45E12;
+    font-weight: 400;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__headline::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: min(235px, 85%);
+    height: 8px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #9251DF 0 35%,
+            #FF963B 35% 59%,
+            #A7DD42 59% 77%,
+            transparent 77%
+        ) left top / 100% 3px no-repeat,
+        linear-gradient(
+            90deg,
+            rgba(146, 81, 223, 0.18),
+            transparent
+        ) left bottom / 100% 2px no-repeat;
+}
+
+
+/* ============================================================================
+   06. BODY — OPPORTUNITY STATEMENT
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__body {
+    position: relative;
+    margin: 0;
+    padding: 12px 15px 12px 18px;
+
+    border: 1px solid rgba(146, 81, 223, 0.21);
+    border-left: 4px solid var(--sky-tangerine);
+    border-radius: 5px 13px 13px 5px;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(255, 150, 59, 0.9),
+            rgba(255, 255, 255, 0.93) 40%,
+            rgba(177, 106, 240, 0.9)
+        );
+
+    color: var(--sky-ink);
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.57;
+
+    box-shadow: 0 5px 15px rgba(118, 59, 197, 0.045);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__body strong {
+    color: var(--sky-deep);
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__body p {
+    color: inherit;
+    font: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================================
+   07. FEATURE LIST — ACHIEVEMENT CHIPS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__feature {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 35px;
+    padding: 5px 10px 5px 6px;
+
+    border: 1px solid rgba(146, 81, 223, 0.26);
+    border-radius: 11px 4px 11px 4px;
+
+    background: linear-gradient(
+        115deg,
+        #FFFFFF,
+        #F1E4FF
+    );
+
+    color: var(--sky-ink);
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(146, 81, 223, 0.08),
+        0 3px 7px rgba(118, 59, 197, 0.035);
+
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease;
+}
+
+/* The symbol owns the first grid column. */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__feature::before {
+    content: "✓";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+    border-radius: 8px 3px 8px 3px;
+
+    background: var(--sky-gradient);
+    color: #FFFFFF;
+
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__feature:nth-child(3n + 2)::before {
+    content: "★";
+    background: var(--sky-orange-gradient);
+    font-size: 0.6875rem;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__feature:nth-child(3n)::before {
+    content: "↗";
+    background: var(--sky-lime-gradient);
+    color: var(--sky-lime-ink);
+    font-size: 1.0625rem;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-2px);
+    border-color: var(--sky-violet);
+}
+
+
+/* ============================================================================
+   08. MEDIA — CELEBRATION FRAME
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__media {
+    padding: 8px;
+    border: 1px solid rgba(146, 81, 223, 0.40);
+    border-radius: 20px 7px 20px 7px;
+
+    background:
+        linear-gradient(
+            125deg,
+            #B16AF0,
+            #E2C5FF 45%,
+            #FFBD76 82%,
+            #A7DD42
+        );
+
+    box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.74),
+        0 12px 25px rgba(118, 59, 197, 0.14);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__media::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 13px;
+
+    border: 1px solid rgba(255, 255, 255, 0.84);
+    border-radius: 14px 4px 14px 4px;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__media::after {
+    content: "★  NEXT CHAPTER";
+    position: absolute;
+    z-index: 3;
+    right: 12px;
+    bottom: -11px;
+    padding: 7px 12px;
+
+    border: 1px solid #5D28AC;
+    border-radius: 7px 2px 7px 2px;
+
+    background: var(--sky-gradient);
+    color: #FFFFFF;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.05em;
+
+    box-shadow: 3px 3px 0 var(--sky-tangerine);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px 4px 15px 4px;
+}
+
+
+/* ============================================================================
+   09. OFFER — SCHOLARSHIP AWARD PLAQUE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__offer {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 11px 15px 11px 10px;
+	border: 1px solid rgba(118, 59, 197, 0.38);
+	border-radius: 15px 5px 15px 5px;
+	background: linear-gradient(
+            115deg,
+            #E4C9FF,
+            #F5E9FF 55%,
+            #FFF1D8
+        );
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        0 6px 15px rgba(118, 59, 197, 0.09);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: var(--sky-deep);
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.13;
+	letter-spacing: -0.04em;
+	overflow-wrap: normal;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__offer-value strong {
+    color: var(--sky-violet);
+    font-weight: 500;
+}
+
+
+/* ============================================================================
+   10. COUPON — CELEBRATION ADMISSION TICKET
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__coupon {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-height: 46px;
+    overflow: hidden;
+
+    border: 1px dashed rgba(118, 59, 197, 0.63);
+    border-radius: 11px 4px 11px 4px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(177, 106, 240, 0.9) 0 8px,
+            transparent 8px 16px
+        ),
+        #FFFFFF;
+
+    box-shadow: 0 4px 10px rgba(118, 59, 197, 0.055);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__coupon::before {
+    content: "✦";
+    display: flex;
+    flex: 0 0 46px;
+    align-items: center;
+    justify-content: center;
+
+    border-right: 1px dashed rgba(118, 59, 197, 0.40);
+
+    background: var(--sky-lime-gradient);
+    color: var(--sky-lime-ink);
+
+    font-size: 1.3125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__coupon::after {
+    content: "↗";
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    color: var(--sky-violet);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 8px 34px 8px 13px;
+
+    color: var(--sky-deep);
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.065em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================================
+   11. FORM AREA AND WRAPPER RESETS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    padding: 3px 0;
+    color: var(--sky-ink);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+
+    color: var(--sky-ink) !important;
+    box-shadow: none !important;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+
+/* ============================================================================
+   12. LABELS AND REQUIRED INDICATORS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+    margin: 0 0 3px;
+
+    color: var(--rayslead-form-label-color);
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.3;
+    letter-spacing: 0.012em;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* ============================================================================
+   13. TEXT / EMAIL / NUMBER / SELECT / TEXTAREA
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 39px;
+    padding: 7px 11px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: var(--rayslead-form-field-radius);
+
+    background: var(--rayslead-form-field-bg);
+    color: var(--rayslead-form-field-text);
+    -webkit-text-fill-color: var(--rayslead-form-field-text);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease,
+        background-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input:is(
+    [type="text"],
+    [type="email"],
+    [type="tel"],
+    [type="url"],
+    [type="search"],
+    [type="password"],
+    [type="number"]
+) {
+    caret-color: var(--sky-violet);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area select option {
+    background: #FFFFFF;
+    color: var(--sky-ink);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 88px;
+    padding: 6px 9px;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area select:hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area textarea:hover:not(:disabled) {
+    border-color: var(--rayslead-form-hover-border);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):focus,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+    border-color: var(--rayslead-form-focus-border);
+
+    background-color: #FFFFFF;
+    box-shadow:
+        inset 0 -3px 0 rgba(167, 221, 66, 0.68),
+        var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid var(--sky-deep);
+    outline-offset: 2px;
+}
+
+
+/* ============================================================================
+   14. CHECKBOXES AND RADIOS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 5px 2px 5px 2px;
+
+    background: var(--rayslead-form-choice-bg);
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="checkbox"]:hover {
+    border-color: var(--sky-deep);
+    background: #F5EAFF;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: var(--sky-grape);
+    background: var(--sky-gradient);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFFFFF;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 50%;
+
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="radio"]:hover {
+    border-color: var(--sky-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: var(--sky-grape);
+    background: var(--sky-grape);
+    box-shadow: inset 0 0 0 4px #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input:is(
+    [type="checkbox"],
+    [type="radio"]
+):focus-visible {
+    outline: none;
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    color: var(--sky-ink);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+    margin: 0;
+    cursor: pointer;
+}
+
+
+/* ============================================================================
+   15. SWITCH / TOGGLE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    width: 44px;
+    height: 23px;
+    padding: 2px;
+
+    border: 1px solid rgba(146, 81, 223, 0.48);
+    border-radius: 14px;
+
+    background: #DFCFED;
+    cursor: pointer;
+
+    transition:
+        background 160ms ease,
+        border-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+    width: 17px;
+    height: 17px;
+
+    border-radius: 50%;
+    background: #FFFFFF;
+
+    box-shadow: 0 2px 5px rgba(53, 32, 78, 0.22);
+    transition: transform 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rayslead-form-toggle:hover {
+    border-color: var(--sky-grape);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"] {
+    border-color: var(--sky-grape);
+    background: var(--sky-gradient);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"]::after {
+    transform: translateX(21px);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rayslead-form-toggle:focus-visible {
+    outline: none;
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* ============================================================================
+   16. FILE UPLOAD
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 6px 8px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 9px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: var(--sky-ink);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 10px;
+
+    border: 1px solid var(--sky-deep);
+    border-radius: 7px 3px 7px 3px;
+
+    background: var(--sky-gradient);
+    color: #FFFFFF;
+
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button:hover {
+    background: #763BC5;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="file"]:hover {
+    border-color: var(--sky-grape);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 12px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 10px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(177, 106, 240, 0.9) 0 9px,
+            transparent 9px 18px
+        ),
+        #FBF7FF;
+
+    color: var(--sky-ink);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    text-align: center;
+
+    transition:
+        border-color 160ms ease,
+        background-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .file-drop-zone:hover,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: #719E21;
+    background: #F2FAD9;
+    box-shadow: 0 0 0 3px rgba(167, 221, 66, 0.23);
+}
+
+
+/* ============================================================================
+   17. RANGE / COLOR / DATE CONTROLS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    height: 18px;
+    margin: 4px 0;
+
+    background: transparent;
+    accent-color: var(--sky-violet);
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 6px;
+
+    background: linear-gradient(
+        90deg,
+        #763BC5,
+        #B16AF0 65%,
+        #A7DD42
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 16px;
+    height: 16px;
+    margin-top: -5px;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    background: var(--sky-grape);
+    box-shadow: 0 0 0 1px var(--sky-grape);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 6px;
+
+    background: linear-gradient(
+        90deg,
+        #763BC5,
+        #B16AF0 65%,
+        #A7DD42
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    background: var(--sky-grape);
+    box-shadow: 0 0 0 1px var(--sky-grape);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 45px;
+    height: 34px;
+    padding: 2px;
+
+    border: 1px solid rgba(146, 81, 223, 0.43);
+    border-radius: 8px;
+
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input:is(
+    [type="date"],
+    [type="time"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"]
+) {
+    color-scheme: light;
+}
+
+
+/* ============================================================================
+   18. READONLY / DISABLED / AUTOFILL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #F0E8F7;
+    cursor: default;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg);
+    color: var(--rayslead-form-disabled-text);
+    -webkit-text-fill-color: var(--rayslead-form-disabled-text);
+
+    cursor: not-allowed;
+    opacity: 0.76;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--sky-ink);
+    caret-color: var(--sky-violet);
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset;
+}
+
+
+/* ============================================================================
+   19. HELP / PREFIX / SUFFIX / INPUT GROUPS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 2px;
+    color: var(--rayslead-form-help-color);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+
+    border: 1px solid rgba(146, 81, 223, 0.35);
+    background: #EBD9FF;
+    color: var(--sky-deep);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .input-group > .input-prefix:first-child {
+    border-radius: 9px 0 0 9px;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .input-group > .input-suffix:last-child {
+    border-radius: 0 9px 9px 0;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .input-group > .input-prefix + input,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .input-group > .input-prefix + select {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .input-group > input:not(:last-child),
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .input-group > select:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+
+/* ============================================================================
+   20. FIELDSETS AND COMPACT FORM ROWS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 9px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 6px;
+    padding: 0 10px 0 0;
+
+    color: var(--sky-deep);
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 8px;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ============================================================================
+   21. BUTTON / IMAGE / ICON CHOICES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(146, 81, 223, 0.36);
+    border-radius: 9px 3px 9px 3px;
+
+    background: linear-gradient(120deg, #FFFFFF, #F0E1FF);
+    color: var(--sky-deep);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    cursor: pointer;
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        background 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .button-choice:hover,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .image-choice:hover,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .icon-choice:hover {
+    transform: translateY(-1px);
+    border-color: var(--sky-grape);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: var(--sky-deep);
+    background: var(--sky-gradient);
+    color: #FFFFFF;
+
+    box-shadow: 3px 3px 0 rgba(167, 221, 66, 0.58);
+}
+
+
+/* ============================================================================
+   22. SUBMIT / RESET / REPEATER BUTTONS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 41px;
+    padding: 9px 21px;
+
+    border: var(--rayslead-form-submit-border);
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg);
+    color: var(--rayslead-form-submit-text);
+    -webkit-text-fill-color: var(--rayslead-form-submit-text);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area button[type="submit"]:hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="submit"]:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.07);
+
+    box-shadow:
+        0 4px 0 #5D28AC,
+        0 12px 21px rgba(118, 59, 197, 0.24);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area button[type="submit"]:active:not(:disabled),
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="submit"]:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #5D28AC;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 10px;
+
+    border: 1px solid rgba(146, 81, 223, 0.38);
+    border-radius: 7px;
+
+    background: #EAD7FF;
+    color: var(--sky-deep);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+
+/* ============================================================================
+   23. FORM VALIDATION
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+    box-shadow:
+        inset 0 -3px 0 rgba(188, 52, 94, 0.58),
+        0 0 0 2px rgba(188, 52, 94, 0.13) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+    box-shadow:
+        inset 0 -3px 0 rgba(167, 221, 66, 0.78),
+        0 0 0 2px rgba(167, 221, 66, 0.24) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 2px;
+    color: var(--rayslead-form-error);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 2px;
+    color: var(--rayslead-form-success);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 9px 11px;
+    border-radius: 9px;
+
+    font-size: 0.6875rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid rgba(71, 121, 22, 0.39);
+    background: var(--rayslead-form-success-bg);
+    color: #3E6510;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid rgba(188, 52, 94, 0.39);
+    background: var(--rayslead-form-error-bg);
+    color: #A92A50;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid rgba(153, 80, 0, 0.37);
+    background: #FFF1D8;
+    color: #8C3900;
+}
+
+
+/* ============================================================================
+   24. LOADING / RATING / SIGNATURE / CAPTCHA
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: 0.63;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area [aria-busy="true"] {
+    cursor: wait;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rating-stars {
+    color: #C56A0E;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #DFD2EC;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 101px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent 78%,
+            rgba(146, 81, 223, 0.9) 78% 79%,
+            transparent 79%
+        ),
+        #FFFFFF;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 4px 0;
+    overflow: hidden;
+}
+
+
+/* ============================================================================
+   25. CONDITIONAL / REPEATER / SCALE / OTP / UPLOAD DETAILS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 8px;
+
+    border: 1px dashed var(--rayslead-form-section-border);
+    border-radius: 9px;
+
+    background: linear-gradient(115deg, #FFFFFF, #F3E6FF);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    padding: 4px 7px;
+
+    border: 1px solid rgba(188, 52, 94, 0.34);
+    border-radius: 6px;
+
+    background: #FFF0F4;
+    color: #A92A50;
+
+    font-size: 0.625rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    max-width: 320px;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+    padding-right: 3px;
+    padding-left: 3px;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-weight: 700;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__form-area input[type="hidden"] {
+    display: none !important;
+}
+
+
+/* ============================================================================
+   26. PRIMARY CTA — GRADUATION LAUNCH BUTTON
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+    padding: 10px 62px;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid #5D28AC;
+    border-radius: 13px 4px 13px 4px;
+
+    background: var(--rayslead-theme-cta-background);
+    color: var(--rayslead-theme-cta-text);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 4px 0 #5D28AC,
+        0 12px 23px rgba(118, 59, 197, 0.22);
+}
+
+/* Dedicated left icon region with reserved button padding. */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__cta--primary::before {
+    content: "★";
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    border: 1px solid rgba(255, 255, 255, 0.57);
+    border-radius: 8px 3px 8px 3px;
+
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+
+    font-size: 0.8125rem;
+    line-height: 1;
+}
+
+/* Separate tangerine arrow compartment */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__cta--primary::after {
+    content: "↗";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 47px;
+
+    border-left: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: 0 3px 12px 0;
+
+    background: var(--sky-orange-gradient);
+    color: #FFFFFF;
+
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__cta:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.055);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__cta--primary:hover {
+    box-shadow:
+        0 5px 0 #5D28AC,
+        0 15px 27px rgba(118, 59, 197, 0.27);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__cta:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #5D28AC;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__cta:focus-visible {
+    outline: 3px solid #6C941F;
+    outline-offset: 4px;
+}
+
+
+/* ============================================================================
+   27. FINE PRINT / CLOSE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__fine-print {
+    position: relative;
+    margin: 0;
+    padding: 3px 0 0 18px;
+
+    color: var(--sky-muted);
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__fine-print::before {
+    content: "✦";
+    position: absolute;
+    top: 3px;
+    left: 0;
+
+    color: var(--sky-grape);
+    font-size: 0.8125rem;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+    top: 17px;
+    right: 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    padding: 0;
+
+    border: 1px solid rgba(146, 81, 223, 0.42);
+    border-radius: 11px 4px 11px 4px;
+
+    background: #FFFFFF;
+    color: var(--sky-deep);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+    box-shadow: 3px 3px 0 rgba(167, 221, 66, 0.52);
+
+    transition:
+        background 160ms ease,
+        border-color 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__close:hover {
+    border-color: var(--sky-grape);
+    background: #F0E1FF;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-campaign__close:focus-visible {
+    outline: 3px solid #6C941F;
+    outline-offset: 3px;
+}
+
+
+/* ============================================================================
+   28. CAMPAIGN SUCCESS / ERROR
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-error {
+    padding: 11px 13px;
+
+    border-radius: 11px 4px 11px 4px;
+
+    font-family: var(--rayslead-theme-font);
+    font-size: 0.75rem;
+    line-height: 1.45;
+
+    box-shadow: 0 5px 12px rgba(118, 59, 197, 0.06);
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-success {
+    border: 1px solid rgba(71, 121, 22, 0.42);
+    border-left: 4px solid #A7DD42;
+
+    background: #F0FAD8;
+    color: #3E6510;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+.rayslead-error {
+    border: 1px solid rgba(188, 52, 94, 0.42);
+    border-left: 4px solid #BC345E;
+
+    background: #FFF0F4;
+    color: #A92A50;
+}
+
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* ============================================================================
+   29. TABLET
+   ============================================================================ */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] {
+        --rayslead-theme-headline-size: clamp(1.6875rem, 5vw, 2.375rem);
+        --rayslead-theme-offer-size: clamp(1.5625rem, 4.5vw, 2.1875rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__content {
+        gap: 11px;
+        padding: 48px 27px 32px;
+    }
+}
+
+
+/* ============================================================================
+   30. COMPACT MOBILE FORMS
+   ============================================================================ */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 69px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area .file-drop-zone {
+        padding: 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area .otp-fields {
+        gap: 3px;
+    }
+}
+
+
+/* ============================================================================
+   31. MOBILE LAYOUT
+   ============================================================================ */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] {
+        --rayslead-theme-eyebrow-size: 0.5625em;
+        --rayslead-theme-headline-size: clamp(1.5625rem, 7vw, 2.125rem);
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.6875em;
+        --rayslead-theme-offer-size: clamp(1.4375rem, 6vw, 1.9375rem);
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-cta-size: 0.6875em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__inner {
+        border-radius: 17px 7px 17px 7px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__inner::before {
+        height: 7px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__inner::after {
+        width: 55%;
+        opacity: 0.45;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__content {
+        gap: 10px;
+        padding: 49px 18px 25px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__content::before {
+        top: 17px;
+        right: 14px;
+        font-size: 0.75rem;
+        letter-spacing: 4px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__headline {
+        padding-bottom: 13px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__body {
+        padding: 10px 11px;
+        line-height: 1.52;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__features {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__feature {
+        min-height: 32px;
+        padding: 4px 8px 4px 6px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 9px;
+}
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__coupon {
+        min-height: 42px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 41px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__coupon-code {
+        padding: 7px 29px 7px 10px;
+        letter-spacing: 0.035em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__cta {
+        width: 100%;
+        min-height: 48px;
+        padding: 9px 50px;
+        letter-spacing: 0.025em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__cta--primary::before {
+        left: 9px;
+        width: 24px;
+        height: 24px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__cta--primary::after {
+        width: 40px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__close {
+        top: 13px;
+        right: 12px;
+        width: 30px;
+        height: 30px;
+    }
+}
+
+
+/* ============================================================================
+   32. EXTRA SMALL SCREENS
+   ============================================================================ */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] {
+        --rayslead-theme-headline-size: clamp(1.4375rem, 7.2vw, 1.8125rem);
+        --rayslead-theme-offer-size: clamp(1.3125rem, 6.2vw, 1.6875rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__content {
+        padding: 47px 12px 22px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__feature {
+        grid-template-columns: 21px minmax(0, 1fr);
+        gap: 7px;
+        min-height: 31px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__feature::before {
+        width: 21px;
+        height: 21px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__coupon-code {
+        font-size: 0.625rem;
+        letter-spacing: 0.02em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__cta {
+        min-height: 46px;
+        padding: 8px 44px;
+        font-size: 0.625rem;
+    }
+}
+
+
+/* ============================================================================
+   33. HIGH CONTRAST ACCESSIBILITY
+   ============================================================================ */
+
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__inner {
+        border-width: 2px;
+        border-color: var(--sky-deep);
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__feature {
+        border-color: var(--sky-deep);
+        color: #2D1745;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area textarea {
+        border-width: 2px;
+        border-color: var(--sky-deep);
+        color: #2D1745;
+        -webkit-text-fill-color: #2D1745;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area input[type="checkbox"],
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area input[type="radio"],
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area .rayslead-form-toggle {
+        border-width: 2px;
+        border-color: var(--sky-deep);
+    }
+}
+
+
+/* ============================================================================
+   34. REDUCED MOTION
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] *,
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] *::before,
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__cta:hover,
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area .button-choice:hover,
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area .image-choice:hover,
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area .icon-choice:hover,
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+    .rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] input,
+	.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] select,
+	.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] textarea,
+	.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="skybound-graduation-dreams"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 255, 255, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

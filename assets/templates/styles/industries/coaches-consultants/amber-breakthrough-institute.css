@@ -1,0 +1,3386 @@
+/**
+ * Ray's Lead Capture — Style: Amber Breakthrough Institute
+ * RAYSLEAD Style CSS Contract: v1
+ * Extended Form Styling Contract: v1
+ */
+
+
+/* ==========================================================
+   1. THEME TOKENS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+	--rayslead-theme-font:
+		"Trebuchet MS",
+		"Segoe UI",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-heading-font:
+		"Palatino Linotype",
+		"Book Antiqua",
+		Palatino,
+		Georgia,
+		serif;
+
+	--rayslead-theme-display-font:
+		"Gill Sans",
+		"Gill Sans MT",
+		"Trebuchet MS",
+		sans-serif;
+
+	--rayslead-theme-ui-font:
+		"Lucida Sans",
+		"Lucida Grande",
+		"Segoe UI",
+		sans-serif;
+
+	--rayslead-theme-mono-font:
+		"Lucida Console",
+		"Courier New",
+		monospace;
+
+	--rayslead-theme-font-size: 1rem;
+	--rayslead-theme-eyebrow-size: 0.75em;
+	--rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+	--rayslead-theme-body-size: 1em;
+	--rayslead-theme-feature-size: 0.8125em;
+	--rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+	--rayslead-theme-coupon-size: 0.875em;
+	--rayslead-theme-field-size: 1em;
+	--rayslead-theme-cta-size: 0.875em;
+	--rayslead-theme-fine-print-size: 0.75em;
+
+	--breakthrough-amber: #E99A32;
+	--breakthrough-amber-light: #F2AD4D;
+	--breakthrough-amber-bright: #FFBE5A;
+	--breakthrough-amber-soft: #FFD084;
+	--breakthrough-amber-dark: #C8791D;
+	--breakthrough-amber-deep: #9B5910;
+
+	--performance-orange: #E56C37;
+	--performance-orange-light: #F17F49;
+	--performance-orange-bright: #FF925A;
+	--performance-orange-dark: #C95023;
+	--performance-orange-deep: #9F3917;
+
+	--growth-copper: #BD573D;
+	--growth-copper-light: #D36A4D;
+	--growth-copper-bright: #E67E60;
+	--growth-copper-dark: #9A402D;
+	--growth-copper-deep: #753022;
+
+	--achievement-gold: #F7CA4F;
+	--achievement-gold-light: #FFDA68;
+	--achievement-gold-bright: #FFE681;
+	--achievement-gold-dark: #D9A92D;
+	--achievement-gold-deep: #AD8017;
+
+	--energy-coral: #FF7556;
+	--energy-coral-light: #FF8A6F;
+	--energy-coral-bright: #FFA08A;
+	--energy-coral-dark: #E6573C;
+	--energy-coral-deep: #B83C28;
+
+	--breakthrough-espresso: #2E211F;
+	--breakthrough-espresso-light: #3D2A27;
+	--breakthrough-espresso-soft: #4A302B;
+	--breakthrough-espresso-dark: #241816;
+	--breakthrough-espresso-deep: #190F0E;
+
+	--workshop-brown: #57352A;
+	--burnished-brown: #70402D;
+	--charred-cocoa: #351F1B;
+	--warm-black: #180E0C;
+
+	--amber-cream: #FFF1D0;
+	--amber-paper: #FFE4B3;
+	--amber-text: #FFF0D9;
+	--amber-muted: #E9BE94;
+	--amber-faint: #C98F6C;
+
+	--rayslead-theme-bg: var(--breakthrough-espresso);
+	--rayslead-theme-text: var(--amber-text);
+	--rayslead-theme-border: rgba(233, 154, 50, 0.38);
+	--rayslead-theme-primary: var(--breakthrough-amber);
+	--rayslead-theme-accent: var(--achievement-gold);
+	--rayslead-theme-success: #6EDB91;
+	--rayslead-theme-error: #FF765D;
+
+	--rayslead-theme-shell-background:
+		radial-gradient(
+			circle at 79% 13%,
+			rgba(247, 202, 79, 0.18) 0,
+			rgba(233, 154, 50, 0.08) 17%,
+			transparent 39%
+		),
+		radial-gradient(
+			circle at 10% 88%,
+			rgba(255, 117, 86, 0.14) 0,
+			rgba(189, 87, 61, 0.06) 22%,
+			transparent 45%
+		),
+		repeating-linear-gradient(
+			118deg,
+			transparent 0 31px,
+			rgba(233, 154, 50, 0.025) 31px 32px,
+			transparent 32px 63px
+		),
+		linear-gradient(
+			145deg,
+			#3A2722 0%,
+			#2E211F 43%,
+			#261916 72%,
+			#1B100E 100%
+		);
+
+	--rayslead-theme-field-background:
+		linear-gradient(
+			180deg,
+			rgba(66, 43, 36, 0.98),
+			rgba(42, 27, 24, 0.99)
+		);
+
+	--rayslead-theme-field-border:
+		1px solid rgba(233, 154, 50, 0.35);
+
+	--rayslead-theme-field-text: #FFF1DB;
+
+	--rayslead-theme-cta-background:
+		linear-gradient(
+			100deg,
+			#C7542E 0%,
+			#E56C37 30%,
+			#E99A32 68%,
+			#F7CA4F 100%
+		);
+
+	--rayslead-theme-cta-text: #281712;
+
+	--rayslead-form-label-color: #F6D1A5;
+	--rayslead-form-label-size: 0.8125em;
+	--rayslead-form-label-weight: 600;
+	--rayslead-form-help-color: #D5A47E;
+	--rayslead-form-help-size: 0.75em;
+	--rayslead-form-required-color: var(--energy-coral);
+
+	--rayslead-form-field-bg: var(--rayslead-theme-field-background);
+	--rayslead-form-field-text: var(--rayslead-theme-field-text);
+	--rayslead-form-field-placeholder: #B98769;
+	--rayslead-form-field-border: var(--rayslead-theme-field-border);
+	--rayslead-form-field-radius: 2px 2px 11px 2px;
+	--rayslead-form-field-shadow:
+		inset 3px 0 0 rgba(233, 154, 50, 0.08),
+		inset 0 1px 0 rgba(255, 255, 255, 0.035),
+		0 4px 12px rgba(12, 6, 5, 0.20);
+
+	--rayslead-form-hover-border: rgba(247, 202, 79, 0.76);
+	--rayslead-form-focus-border: var(--achievement-gold);
+	--rayslead-form-focus-ring:
+		0 0 0 2px rgba(247, 202, 79, 0.13),
+		0 7px 18px rgba(233, 154, 50, 0.10);
+
+	--rayslead-form-choice-bg:
+		linear-gradient(
+			145deg,
+			#4B3028,
+			#2C1C19
+		);
+
+	--rayslead-form-choice-border:
+		1px solid rgba(233, 154, 50, 0.52);
+
+	--rayslead-form-choice-active: var(--breakthrough-amber);
+	--rayslead-form-choice-check: #24130E;
+
+	--rayslead-form-disabled-bg: #392C29;
+	--rayslead-form-disabled-text: #927B70;
+
+	--rayslead-form-error: #FF765D;
+	--rayslead-form-error-bg: rgba(255, 117, 86, 0.10);
+	--rayslead-form-success: #6EDB91;
+	--rayslead-form-success-bg: rgba(110, 219, 145, 0.10);
+	--rayslead-form-warning: #F7CA4F;
+
+	--rayslead-form-submit-bg:
+		linear-gradient(
+			100deg,
+			#C9562D,
+			#E56C37 36%,
+			#E99A32 72%,
+			#F7CA4F
+		);
+
+	--rayslead-form-submit-text: #281712;
+	--rayslead-form-submit-border: 1px solid rgba(255, 211, 101, 0.66);
+	--rayslead-form-submit-radius: 2px 2px 13px 2px;
+	--rayslead-form-submit-shadow:
+		0 4px 0 #8F3B22,
+		0 11px 23px rgba(229, 108, 55, 0.20);
+
+	--rayslead-form-upload-bg:
+		linear-gradient(
+			135deg,
+			rgba(75, 47, 38, 0.95),
+			rgba(42, 26, 23, 0.98)
+		);
+
+	--rayslead-form-upload-border:
+		1px dashed rgba(247, 202, 79, 0.56);
+
+	--rayslead-form-section-border:
+		rgba(233, 154, 50, 0.20);
+
+	box-sizing: border-box;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-font-size);
+
+	color: var(--rayslead-theme-text);
+}
+
+
+/* ==========================================================
+   2. UNIVERSAL BOX SIZING
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] *,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] *::before,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] *::after {
+	box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   3. CAMPAIGN SHELL
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__inner {
+	position: relative;
+	isolation: isolate;
+
+	width: 100%;
+
+	overflow: hidden;
+
+	background-color: var(--breakthrough-espresso);
+	background-image: var(--rayslead-theme-shell-background);
+
+	border: 1px solid rgba(233, 154, 50, 0.34);
+	border-radius: 2px 28px 2px 2px;
+
+	color: var(--amber-text);
+
+	box-shadow:
+		inset 0 0 0 1px rgba(255, 220, 148, 0.025),
+		inset 0 0 68px rgba(233, 154, 50, 0.035),
+		0 30px 64px rgba(20, 10, 8, 0.48);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__inner::before {
+	content: "";
+
+	position: absolute;
+	z-index: 0;
+
+	left: 0;
+	top: 0;
+	bottom: 0;
+
+	width: 9px;
+
+	background:
+		linear-gradient(
+			180deg,
+			var(--achievement-gold) 0 13%,
+			var(--breakthrough-amber) 13% 39%,
+			var(--performance-orange) 39% 66%,
+			var(--energy-coral) 66% 82%,
+			var(--growth-copper) 82% 100%
+		);
+
+	box-shadow:
+		3px 0 18px rgba(233, 154, 50, 0.18);
+
+	pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__inner::after {
+	content: "↗";
+
+	position: absolute;
+	z-index: 1;
+
+	left: 29px;
+	top: 29px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 39px;
+	height: 39px;
+
+	border: 1px solid rgba(247, 202, 79, 0.58);
+	border-radius: 50%;
+
+	background:
+		linear-gradient(
+			145deg,
+			var(--performance-orange),
+			var(--breakthrough-amber)
+		);
+
+	color: #2B1710;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 1.0625rem;
+	font-weight: 700;
+	line-height: 1;
+
+	box-shadow:
+		inset 0 0 0 4px rgba(255, 225, 150, 0.15),
+		0 0 0 3px rgba(233, 154, 50, 0.08),
+		0 8px 20px rgba(229, 108, 55, 0.22);
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   4. POPUP / INLINE MODIFIERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+	width: min(94vw, 760px);
+	max-height: min(92vh, 960px);
+
+	margin: 4vh auto;
+
+	overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+	max-width: 100%;
+
+	margin: 0;
+}
+
+
+/* ==========================================================
+   5. CONTENT LAYERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* ==========================================================
+   6. CONTENT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__content {
+	position: relative;
+
+	display: flex;
+	flex-direction: column;
+
+	gap: 13px;
+
+	padding: 73px 58px 54px 62px;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__content::before {
+	content: "";
+
+	position: absolute;
+	z-index: -1;
+
+	right: -64px;
+	top: 92px;
+
+	width: 245px;
+	height: 245px;
+
+	border-radius: 50%;
+
+	background:
+		conic-gradient(
+			from 224deg,
+			transparent 0 8deg,
+			rgba(247, 202, 79, 0.12) 8deg 9deg,
+			transparent 9deg 28deg,
+			rgba(233, 154, 50, 0.10) 28deg 30deg,
+			transparent 30deg 56deg,
+			rgba(255, 117, 86, 0.09) 56deg 57deg,
+			transparent 57deg 360deg
+		),
+		radial-gradient(
+			circle,
+			transparent 0 31%,
+			rgba(233, 154, 50, 0.08) 31% 32%,
+			transparent 32% 48%,
+			rgba(247, 202, 79, 0.07) 48% 49%,
+			transparent 49%
+		);
+
+	transform: rotate(-12deg);
+
+	pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__content::after {
+	content: "";
+
+	position: absolute;
+	z-index: -1;
+
+	left: 62px;
+	right: 58px;
+	bottom: 23px;
+
+	height: 7px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--achievement-gold) 0 6%,
+			transparent 6% 8%,
+			var(--breakthrough-amber) 8% 35%,
+			transparent 35% 37%,
+			var(--performance-orange) 37% 63%,
+			transparent 63% 65%,
+			var(--energy-coral) 65% 80%,
+			transparent 80% 82%,
+			var(--growth-copper) 82% 100%
+		)
+		left top / 100% 2px no-repeat,
+		repeating-linear-gradient(
+			90deg,
+			rgba(247, 202, 79, 0.65) 0 7px,
+			transparent 7px 13px
+		)
+		left bottom / 100% 1px no-repeat;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   7. EYEBROW
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__eyebrow {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: fit-content;
+	max-width: 100%;
+
+	margin: 0;
+
+	padding: 5px 13px 5px 28px;
+
+	border: 1px solid rgba(233, 154, 50, 0.40);
+	border-radius: 2px 2px 12px 2px;
+
+	background:
+		linear-gradient(
+			105deg,
+			rgba(233, 154, 50, 0.9),
+			rgba(189, 87, 61, 0.9)
+		);
+
+	color: var(--achievement-gold-light);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-eyebrow-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.115em;
+	text-transform: uppercase;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__eyebrow::before {
+	content: "↑";
+
+	position: absolute;
+
+	left: 9px;
+	top: 50%;
+
+	transform: translateY(-52%);
+
+	color: var(--energy-coral);
+
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   8. HEADLINE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__headline {
+	position: relative;
+
+	max-width: 14em;
+
+	margin: 0;
+
+	padding: 0 0 21px;
+
+	color: #FFF1D9;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-headline-size);
+	font-weight: 400;
+	line-height: 1.06;
+
+	letter-spacing: -0.031em;
+
+	text-wrap: balance;
+
+	text-shadow:
+		0 5px 22px rgba(35, 15, 10, 0.25);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__headline::after {
+	content: "";
+
+	position: absolute;
+
+	left: 0;
+	bottom: 5px;
+
+	width: min(360px, 90%);
+	height: 10px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--achievement-gold) 0 10%,
+			transparent 10% 12%,
+			var(--breakthrough-amber) 12% 49%,
+			transparent 49% 51%,
+			var(--performance-orange) 51% 77%,
+			transparent 77% 79%,
+			var(--energy-coral) 79% 100%
+		)
+		left top / 100% 3px no-repeat,
+		linear-gradient(
+			90deg,
+			rgba(247, 202, 79, 0.68),
+			rgba(233, 154, 50, 0.22) 70%,
+			transparent
+		)
+		left bottom / 100% 1px no-repeat;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__headline strong {
+	color: var(--achievement-gold-light);
+
+	font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__headline em {
+	color: var(--energy-coral-light);
+
+	font-style: normal;
+	font-weight: 400;
+}
+
+
+/* ==========================================================
+   9. BODY COPY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__body {
+	position: relative;
+
+	max-width: 68ch;
+
+	margin: 0;
+
+	padding: 11px 39px 11px 16px;
+
+	border: 1px solid rgba(233, 154, 50, 0.18);
+	border-bottom: 2px solid rgba(229, 108, 55, 0.48);
+	border-radius: 2px 2px 15px 2px;
+
+	background:
+		linear-gradient(
+			108deg,
+			rgba(76, 47, 38, 0.9),
+			rgba(42, 26, 23, 0.9)
+		);
+
+	color: #E9C4A2;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-body-size);
+	font-weight: 400;
+	line-height: 1.48;
+
+	box-shadow:
+		inset 4px 0 0 rgba(233, 154, 50, 0.66),
+		0 8px 20px rgba(14, 7, 5, 0.12);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__body::after {
+	content: "↗";
+
+	position: absolute;
+
+	right: 13px;
+	top: 10px;
+
+	color: var(--achievement-gold);
+
+	font-size: 0.8125rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__body strong {
+	color: #FFF0D2;
+
+	font-weight: 600;
+}
+
+
+/* ==========================================================
+   10. FEATURES
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__features {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px 7px;
+
+	width: 100%;
+
+	margin: 1px 0 0;
+	padding: 0;
+
+	counter-reset: breakthrough-feature;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__feature {
+	counter-increment: breakthrough-feature;
+
+	position: relative;
+
+	display: grid;
+	grid-template-columns: 27px minmax(0, 1fr);
+	align-items: center;
+
+	column-gap: 8px;
+
+	min-width: 0;
+	min-height: 33px;
+
+	padding: 4px 12px 4px 4px;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(233, 154, 50, 0.20);
+	border-radius: 2px 2px 10px 2px;
+
+	background:
+		linear-gradient(
+			105deg,
+			rgba(80, 47, 36, 0.82),
+			rgba(43, 26, 23, 0.89)
+		);
+
+	color: #F2D1AF;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-feature-size);
+	font-weight: 500;
+	line-height: 1.2;
+
+	overflow-wrap: anywhere;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		background 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__feature::before {
+	content: counter(breakthrough-feature, decimal-leading-zero);
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	grid-column: 1;
+
+	width: 27px;
+	height: 24px;
+
+	border-radius: 2px 2px 8px 2px;
+
+	background:
+		linear-gradient(
+			145deg,
+			var(--achievement-gold),
+			var(--breakthrough-amber)
+		);
+
+	color: #321B11;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+	line-height: 1;
+
+	box-shadow:
+		inset 0 0 0 1px rgba(255, 237, 176, 0.22);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__feature::after {
+	content: "";
+
+	position: absolute;
+
+	right: 5px;
+	top: 6px;
+	bottom: 6px;
+
+	width: 2px;
+
+	background:
+		linear-gradient(
+			180deg,
+			var(--energy-coral),
+			var(--performance-orange),
+			transparent
+		);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__feature:nth-child(even)::before {
+	background:
+		linear-gradient(
+			145deg,
+			var(--energy-coral),
+			var(--performance-orange)
+		);
+
+	color: #2B1510;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__feature:hover {
+	transform: translateY(-1px);
+
+	border-color: rgba(247, 202, 79, 0.50);
+
+	background:
+		linear-gradient(
+			105deg,
+			rgba(93, 52, 37, 0.92),
+			rgba(49, 28, 24, 0.95)
+		);
+}
+
+
+/* ==========================================================
+   11. MEDIA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__media {
+	position: relative;
+
+	width: 100%;
+
+	padding: 5px 5px 10px;
+
+	border: 1px solid rgba(247, 202, 79, 0.48);
+	border-radius: 2px 24px 2px 2px;
+
+	background:
+		linear-gradient(
+			115deg,
+			var(--achievement-gold) 0 8%,
+			var(--breakthrough-amber) 8% 31%,
+			var(--performance-orange) 31% 56%,
+			var(--growth-copper) 56% 81%,
+			#713122 81% 100%
+		);
+
+	box-shadow:
+		6px 6px 0 rgba(189, 87, 61, 0.36),
+		0 18px 34px rgba(16, 8, 6, 0.34);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__media::before {
+	content: "";
+
+	position: absolute;
+	z-index: 2;
+
+	inset: 10px 10px 15px;
+
+	border: 1px solid rgba(255, 234, 174, 0.34);
+	border-radius: 1px 17px 1px 1px;
+
+	box-shadow:
+		inset 0 0 0 1px rgba(53, 24, 17, 0.16);
+
+	pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__media::after {
+	content: "↑ 01";
+
+	position: absolute;
+	z-index: 3;
+
+	right: 16px;
+	bottom: -9px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	min-width: 51px;
+	height: 24px;
+
+	padding: 0 9px;
+
+	border: 1px solid rgba(247, 202, 79, 0.60);
+	border-radius: 2px 2px 9px 2px;
+
+	background: var(--breakthrough-espresso-dark);
+
+	color: var(--achievement-gold);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.07em;
+
+
+	box-shadow:
+		3px 3px 0 var(--performance-orange);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__image {
+	display: block;
+
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+
+	border-radius: 1px 19px 1px 1px;
+
+	filter:
+		saturate(1.08)
+		contrast(1.045)
+		warmth(1);
+}
+
+
+/* ==========================================================
+   12. OFFER
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 9px;
+	overflow: hidden;
+	border: 1px solid rgba(247, 202, 79, 0.34);
+	border-radius: 2px 2px 17px 2px;
+	background: linear-gradient(
+			108deg,
+			rgba(112, 59, 37, 0.93) 0%,
+			rgba(72, 38, 30, 0.96) 47%,
+			rgba(42, 25, 22, 0.98) 100%
+		);
+	color: #FFFFFF;
+	box-shadow: inset 0 1px 0 rgba(255, 231, 174, 0.045),
+		inset 4px 0 0 var(--performance-orange),
+		0 10px 23px rgba(12, 6, 5, 0.24);
+}
+
+
+/* ==========================================================
+   13. OFFER VALUE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: #FFF0D2;
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.05;
+	letter-spacing: -0.025em;
+	overflow-wrap: normal;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__offer-value strong {
+	color: var(--achievement-gold-light);
+
+	font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__offer-value em {
+	color: var(--energy-coral-light);
+
+	font-style: normal;
+	font-weight: 400;
+}
+
+
+/* ==========================================================
+   14. COUPON
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__coupon {
+	position: relative;
+
+	display: flex;
+	align-items: stretch;
+
+	min-height: 45px;
+
+	overflow: hidden;
+
+	border: 1px solid rgba(247, 202, 79, 0.48);
+	border-radius: 2px 2px 13px 2px;
+
+	background:
+		linear-gradient(
+			100deg,
+			#F7CA4F,
+			#E99A32 24%,
+			#E56C37 100%
+		);
+
+	box-shadow:
+		0 6px 0 rgba(111, 48, 28, 0.50),
+		0 12px 22px rgba(20, 9, 6, 0.18);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__coupon::before {
+	content: "GO";
+
+	flex: 0 0 48px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 48px;
+
+	border-right: 1px dashed rgba(51, 26, 16, 0.38);
+
+	background:
+		rgba(255, 240, 189, 0.22);
+
+	color: #321A10;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5625rem;
+	font-weight: 800;
+	line-height: 1;
+
+	letter-spacing: 0.08em;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__coupon::after {
+	content: "→";
+
+	position: absolute;
+
+	right: 13px;
+	top: 50%;
+
+	transform: translateY(-51%);
+
+	color: #3A1B11;
+
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__coupon-code {
+	display: flex;
+	align-items: center;
+
+	min-width: 0;
+
+	padding: 8px 43px 8px 13px;
+
+	color: #321A10;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-theme-coupon-size);
+	font-weight: 700;
+	line-height: 1.3;
+
+	letter-spacing: 0.055em;
+	text-transform: uppercase;
+
+	overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   15. FORM AREA — EXTENDED FORM STYLING CONTRACT V1
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area {
+	display: flex;
+	flex-direction: column;
+
+	gap: 4px;
+
+	width: 100%;
+	min-width: 0;
+
+	padding: 4px 0;
+}
+
+
+/* Embedded form shell normalization */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	border: 0 !important;
+	border-radius: 0 !important;
+
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+
+	color: var(--amber-text) !important;
+
+	box-shadow: none !important;
+}
+
+
+/* Generic wrappers */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+	width: 100%;
+	min-width: 0;
+
+	margin: 0;
+
+	background: transparent !important;
+
+	color: inherit;
+
+	box-shadow: none;
+}
+
+
+/* Labels */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rcf-label {
+	display: block;
+
+	margin: 0 0 3px;
+
+	color: var(--rayslead-form-label-color) !important;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-label-size);
+	font-weight: var(--rayslead-form-label-weight);
+	line-height: 1.2;
+
+	letter-spacing: 0.03em;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .is-required {
+	color: var(--rayslead-form-required-color);
+}
+
+
+/* Standard text-like controls */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area textarea {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 39px;
+
+	padding: 7px 12px;
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius);
+
+	color: var(--rayslead-form-field-text) !important;
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-field-size);
+	font-weight: 400;
+	line-height: 1.3;
+
+	box-shadow: var(--rayslead-form-field-shadow);
+
+	transition:
+		border-color 140ms ease,
+		box-shadow 140ms ease,
+		background 140ms ease;
+}
+
+
+/* Explicit text controls */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="number"] {
+	background: var(--rayslead-form-field-bg) !important;
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius) !important;
+	color: var(--rayslead-form-field-text) !important;
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+	box-shadow: var(--rayslead-form-field-shadow) !important;
+}
+
+
+/* Placeholder */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area textarea::placeholder {
+	color: var(--rayslead-form-field-placeholder);
+
+	opacity: 0.88;
+}
+
+
+/* Textarea */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area textarea {
+	min-height: 72px;
+
+	resize: vertical;
+}
+
+
+/* Select / multi-select */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area select {
+	appearance: auto;
+	-webkit-appearance: menulist;
+
+	cursor: pointer;
+
+	color-scheme: dark;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area select[multiple] {
+	min-height: 88px;
+
+	padding: 7px 10px;
+}
+
+
+/* Hover */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area textarea:hover {
+	border-color: var(--rayslead-form-hover-border) !important;
+}
+
+
+/* Focus */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area textarea:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border) !important;
+
+	background:
+		linear-gradient(
+			180deg,
+			#4A3026,
+			#2F1D19
+		) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--energy-coral),
+		var(--rayslead-form-focus-ring) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area :focus-visible {
+	outline: none;
+}
+
+
+/* Checkbox */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	flex: 0 0 17px;
+
+	width: 17px;
+	height: 17px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 2px 2px 6px 2px;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+	vertical-align: middle;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="checkbox"]:hover {
+	border-color: var(--achievement-gold);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="checkbox"]:focus-visible {
+	border-color: var(--achievement-gold);
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+	border-color: var(--achievement-gold);
+
+	background:
+		linear-gradient(
+			145deg,
+			var(--achievement-gold),
+			var(--breakthrough-amber)
+		);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+	content: "✓";
+
+	position: absolute;
+	inset: 0;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	color: var(--rayslead-form-choice-check);
+
+	font-size: 0.6875rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+
+/* Radio */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	flex: 0 0 17px;
+
+	width: 17px;
+	height: 17px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 50%;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="radio"]:hover {
+	border-color: var(--achievement-gold);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="radio"]:focus-visible {
+	border-color: var(--achievement-gold);
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+	border-color: var(--achievement-gold);
+
+	background: var(--achievement-gold);
+
+	box-shadow:
+		inset 0 0 0 4px var(--breakthrough-espresso-dark);
+}
+
+
+/* Choice rows */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .terms-field {
+	display: flex;
+	align-items: flex-start;
+
+	gap: 7px;
+
+	color: var(--rayslead-form-label-color) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+	display: inline;
+
+	margin: 0;
+
+	cursor: pointer;
+}
+
+
+/* Toggle */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: 40px;
+	height: 21px;
+
+	padding: 2px;
+
+	border: 1px solid rgba(233, 154, 50, 0.50);
+	border-radius: 3px;
+
+	background: #4B342E;
+
+	cursor: pointer;
+
+	transition:
+		background 140ms ease,
+		border-color 140ms ease,
+		box-shadow 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+	content: "";
+
+	width: 15px;
+	height: 15px;
+
+	border-radius: 2px;
+
+	background: var(--amber-cream);
+
+	box-shadow:
+		0 2px 6px rgba(0, 0, 0, 0.30);
+
+	transition: transform 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rayslead-form-toggle:hover {
+	border-color: var(--achievement-gold);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rayslead-form-toggle:focus-visible {
+	border-color: var(--achievement-gold);
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+	border-color: var(--achievement-gold);
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--performance-orange),
+			var(--breakthrough-amber)
+		);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+	transform: translateX(19px);
+
+	background: var(--achievement-gold-light);
+}
+
+
+/* File input */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+
+	padding: 6px 8px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 2px 2px 11px 2px;
+
+	background: var(--rayslead-form-upload-bg);
+
+	color: var(--amber-muted);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	line-height: 1.25;
+
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="file"]:hover {
+	border-color: var(--energy-coral);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="file"]:focus-visible {
+	border-color: var(--achievement-gold);
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+	margin-right: 8px;
+
+	padding: 6px 11px;
+
+	border: 1px solid rgba(255, 226, 153, 0.25);
+	border-radius: 2px 2px 8px 2px;
+
+	background:
+		linear-gradient(
+			145deg,
+			var(--performance-orange),
+			var(--breakthrough-amber)
+		);
+
+	color: #2C1710;
+
+	font: inherit;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button:hover {
+	background:
+		linear-gradient(
+			145deg,
+			var(--energy-coral),
+			var(--achievement-gold)
+		);
+}
+
+
+/* File drop zone */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .file-drop-zone {
+	padding: 11px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 2px 2px 13px 2px;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			rgba(233, 154, 50, 0.9) 0 1px,
+			transparent 1px 15px
+		),
+		repeating-linear-gradient(
+			0deg,
+			rgba(247, 202, 79, 0.9) 0 1px,
+			transparent 1px 15px
+		),
+		var(--rayslead-form-upload-bg);
+
+	color: var(--amber-muted);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	line-height: 1.4;
+	text-align: center;
+
+	transition:
+		border-color 140ms ease,
+		box-shadow 140ms ease,
+		background 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+	border-color: var(--achievement-gold);
+
+	background-color: rgba(247, 202, 79, 0.9);
+
+	box-shadow:
+		0 0 0 2px rgba(247, 202, 79, 0.11);
+}
+
+
+/* Range */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="range"] {
+	width: 100%;
+
+	accent-color: var(--breakthrough-amber);
+
+	cursor: pointer;
+}
+
+
+/* Color */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="color"] {
+	width: 43px;
+	height: 33px;
+
+	padding: 2px;
+
+	border: 1px solid var(--breakthrough-amber);
+	border-radius: 2px 2px 9px 2px;
+
+	background: var(--breakthrough-espresso-dark);
+
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="color"]:focus-visible {
+	border-color: var(--achievement-gold);
+
+	box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* Native date / time */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="time"],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="week"] {
+	color: var(--rayslead-form-field-text) !important;
+
+	color-scheme: dark;
+}
+
+
+/* Readonly / disabled */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area textarea[readonly] {
+	opacity: 0.86;
+
+	cursor: default;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area :disabled {
+	background: var(--rayslead-form-disabled-bg) !important;
+	color: var(--rayslead-form-disabled-text) !important;
+	-webkit-text-fill-color: var(--rayslead-form-disabled-text) !important;
+
+	cursor: not-allowed;
+
+	opacity: 0.76;
+}
+
+
+/* Autofill *
+
+
+/* Help text */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-description {
+	margin-top: 2px;
+
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.3;
+}
+
+
+/* Prefix / suffix */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .input-suffix {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	padding: 0 9px;
+
+	border: 1px solid rgba(233, 154, 50, 0.38);
+
+	background:
+		linear-gradient(
+			180deg,
+			#5A372B,
+			#39231E
+		);
+
+	color: var(--achievement-gold);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .input-group > .input-prefix:first-child {
+	border-radius: 2px 0 0 2px;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .input-group > .input-suffix:last-child {
+	border-radius: 0 2px 10px 0;
+}
+
+
+/* Fieldset / legend */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area fieldset {
+	min-width: 0;
+
+	margin: 0;
+	padding: 9px 0;
+
+	border: 0;
+	border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area legend {
+	margin: 0 0 6px;
+	padding: 0 10px 0 0;
+
+	color: var(--achievement-gold-light);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+
+
+/* Form rows */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px 7px;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* Button / image / icon choices */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .icon-choice {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 33px;
+
+	padding: 6px 11px;
+
+	border: 1px solid rgba(233, 154, 50, 0.28);
+	border-radius: 2px 2px 9px 2px;
+
+	background:
+		linear-gradient(
+			145deg,
+			#4D3028,
+			#2C1C19
+		);
+
+	color: var(--amber-muted);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1.2;
+
+	cursor: pointer;
+
+	transition:
+		border-color 140ms ease,
+		background 140ms ease,
+		color 140ms ease,
+		box-shadow 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .button-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .image-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .icon-choice:hover {
+	border-color: var(--achievement-gold);
+
+	box-shadow:
+		0 0 0 2px rgba(247, 202, 79, 0.07);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+	border-color: var(--achievement-gold);
+
+	background:
+		linear-gradient(
+			145deg,
+			var(--performance-orange),
+			var(--breakthrough-amber)
+		);
+
+	color: #2A1610;
+
+	box-shadow:
+		0 3px 0 var(--growth-copper-dark);
+}
+
+
+/* Submit */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	max-width: 100%;
+	min-height: 41px;
+
+	padding: 8px 21px;
+
+	border: var(--rayslead-form-submit-border) !important;
+	border-radius: var(--rayslead-form-submit-radius);
+
+	background: var(--rayslead-form-submit-bg) !important;
+
+	color: var(--rayslead-form-submit-text) !important;
+	-webkit-text-fill-color: var(--rayslead-form-submit-text) !important;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	box-shadow: var(--rayslead-form-submit-shadow);
+
+	transition:
+		filter 140ms ease,
+		transform 140ms ease,
+		box-shadow 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+	filter: brightness(1.07) saturate(1.08);
+
+	transform: translateY(-1px);
+
+	box-shadow:
+		0 5px 0 #8F3B22,
+		0 14px 26px rgba(229, 108, 55, 0.26);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area button[type="submit"]:active,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="submit"]:active {
+	transform: translateY(3px);
+
+	box-shadow:
+		0 1px 0 #8F3B22;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+	box-shadow:
+		var(--rayslead-form-submit-shadow),
+		0 0 0 3px rgba(247, 202, 79, 0.19);
+}
+
+
+/* Reset / repeater controls */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .repeater-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	min-height: 32px;
+
+	padding: 6px 10px;
+
+	border: 1px solid rgba(233, 154, 50, 0.32);
+	border-radius: 2px 2px 8px 2px;
+
+	background:
+		linear-gradient(
+			145deg,
+			#4A2D26,
+			#2C1B18
+		);
+
+	color: var(--achievement-gold-light);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1.2;
+
+	cursor: pointer;
+}
+
+
+/* Validation */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+	border-color: var(--rayslead-form-error) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--rayslead-form-error),
+		0 0 0 2px var(--rayslead-form-error-bg) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .is-valid {
+	border-color: var(--rayslead-form-success) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--rayslead-form-success),
+		0 0 0 2px var(--rayslead-form-success-bg) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .error-message {
+	margin-top: 2px;
+
+	color: #FF9A84;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .success-message {
+	margin-top: 2px;
+
+	color: #8AE5A6;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+
+/* Form-level messages */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-warning {
+	padding: 8px 10px;
+
+	border-radius: 2px 2px 11px 2px;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-success {
+	border: 1px solid var(--rayslead-form-success);
+
+	background: var(--rayslead-form-success-bg);
+
+	color: #91EAAF;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-error {
+	border: 1px solid var(--rayslead-form-error);
+
+	background: var(--rayslead-form-error-bg);
+
+	color: #FFA08C;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .form-warning {
+	border: 1px solid var(--rayslead-form-warning);
+
+	background: rgba(247, 202, 79, 0.9);
+
+	color: #FFE07C;
+}
+
+
+/* Loading */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .is-loading {
+	opacity: 0.62;
+
+	pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area [aria-busy="true"] {
+	cursor: wait;
+}
+
+
+/* Rating */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rating-stars {
+	color: var(--achievement-gold);
+
+	font-size: 1.0625rem;
+	line-height: 1;
+
+	text-shadow:
+		0 0 8px rgba(247, 202, 79, 0.24);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rating .is-inactive,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+	color: #725246;
+
+	text-shadow: none;
+}
+
+
+/* Signature */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .signature-pad {
+	min-height: 98px;
+
+	border: var(--rayslead-form-field-border);
+	border-radius: 2px 2px 13px 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			transparent 0 29px,
+			rgba(255, 117, 86, 0.9) 29px 30px,
+			transparent 30px
+		),
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 23px,
+			rgba(233, 154, 50, 0.9) 23px 24px
+		),
+		linear-gradient(
+			180deg,
+			#4A3027,
+			#2D1D19
+		);
+
+	box-shadow: var(--rayslead-form-field-shadow);
+}
+
+
+/* CAPTCHA */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .captcha-wrapper {
+	margin: 4px 0;
+
+	max-width: 100%;
+
+	overflow: hidden;
+}
+
+
+/* Conditional */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+	display: none !important;
+}
+
+
+/* Repeater */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .repeater-row {
+	padding: 8px;
+
+	border: 1px solid var(--rayslead-form-section-border);
+	border-radius: 2px 2px 11px 2px;
+
+	background:
+		linear-gradient(
+			110deg,
+			rgba(79, 46, 36, 0.9),
+			rgba(42, 25, 22, 0.82)
+		);
+}
+
+
+/* Numeric / Likert */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .likert {
+	display: flex;
+	flex-wrap: wrap;
+
+	gap: 4px;
+}
+
+
+/* File info */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .file-name,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .upload-status {
+	color: var(--rayslead-form-help-color);
+
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .file-remove {
+	display: inline-flex;
+
+	padding: 4px 7px;
+
+	border: 1px solid var(--rayslead-form-error);
+	border-radius: 2px 2px 7px 2px;
+
+	background: var(--rayslead-form-error-bg);
+
+	color: #FFA08C;
+
+	font-size: 0.625rem;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+
+/* Composite groups */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .input-group {
+	display: flex;
+
+	width: 100%;
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .input-group > select {
+	flex: 1 1 auto;
+
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .input-group > .input-prefix + input,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .input-group > .input-prefix + select {
+	border-top-left-radius: 0 !important;
+	border-bottom-left-radius: 0 !important;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .input-group > input:not(:last-child),
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .input-group > select:not(:last-child) {
+	border-top-right-radius: 0 !important;
+	border-bottom-right-radius: 0 !important;
+}
+
+
+/* OTP */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .otp-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+
+	gap: 4px;
+
+	max-width: 320px;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__form-area .otp-fields input {
+	min-width: 0;
+
+	padding-right: 3px;
+	padding-left: 3px;
+
+	text-align: center;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-weight: 700;
+}
+
+
+/* ==========================================================
+   FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================== */
+
+@media (max-width: 560px) {
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area select {
+		min-height: 39px;
+
+		padding-top: 7px;
+		padding-bottom: 7px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area textarea {
+		min-height: 70px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area .form-row,
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area .form-row--3 {
+		grid-template-columns: 1fr;
+
+		gap: 5px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area .otp-fields {
+		gap: 3px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area .file-drop-zone {
+		padding: 9px;
+	}
+}
+
+
+/* ==========================================================
+   16. CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__cta {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 49px;
+
+	padding: 10px 61px;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.055em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+
+/* ==========================================================
+   17. PRIMARY CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__cta--primary {
+	overflow: hidden;
+
+	border: 1px solid rgba(255, 218, 104, 0.72);
+	border-radius: 2px 2px 15px 2px;
+
+	background: var(--rayslead-theme-cta-background);
+
+	color: var(--rayslead-theme-cta-text);
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 245, 202, 0.32),
+		0 5px 0 #87341F,
+		0 15px 28px rgba(229, 108, 55, 0.23);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__cta--primary::before {
+	content: "↑";
+
+	position: absolute;
+
+	left: 15px;
+	top: 50%;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 29px;
+	height: 29px;
+
+	transform: translateY(-50%);
+
+	border: 1px solid rgba(59, 26, 16, 0.28);
+	border-radius: 50%;
+
+	background: rgba(255, 241, 194, 0.25);
+
+	color: #3A1C11;
+
+	font-size: 0.8125rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__cta--primary::after {
+	content: "→";
+
+	position: absolute;
+
+	right: 18px;
+	top: 50%;
+
+	transform: translateY(-52%);
+
+	color: #35190F;
+
+	font-size: 1.0625rem;
+	font-weight: 700;
+	line-height: 1;
+
+	transition: transform 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__cta:hover {
+	transform: translateY(-1px);
+
+	filter: brightness(1.06) saturate(1.06);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__cta--primary:hover {
+	box-shadow:
+		inset 0 1px 0 rgba(255, 245, 202, 0.35),
+		0 6px 0 #87341F,
+		0 18px 31px rgba(229, 108, 55, 0.28);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__cta--primary:hover::after {
+	transform: translate(4px, -52%);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__cta:active {
+	transform: translateY(4px);
+
+	box-shadow:
+		0 1px 0 #87341F,
+		0 6px 12px rgba(229, 108, 55, 0.16);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__cta:focus-visible {
+	outline: 3px solid rgba(247, 202, 79, 0.28);
+	outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   18. FINE PRINT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__fine-print {
+	position: relative;
+
+	margin: 0;
+
+	padding: 4px 0 0 16px;
+
+	color: var(--amber-faint);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-fine-print-size);
+	font-weight: 400;
+	line-height: 1.44;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__fine-print::before {
+	content: "↑";
+
+	position: absolute;
+
+	left: 1px;
+	top: 6px;
+
+	color: var(--breakthrough-amber);
+
+	font-size: 0.5rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   19. CLOSE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__close {
+	position: absolute;
+	z-index: 5;
+
+	top: 21px;
+	right: 21px;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 35px;
+	height: 35px;
+
+	padding: 0;
+
+	border: 1px solid rgba(233, 154, 50, 0.55);
+	border-radius: 50%;
+
+	background:
+		linear-gradient(
+			145deg,
+			#543329,
+			#2E1C19
+		);
+
+	color: var(--achievement-gold-light);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1;
+
+	cursor: pointer;
+
+	box-shadow:
+		inset 0 0 0 4px rgba(233, 154, 50, 0.05),
+		0 6px 16px rgba(12, 6, 5, 0.27);
+
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		box-shadow 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__close:hover {
+	transform: rotate(4deg);
+
+	border-color: var(--achievement-gold);
+
+	box-shadow:
+		inset 0 0 0 4px rgba(247, 202, 79, 0.07),
+		0 8px 18px rgba(229, 108, 55, 0.18);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__close:focus-visible {
+	outline: 3px solid rgba(247, 202, 79, 0.24);
+	outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   20. SUCCESS / ERROR
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-success,
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-error {
+	padding: 8px 10px;
+
+	border: 1px solid rgba(233, 154, 50, 0.20);
+	border-radius: 2px 2px 11px 2px;
+
+	background:
+		linear-gradient(
+			110deg,
+			rgba(76, 44, 35, 0.82),
+			rgba(40, 24, 21, 0.91)
+		);
+
+	color: var(--amber-muted);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-success {
+	border-left: 3px solid var(--rayslead-form-success);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-error {
+	border-left: 3px solid var(--rayslead-form-error);
+}
+
+
+/* ==========================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__body p {
+	color: inherit;
+
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__body p:first-child {
+	margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+.rayslead-campaign__body p:last-child {
+	margin-bottom: 0;
+
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+[hidden] {
+	display: none !important;
+}
+
+
+/* ==========================================================
+   22. TABLET — MAX 782PX
+   ========================================================== */
+
+@media (max-width: 782px) {
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] {
+		--rayslead-theme-headline-size: clamp(1.875rem, 5vw, 2.4375rem);
+		--rayslead-theme-offer-size: clamp(1.6875rem, 4.5vw, 2.1875rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"].rayslead-campaign--popup
+	.rayslead-campaign__inner {
+		width: calc(100vw - 24px);
+		max-height: calc(100vh - 24px);
+
+		margin: 12px auto;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__content {
+		gap: 12px;
+
+		padding: 67px 34px 43px 39px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__content::after {
+		left: 39px;
+		right: 34px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__content::before {
+		right: -92px;
+
+		opacity: 0.58;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__feature {
+		grid-template-columns: 24px minmax(0, 1fr);
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__feature::before {
+		width: 24px;
+		height: 22px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__cta {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   23. MOBILE — MAX 480PX
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] {
+		--rayslead-theme-font-size: 0.9375rem;
+		--rayslead-theme-eyebrow-size: 0.5625em;
+		--rayslead-theme-headline-size: clamp(1.6875rem, 7vw, 2.0625rem);
+		--rayslead-theme-body-size: 0.875em;
+		--rayslead-theme-feature-size: 0.75em;
+		--rayslead-theme-offer-size: clamp(1.5625rem, 6.2vw, 1.875rem);
+		--rayslead-theme-coupon-size: 0.75em;
+		--rayslead-theme-field-size: 0.875em;
+		--rayslead-theme-cta-size: 0.75em;
+		--rayslead-theme-fine-print-size: 0.625em;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__inner {
+		border-radius: 2px 21px 2px 2px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__inner::before {
+		width: 6px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__inner::after {
+		left: 18px;
+		top: 24px;
+
+		width: 31px;
+		height: 31px;
+
+		font-size: 0.875rem;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__content {
+		gap: 11px;
+
+		padding: 56px 17px 29px 21px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__content::before,
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__content::after {
+		display: none;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__eyebrow {
+		padding-right: 10px;
+
+		letter-spacing: 0.075em;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__headline {
+		max-width: 100%;
+
+		padding-bottom: 19px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__body {
+		padding: 9px 31px 9px 12px;
+
+		line-height: 1.43;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__features {
+		grid-template-columns: 1fr;
+
+		gap: 4px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__feature {
+		grid-template-columns: 22px minmax(0, 1fr);
+
+		column-gap: 7px;
+
+		min-height: 30px;
+
+		padding: 4px 11px 4px 4px;
+
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__feature::before {
+		width: 22px;
+		height: 20px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__media::after {
+		right: 13px;
+		bottom: -8px;
+
+		min-width: 47px;
+		height: 22px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 8px;
+}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__coupon {
+		min-height: 43px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 40px;
+
+		width: 40px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__coupon-code {
+		padding: 8px 38px 8px 10px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__cta {
+		width: 100%;
+		min-height: 46px;
+
+		padding: 9px 46px;
+
+		letter-spacing: 0.04em;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__cta--primary::before {
+		left: 10px;
+
+		width: 25px;
+		height: 25px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__close {
+		top: 17px;
+		right: 12px;
+
+		width: 32px;
+		height: 32px;
+	}
+}
+
+
+/* ==========================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] {
+		--rayslead-theme-headline-size: clamp(1.5rem, 7.7vw, 1.8125rem);
+		--rayslead-theme-offer-size: clamp(1.375rem, 6.5vw, 1.6875rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__content {
+		padding: 52px 13px 25px 18px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__inner::after {
+		display: none;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__feature {
+		grid-template-columns: 20px minmax(0, 1fr);
+
+		column-gap: 7px;
+
+		min-height: 29px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__feature::before {
+		width: 20px;
+		height: 19px;
+
+		font-size: 0.4375rem;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 8px;
+}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 36px;
+
+		width: 36px;
+
+		font-size: 0.5rem;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__coupon-code {
+		padding: 7px 33px 7px 8px;
+
+		font-size: 0.6875rem;
+
+		letter-spacing: 0.025em;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__cta {
+		min-height: 44px;
+
+		padding: 8px 40px;
+
+		font-size: 0.75rem;
+
+		letter-spacing: 0.025em;
+	}
+}
+
+
+/* ==========================================================
+   25. HIGH CONTRAST
+   ========================================================== */
+
+@media (prefers-contrast: more) {
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__inner {
+		border-width: 2px;
+		border-color: var(--achievement-gold);
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__headline {
+		color: #FFFFFF;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__body,
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__feature {
+		color: #FFFFFF;
+
+		border-color: var(--breakthrough-amber);
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area textarea {
+		border-width: 2px !important;
+		border-color: var(--achievement-gold) !important;
+
+		color: #FFFFFF !important;
+		-webkit-text-fill-color: #FFFFFF;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area input[type="checkbox"],
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area input[type="radio"],
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area input[type="file"],
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area input[type="color"],
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area .rayslead-form-toggle {
+		border-width: 2px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__cta--primary {
+		outline: 1px solid var(--achievement-gold-light);
+	}
+}
+
+
+/* ==========================================================
+   26. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] *,
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] *::before,
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__feature:hover,
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__cta:hover,
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__close:hover,
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area button[type="submit"]:hover,
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"]
+	.rayslead-campaign__form-area input[type="submit"]:hover {
+		transform: none;
+	}
+}
+
+/* ==========================================================
+   RAYSLEAD FORM STYLING CONTRACT — COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayscontact-form {
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text);
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayscontact-field {
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayscontact-control {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayscontact-control:focus {
+	outline-offset: 2px;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayscontact-control:disabled {
+	cursor: not-allowed;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayscontact-control:read-only {
+	cursor: default;
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   Enforces semantic readability limits while preserving each
+   theme's existing font families and in-range visual character.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayscontact-control::placeholder {
+	font-size: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+}
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="amber-breakthrough-institute"] .rayslead-campaign__form-area {
+	background-color: rgba(80, 47, 36, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

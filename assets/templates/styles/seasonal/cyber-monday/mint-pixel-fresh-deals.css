@@ -1,0 +1,2525 @@
+
+/*
+===============================================================================
+RAYSLEAD THEME 07 — MINT PIXEL FRESH DEALS
+===============================================================================
+Theme slug: mint-pixel-fresh-deals
+Occasion: Cyber Monday / Digital Shopping / Flash Savings
+Direction: Modern / Fresh / Light
+
+COLOR PALETTE
+Pixel Mint          #30C9A7
+Fresh Cyber Jade    #5BE1BB
+Digital Emerald     #15A989
+Flash Fuchsia       #EB55A6
+Deal Tangerine      #FF9C42
+Mint Pixel Pearl    #EDFFF8
+
+DESIGN CONCEPT
+A bright, app-inspired Cyber Monday experience with:
+- Pixel-grid pearl backgrounds and mint circuit-trace accents
+- Clean dashboard-like content blocks with offset pixel corners
+- Compact product-benefit chips with dedicated icon compartments
+- Digital price displays and perforated coupon-code tickets
+- Pixel-stepped buttons with vivid fuchsia and tangerine details
+- Streamlined form fields, interactive choices and validation states
+- Responsive layouts, high-contrast support and reduced-motion support
+
+GRAPHIC SYSTEM
+CSS gradients, repeating patterns, borders, box shadows, clip-path,
+pseudo-elements and Unicode symbols only.
+No SVG, external graphics, image assets or imported fonts.
+
+TYPOGRAPHY
+Display: "Trebuchet MS", "Avenir Next", sans-serif
+Heading: "Century Gothic", "Segoe UI", sans-serif
+Body: "Segoe UI", "Helvetica Neue", sans-serif
+Interface: "Verdana", "Trebuchet MS", sans-serif
+Code: "Consolas", "Lucida Console", monospace
+===============================================================================
+*/
+
+
+/* ============================================================================
+   01. THEME VARIABLES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] {
+	--rayslead-theme-micro-size: 0.5625em;
+    --mp-mint: #30C9A7;
+    --mp-jade: #5BE1BB;
+    --mp-emerald: #15A989;
+    --mp-fuchsia: #EB55A6;
+    --mp-tangerine: #FF9C42;
+    --mp-pearl: #EDFFF8;
+
+    --mp-ink: #124C44;
+    --mp-deep: #075E50;
+    --mp-muted: #507F74;
+    --mp-white: #FFFFFF;
+    --mp-light: #D8FFF0;
+    --mp-pink-light: #FFF0F9;
+    --mp-orange-light: #FFF1DF;
+    --mp-line: rgba(21, 169, 137, 0.30);
+    --mp-shadow: rgba(14, 121, 99, 0.13);
+
+    --rayslead-theme-font:
+        "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --rayslead-theme-heading-font:
+        "Century Gothic", "Segoe UI", sans-serif;
+    --rayslead-theme-display-font:
+        "Trebuchet MS", "Avenir Next", sans-serif;
+    --rayslead-theme-ui-font:
+        Verdana, "Trebuchet MS", sans-serif;
+    --rayslead-theme-mono-font:
+        Consolas, "Lucida Console", monospace;
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-bg: #EDFFF8;
+    --rayslead-theme-text: #124C44;
+    --rayslead-theme-border: rgba(21, 169, 137, 0.38);
+    --rayslead-theme-primary: #30C9A7;
+    --rayslead-theme-accent: #EB55A6;
+    --rayslead-theme-success: #087B60;
+    --rayslead-theme-error: #C12F64;
+
+    --rayslead-theme-shell-background:
+        radial-gradient(
+            circle at 86% 14%,
+            rgba(91, 225, 187, 0.36),
+            transparent 31%
+        ),
+        radial-gradient(
+            circle at 8% 90%,
+            rgba(235, 85, 166, 0.10),
+            transparent 32%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(21, 169, 137, 0.065) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            0deg,
+            rgba(21, 169, 137, 0.065) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            140deg,
+            #FFFFFF 0%,
+            #EDFFF8 52%,
+            #D7FFEF 100%
+        );
+
+    --rayslead-theme-field-background: #FFFFFF;
+    --rayslead-theme-field-border:
+        1px solid rgba(21, 169, 137, 0.44);
+    --rayslead-theme-field-text: #124C44;
+    --rayslead-theme-cta-background:
+        linear-gradient(110deg, #5BE1BB, #30C9A7);
+    --rayslead-theme-cta-text: #064B3E;
+
+    --rayslead-form-label-color: #124C44;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 700;
+    --rayslead-form-help-color: #507F74;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #C52D79;
+
+    --rayslead-form-field-bg: #FFFFFF;
+    --rayslead-form-field-text: #124C44;
+    --rayslead-form-field-placeholder: #658F83;
+    --rayslead-form-field-border:
+        1px solid rgba(21, 169, 137, 0.44);
+    --rayslead-form-field-radius: 5px;
+    --rayslead-form-field-shadow:
+        inset 3px 0 0 rgba(91, 225, 187, 0.42),
+        0 2px 5px rgba(14, 121, 99, 0.035);
+
+    --rayslead-form-hover-border: #15A989;
+    --rayslead-form-focus-border: #087B60;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(48, 201, 167, 0.22);
+
+    --rayslead-form-choice-bg: #FFFFFF;
+    --rayslead-form-choice-border: 1px solid #15A989;
+    --rayslead-form-choice-active: #15A989;
+    --rayslead-form-choice-check: #FFFFFF;
+
+    --rayslead-form-disabled-bg: #E0EEE8;
+    --rayslead-form-disabled-text: #708C81;
+    --rayslead-form-error: #C12F64;
+    --rayslead-form-error-bg: #FFF0F5;
+    --rayslead-form-success: #087B60;
+    --rayslead-form-success-bg: #E4FFF3;
+    --rayslead-form-warning: #92500B;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(110deg, #5BE1BB, #30C9A7);
+    --rayslead-form-submit-text: #064B3E;
+    --rayslead-form-submit-border: 1px solid #087B60;
+    --rayslead-form-submit-radius: 5px;
+    --rayslead-form-submit-shadow:
+        3px 3px 0 #EB55A6,
+        0 7px 14px rgba(14, 121, 99, 0.13);
+
+    --rayslead-form-upload-bg:
+        linear-gradient(125deg, #FFFFFF, #E0FFF3);
+    --rayslead-form-upload-border:
+        1px dashed rgba(21, 169, 137, 0.75);
+    --rayslead-form-section-border:
+        rgba(21, 169, 137, 0.30);
+
+    box-sizing: border-box;
+
+    background: var(--mp-pearl);
+    color: var(--mp-ink);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-font-size);
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] *,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] *::before,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================================
+   02. PIXEL-GRID CAMPAIGN SHELL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+
+    border: 1px solid rgba(21, 169, 137, 0.52);
+    border-radius: 12px;
+
+    background-color: var(--mp-pearl);
+    background-image: var(--rayslead-theme-shell-background);
+    background-size:
+        auto,
+        auto,
+        22px 22px,
+        22px 22px,
+        auto;
+
+    color: var(--mp-ink);
+
+    box-shadow:
+        inset 0 0 0 4px rgba(255, 255, 255, 0.72),
+        0 16px 42px rgba(14, 121, 99, 0.14);
+}
+
+/* Digital signal strip. */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__inner::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+
+    top: 0;
+    right: 0;
+    left: 0;
+
+    height: 7px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #30C9A7 0 32px,
+            #5BE1BB 32px 40px,
+            #EB55A6 40px 48px,
+            #FF9C42 48px 55px,
+            #15A989 55px 80px
+        );
+
+    box-shadow: 0 2px 8px rgba(48, 201, 167, 0.22);
+    pointer-events: none;
+}
+
+/* Decorative pixel cluster, kept behind the content. */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__inner::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+
+    top: 46px;
+    right: 30px;
+
+    width: 12px;
+    height: 12px;
+
+    background: rgba(48, 201, 167, 0.45);
+
+    box-shadow:
+        14px 0 rgba(91, 225, 187, 0.50),
+        28px 0 rgba(235, 85, 166, 0.35),
+        0 14px rgba(255, 156, 66, 0.40),
+        14px 14px rgba(21, 169, 137, 0.30),
+        42px 14px rgba(48, 201, 167, 0.30),
+        14px 28px rgba(235, 85, 166, 0.30),
+        28px 28px rgba(91, 225, 187, 0.55),
+        42px 42px rgba(255, 156, 66, 0.38);
+
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+
+/* ============================================================================
+   03. POPUP AND INLINE PRESENTATION
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 820px);
+    max-height: min(92vh, 940px);
+    margin: 4vh auto;
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+
+/* ============================================================================
+   04. CONTENT, MEDIA AND FORM REGIONS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 43px 38px 30px;
+}
+
+/* Circuit-board section divider. */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__content::after {
+    content: "◆";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 17px;
+    margin-top: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #15A989
+        ) left center / 43% 1px no-repeat,
+        linear-gradient(
+            90deg,
+            #EB55A6,
+            transparent
+        ) right center / 43% 1px no-repeat;
+
+    color: var(--mp-fuchsia);
+    font-size: 0.6875rem;
+    line-height: 1;
+}
+
+
+/* ============================================================================
+   05. EYEBROW: LIVE DIGITAL DEAL LABEL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__eyebrow {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 27px;
+
+    margin: 0;
+    padding: 6px 13px 6px 33px;
+
+    border: 1px solid var(--mp-emerald);
+    border-radius: 4px;
+
+    background: #FFFFFF;
+    color: var(--mp-deep);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+
+    box-shadow:
+        3px 3px 0 rgba(91, 225, 187, 0.65);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__eyebrow::before {
+    content: "↗";
+    position: absolute;
+
+    top: 50%;
+    left: 7px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 19px;
+    height: 19px;
+
+    border-radius: 3px;
+
+    background: var(--mp-fuchsia);
+    color: #FFFFFF;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* ============================================================================
+   06. HEADLINE: CLEAN TECH EDITORIAL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 18em;
+    margin: 0;
+    padding-bottom: 16px;
+
+    color: var(--mp-ink);
+
+    font-family: var(--rayslead-theme-heading-font);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__headline strong {
+    color: var(--mp-deep);
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__headline em {
+    color: #B62B77;
+    font-family: var(--rayslead-theme-display-font);
+    font-style: normal;
+    font-weight: 400;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__headline::after {
+    content: "";
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: min(210px, 70%);
+    height: 7px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #30C9A7 0 42%,
+            transparent 42% 45%,
+            #EB55A6 45% 65%,
+            transparent 65% 68%,
+            #FF9C42 68% 82%,
+            transparent 82% 85%,
+            #15A989 85% 100%
+        );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 58%,
+        84% 58%,
+        84% 100%,
+        0 100%
+    );
+}
+
+
+/* ============================================================================
+   07. BODY: SMART-SHOPPING INFO CARD
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__body {
+    position: relative;
+
+    margin: 0;
+    padding: 10px 13px;
+
+    border: 1px solid var(--mp-line);
+    border-left: 3px solid var(--mp-fuchsia);
+    border-radius: 4px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #FFFFFF,
+            rgba(216, 255, 240, 0.86)
+        );
+
+    color: var(--mp-ink);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-body-size);
+    line-height: 1.65;
+
+    box-shadow: 3px 3px 0 rgba(48, 201, 167, 0.10);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__body strong {
+    color: var(--mp-deep);
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__body p {
+    color: inherit;
+    font: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================================
+   08. FEATURES: COMPACT APP-STYLE BENEFIT CHIPS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 8px;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__feature {
+    display: grid;
+    grid-template-columns: 23px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 34px;
+    padding: 5px 9px 5px 5px;
+
+    border: 1px solid rgba(21, 169, 137, 0.32);
+    border-radius: 5px;
+
+    background: #FFFFFF;
+    color: var(--mp-ink);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        inset 0 1px 0 #FFFFFF,
+        2px 2px 0 rgba(91, 225, 187, 0.32);
+
+    transition:
+        transform 150ms ease,
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__feature::before {
+    content: "✓";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 23px;
+    height: 23px;
+
+    border-radius: 4px;
+
+    background: var(--mp-light);
+    color: var(--mp-deep);
+
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__feature:nth-child(3n + 2) {
+    border-right: 3px solid var(--mp-fuchsia);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__feature:nth-child(3n + 2)::before {
+    content: "↗";
+    background: var(--mp-pink-light);
+    color: #B62B77;
+    font-size: 1rem;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__feature:nth-child(3n) {
+    border-right: 3px solid var(--mp-tangerine);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__feature:nth-child(3n)::before {
+    content: "★";
+    background: var(--mp-orange-light);
+    color: #9A4F07;
+    font-size: 0.75rem;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-1px);
+    border-color: var(--mp-emerald);
+    box-shadow: 3px 4px 0 rgba(91, 225, 187, 0.45);
+}
+
+
+/* ============================================================================
+   09. MEDIA: DIGITAL PRODUCT SHOWCASE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__media {
+    padding: 7px;
+
+    border: 1px solid rgba(21, 169, 137, 0.53);
+    border-radius: 7px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #FFFFFF,
+            #9EF5D7 42%,
+            #30C9A7 76%,
+            #EB55A6
+        );
+
+    box-shadow:
+        5px 5px 0 rgba(235, 85, 166, 0.18),
+        0 9px 22px rgba(14, 121, 99, 0.12);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__media::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+
+    inset: 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    border-radius: 3px;
+
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__media::after {
+    content: "●  DEALS ONLINE";
+    position: absolute;
+    z-index: 3;
+
+    right: -3px;
+    bottom: 13px;
+
+    padding: 7px 10px;
+
+    border: 1px solid var(--mp-emerald);
+    border-radius: 3px;
+
+    background: #FFFFFF;
+    color: var(--mp-deep);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.025em;
+
+    box-shadow: 3px 3px 0 var(--mp-tangerine);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border-radius: 3px;
+}
+
+
+/* ============================================================================
+   10. OFFER: DIGITAL SAVINGS DISPLAY
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 11px 13px 11px 9px;
+	border: 1px solid rgba(21, 169, 137, 0.48);
+	border-radius: 6px;
+	background: repeating-linear-gradient(
+            90deg,
+            transparent 0 18px,
+            rgba(48, 201, 167, 0.9) 18px 19px
+        ),
+        linear-gradient(
+            110deg,
+            #FFFFFF,
+            #DBFFF0
+        );
+	box-shadow: 4px 4px 0 rgba(91, 225, 187, 0.38);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: var(--mp-deep);
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.12;
+	letter-spacing: -0.055em;
+	overflow-wrap: normal;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__offer-value strong {
+    color: #B62B77;
+    font-weight: 600;
+}
+
+
+/* ============================================================================
+   11. COUPON: SCANNABLE DIGITAL TICKET
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: flex;
+    align-items: stretch;
+
+    min-height: 43px;
+    overflow: hidden;
+
+    border: 1px dashed rgba(21, 169, 137, 0.72);
+    border-radius: 5px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(91, 225, 187, 0.9) 0 2px,
+            transparent 2px 11px
+        ),
+        #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__coupon::before {
+    content: "▦";
+
+    display: flex;
+    flex: 0 0 46px;
+    align-items: center;
+    justify-content: center;
+
+    border-right: 2px dashed #FFFFFF;
+
+    background: var(--mp-emerald);
+    color: #FFFFFF;
+
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__coupon::after {
+    content: "↗";
+    position: absolute;
+
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    color: #B62B77;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    padding: 8px 36px 8px 12px;
+
+    color: var(--mp-ink);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================================
+   12. FORM AREA AND WRAPPER RESETS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    width: 100%;
+    padding: 3px 0;
+
+    color: var(--mp-ink);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    background-image: none !important;
+
+    color: var(--mp-ink) !important;
+    box-shadow: none !important;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+
+    background: transparent;
+    box-shadow: none;
+}
+
+
+/* ============================================================================
+   13. FORM LABELS AND REQUIRED MARKERS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+    margin: 0 0 3px;
+
+    color: var(--rayslead-form-label-color);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.3;
+    letter-spacing: 0.025em;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* ============================================================================
+   14. TEXT INPUTS, SELECTS AND TEXTAREAS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 37px;
+
+    padding: 7px 11px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: var(--rayslead-form-field-radius);
+
+    background: var(--rayslead-form-field-bg);
+    color: var(--rayslead-form-field-text);
+    -webkit-text-fill-color: var(--rayslead-form-field-text);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease,
+        background-color 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input:is(
+    [type="text"],
+    [type="email"],
+    [type="tel"],
+    [type="url"],
+    [type="search"],
+    [type="password"],
+    [type="number"]
+) {
+    caret-color: var(--mp-emerald);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area textarea {
+    min-height: 72px;
+    resize: vertical;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area select option {
+    background: #FFFFFF;
+    color: var(--mp-ink);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 90px;
+    padding: 6px 9px;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area select:hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area textarea:hover:not(:disabled) {
+    border-color: var(--rayslead-form-hover-border);
+    background-color: #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]):focus,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+    border-color: var(--rayslead-form-focus-border);
+    background-color: #FFFFFF;
+
+    box-shadow:
+        inset 3px 0 0 var(--mp-fuchsia),
+        var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid var(--mp-deep);
+    outline-offset: 2px;
+}
+
+
+/* ============================================================================
+   15. CHECKBOXES AND RADIO BUTTONS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+    flex: 0 0 17px;
+
+    width: 17px;
+    height: 17px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 3px;
+
+    background: var(--rayslead-form-choice-bg);
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="checkbox"]:hover {
+    border-color: var(--mp-deep);
+    background: var(--mp-light);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: var(--mp-deep);
+    background: var(--mp-emerald);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 17px;
+
+    width: 17px;
+    height: 17px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 50%;
+
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="radio"]:hover {
+    border-color: var(--mp-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: var(--mp-deep);
+    background: var(--mp-emerald);
+    box-shadow: inset 0 0 0 4px #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input:is(
+    [type="checkbox"],
+    [type="radio"]
+):focus-visible {
+    outline: none;
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+
+    color: var(--mp-ink);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+    margin: 0;
+    cursor: pointer;
+}
+
+
+/* ============================================================================
+   16. PIXEL SWITCH / TOGGLE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 45px;
+    height: 23px;
+    padding: 2px;
+
+    border: 1px solid rgba(21, 169, 137, 0.50);
+    border-radius: 5px;
+
+    background: #D7F5E9;
+    cursor: pointer;
+
+    transition:
+        background 150ms ease,
+        border-color 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    width: 17px;
+    height: 17px;
+
+    border: 1px solid rgba(21, 169, 137, 0.30);
+    border-radius: 3px;
+
+    background: #FFFFFF;
+    box-shadow: 1px 1px 0 rgba(21, 169, 137, 0.25);
+
+    transition: transform 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rayslead-form-toggle:hover {
+    border-color: var(--mp-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"] {
+    border-color: var(--mp-deep);
+    background: var(--mp-mint);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"]::after {
+    transform: translateX(22px);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rayslead-form-toggle:focus-visible {
+    outline: none;
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* ============================================================================
+   17. FILE UPLOAD AND DROP ZONE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 6px 8px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 5px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: var(--mp-ink);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 10px;
+
+    border: 1px solid var(--mp-emerald);
+    border-radius: 3px;
+
+    background: var(--mp-light);
+    color: var(--mp-deep);
+
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="file"]:hover {
+    border-color: var(--mp-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 12px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(48, 201, 167, 0.9) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            0deg,
+            rgba(48, 201, 167, 0.9) 1px,
+            transparent 1px
+        ),
+        #FFFFFF;
+    background-size: 14px 14px;
+
+    color: var(--mp-ink);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    text-align: center;
+
+    transition:
+        border-color 150ms ease,
+        background-color 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .file-drop-zone:hover,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: #B62B77;
+    background-color: #FFF0F9;
+    box-shadow: 0 0 0 3px rgba(235, 85, 166, 0.12);
+}
+
+
+/* ============================================================================
+   18. RANGE, COLOR AND DATE/TIME CONTROLS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    height: 18px;
+    margin: 4px 0;
+
+    background: transparent;
+    accent-color: var(--mp-emerald);
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #5BE1BB,
+        #15A989 60%,
+        #EB55A6
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 17px;
+    height: 17px;
+    margin-top: -5.5px;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 4px;
+
+    background: var(--mp-emerald);
+    box-shadow: 0 0 0 1px var(--mp-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #5BE1BB,
+        #15A989 60%,
+        #EB55A6
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+    width: 11px;
+    height: 11px;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 4px;
+
+    background: var(--mp-emerald);
+    box-shadow: 0 0 0 1px var(--mp-deep);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 46px;
+    height: 34px;
+    padding: 2px;
+
+    border: 1px solid rgba(21, 169, 137, 0.50);
+    border-radius: 4px;
+
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input:is(
+    [type="date"],
+    [type="time"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"]
+) {
+    color-scheme: light;
+}
+
+
+/* ============================================================================
+   19. READONLY, DISABLED AND AUTOFILL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #E5F4EC;
+    cursor: default;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area :disabled {
+    color: var(--rayslead-form-disabled-text);
+    -webkit-text-fill-color: var(--rayslead-form-disabled-text);
+    cursor: not-allowed;
+    opacity: 0.72;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input:disabled:not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area select:disabled,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area textarea:disabled {
+    background: var(--rayslead-form-disabled-bg);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--mp-ink);
+    caret-color: var(--mp-emerald);
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset;
+}
+
+
+/* ============================================================================
+   20. HELP TEXT AND INPUT ADDONS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-help-color);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 10px;
+
+    border: 1px solid rgba(21, 169, 137, 0.45);
+
+    background: var(--mp-light);
+    color: var(--mp-deep);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .input-group > .input-prefix:first-child {
+    border-radius: 5px 0 0 5px;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .input-group > .input-suffix:last-child {
+    border-radius: 0 5px 5px 0;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .input-group > .input-prefix + input,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .input-group > .input-prefix + select {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .input-group > input:not(:last-child),
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .input-group > select:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+
+/* ============================================================================
+   21. FIELDSETS AND COMPACT FORM GRIDS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 9px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 6px;
+    padding: 0 10px 0 0;
+
+    color: var(--mp-deep);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 8px;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ============================================================================
+   22. BUTTON, IMAGE AND ICON CHOICES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 33px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(21, 169, 137, 0.46);
+    border-radius: 4px;
+
+    background: #FFFFFF;
+    color: var(--mp-ink);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    cursor: pointer;
+
+    transition:
+        border-color 150ms ease,
+        background 150ms ease,
+        box-shadow 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .button-choice:hover,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .image-choice:hover,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .icon-choice:hover {
+    border-color: #B62B77;
+    background: var(--mp-pink-light);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: var(--mp-deep);
+    background: var(--mp-emerald);
+    color: #FFFFFF;
+
+    box-shadow: 3px 3px 0 rgba(235, 85, 166, 0.35);
+}
+
+
+/* ============================================================================
+   23. SUBMIT AND SECONDARY FORM ACTIONS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 40px;
+    padding: 9px 20px;
+
+    border: var(--rayslead-form-submit-border);
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg);
+    color: var(--rayslead-form-submit-text);
+    -webkit-text-fill-color: var(--rayslead-form-submit-text);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform 150ms ease,
+        filter 150ms ease,
+        box-shadow 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area button[type="submit"]:hover:not(:disabled),
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="submit"]:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+
+    box-shadow:
+        4px 4px 0 #EB55A6,
+        0 9px 17px rgba(14, 121, 99, 0.17);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area button[type="submit"]:active:not(:disabled),
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="submit"]:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #EB55A6;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 10px;
+
+    border: 1px solid rgba(21, 169, 137, 0.48);
+    border-radius: 4px;
+
+    background: var(--mp-light);
+    color: var(--mp-deep);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    cursor: pointer;
+}
+
+
+/* ============================================================================
+   24. VALIDATION STATES AND FIELD FEEDBACK
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        inset 3px 0 0 rgba(193, 47, 100, 0.55),
+        0 0 0 2px rgba(193, 47, 100, 0.13) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        inset 3px 0 0 rgba(8, 123, 96, 0.52),
+        0 0 0 2px rgba(8, 123, 96, 0.12) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-error);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-success);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+
+/* ============================================================================
+   25. FORM STATUS MESSAGES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 9px 11px;
+
+    border-radius: 5px;
+
+    font-size: 0.6875rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid rgba(8, 123, 96, 0.42);
+    border-left: 3px solid #087B60;
+
+    background: var(--rayslead-form-success-bg);
+    color: #087B60;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid rgba(193, 47, 100, 0.42);
+    border-left: 3px solid #C12F64;
+
+    background: var(--rayslead-form-error-bg);
+    color: #C12F64;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid rgba(146, 80, 11, 0.40);
+    border-left: 3px solid #FF9C42;
+
+    background: #FFF1DF;
+    color: #92500B;
+}
+
+
+/* ============================================================================
+   26. LOADING, RATINGS, SIGNATURE AND CAPTCHA
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area [aria-busy="true"] {
+    cursor: wait;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rating-stars {
+    color: #B62B77;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #BBD9CD;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 100px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent 78%,
+            rgba(21, 169, 137, 0.9) 78% 79%,
+            transparent 79%
+        ),
+        #FFFFFF;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 4px 0;
+    overflow: hidden;
+}
+
+
+/* ============================================================================
+   27. CONDITIONAL FIELDS, REPEATERS, SCALES AND OTP
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 8px;
+
+    border: 1px dashed var(--rayslead-form-section-border);
+    border-radius: 5px;
+
+    background: linear-gradient(115deg, #FFFFFF, #E4FFF3);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    padding: 4px 7px;
+
+    border: 1px solid rgba(193, 47, 100, 0.37);
+    border-radius: 4px;
+
+    background: #FFF0F5;
+    color: #C12F64;
+
+    font-size: 0.625rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    max-width: 320px;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+    padding-right: 3px;
+    padding-left: 3px;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-weight: 700;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__form-area input[type="hidden"] {
+    display: none !important;
+}
+
+
+/* ============================================================================
+   28. PRIMARY CTA: PIXEL-STEP DEAL BUTTON
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    padding: 10px 62px;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.045em;
+
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform 150ms ease,
+        filter 150ms ease,
+        box-shadow 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid #087B60;
+    border-radius: 5px;
+
+    background: var(--rayslead-theme-cta-background);
+    color: var(--rayslead-theme-cta-text);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.64),
+        4px 4px 0 #EB55A6,
+        0 10px 20px rgba(14, 121, 99, 0.16);
+}
+
+/* Dedicated tangerine deal icon compartment. */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__cta--primary::before {
+    content: "◆";
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.67);
+
+    background: var(--mp-tangerine);
+    color: #75400B;
+
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+
+/* Fuchsia arrow compartment. */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__cta--primary::after {
+    content: "↗";
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+
+    border-left: 1px solid rgba(255, 255, 255, 0.68);
+
+    background: var(--mp-fuchsia);
+    color: #FFFFFF;
+
+    font-size: 1.375rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__cta:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__cta:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #EB55A6;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__cta:focus-visible {
+    outline: 3px solid var(--mp-deep);
+    outline-offset: 4px;
+}
+
+
+/* ============================================================================
+   29. FINE PRINT AND CLOSE CONTROL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 3px 0 0 15px;
+
+    color: var(--mp-muted);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__fine-print::before {
+    content: "▪";
+    position: absolute;
+
+    top: 3px;
+    left: 0;
+
+    color: var(--mp-fuchsia);
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 18px;
+    right: 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    border: 1px solid rgba(21, 169, 137, 0.52);
+    border-radius: 4px;
+
+    background: #FFFFFF;
+    color: var(--mp-deep);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+    box-shadow: 3px 3px 0 rgba(235, 85, 166, 0.24);
+
+    transition:
+        background 150ms ease,
+        border-color 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__close:hover {
+    border-color: #B62B77;
+    background: var(--mp-pink-light);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-campaign__close:focus-visible {
+    outline: 3px solid var(--mp-deep);
+    outline-offset: 3px;
+}
+
+
+/* ============================================================================
+   30. CAMPAIGN SUCCESS AND ERROR STATES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-error {
+    padding: 11px 13px;
+
+    border-radius: 5px;
+
+    font-family: var(--rayslead-theme-font);
+    font-size: 0.75rem;
+    line-height: 1.45;
+
+    box-shadow: 3px 3px 0 rgba(14, 121, 99, 0.08);
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-success {
+    border: 1px solid rgba(8, 123, 96, 0.43);
+    border-left: 4px solid #087B60;
+
+    background: #E4FFF3;
+    color: #087B60;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+.rayslead-error {
+    border: 1px solid rgba(193, 47, 100, 0.43);
+    border-left: 4px solid #C12F64;
+
+    background: #FFF0F5;
+    color: #C12F64;
+}
+
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* ============================================================================
+   31. TABLET RESPONSIVENESS
+   ============================================================================ */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] {
+        --rayslead-theme-headline-size: clamp(1.6875rem, 5vw, 2.4375rem);
+        --rayslead-theme-offer-size: clamp(1.75rem, 4.8vw, 2.4375rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__content {
+        gap: 11px;
+        padding: 42px 27px 27px;
+    }
+}
+
+
+/* ============================================================================
+   32. COMPACT FORM BREAKPOINT
+   ============================================================================ */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 68px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__form-area .file-drop-zone {
+        padding: 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__form-area .otp-fields {
+        gap: 3px;
+    }
+}
+
+
+/* ============================================================================
+   33. MOBILE RESPONSIVENESS
+   ============================================================================ */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] {
+        --rayslead-theme-eyebrow-size: 0.5625em;
+        --rayslead-theme-headline-size: clamp(1.5625rem, 7vw, 2.125rem);
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.65625em;
+        --rayslead-theme-offer-size: clamp(1.5rem, 6vw, 2.125rem);
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-cta-size: 0.6875em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__inner {
+        border-radius: 8px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__inner::after {
+        right: 16px;
+        opacity: 0.40;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__content {
+        gap: 10px;
+        padding: 44px 18px 22px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__headline {
+        padding-bottom: 14px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__body {
+        padding: 10px 11px;
+        line-height: 1.55;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__features {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__feature {
+        min-height: 32px;
+        padding: 4px 8px 4px 5px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 9px;
+}
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__coupon {
+        min-height: 42px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 42px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__coupon-code {
+        padding: 7px 32px 7px 10px;
+        letter-spacing: 0.025em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__cta {
+        width: 100%;
+        min-height: 48px;
+        padding: 9px 54px;
+        letter-spacing: 0.025em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__cta--primary::before,
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__cta--primary::after {
+        width: 42px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__close {
+        top: 16px;
+        right: 12px;
+        width: 30px;
+        height: 30px;
+    }
+}
+
+
+/* ============================================================================
+   34. EXTRA-SMALL MOBILE
+   ============================================================================ */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] {
+        --rayslead-theme-headline-size: clamp(1.4375rem, 7.2vw, 1.875rem);
+        --rayslead-theme-offer-size: clamp(1.3125rem, 6.2vw, 1.75rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__content {
+        padding: 43px 12px 20px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__feature {
+        grid-template-columns: 21px minmax(0, 1fr);
+        gap: 7px;
+        min-height: 31px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__feature::before {
+        width: 21px;
+        height: 21px;
+        font-size: 0.75rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__coupon-code {
+        font-size: 0.625rem;
+        letter-spacing: 0.01em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__cta {
+        min-height: 46px;
+        padding: 8px 47px;
+        font-size: 0.625rem;
+    }
+}
+
+
+/* ============================================================================
+   35. HIGH-CONTRAST ACCESSIBILITY
+   ============================================================================ */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__inner {
+        border-width: 2px;
+        border-color: var(--mp-ink);
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__feature {
+        border-color: var(--mp-ink);
+        color: var(--mp-ink);
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="image"]),
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__form-area textarea {
+        border-width: 2px;
+        border-color: var(--mp-ink);
+        color: var(--mp-ink);
+        -webkit-text-fill-color: var(--mp-ink);
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__form-area input[type="checkbox"],
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__form-area input[type="radio"],
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__form-area .rayslead-form-toggle {
+        border-width: 2px;
+        border-color: var(--mp-ink);
+    }
+}
+
+
+/* ============================================================================
+   36. REDUCED-MOTION ACCESSIBILITY
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] *,
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] *::before,
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__cta:hover,
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+    .rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] input,
+	.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] select,
+	.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] textarea,
+	.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="mint-pixel-fresh-deals"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 255, 255, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

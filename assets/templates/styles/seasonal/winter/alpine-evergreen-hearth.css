@@ -1,0 +1,2568 @@
+/* ========================================================================
+   RAYSLEAD THEME 18 — ALPINE EVERGREEN HEARTH
+   ========================================================================
+   Theme Name: Alpine Evergreen Hearth
+   Theme Slug: alpine-evergreen-hearth
+   Theme Number: 18
+   Design Direction: Classic / Warm / Dark
+
+   Inspiration:
+   Snow-covered alpine forests, traditional mountain lodges,
+   evergreen garlands, brass lanterns, cranberry ornaments,
+   timber architecture and warm holiday hospitality.
+
+   Primary Palette:
+   Alpine Evergreen       #21835C
+   Winter Pine            #2E9D6D
+   Forest Holly           #27764F
+
+   Accent Palette:
+   Hearth Gold            #EFC65A
+   Winter Cranberry       #EB5B68
+
+   Background:
+   Evergreen Lodge        #14251D
+
+   Design Identity:
+   - Dark forest-green lodge interiors with golden lamplight
+   - Classic serif headlines with restrained typography
+   - CSS-only alpine chevrons, timber grain and garland motifs
+   - Brass corner detailing and cranberry ornament accents
+   - Compact framed feature rows with individual glyphs
+   - Lantern-inspired offer ornament
+   - Traditional gift-tag coupon with brass perforation effect
+   - Forest-green CTA with gold arrow compartment
+   - Compact dark-mode extended form system
+   - Accessible focus, responsive layout and reduced motion
+
+   Fonts:
+   Georgia / Palatino Linotype / Candara / Tahoma / Consolas
+
+   Graphics:
+   CSS gradients, borders, shadows, pseudo-elements and glyphs only.
+   No SVG, external graphics, remote fonts or image assets.
+
+   Contract: RAYSLEAD EXTENDED CSS CONTRACT V1
+   ======================================================================== */
+
+
+/* ========================================================================
+   1. THEME TOKENS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] {
+	--rayslead-theme-micro-size: 0.5625em;
+  --rayslead-theme-font:
+    "Candara", "Segoe UI", Tahoma, sans-serif;
+  --rayslead-theme-heading-font:
+    "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --rayslead-theme-display-font:
+    Georgia, "Palatino Linotype", serif;
+  --rayslead-theme-ui-font:
+    Tahoma, "Trebuchet MS", sans-serif;
+  --rayslead-theme-mono-font:
+    Consolas, "Lucida Console", monospace;
+
+  --rayslead-theme-font-size: 1rem;
+  --rayslead-theme-eyebrow-size: 0.75em;
+  --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+  --rayslead-theme-body-size: 1em;
+  --rayslead-theme-feature-size: 0.8125em;
+  --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+  --rayslead-theme-coupon-size: 0.875em;
+  --rayslead-theme-field-size: 1em;
+  --rayslead-theme-cta-size: 0.875em;
+  --rayslead-theme-fine-print-size: 0.75em;
+
+  --alpine-evergreen: #21835C;
+  --alpine-pine: #2E9D6D;
+  --alpine-holly: #27764F;
+  --alpine-gold: #EFC65A;
+  --alpine-cranberry: #EB5B68;
+  --alpine-lodge: #14251D;
+
+  --alpine-forest-deep: #0C1C15;
+  --alpine-forest-mid: #1B3527;
+  --alpine-forest-soft: #244432;
+  --alpine-spruce: #365C44;
+  --alpine-gold-light: #FFE49A;
+  --alpine-gold-deep: #B98B30;
+  --alpine-cream: #FFF1D2;
+  --alpine-parchment: #E6D8B9;
+  --alpine-muted: #BAC9B8;
+  --alpine-border: #4B7052;
+
+  --rayslead-theme-bg: #14251D;
+  --rayslead-theme-text: #FFF1D2;
+  --rayslead-theme-border: #4B7052;
+  --rayslead-theme-primary: #21835C;
+  --rayslead-theme-accent: #EFC65A;
+  --rayslead-theme-success: #80D9A0;
+  --rayslead-theme-error: #FF8D98;
+
+  --rayslead-theme-shell-background:
+    radial-gradient(
+      ellipse at 87% 12%,
+      rgba(239, 198, 90, .16),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 8% 94%,
+      rgba(46, 157, 109, .18),
+      transparent 45%
+    ),
+    linear-gradient(
+      140deg,
+      #1E3829 0%,
+      #14251D 47%,
+      #0E1D16 100%
+    );
+
+  --rayslead-theme-field-background: #203B2B;
+  --rayslead-theme-field-border: 1px solid #53785A;
+  --rayslead-theme-field-text: #FFF1D2;
+  --rayslead-theme-cta-background:
+    linear-gradient(110deg, #2E9D6D, #21835C);
+  --rayslead-theme-cta-text: #FFF5DB;
+
+  /* Extended form contract tokens */
+
+  --rayslead-form-label-color: #F0DDAF;
+  --rayslead-form-label-size: 0.8125em;
+  --rayslead-form-label-weight: 600;
+  --rayslead-form-help-color: #B8C8B7;
+  --rayslead-form-help-size: 0.75em;
+  --rayslead-form-required-color: #FF8D98;
+
+  --rayslead-form-field-bg: #203B2B;
+  --rayslead-form-field-alt-bg: #294936;
+  --rayslead-form-field-text: #FFF1D2;
+  --rayslead-form-field-placeholder: #AEC3AD;
+  --rayslead-form-field-border-color: #53785A;
+  --rayslead-form-field-border:
+    1px solid var(--rayslead-form-field-border-color);
+  --rayslead-form-field-radius: 4px;
+  --rayslead-form-field-height: 38px;
+  --rayslead-form-field-padding-x: 12px;
+  --rayslead-form-field-padding-y: 7px;
+  --rayslead-form-field-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, .13);
+
+  --rayslead-form-hover-border: #D7AE50;
+  --rayslead-form-focus-border: #EFC65A;
+  --rayslead-form-focus-ring:
+    0 0 0 3px rgba(239, 198, 90, .20);
+
+  --rayslead-form-choice-bg: #203B2B;
+  --rayslead-form-choice-border: 1px solid #B99C56;
+  --rayslead-form-choice-active: #EFC65A;
+  --rayslead-form-choice-check: #14251D;
+
+  --rayslead-form-disabled-bg: #25352B;
+  --rayslead-form-disabled-text: #9CAC9B;
+
+  --rayslead-form-error: #FF8D98;
+  --rayslead-form-error-bg: #49272D;
+  --rayslead-form-success: #80D9A0;
+  --rayslead-form-success-bg: #193F2D;
+  --rayslead-form-warning: #FFE08A;
+  --rayslead-form-warning-bg: #493B21;
+
+  --rayslead-form-submit-bg:
+    linear-gradient(110deg, #2E9D6D, #21835C);
+  --rayslead-form-submit-text: #FFF5DB;
+  --rayslead-form-submit-border: 1px solid #65BC88;
+  --rayslead-form-submit-radius: 4px;
+  --rayslead-form-submit-shadow:
+    0 8px 18px rgba(0, 0, 0, .21);
+
+  --rayslead-form-upload-bg: #1C3527;
+  --rayslead-form-upload-border: 1px dashed #B99C56;
+  --rayslead-form-section-border: #577251;
+
+  box-sizing: border-box;
+  color: var(--alpine-cream);
+  color-scheme: dark;
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-theme-font-size);
+}
+
+
+/* ========================================================================
+   2. UNIVERSAL BOX SIZING
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] *,
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] *::before,
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] *::after {
+  box-sizing: border-box;
+}
+
+
+/* ========================================================================
+   3. CAMPAIGN SHELL
+   Timber grain, alpine rooflines and warm lantern glow.
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__inner {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #55754E;
+  border-radius: 5px 21px 5px 21px;
+  background: var(--rayslead-theme-shell-background);
+  color: var(--alpine-cream);
+  box-shadow:
+    0 26px 54px rgba(5, 19, 11, .34),
+    0 8px 19px rgba(0, 0, 0, .16),
+    inset 0 0 0 4px rgba(239, 198, 90, .055),
+    inset 0 0 0 5px rgba(239, 198, 90, .19);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__inner::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -36px;
+  right: -52px;
+  width: 365px;
+  height: 310px;
+  background:
+    linear-gradient(
+      135deg,
+      transparent 47.5%,
+      rgba(239, 198, 90, .23) 48% 49%,
+      transparent 49.5%
+    ) 0 0 / 90px 90px,
+    linear-gradient(
+      225deg,
+      transparent 47.5%,
+      rgba(239, 198, 90, .20) 48% 49%,
+      transparent 49.5%
+    ) 0 0 / 90px 90px,
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 25px,
+      rgba(255, 241, 210, .025) 25px 26px
+    );
+  opacity: .73;
+  transform: rotate(-9deg);
+  mask-image: linear-gradient(to bottom, #000 8%, transparent 100%);
+  pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__inner::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 8% 18%,
+      rgba(255, 228, 154, .85) 0 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 74% 12%,
+      rgba(255, 241, 210, .76) 0 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 91% 64%,
+      rgba(235, 91, 104, .66) 0 3px,
+      transparent 4px
+    ),
+    radial-gradient(
+      circle at 15% 79%,
+      rgba(239, 198, 90, .52) 0 2px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 47px,
+      rgba(255, 241, 210, .018) 47px 48px
+    );
+  pointer-events: none;
+}
+
+
+/* ========================================================================
+   4. POPUP AND INLINE MODIFIERS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+  width: min(94vw, 760px);
+  max-height: min(92vh, 960px);
+  margin: 4vh auto;
+  overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+
+/* ========================================================================
+   5. CONTENT LAYERS
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+:is(
+  .rayslead-campaign__content,
+  .rayslead-campaign__media,
+  .rayslead-campaign__form-area
+) {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ========================================================================
+   6. CONTENT
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__content {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+  padding: 72px 40px 37px;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__content::before {
+  content: "ALPINE LODGE  •  WINTER COLLECTION XVIII";
+  position: absolute;
+  top: 29px;
+  left: 40px;
+  color: #EFC65A;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.5625rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__content::after {
+  content: "✦  FIRESIDE SEASON";
+  position: absolute;
+  top: 22px;
+  right: 40px;
+  padding: 7px 10px;
+  border: 1px solid rgba(239, 198, 90, .58);
+  border-radius: 2px 9px 2px 9px;
+  background: rgba(239, 198, 90, .10);
+  color: #FFE49A;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+
+
+/* ========================================================================
+   7. EYEBROW
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 27px;
+  margin: 0;
+  padding: 6px 14px 6px 34px;
+  border: 1px solid #AA8745;
+  border-radius: 2px 11px 2px 11px;
+  background:
+    linear-gradient(
+      110deg,
+      rgba(239, 198, 90, 0.9),
+      rgba(39, 118, 79, 0.9)
+    );
+  color: #FFE49A;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-theme-eyebrow-size);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__eyebrow::before {
+  content: "❖";
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  transform: translateY(-50%);
+  color: #EB5B68;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+
+/* ========================================================================
+   8. HEADLINE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__headline {
+  position: relative;
+  max-width: 20em;
+  margin: 0;
+  padding: 0 0 19px;
+  color: #FFF1D2;
+  font-family: var(--rayslead-theme-heading-font);
+  font-size: var(--rayslead-theme-headline-size);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__headline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: min(270px, 84%);
+  height: 9px;
+  background:
+    linear-gradient(
+      90deg,
+      #EFC65A 0 34%,
+      transparent 34% 38%,
+      #EB5B68 38% 42%,
+      transparent 42% 46%,
+      #EFC65A 46% 100%
+    ) center / 100% 1px no-repeat,
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 7px,
+      rgba(239, 198, 90, .43) 7px 8px,
+      transparent 8px 15px
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__headline strong {
+  color: #EFC65A;
+  font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__headline em {
+  color: #FF818B;
+  font-style: italic;
+  font-weight: 400;
+}
+
+
+/* ========================================================================
+   9. BODY
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__body {
+  position: relative;
+  max-width: 75ch;
+  margin: 0;
+  padding: 13px 17px 13px 20px;
+  border: 1px solid #486D4F;
+  border-radius: 3px 14px 3px 14px;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(37, 70, 49, .94),
+      rgba(19, 44, 30, .92)
+    );
+  color: #D8E2CE;
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-theme-body-size);
+  font-weight: 400;
+  line-height: 1.55;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 241, 210, .055),
+    0 7px 16px rgba(0, 0, 0, .08);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__body::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 4px;
+  background:
+    linear-gradient(
+      to bottom,
+      #EFC65A 0 46%,
+      #EB5B68 46% 65%,
+      #EFC65A 65% 100%
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__body strong {
+  color: #FFE49A;
+  font-weight: 700;
+}
+
+
+/* ========================================================================
+   10. FEATURES
+   Compact evergreen-garland benefit rows.
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__features {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(239, 198, 90, .38);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__features::before {
+  content: "LODGE HIGHLIGHTS";
+  position: absolute;
+  top: -6px;
+  left: 0;
+  padding: 0 11px 0 0;
+  background: #172C20;
+  color: #EFC65A;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .10em;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__feature {
+  position: relative;
+  display: flex;
+
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 35px;
+  padding: 4px 9px 4px 5px;
+  border: 1px solid #486D4F;
+  border-radius: 3px 10px 3px 10px;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(39, 118, 79, 0.9),
+      rgba(22, 45, 30, .92)
+    );
+  color: #E2E5CD;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-theme-feature-size);
+  font-weight: 500;
+  line-height: 1.25;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__feature::before {
+  content: "♠";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 26px;
+  border: 1px solid #548D60;
+  border-radius: 2px 8px 2px 8px;
+  background: #27764F;
+  color: #FFF1D2;
+  font-family: Georgia, serif;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__feature:nth-child(2)::before {
+  content: "✦";
+  border-color: #A17E39;
+  background: #4D4026;
+  color: #FFE49A;
+  font-size: 1rem;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__feature:nth-child(3)::before {
+  content: "❖";
+  border-color: #B44C5A;
+  background: #612E37;
+  color: #FF9AA2;
+  font-size: 1rem;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__feature:nth-child(4)::before {
+  content: "⌂";
+  border-color: #548D60;
+  background: #27764F;
+  color: #FFF1D2;
+  font-size: 1.25rem;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__feature:hover {
+  transform: translateY(-1px);
+  border-color: #EFC65A;
+  background: rgba(46, 157, 109, .25);
+}
+
+
+/* ========================================================================
+   11. MEDIA
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 7px;
+  border: 1px solid #987C44;
+  border-radius: 3px 16px 3px 16px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(239, 198, 90, .10) 0 1px,
+      transparent 1px 16px
+    ),
+    linear-gradient(
+      135deg,
+      #254B34,
+      #132A1D
+    );
+  box-shadow:
+    0 14px 29px rgba(0, 0, 0, .23),
+    inset 0 0 0 2px rgba(239, 198, 90, .10);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__media::before {
+  content: "✦  ALPINE WINTER EDITION";
+  position: absolute;
+  z-index: 2;
+  top: 15px;
+  left: 15px;
+  max-width: calc(100% - 30px);
+  padding: 8px 11px;
+  border: 1px solid #EFC65A;
+  border-radius: 2px 8px 2px 8px;
+  background: rgba(20, 37, 29, .95);
+  color: #FFE49A;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .07em;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .18);
+  pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 2px 11px 2px 11px;
+  filter: saturate(1.08) contrast(1.04);
+}
+
+
+/* ========================================================================
+   12. OFFER
+   Lantern-lit lodge promotion.
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	overflow: hidden;
+	padding: 15px 16px;
+	border: 1px solid #BD9648;
+	border-radius: 3px 15px 3px 15px;
+	background: radial-gradient(
+      ellipse at 8% 50%,
+      rgba(239, 198, 90, 0.9),
+      transparent 45%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 20px,
+      rgba(239, 198, 90, 0.9) 20px 21px
+    ),
+    linear-gradient(
+      120deg,
+      #345A3D,
+      #203B2A 62%,
+      #183022
+    );
+	color: #FFF1D2;
+	box-shadow: 0 11px 23px rgba(0, 0, 0, .16),
+    inset 0 1px 0 rgba(255, 228, 154, .10);
+}
+
+
+/* ========================================================================
+   13. OFFER VALUE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: #FFE49A;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.1;
+	letter-spacing: -.025em;
+	overflow-wrap: normal;
+}
+
+
+/* ========================================================================
+   14. COUPON
+   Traditional lodge gift-tag treatment.
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__coupon {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 55px;
+  overflow: hidden;
+  border: 1px dashed #C29C4B;
+  border-radius: 3px 12px 3px 12px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(239, 198, 90, 0.9) 0 1px,
+      transparent 1px 9px
+    ),
+    #1C3325;
+  box-shadow: inset 0 0 0 3px rgba(239, 198, 90, .045);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__coupon::before {
+  content: "NOËL";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 77px;
+  width: 77px;
+  border-right: 2px dotted rgba(255, 241, 210, .48);
+  background:
+    linear-gradient(
+      140deg,
+      #EB5B68,
+      #B73C4B
+    );
+  color: #FFFFFF;
+  font-family: Georgia, serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .045em;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__coupon::after {
+  content: "LODGE GIFT CODE";
+  position: absolute;
+  top: 8px;
+  right: 13px;
+  color: #EFC65A;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.4375rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .09em;
+  pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__coupon-code {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 19px 13px 8px;
+  color: #FFF1D2;
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: var(--rayslead-theme-coupon-size);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .06em;
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================================================
+   15. FORM AREA — EXTENDED FORM CONTRACT V1
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+
+/* Form shells */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  form,
+  .rays-contact-form,
+  .rays-contact-form-form,
+  .rcf-form,
+  .rcf-form-wrapper,
+  .form-container,
+  .form-wrapper
+) {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+}
+
+
+/* Field wrappers */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .form-field,
+  .field,
+  .form-group,
+  .rays-form-field,
+  .rcf-field,
+  .rays-contact-form-field
+) {
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 5px;
+  padding: 0;
+}
+
+
+/* Labels */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  label,
+  .form-label,
+  .field-label,
+  .rcf-label
+) {
+  display: block;
+  margin: 0 0 3px;
+  color: var(--rayslead-form-label-color);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-form-label-size);
+  font-weight: var(--rayslead-form-label-weight);
+  line-height: 1.2;
+  letter-spacing: .02em;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .required,
+  .is-required
+) {
+  color: var(--rayslead-form-required-color);
+}
+
+
+/* General inputs */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea
+) {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--rayslead-form-field-height);
+  padding:
+    var(--rayslead-form-field-padding-y)
+    var(--rayslead-form-field-padding-x);
+  border: var(--rayslead-form-field-border);
+  border-radius: var(--rayslead-form-field-radius);
+  background:
+    linear-gradient(
+      90deg,
+      #EFC65A 0 19%,
+      #EB5B68 19% 23%,
+      transparent 23%
+    ) left bottom / 100% 2px no-repeat,
+    var(--rayslead-form-field-bg);
+  color: var(--rayslead-form-field-text);
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-theme-field-size);
+  font-weight: 400;
+  line-height: 1.25;
+  box-shadow: var(--rayslead-form-field-shadow);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+
+/* Text fields */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="search"],
+  input[type="password"],
+  input[type="number"]
+) {
+  height: var(--rayslead-form-field-height);
+}
+
+
+/* Placeholder */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  input,
+  textarea
+)::placeholder {
+  color: var(--rayslead-form-field-placeholder);
+  opacity: 1;
+}
+
+
+/* Textarea */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+
+/* Select */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area select {
+  appearance: auto;
+  -webkit-appearance: menulist;
+  height: var(--rayslead-form-field-height);
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area select[multiple] {
+  height: auto;
+  min-height: 84px;
+  padding: 6px 10px;
+}
+
+
+/* Hover */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea
+):hover {
+  border-color: var(--rayslead-form-hover-border);
+}
+
+
+/* Focus */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea
+):focus {
+  outline: none;
+  border-color: var(--rayslead-form-focus-border);
+  background:
+    linear-gradient(
+      90deg,
+      #EFC65A,
+      #EB5B68
+    ) left bottom / 100% 2px no-repeat,
+    #294936;
+  box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :focus-visible {
+  outline: 2px solid #EFC65A;
+  outline-offset: 2px;
+}
+
+
+/* Checkbox */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  border: var(--rayslead-form-choice-border);
+  border-radius: 3px;
+  background: var(--rayslead-form-choice-bg);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+  border-color: #EFC65A;
+  background: #EFC65A;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #14251D;
+  font-family: Arial, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* Radio */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  border: 1px solid #B99C56;
+  border-radius: 50%;
+  background: #203B2B;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+  border-color: #EFC65A;
+  background: #EFC65A;
+  box-shadow:
+    inset 0 0 0 4px #203B2B,
+    0 0 0 2px rgba(239, 198, 90, .18);
+}
+
+
+/* Choice rows */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .checkbox-option,
+  .radio-option,
+  .choice-option,
+  .consent-field,
+  .terms-field
+) {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  color: #D1DAC8;
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.625rem;
+  line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  input[type="checkbox"] + label,
+  input[type="radio"] + label
+) {
+  display: inline;
+  min-width: 0;
+  margin: 0;
+  color: #D1DAC8;
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+
+/* Toggle */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 39px;
+  width: 39px;
+  height: 20px;
+  padding: 2px;
+  border: 1px solid #688364;
+  border-radius: 12px;
+  background: #314638;
+  cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #E8DDC4;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .22);
+  transition: transform 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+  border-color: #EFC65A;
+  background: #21835C;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+  transform: translateX(19px);
+  background: #FFE49A;
+}
+
+
+/* File input */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 5px 7px;
+  border: var(--rayslead-form-upload-border);
+  border-radius: 4px;
+  background: var(--rayslead-form-upload-bg);
+  color: #BFCDBB;
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+  margin-right: 8px;
+  padding: 6px 11px;
+  border: 1px solid #A88745;
+  border-radius: 3px;
+  background: #4A3D26;
+  color: #FFE49A;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+/* Drop zone */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .file-drop-zone {
+  position: relative;
+  padding: 10px 12px 10px 49px;
+  border: var(--rayslead-form-upload-border);
+  border-radius: 3px 12px 3px 12px;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 15px,
+      rgba(239, 198, 90, 0.9) 15px 16px
+    ),
+    #1C3527;
+  color: #C1D0BC;
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .file-drop-zone::before {
+  content: "⇧";
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  transform: translateY(-50%);
+  border: 1px solid #A88745;
+  border-radius: 3px 9px 3px 9px;
+  background: #4A3D26;
+  color: #FFE49A;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+  border-color: #EFC65A;
+  background: #294936;
+  box-shadow: 0 0 0 3px rgba(239, 198, 90, .13);
+}
+
+
+/* Range */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 2px;
+  background:
+    linear-gradient(
+      90deg,
+      #21835C,
+      #EFC65A
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5.5px;
+  border: 3px solid #203B2B;
+  border-radius: 50%;
+  background: #EFC65A;
+  box-shadow: 0 0 0 1px #EFC65A;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+  height: 5px;
+  border: 0;
+  border-radius: 2px;
+  background:
+    linear-gradient(
+      90deg,
+      #21835C,
+      #EFC65A
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 3px solid #203B2B;
+  border-radius: 50%;
+  background: #EFC65A;
+  box-shadow: 0 0 0 1px #EFC65A;
+}
+
+
+/* Color */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area input[type="color"] {
+  width: 43px;
+  height: 31px;
+  padding: 3px;
+  border: 1px solid #A88745;
+  border-radius: 4px;
+  background: #203B2B;
+  cursor: pointer;
+}
+
+
+/* Date and time */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="week"]
+) {
+  height: var(--rayslead-form-field-height);
+  color: #FFF1D2;
+  color-scheme: dark;
+  font-family: var(--rayslead-theme-mono-font);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Readonly */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  input[readonly],
+  textarea[readonly]
+) {
+  background: #25372B;
+  color: #B3C0AF;
+  cursor: default;
+}
+
+
+/* Disabled */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :disabled {
+  background: var(--rayslead-form-disabled-bg);
+  color: var(--rayslead-form-disabled-text);
+  cursor: not-allowed;
+  opacity: .72;
+}
+
+
+/* Autofill */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus
+) {
+  -webkit-text-fill-color: #FFF1D2;
+  -webkit-box-shadow: 0 0 0 1000px #203B2B inset;
+  caret-color: #EFC65A;
+}
+
+
+/* Help text */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .field-description,
+  .help-text,
+  .form-description
+) {
+  margin: 2px 0 0;
+  color: var(--rayslead-form-help-color);
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-form-help-size);
+  line-height: 1.25;
+}
+
+
+/* Prefix / suffix */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .input-prefix,
+  .input-suffix
+) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 36px;
+  padding: 0 8px;
+  border: 1px solid #806C41;
+  background: #4A3D26;
+  color: #FFE49A;
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: 0.5625rem;
+  line-height: 1;
+}
+
+
+/* Fieldset / legend */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area fieldset {
+  min-width: 0;
+  margin: 4px 0 0;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area legend {
+  margin: 0 0 6px;
+  padding: 0 12px 0 0;
+  color: #FFE49A;
+  font-family: var(--rayslead-theme-heading-font);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+
+/* Form rows */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .form-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* Choice cards */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .button-choice,
+  .image-choice,
+  .icon-choice
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 11px;
+  border: 1px solid #587458;
+  border-radius: 3px 9px 3px 9px;
+  background: #203B2B;
+  color: #E0E7D6;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1.15;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .button-choice,
+  .image-choice,
+  .icon-choice
+):hover {
+  transform: translateY(-1px);
+  border-color: #EFC65A;
+  background: #294936;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .button-choice,
+  .image-choice,
+  .icon-choice
+).is-selected {
+  border-color: #EFC65A;
+  background: #4A3D26;
+  color: #FFE49A;
+  box-shadow: inset 0 -3px 0 #EFC65A;
+}
+
+
+/* Submit */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  button[type="submit"],
+  input[type="submit"]
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 7px 24px;
+  border: var(--rayslead-form-submit-border);
+  border-radius: var(--rayslead-form-submit-radius);
+  background: var(--rayslead-form-submit-bg);
+  color: var(--rayslead-form-submit-text);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-theme-cta-size);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--rayslead-form-submit-shadow);
+  transition:
+    transform 150ms ease,
+    filter 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  button[type="submit"],
+  input[type="submit"]
+):hover {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+  box-shadow: 0 11px 23px rgba(0, 0, 0, .27);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  button[type="submit"],
+  input[type="submit"]
+):focus-visible {
+  outline: 2px solid #EFC65A;
+  outline-offset: 3px;
+}
+
+
+/* Secondary actions */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  button[type="button"],
+  button[type="reset"],
+  input[type="button"],
+  input[type="reset"],
+  .repeater-add,
+  .repeater-remove
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 5px 11px;
+  border: 1px solid #A88745;
+  border-radius: 3px;
+  background: #3C3B27;
+  color: #FFE49A;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+
+/* Validation */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .is-invalid,
+  [aria-invalid="true"]
+) {
+  border-color: var(--rayslead-form-error) !important;
+  box-shadow: 0 0 0 3px rgba(235, 91, 104, .18) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .is-valid {
+  border-color: var(--rayslead-form-success) !important;
+  box-shadow: 0 0 0 3px rgba(128, 217, 160, .15) !important;
+}
+
+
+/* Field feedback */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .field-error,
+  .error-message
+) {
+  margin: 2px 0 0;
+  color: var(--rayslead-form-error);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .field-success,
+  .success-message
+) {
+  margin: 2px 0 0;
+  color: var(--rayslead-form-success);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+
+/* Form notices */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .form-success,
+  .form-error,
+  .form-warning
+) {
+  position: relative;
+  padding: 8px 10px 8px 39px;
+  border-radius: 3px 11px 3px 11px;
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  line-height: 1.3;
+}
+
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .form-success {
+  border: 1px solid #5BAE7B;
+  background: var(--rayslead-form-success-bg);
+  color: #A8EDBF;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .form-error {
+  border: 1px solid #C7606B;
+  background: var(--rayslead-form-error-bg);
+  color: #FFACB4;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .form-warning {
+  border: 1px solid #B9964B;
+  background: var(--rayslead-form-warning-bg);
+  color: #FFE49A;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .form-success::before {
+  content: "✓";
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .form-error::before {
+  content: "!";
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .form-warning::before {
+  content: "!";
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .form-success,
+  .form-error,
+  .form-warning
+)::before {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .12);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* Loading */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .is-loading,
+  [aria-busy="true"]
+) {
+  opacity: .62;
+  cursor: wait;
+  pointer-events: none;
+}
+
+
+/* Rating */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .rating,
+  .rating-stars
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #EFC65A;
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .rating,
+  .rating-stars
+) .is-inactive {
+  color: #647966;
+}
+
+
+/* Signature */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .signature-pad {
+  position: relative;
+  min-height: 80px;
+  border: 1px solid #6A825D;
+  border-radius: 3px 11px 3px 11px;
+  background:
+    linear-gradient(
+      0deg,
+      rgba(239, 198, 90, 0.9) 0 1px,
+      transparent 1px
+    ) left bottom 19px / 100% 1px no-repeat,
+    #203B2B;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .signature-pad::after {
+  content: "GUEST SIGNATURE";
+  position: absolute;
+  right: 11px;
+  bottom: 7px;
+  color: #BAC9B8;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.4375rem;
+  font-weight: 400;
+  letter-spacing: .09em;
+  pointer-events: none;
+}
+
+
+/* CAPTCHA */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .captcha-wrapper {
+  max-width: 100%;
+  margin: 4px 0;
+  overflow: hidden;
+}
+
+
+/* Conditional visibility */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  [hidden],
+  .is-conditionally-hidden
+) {
+  display: none !important;
+}
+
+
+/* Repeater */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .repeater-row {
+  padding: 8px;
+  border: 1px dashed #A88745;
+  border-radius: 3px 10px 3px 10px;
+  background: #1B3527;
+  box-shadow: inset 3px 0 0 #EFC65A;
+}
+
+
+/* Numeric scale / Likert */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .numeric-scale,
+  .likert
+) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+
+/* Upload metadata */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area :is(
+  .file-name,
+  .upload-status
+) {
+  color: var(--rayslead-form-help-color);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: var(--rayslead-form-help-size);
+  line-height: 1.25;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .file-remove {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid #B64D5A;
+  border-radius: 3px;
+  background: #542B32;
+  color: #FFACB4;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+/* Input group */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .input-group {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .input-group > :is(
+  input,
+  select
+) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+
+/* OTP */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .otp-fields {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__form-area .otp-fields input {
+  min-width: 0;
+  padding-right: 3px;
+  padding-left: 3px;
+  border-color: #B99C56;
+  border-radius: 3px;
+  text-align: center;
+  font-family: var(--rayslead-theme-mono-font);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================================================
+   FORM RESPONSIVE CONTRACT — MAX 560PX
+   ======================================================================== */
+
+@media (max-width: 560px) {
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+    select,
+    textarea
+  ) {
+    font-size: 1rem;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__form-area :is(
+    .form-row,
+    .form-row--3
+  ) {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__form-area .otp-fields {
+    max-width: 100%;
+    gap: 3px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+  ) {
+    width: 100%;
+  }
+}
+
+
+/* ========================================================================
+   16. CTA BASE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 47px;
+  padding: 9px 63px 9px 24px;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-theme-cta-size);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .09em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    filter 150ms ease,
+    box-shadow 150ms ease;
+}
+
+
+/* ========================================================================
+   17. PRIMARY CTA
+   Brass-framed evergreen invitation.
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__cta--primary {
+  overflow: hidden;
+  border: 1px solid #B99850;
+  border-radius: 3px 13px 3px 13px;
+  background:
+    linear-gradient(
+      110deg,
+      #2E9D6D,
+      #21835C 55%,
+      #27764F
+    );
+  color: #FFF5DB;
+  box-shadow:
+    0 11px 24px rgba(0, 0, 0, .24),
+    inset 0 1px 0 rgba(255, 241, 210, .16),
+    inset 0 -2px 0 rgba(0, 0, 0, .10);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__cta--primary::before {
+  content: "✦";
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #FFE49A;
+  font-family: Georgia, serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__cta--primary::after {
+  content: "→";
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  border-left: 1px solid rgba(255, 241, 210, .22);
+  border-radius: 0 12px 2px 0;
+  background:
+    linear-gradient(
+      145deg,
+      #FFE08A,
+      #EFC65A 58%,
+      #D3A63C
+    );
+  color: #253621;
+  font-family: Georgia, serif;
+  font-size: 1.4375rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__cta--primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.10);
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, .29),
+    0 0 0 3px rgba(239, 198, 90, .13);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__cta--primary:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, .23),
+    0 4px 10px rgba(0, 0, 0, .16);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__cta--primary:focus-visible {
+  outline: 2px solid #FFE49A;
+  outline-offset: 4px;
+}
+
+
+/* ========================================================================
+   18. FINE PRINT
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__fine-print {
+  position: relative;
+  margin: 0;
+  padding: 8px 0 0 19px;
+  border-top: 1px solid rgba(239, 198, 90, .29);
+  color: #BFCDBB;
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-theme-fine-print-size);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__fine-print::before {
+  content: "❖";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  color: #EFC65A;
+  font-family: Georgia, serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+
+/* ========================================================================
+   19. CLOSE
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__close {
+  position: absolute;
+  z-index: 5;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  border: 1px solid #957A43;
+  border-radius: 3px 10px 3px 10px;
+  background: rgba(29, 53, 37, .96);
+  color: #FFE49A;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .19);
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease,
+    background 150ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__close:hover {
+  transform: rotate(90deg);
+  border-color: #EB5B68;
+  background: #542B32;
+  color: #FFACB4;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__close:focus-visible {
+  outline: 2px solid #FFE49A;
+  outline-offset: 4px;
+}
+
+
+/* ========================================================================
+   20. SUCCESS / ERROR
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+:is(
+  .rayslead-success,
+  .rayslead-error
+) {
+  position: relative;
+  padding: 8px 11px 8px 40px;
+  border-radius: 3px 11px 3px 11px;
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-success {
+  border: 1px solid #5BAE7B;
+  background: #193F2D;
+  color: #A8EDBF;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-error {
+  border: 1px solid #C7606B;
+  background: #49272D;
+  color: #FFACB4;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+:is(
+  .rayslead-success,
+  .rayslead-error
+)::before {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  transform: translateY(-50%);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .13);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-success::before {
+  content: "✓";
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-error::before {
+  content: "!";
+}
+
+
+/* ========================================================================
+   21. CONTRACT COMPATIBILITY
+   ======================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__body p {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__body p:first-child {
+  margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+.rayslead-campaign__body p:last-child {
+  margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+[hidden] {
+  display: none !important;
+}
+
+
+/* ========================================================================
+   22. TABLET — MAX 782PX
+   ======================================================================== */
+
+@media (max-width: 782px) {
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] {
+    --rayslead-theme-headline-size: clamp(1.8125rem, 5vw, 2.375rem);
+    --rayslead-theme-offer-size: clamp(1.6875rem, 4vw, 2.125rem);
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__content {
+    gap: 9px;
+    padding: 65px 27px 30px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__content::before {
+    left: 27px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__content::after {
+    right: 27px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__cta {
+    width: 100%;
+  }
+}
+
+
+/* ========================================================================
+   23. MOBILE — MAX 480PX
+   ======================================================================== */
+
+@media (max-width: 480px) {
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] {
+    --rayslead-theme-headline-size: clamp(1.6875rem, 7vw, 2.1875rem);
+    --rayslead-theme-body-size: 0.75em;
+    --rayslead-theme-offer-size: clamp(1.5625rem, 6vw, 1.9375rem);
+    --rayslead-theme-coupon-size: 0.6875em;
+    --rayslead-theme-cta-size: 0.625em;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__inner {
+    border-radius: 3px 16px 3px 16px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__inner::before {
+    top: -30px;
+    right: -125px;
+    width: 290px;
+    height: 250px;
+    opacity: .48;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__content {
+    gap: 8px;
+    padding: 58px 15px 23px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__content::before {
+    top: 22px;
+    left: 15px;
+    font-size: 0.5rem;
+    letter-spacing: .035em;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__content::after {
+    top: 37px;
+    right: 15px;
+    padding: 5px 7px;
+    font-size: 0.4375rem;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__features {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__feature {
+    min-height: 32px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__body {
+    padding: 10px 11px 10px 14px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__offer {
+	padding: 11px;
+}
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__coupon::before {
+    flex-basis: 62px;
+    width: 62px;
+    font-size: 0.625rem;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__coupon::after {
+    display: none;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__coupon-code {
+    padding: 8px 11px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__cta {
+    width: 100%;
+    min-height: 43px;
+    padding: 8px 53px 8px 20px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__close {
+    top: 11px;
+    right: 11px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__media {
+    border-radius: 3px 12px 3px 12px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__image {
+    border-radius: 2px 8px 2px 8px;
+  }
+}
+
+
+/* ========================================================================
+   24. SMALL MOBILE — MAX 360PX
+   ======================================================================== */
+
+@media (max-width: 360px) {
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] {
+    --rayslead-theme-headline-size: clamp(1.5625rem, 7vw, 1.9375rem);
+    --rayslead-theme-offer-size: clamp(1.4375rem, 6vw, 1.8125rem);
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__content {
+    padding: 56px 11px 20px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__content::before {
+    left: 11px;
+    font-size: 0.4375rem;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__content::after {
+    right: 11px;
+    font-size: 0.375rem;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__form-area .otp-fields {
+    gap: 2px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__form-area .otp-fields input {
+    padding-right: 1px;
+    padding-left: 1px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__cta {
+    min-height: 41px;
+    padding-right: 48px;
+  }
+}
+
+
+/* ========================================================================
+   25. HIGH CONTRAST
+   ======================================================================== */
+
+@media (prefers-contrast: more) {
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__inner {
+    border-width: 2px;
+    border-color: #EFC65A;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__headline {
+    color: #FFFFFF;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__body {
+    color: #FFFFFF;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+    select,
+    textarea
+  ) {
+    border-width: 2px;
+    border-color: #D5B35E;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__form-area :is(
+    input[type="checkbox"],
+    input[type="radio"]
+  ) {
+    border-width: 2px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__cta--primary {
+    border-width: 2px;
+    border-color: #FFE49A;
+    color: #FFFFFF;
+  }
+}
+
+
+/* ========================================================================
+   26. REDUCED MOTION
+   ======================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] *,
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] *::before,
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__feature:hover,
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__close:hover,
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__cta--primary:hover,
+  .rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"]
+  .rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice,
+    button[type="submit"],
+    input[type="submit"]
+  ):hover {
+    transform: none;
+  }
+}
+
+/* ========================================================================
+   END — ALPINE EVERGREEN HEARTH
+   ======================================================================== */
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] input,
+	.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] select,
+	.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] textarea,
+	.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="alpine-evergreen-hearth"] .rayslead-campaign__form-area {
+	background-color: rgba(39, 118, 79, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

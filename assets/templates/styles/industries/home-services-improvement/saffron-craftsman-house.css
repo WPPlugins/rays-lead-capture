@@ -1,0 +1,2219 @@
+/* ==========================================================
+   RAYSLEAD THEME: SAFFRON CRAFTSMAN HOUSE
+   Style slug: saffron-craftsman-house
+   Category: Classic / Warm / Light
+
+   DESIGN DIRECTION
+   Traditional craftsman renovation inspired by timber framing,
+   joinery, measuring tools, workshop plans, heritage residential
+   construction, carpenter marks, measured cuts and fitted joints.
+
+   PRIMARY COLORS
+   Craftsman Mustard: #C58B18
+   Timber Olive:      #727D32
+   Joinery Walnut:    #87502D
+
+   ACCENT COLORS
+   Carpenter Yellow:  #FFD43D
+   Workshop Jade:     #31966B
+
+   BACKGROUND
+   Sawdust Ivory:     #FFF8DE
+
+   VISUAL SYSTEM
+   - Warm sawdust-ivory drafting surface
+   - CSS-only measured timber/joinery line work
+   - Carpenter registration marks and dimension ticks
+   - Walnut structural framing with olive specification details
+   - Jade approval/status accents
+   - Carpenter-yellow measuring highlights
+   - Compact mortise-and-tenon-inspired corner geometry
+   - No SVG, external graphics, or illustrated/sketched artwork
+   ========================================================== */
+
+
+/* ==========================================================
+   1. THEME TOKENS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+	--rayslead-theme-font: "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+	--rayslead-theme-heading-font: "Baskerville", "Palatino Linotype", Palatino, serif;
+	--rayslead-theme-display-font: "Copperplate", "Copperplate Gothic Light", "Arial Narrow", sans-serif;
+	--rayslead-theme-ui-font: "Lucida Sans", "Lucida Grande", Tahoma, sans-serif;
+	--rayslead-theme-mono-font: "Andale Mono", "Courier New", monospace;
+
+	--rayslead-theme-font-size: 1rem;
+	--rayslead-theme-eyebrow-size: 0.75em;
+	--rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+	--rayslead-theme-body-size: 1em;
+	--rayslead-theme-feature-size: 0.8125em;
+	--rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+	--rayslead-theme-coupon-size: 0.875em;
+	--rayslead-theme-field-size: 1em;
+	--rayslead-theme-cta-size: 0.875em;
+	--rayslead-theme-fine-print-size: 0.75em;
+
+	--craftsman-mustard: #C58B18;
+	--timber-olive: #727D32;
+	--joinery-walnut: #87502D;
+	--carpenter-yellow: #FFD43D;
+	--workshop-jade: #31966B;
+	--sawdust-ivory: #FFF8DE;
+
+	--craftsman-deep: #99640B;
+	--olive-deep: #566321;
+	--olive-bright: #899A39;
+	--walnut-deep: #65361F;
+	--walnut-bright: #A86638;
+	--jade-deep: #237752;
+	--jade-light: #DDF5E7;
+	--yellow-light: #FFF1A3;
+
+	--plan-white: #FFFDF2;
+	--plan-cream: #FFF3C8;
+	--plan-ink: #45352B;
+	--plan-copy: #655044;
+	--plan-muted: #8B7464;
+	--plan-line: #D9B96A;
+	--plan-line-dark: #B58B36;
+
+	--success: #2D825B;
+	--error: #BD4D3F;
+	--warning: #A66C09;
+
+	--rayslead-theme-bg: var(--sawdust-ivory);
+	--rayslead-theme-text: var(--plan-ink);
+	--rayslead-theme-primary: var(--craftsman-mustard);
+	--rayslead-theme-accent: var(--workshop-jade);
+	--rayslead-theme-border: rgba(135, 80, 45, .28);
+	--rayslead-theme-success: var(--success);
+	--rayslead-theme-error: var(--error);
+
+	/* Extended Standard Form Contract v1 */
+	--rayslead-form-label-color: #674025;
+	--rayslead-form-label-size: 0.8125em;
+	--rayslead-form-label-weight: 700;
+	--rayslead-form-help-color: #806B5D;
+	--rayslead-form-help-size: 0.75em;
+	--rayslead-form-required-color: #B74B38;
+
+	--rayslead-form-field-bg: #FFFDF2;
+	--rayslead-form-field-text: #45352B;
+	--rayslead-form-field-placeholder: #9A887A;
+	--rayslead-form-field-border: 1px solid #CDB064;
+	--rayslead-form-field-radius: 1px 8px 1px 8px;
+	--rayslead-form-field-shadow:
+		inset 3px 0 0 rgba(197, 139, 24, .12),
+		inset 0 -1px 0 rgba(135, 80, 45, .08),
+		0 2px 4px rgba(94, 61, 28, .045);
+
+	--rayslead-form-hover-border: #87502D;
+	--rayslead-form-focus-border: #31966B;
+	--rayslead-form-focus-ring: 0 0 0 3px rgba(49, 150, 107, .13);
+
+	--rayslead-form-choice-bg: #FFFDF2;
+	--rayslead-form-choice-border: 1px solid #B99542;
+	--rayslead-form-choice-active: #727D32;
+	--rayslead-form-choice-check: #FFFFFF;
+
+	--rayslead-form-disabled-bg: #EEE5C7;
+	--rayslead-form-disabled-text: #9A9081;
+
+	--rayslead-form-error: #BD4D3F;
+	--rayslead-form-error-bg: #FFF0E9;
+	--rayslead-form-success: #2D825B;
+	--rayslead-form-success-bg: #EAF7EE;
+	--rayslead-form-warning: #A66C09;
+
+	--rayslead-form-submit-bg:
+		linear-gradient(90deg, #596823 0%, #727D32 58%, #31966B 100%);
+	--rayslead-form-submit-text: #FFFFFF;
+	--rayslead-form-submit-border: 1px solid #4D5B20;
+	--rayslead-form-submit-radius: 2px 10px 2px 10px;
+	--rayslead-form-submit-shadow:
+		4px 4px 0 #C58B18,
+		0 10px 18px rgba(79, 74, 27, .14);
+
+	--rayslead-form-upload-bg:
+		repeating-linear-gradient(
+			90deg,
+			rgba(135, 80, 45, .05) 0 1px,
+			transparent 1px 22px
+		),
+		repeating-linear-gradient(
+			0deg,
+			rgba(197, 139, 24, .045) 0 1px,
+			transparent 1px 22px
+		),
+		#FFFDF2;
+	--rayslead-form-upload-border: 1px dashed #A87A29;
+	--rayslead-form-section-border: rgba(135, 80, 45, .25);
+
+	background: var(--sawdust-ivory);
+	color: var(--plan-ink);
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-font-size);
+}
+
+
+/* ==========================================================
+   2. UNIVERSAL BOX SIZING
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] *,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] *::before,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] *::after {
+	box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   3. CAMPAIGN SHELL
+   Architectural-plan grid with timber framing, measured
+   registration ticks and fitted craftsman corners.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__inner {
+	position: relative;
+	isolation: isolate;
+	width: 100%;
+	overflow: hidden;
+	border: 2px solid #87502D;
+	border-radius: 2px 20px 2px 20px;
+	background:
+		linear-gradient(90deg, rgba(135, 80, 45, .055) 1px, transparent 1px) 0 0 / 36px 36px,
+		linear-gradient(rgba(197, 139, 24, .05) 1px, transparent 1px) 0 0 / 36px 36px,
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 7px,
+			rgba(114, 125, 50, .14) 7px 8px
+		) left 18px top 13px / 128px 7px no-repeat,
+		linear-gradient(132deg, #FFFDF2 0%, #FFF8DE 68%, #FFF0BD 100%);
+	box-shadow:
+		8px 9px 0 rgba(114, 125, 50, .1),
+		0 18px 36px rgba(94, 58, 25, .12),
+		inset 0 0 0 1px rgba(255, 255, 255, .8);
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__inner::before {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	inset: 9px;
+	pointer-events: none;
+	border:
+		solid rgba(135, 80, 45, .27);
+	border-width: 1px 1px 4px 4px;
+	border-radius: 0 13px 0 13px;
+	background:
+		linear-gradient(#87502D, #87502D) 17px 0 / 1px 12px no-repeat,
+		linear-gradient(#87502D, #87502D) 35px 0 / 1px 7px no-repeat,
+		linear-gradient(#87502D, #87502D) 53px 0 / 1px 12px no-repeat,
+		linear-gradient(#87502D, #87502D) 71px 0 / 1px 7px no-repeat,
+		linear-gradient(#87502D, #87502D) 89px 0 / 1px 12px no-repeat,
+		linear-gradient(
+			90deg,
+			#C58B18 0 35%,
+			#FFD43D 35% 51%,
+			#727D32 51% 76%,
+			#31966B 76% 100%
+		) left bottom / 100% 4px no-repeat;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__inner::after {
+	content: "CRAFT / MEASURE / FIT / RESTORE";
+	position: absolute;
+	z-index: 1;
+	right: 26px;
+	bottom: 17px;
+	padding: 4px 8px 3px;
+	border-left: 3px solid #31966B;
+	background: rgba(255, 253, 242, .82);
+	color: #694126;
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: .075em;
+	text-transform: uppercase;
+}
+
+
+/* ==========================================================
+   4. POPUP / INLINE MODIFIERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"].rayslead-campaign--popup .rayslead-campaign__inner {
+	width: min(94vw, 790px);
+	max-height: min(92vh, 960px);
+	margin: 4vh auto;
+	overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"].rayslead-campaign--inline .rayslead-campaign__inner {
+	max-width: 100%;
+	margin: 0;
+}
+
+
+/* ==========================================================
+   5. CONTENT LAYERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* ==========================================================
+   6. CONTENT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__content {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 59px 43px 49px;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__content::before {
+	content: "HERITAGE JOINERY · HOUSE WORKS · SPEC 04";
+	position: absolute;
+	top: 27px;
+	left: 43px;
+	color: #76502A;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: .105em;
+	text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__content::after {
+	content: "4'—0\"  |  8'—0\"";
+	position: absolute;
+	top: 20px;
+	right: 43px;
+	padding: 6px 10px 5px;
+	border-top: 1px solid #87502D;
+	border-bottom: 1px solid #87502D;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 9px,
+			rgba(135, 80, 45, .18) 9px 10px
+		),
+		#FFF2B8;
+	color: #644023;
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: .055em;
+}
+
+
+/* ==========================================================
+   7. EYEBROW
+   Carpenter specification plate with isolated joinery mark.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__eyebrow {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	width: fit-content;
+	max-width: 100%;
+	min-height: 27px;
+	margin: 0;
+	padding: 5px 14px 5px 41px;
+	border: 1px solid #87502D;
+	border-radius: 1px 8px 1px 8px;
+	background:
+		linear-gradient(90deg, #87502D 0 31px, #FFFDF2 31px);
+	color: #704728;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-eyebrow-size);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: .075em;
+	text-transform: uppercase;
+	box-shadow: 3px 3px 0 #FFD43D;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__eyebrow::before {
+	content: "⌑";
+	position: absolute;
+	left: 7px;
+	top: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 17px;
+	height: 17px;
+	transform: translateY(-50%);
+	color: #FFD43D;
+	font-family: Georgia, serif;
+	font-size: 0.8125rem;
+	font-weight: 400;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   8. HEADLINE
+   Heritage residential typography with measured rule and
+   carpenter tick marks instead of decorative illustration.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__headline {
+	position: relative;
+	max-width: 18em;
+	margin: 0;
+	padding: 4px 0 18px;
+	color: #4D392C;
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-headline-size);
+	font-weight: 400;
+	line-height: 1.05;
+	letter-spacing: -.022em;
+	text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__headline strong {
+	color: #9F6B0E;
+	font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__headline em {
+	color: #287D59;
+	font-style: normal;
+	font-weight: 400;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__headline::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 5px;
+	width: min(420px, 94%);
+	height: 9px;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			#87502D 0 1px,
+			transparent 1px 17px
+		) left bottom / 100% 6px no-repeat,
+		linear-gradient(
+			90deg,
+			#87502D 0 18%,
+			#C58B18 18% 53%,
+			#FFD43D 53% 66%,
+			#727D32 66% 84%,
+			#31966B 84% 100%
+		) left top / 100% 2px no-repeat;
+}
+
+
+/* ==========================================================
+   9. BODY COPY
+   Compact specification-note panel.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__body {
+	position: relative;
+	max-width: 72ch;
+	margin: 0;
+	padding: 10px 14px 10px 41px;
+	border:
+		solid #D1B466;
+	border-width: 1px 1px 1px 4px;
+	border-radius: 0 11px 0 11px;
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 20px,
+			rgba(197, 139, 24, 0.9) 20px 21px
+		),
+		rgba(255, 253, 242, .91);
+	color: var(--plan-copy);
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-body-size);
+	font-weight: 400;
+	line-height: 1.48;
+	box-shadow: 4px 4px 0 rgba(114, 125, 50, .07);
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__body::before {
+	content: "N°";
+	position: absolute;
+	left: 12px;
+	top: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	border: 1px solid #C58B18;
+	background: #FFD43D;
+	color: #70470A;
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__body strong {
+	color: #6A4529;
+	font-weight: 700;
+}
+
+
+/* ==========================================================
+   10. FEATURES
+   Compact material/specification rows with dedicated fixed
+   symbol blocks so icons never overlap text.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__features {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 5px 6px;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__feature {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	min-height: 31px;
+	padding: 4px 9px 4px 4px;
+	border-bottom: 1px solid #B8954A;
+	border-left: 3px solid #87502D;
+	border-radius: 0 7px 0 0;
+	background:
+		linear-gradient(90deg, rgba(255, 212, 61, 0.9), transparent 46%),
+		#FFFDF2;
+	color: #5C493D;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-feature-size);
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__feature::before {
+	flex: 0 0 29px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 29px;
+	height: 21px;
+	border: 1px solid currentColor;
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__feature:nth-child(1)::before {
+	content: "90°";
+	background: #FFF0A2;
+	color: #8A5B08;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__feature:nth-child(2)::before {
+	content: "⅛";
+	background: #F1E5AF;
+	color: #626D29;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__feature:nth-child(3)::before {
+	content: "J";
+	background: #F2DFD1;
+	color: #87502D;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__feature:nth-child(4)::before {
+	content: "✓";
+	background: #DDF5E7;
+	color: #237752;
+}
+
+
+/* ==========================================================
+   11. MEDIA
+   Framed project-sheet presentation with dimension rail.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__media {
+	position: relative;
+	width: 100%;
+	padding: 5px 5px 32px;
+	border:
+		solid #87502D;
+	border-width: 1px 3px 3px 1px;
+	border-radius: 1px 15px 1px 15px;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			#87502D 0 1px,
+			transparent 1px 15px
+		) left calc(100% - 17px) / 100% 7px no-repeat,
+		linear-gradient(
+			90deg,
+			#C58B18,
+			#FFD43D 38%,
+			#727D32 72%,
+			#31966B
+		) left calc(100% - 26px) / 100% 2px no-repeat,
+		#FFFDF2;
+	box-shadow:
+		6px 6px 0 rgba(197, 139, 24, .11),
+		0 11px 22px rgba(93, 60, 31, .09);
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__media::before {
+	content: "RENOVATION SHEET / FIELD 04";
+	position: absolute;
+	z-index: 3;
+	left: 13px;
+	bottom: 8px;
+	color: #674027;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: .075em;
+	text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__media::after {
+	content: "1:24";
+	position: absolute;
+	z-index: 3;
+	right: 13px;
+	bottom: 8px;
+	padding-left: 8px;
+	border-left: 2px solid #31966B;
+	color: #536020;
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__image {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	border-radius: 0 11px 0 11px;
+	filter: saturate(1.04) contrast(1.02);
+}
+
+
+/* ==========================================================
+   12. OFFER
+   Joinery specification / renovation allowance plate.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 8px 67px;
+	border: solid #A67A31;
+	border-width: 1px 3px 1px 1px;
+	border-radius: 1px 12px 1px 12px;
+	background: repeating-linear-gradient(
+			90deg,
+			transparent 0 19px,
+			rgba(135, 80, 45, 0.9) 19px 20px
+		),
+		#FFFDF2;
+	box-shadow: 4px 4px 0 rgba(114, 125, 50, .09);
+}
+
+
+/* ==========================================================
+   13. OFFER VALUE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__offer-value {
+	min-width: 0;
+	color: #76502C;
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.07;
+	letter-spacing: -.01em;
+	overflow-wrap: normal;
+}
+
+
+/* ==========================================================
+   14. COUPON
+   Carpenter work-order tag with measured perforation rhythm.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__coupon {
+	position: relative;
+	display: flex;
+	align-items: stretch;
+	min-height: 41px;
+	overflow: hidden;
+	border: 1px solid #A97B32;
+	border-radius: 0 9px 0 9px;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 11px,
+			rgba(197, 139, 24, 0.9) 11px 12px
+		),
+		#FFFDF2;
+	box-shadow: 4px 4px 0 rgba(135, 80, 45, .08);
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__coupon::before {
+	content: "CH";
+	flex: 0 0 53px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-right: 2px dashed rgba(255, 255, 255, .55);
+	background: #727D32;
+	color: #FFFFFF;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: .06em;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__coupon::after {
+	content: "WORK ORDER";
+	position: absolute;
+	right: 11px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #855823;
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	letter-spacing: .07em;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__coupon-code {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 6px 79px 6px 12px;
+	color: #664126;
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-theme-coupon-size);
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: .055em;
+	text-transform: uppercase;
+	overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   15. FORM AREA — EXTENDED STANDARD FORM CONTRACT v1
+   Compact renovation worksheet controls using joinery corners,
+   measurement details, olive selections and jade focus states.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: 100%;
+	min-width: 0;
+	padding: 4px 0;
+	color: var(--plan-copy);
+	font-family: var(--rayslead-theme-font);
+}
+
+/* Embedded shell normalization */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	color: inherit !important;
+	box-shadow: none !important;
+}
+
+/* Field wrappers */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rays-contact-form-field {
+	position: relative;
+	width: 100%;
+	min-width: 0;
+	margin: 0 0 6px;
+	padding: 0;
+}
+
+/* Labels */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rcf-label {
+	display: block;
+	margin: 0 0 3px;
+	color: var(--rayslead-form-label-color) !important;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-form-label-size);
+	font-weight: var(--rayslead-form-label-weight);
+	line-height: 1.25;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .is-required {
+	color: var(--rayslead-form-required-color);
+}
+
+/* Text controls */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area textarea {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 40px;
+	margin: 0;
+	padding: 7px 12px;
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius);
+	background:
+		linear-gradient(90deg, rgba(255, 212, 61, 0.9), transparent 30%),
+		var(--rayslead-form-field-bg) !important;
+	color: var(--rayslead-form-field-text) !important;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-field-size);
+	font-weight: 400;
+	line-height: 1.3;
+	box-shadow: var(--rayslead-form-field-shadow);
+	transition:
+		border-color 140ms ease,
+		box-shadow 140ms ease,
+		background-color 140ms ease;
+}
+
+/* Explicit typed compatibility */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="text"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="email"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="tel"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="url"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="search"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="password"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="number"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="date"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="time"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="datetime-local"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="month"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="week"] {
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius) !important;
+	color: var(--rayslead-form-field-text) !important;
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+	box-shadow: var(--rayslead-form-field-shadow) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area textarea::placeholder {
+	color: var(--rayslead-form-field-placeholder);
+	opacity: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area textarea {
+	min-height: 76px;
+	resize: vertical;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area select {
+	appearance: auto;
+	-webkit-appearance: menulist;
+	cursor: pointer;
+	color-scheme: light;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area select[multiple] {
+	min-height: 88px;
+	padding: 6px 10px;
+}
+
+/* Hover */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area select:hover,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area textarea:hover {
+	border-color: var(--rayslead-form-hover-border) !important;
+	background-color: #FFFFFF !important;
+}
+
+/* Focus */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area textarea:focus,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus-visible,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area select:focus-visible,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area textarea:focus-visible {
+	outline: none;
+	border-color: var(--rayslead-form-focus-border) !important;
+	background-color: #FFFFFF !important;
+	box-shadow:
+		var(--rayslead-form-focus-ring),
+		inset 4px 0 0 rgba(255, 212, 61, .72) !important;
+}
+
+/* Checkbox */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+	position: relative;
+	flex: 0 0 17px;
+	width: 17px;
+	height: 17px;
+	margin: 0;
+	border: var(--rayslead-form-choice-border);
+	border-radius: 1px 5px 1px 5px;
+	background: var(--rayslead-form-choice-bg);
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="checkbox"]:checked {
+	border-color: #596423;
+	background: var(--rayslead-form-choice-active);
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+	content: "✓";
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--rayslead-form-choice-check);
+	font-family: Arial, sans-serif;
+	font-size: 0.625rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="checkbox"]:focus-visible {
+	outline: none;
+	box-shadow:
+		0 0 0 2px #FFFDF2,
+		0 0 0 4px rgba(49, 150, 107, .55);
+}
+
+/* Radio */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+	flex: 0 0 17px;
+	width: 17px;
+	height: 17px;
+	margin: 0;
+	border: var(--rayslead-form-choice-border);
+	border-radius: 50%;
+	background: var(--rayslead-form-choice-bg);
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="radio"]:checked {
+	border-color: #4E5A20;
+	background: #727D32;
+	box-shadow: inset 0 0 0 4px #FFFDF2;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="radio"]:focus-visible {
+	outline: none;
+	box-shadow:
+		inset 0 0 0 4px #FFFDF2,
+		0 0 0 2px #FFFDF2,
+		0 0 0 4px rgba(49, 150, 107, .55);
+}
+
+/* Choice rows */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .terms-field {
+	display: flex;
+	align-items: flex-start;
+	gap: 7px;
+	min-width: 0;
+	color: #625044 !important;
+	font-size: 0.625rem;
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="radio"] + label {
+	display: inline;
+	min-width: 0;
+	margin: 0;
+	cursor: pointer;
+}
+
+/* Toggle */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rayslead-form-toggle {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	width: 46px;
+	height: 21px;
+	padding: 2px;
+	border: 1px solid #AF934B;
+	border-radius: 1px 7px 1px 7px;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 7px,
+			rgba(135, 80, 45, 0.9) 7px 8px
+		),
+		#EEE4C0;
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rayslead-form-toggle::after {
+	content: "";
+	width: 15px;
+	height: 15px;
+	border-radius: 1px 5px 1px 5px;
+	background: #9C8757;
+	box-shadow: 0 1px 3px rgba(67, 49, 30, .18);
+	transition: transform 140ms ease, background 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+	border-color: #287D59;
+	background: #DDF5E7;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+	transform: translateX(25px);
+	background: #31966B;
+}
+
+/* File */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+	padding: 5px 7px;
+	border: var(--rayslead-form-upload-border);
+	border-radius: 1px 9px 1px 9px;
+	background: var(--rayslead-form-upload-bg);
+	color: #625044;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="file"]::file-selector-button {
+	margin-right: 8px;
+	padding: 6px 11px;
+	border: 1px solid #684023;
+	border-radius: 1px 7px 1px 7px;
+	background: #87502D;
+	color: #FFFFFF;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+	box-shadow: 3px 3px 0 #C58B18;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .file-drop-zone {
+	position: relative;
+	padding: 9px 11px 9px 59px;
+	border: var(--rayslead-form-upload-border);
+	border-radius: 1px 10px 1px 10px;
+	background: var(--rayslead-form-upload-bg);
+	color: #625044;
+	font-size: 0.625rem;
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .file-drop-zone::before {
+	content: "＋";
+	position: absolute;
+	left: 9px;
+	top: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 27px;
+	transform: translateY(-50%);
+	border: 1px solid #A16D0D;
+	background: #FFD43D;
+	color: #714806;
+	font-family: Arial, sans-serif;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	line-height: 1;
+	box-shadow: 3px 3px 0 rgba(135, 80, 45, .14);
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .file-drop-zone.is-dragover {
+	border-color: #31966B;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			rgba(49, 150, 107, 0.9) 0 1px,
+			transparent 1px 18px
+		),
+		repeating-linear-gradient(
+			0deg,
+			rgba(197, 139, 24, 0.9) 0 1px,
+			transparent 1px 18px
+		),
+		#F7FFF8;
+	box-shadow: 0 0 0 3px rgba(49, 150, 107, .1);
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .upload-status {
+	color: var(--rayslead-form-help-color);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .file-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 27px;
+	padding: 4px 10px;
+	border: 1px solid #B99A4C;
+	border-radius: 1px 7px 1px 7px;
+	background: #FFFDF2;
+	color: #87502D;
+	font-size: 0.5625rem;
+	cursor: pointer;
+}
+
+/* Range */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="range"] {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 100%;
+	height: 22px;
+	margin: 0;
+	background: transparent;
+	accent-color: #727D32;
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+	height: 7px;
+	border: 1px solid #A98032;
+	border-radius: 0;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 13px,
+			rgba(69, 53, 43, .32) 13px 14px
+		),
+		linear-gradient(90deg, #C58B18, #FFD43D 35%, #727D32 68%, #31966B);
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 15px;
+	height: 15px;
+	margin-top: -5px;
+	border: 2px solid #FFFDF2;
+	border-radius: 1px 5px 1px 5px;
+	background: #87502D;
+	box-shadow:
+		0 0 0 1px #684023,
+		3px 3px 0 #FFD43D;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+	height: 7px;
+	border: 1px solid #A98032;
+	border-radius: 0;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 13px,
+			rgba(69, 53, 43, .32) 13px 14px
+		),
+		linear-gradient(90deg, #C58B18, #FFD43D 35%, #727D32 68%, #31966B);
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+	width: 11px;
+	height: 11px;
+	border: 2px solid #FFFDF2;
+	border-radius: 1px 5px 1px 5px;
+	background: #87502D;
+	box-shadow: 0 0 0 1px #684023;
+}
+
+/* Color */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="color"] {
+	width: 45px;
+	height: 34px;
+	padding: 3px;
+	border: 1px solid #B79446;
+	border-radius: 1px 7px 1px 7px;
+	background: #FFFDF2;
+	cursor: pointer;
+}
+
+/* Native date/time */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="date"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="time"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="datetime-local"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="month"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="week"] {
+	color: var(--rayslead-form-field-text) !important;
+	color-scheme: light;
+}
+
+/* Disabled / readonly */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area :disabled {
+	background: var(--rayslead-form-disabled-bg) !important;
+	color: var(--rayslead-form-disabled-text) !important;
+	-webkit-text-fill-color: var(--rayslead-form-disabled-text) !important;
+	cursor: not-allowed;
+	opacity: .78;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area textarea[readonly] {
+	background:
+		repeating-linear-gradient(
+			90deg,
+			#F6EDCD 0 15px,
+			#F0E4BE 15px 16px
+		) !important;
+	color: #817366 !important;
+	-webkit-text-fill-color: #817366 !important;
+	cursor: default;
+}
+
+/* Autofill preservation *
+
+/* Help */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-description {
+	margin-top: 3px;
+	color: var(--rayslead-form-help-color);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+/* Prefix / suffix */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .input-suffix {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	min-width: 38px;
+	padding: 0 8px;
+	border: 1px solid #9D7429;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 7px,
+			rgba(91, 59, 23, 0.9) 7px 8px
+		),
+		#FFD43D;
+	color: #694207;
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+}
+
+/* Fieldset */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area fieldset {
+	min-width: 0;
+	margin: 3px 0;
+	padding: 10px 0 3px;
+	border: 0;
+	border-top: 1px solid rgba(135, 80, 45, .3);
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area legend {
+	margin: 0 0 5px;
+	padding: 3px 10px;
+	border: 1px solid #87502D;
+	border-radius: 0 7px 0 7px;
+	background: #F6E7AE;
+	color: #684025;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: .065em;
+	text-transform: uppercase;
+	box-shadow: 3px 3px 0 rgba(197, 139, 24, .24);
+}
+
+/* Rows */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px;
+	width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Choice buttons */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .icon-choice {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 30px;
+	padding: 5px 10px;
+	border:
+		solid #B18D40;
+	border-width: 1px 2px 2px 1px;
+	border-radius: 0 7px 0 7px;
+	background: #FFFDF2;
+	color: #5D493C;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .icon-choice.is-selected {
+	border-color: #287D59;
+	background: #DDF5E7;
+	color: #216E4D;
+	box-shadow: 3px 3px 0 #FFD43D;
+}
+
+/* Submit */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: auto;
+	max-width: 100%;
+	min-height: 41px;
+	margin: 2px 0 0;
+	padding: 8px 23px;
+	border: var(--rayslead-form-submit-border) !important;
+	border-radius: var(--rayslead-form-submit-radius);
+	background: var(--rayslead-form-submit-bg) !important;
+	color: var(--rayslead-form-submit-text) !important;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: .075em;
+	text-transform: uppercase;
+	cursor: pointer;
+	box-shadow: var(--rayslead-form-submit-shadow);
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area button[type="submit"]:hover,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="submit"]:hover {
+	filter: brightness(1.07) saturate(1.06);
+	transform: translate(-1px, -1px);
+	box-shadow:
+		6px 6px 0 #C58B18,
+		0 12px 20px rgba(79, 74, 27, .17);
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area button[type="submit"]:active,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="submit"]:active {
+	transform: translate(2px, 2px);
+	box-shadow:
+		2px 2px 0 #C58B18,
+		0 6px 11px rgba(79, 74, 27, .12);
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area button[type="submit"]:focus-visible,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="submit"]:focus-visible {
+	outline: none;
+	box-shadow:
+		var(--rayslead-form-submit-shadow),
+		0 0 0 3px rgba(49, 150, 107, .3);
+}
+
+/* Reset / repeater */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .repeater-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 29px;
+	padding: 5px 10px;
+	border: 1px solid #A9873F;
+	border-radius: 0 7px 0 7px;
+	background: #FFFDF2;
+	color: #70482A;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+	cursor: pointer;
+	box-shadow: 2px 2px 0 rgba(197, 139, 24, .12);
+}
+
+/* Validation */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area [aria-invalid="true"] {
+	border-color: var(--rayslead-form-error) !important;
+	box-shadow:
+		0 0 0 2px rgba(189, 77, 63, .08),
+		inset 4px 0 0 rgba(189, 77, 63, .17) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .is-valid {
+	border-color: var(--rayslead-form-success) !important;
+	box-shadow:
+		0 0 0 2px rgba(45, 130, 91, .07),
+		inset 4px 0 0 rgba(45, 130, 91, .17) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .error-message {
+	margin-top: 3px;
+	color: var(--rayslead-form-error);
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .success-message {
+	margin-top: 3px;
+	color: var(--rayslead-form-success);
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+/* Form messages */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-warning {
+	padding: 7px 10px;
+	border: 1px solid;
+	border-radius: 0 8px 0 8px;
+	font-size: 0.625rem;
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-success {
+	border-color: #68A17E;
+	background: var(--rayslead-form-success-bg);
+	color: #286F4E;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-error {
+	border-color: #D98275;
+	background: var(--rayslead-form-error-bg);
+	color: #A33D32;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-warning {
+	border-color: #C89B35;
+	background: #FFF3BD;
+	color: #825306;
+}
+
+/* Loading */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .is-loading {
+	opacity: .58;
+	pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+	cursor: wait;
+	filter: saturate(.7);
+}
+
+/* Rating */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rating-stars {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	color: #C58B18;
+	font-size: 0.875rem;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rating-stars .is-inactive {
+	color: #D6CBA7;
+}
+
+/* Signature */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .signature-pad {
+	min-height: 88px;
+	border: var(--rayslead-form-field-border);
+	border-radius: 1px 9px 1px 9px;
+	background:
+		linear-gradient(
+			180deg,
+			transparent 0 69%,
+			rgba(135, 80, 45, 0.9) 69% calc(69% + 1px),
+			transparent calc(69% + 1px)
+		),
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 23px,
+			rgba(197, 139, 24, 0.9) 23px 24px
+		),
+		#FFFDF2;
+	box-shadow: var(--rayslead-form-field-shadow);
+}
+
+/* CAPTCHA */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .captcha-wrapper {
+	max-width: 100%;
+	margin: 4px 0;
+	overflow: hidden;
+	border: 1px solid #B49147;
+	border-radius: 1px 8px 1px 8px;
+	background: #FFFDF2;
+}
+
+/* Conditional */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .is-conditionally-hidden {
+	display: none !important;
+}
+
+/* Repeater */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .repeater-row {
+	position: relative;
+	padding: 8px;
+	border:
+		solid var(--rayslead-form-section-border);
+	border-width: 1px 2px 2px 1px;
+	border-radius: 0 9px 0 9px;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 23px,
+			rgba(197, 139, 24, 0.9) 23px 24px
+		),
+		rgba(255, 253, 242, .92);
+	box-shadow: inset 4px 0 0 rgba(114, 125, 50, .18);
+}
+
+/* Numeric / Likert */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .likert {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+/* Composite groups */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .input-group {
+	display: flex;
+	width: 100%;
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .input-group > select {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* OTP */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .otp-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 4px;
+	width: 100%;
+	max-width: 310px;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .otp-fields input {
+	min-width: 0;
+	padding-right: 2px !important;
+	padding-left: 2px !important;
+	text-align: center;
+	font-family: var(--rayslead-theme-mono-font);
+	font-weight: 700;
+	letter-spacing: 0;
+}
+
+
+/* ==========================================================
+   16. CTA
+   Craftsman action plate with fixed left joinery mark and
+   separate right directional chamber.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__cta {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 45px;
+	padding: 8px 51px 8px 58px;
+	border:
+		solid #536021;
+	border-width: 1px 3px 3px 1px;
+	border-radius: 1px 11px 1px 11px;
+	background:
+		linear-gradient(90deg, #596823 0%, #727D32 58%, #31966B 100%);
+	color: #FFFFFF;
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: .08em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+	cursor: pointer;
+	box-shadow:
+		6px 6px 0 #C58B18,
+		0 12px 22px rgba(70, 73, 28, .15);
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__cta::before {
+	content: "⌑";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 43px;
+	border-right: 1px solid rgba(255, 255, 255, .28);
+	background: rgba(60, 67, 22, .2);
+	color: #FFD43D;
+	font-family: Georgia, serif;
+	font-size: 0.9375rem;
+	font-weight: 400;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__cta::after {
+	content: "→";
+	position: absolute;
+	right: 15px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #FFF3A2;
+	font-family: Arial, sans-serif;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__cta:hover {
+	transform: translate(-1px, -1px);
+	filter: brightness(1.07) saturate(1.06);
+	box-shadow:
+		8px 8px 0 #C58B18,
+		0 14px 25px rgba(70, 73, 28, .18);
+}
+
+
+/* ==========================================================
+   17. PRIMARY CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__cta--primary {
+	border-color: #4E5B1E;
+	background:
+		linear-gradient(90deg, #596823 0%, #727D32 58%, #31966B 100%);
+	color: #FFFFFF;
+}
+
+
+/* ==========================================================
+   18. FINE PRINT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__fine-print {
+	position: relative;
+	margin: 0;
+	padding: 0 0 0 21px;
+	color: #806B5D;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-fine-print-size);
+	font-weight: 400;
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__fine-print::before {
+	content: "⅛";
+	position: absolute;
+	left: 1px;
+	top: .03em;
+	color: #87502D;
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+
+/* ==========================================================
+   19. CLOSE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__close {
+	position: absolute;
+	z-index: 10;
+	right: 15px;
+	top: 15px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 28px;
+	padding: 0;
+	border:
+		solid #87502D;
+	border-width: 1px 2px 2px 1px;
+	border-radius: 0 7px 0 7px;
+	background: #FFD43D;
+	color: #674024;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+	box-shadow: 3px 3px 0 rgba(114, 125, 50, .18);
+	transition:
+		background 140ms ease,
+		color 140ms ease,
+		transform 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__close:hover {
+	background: #87502D;
+	color: #FFFFFF;
+	transform: translate(-1px, -1px);
+}
+
+
+/* ==========================================================
+   20. SUCCESS / ERROR
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-success,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-error {
+	position: relative;
+	margin: 0;
+	padding: 7px 10px;
+	border: 1px solid;
+	border-radius: 0 8px 0 8px;
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-success {
+	border-color: #68A17E;
+	background: #EAF7EE;
+	color: #286F4E;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-error {
+	border-color: #D98275;
+	background: #FFF0E9;
+	color: #A33D32;
+}
+
+
+/* ==========================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__body p {
+	margin: 0 0 .75em;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__body p:first-child {
+	margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__body p:last-child {
+	margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] [hidden] {
+	display: none !important;
+}
+
+
+/* ==========================================================
+   22. FORM RESPONSIVE CONTRACT — MAX 560PX
+   16px mobile control text prevents iOS input zoom while
+   maintaining compact field spacing.
+   ========================================================== */
+
+@media (max-width: 560px) {
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area textarea {
+		font-size: 1rem;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-row,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-row--3 {
+		grid-template-columns: 1fr;
+		gap: 3px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .otp-fields {
+		max-width: 100%;
+		gap: 3px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .otp-fields input {
+		min-height: 38px;
+		padding-right: 2px !important;
+		padding-left: 2px !important;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area button[type="submit"],
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="submit"] {
+		width: 100%;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-field,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .field,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-group,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rays-form-field,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rcf-field,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .rays-contact-form-field {
+		margin-bottom: 5px;
+	}
+}
+
+
+/* ==========================================================
+   23. TABLET — MAX 782PX
+   ========================================================== */
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__content {
+		gap: 7px;
+		padding: 55px 30px 43px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__content::before {
+		left: 30px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__content::after {
+		right: 30px;
+	}
+}
+
+
+/* ==========================================================
+   24. MOBILE — MAX 480PX
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] {
+		--rayslead-theme-headline-size: clamp(1.5625rem, 8vw, 2.0625rem);
+		--rayslead-theme-body-size: 0.8125em;
+		--rayslead-theme-offer-size: clamp(1.1875rem, 6.7vw, 1.5rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__inner {
+		border-radius: 1px 15px 1px 15px;
+		background:
+			linear-gradient(90deg, rgba(135, 80, 45, .05) 1px, transparent 1px) 0 0 / 30px 30px,
+			linear-gradient(rgba(197, 139, 24, .045) 1px, transparent 1px) 0 0 / 30px 30px,
+			linear-gradient(132deg, #FFFDF2 0%, #FFF8DE 68%, #FFF0BD 100%);
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__inner::before {
+		inset: 6px;
+		border-radius: 0 10px 0 10px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__inner::after {
+		display: none;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__content {
+		gap: 7px;
+		padding: 45px 18px 31px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__content::before {
+		top: 18px;
+		left: 18px;
+		max-width: 69%;
+		font-size: 0.375rem;
+		line-height: 1.25;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__content::after {
+		display: none;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__features {
+		grid-template-columns: 1fr;
+		gap: 3px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__feature {
+		min-height: 29px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__offer {
+		padding-right: 12px;
+		padding-left: 61px;
+	}
+
+	
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__coupon::after {
+		display: none;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__coupon-code {
+		padding-right: 11px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__cta {
+		padding-right: 40px;
+		padding-left: 51px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__close {
+		top: 9px;
+		right: 9px;
+		width: 27px;
+		height: 26px;
+	}
+}
+
+
+/* ==========================================================
+   25. VERY SMALL MOBILE — MAX 360PX
+   ========================================================== */
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__content {
+		padding: 42px 13px 27px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__content::before {
+		left: 13px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__headline {
+		font-size: 1.5rem;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__offer-value {
+		font-size: 1.25rem;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__eyebrow {
+		padding-right: 10px;
+		font-size: 0.5rem;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__coupon::before {
+		flex-basis: 47px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__cta {
+		padding-right: 34px;
+		padding-left: 46px;
+		font-size: 0.5625rem;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__cta::before {
+		width: 37px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .otp-fields {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .numeric-scale,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .likert {
+		gap: 3px;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .button-choice,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .image-choice,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .icon-choice {
+		padding-right: 7px;
+		padding-left: 7px;
+		font-size: 0.5625rem;
+	}
+}
+
+
+/* ==========================================================
+   26. HIGH CONTRAST / REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-contrast: more) {
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] {
+		--rayslead-form-label-color: #4D2E1C;
+		--rayslead-form-help-color: #5E4A3E;
+		--rayslead-form-field-text: #33251D;
+		--rayslead-form-field-placeholder: #68564A;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__inner,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__media,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__feature,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__coupon {
+		border-color: #63381F;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__body {
+		color: #403128;
+		border-color: #87502D;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="file"],
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .file-drop-zone,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .signature-pad {
+		border-width: 2px !important;
+		border-color: #694023 !important;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="checkbox"],
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="radio"] {
+		border-width: 2px;
+		border-color: #4E5A20;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="checkbox"]:focus-visible,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="radio"]:focus-visible,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area button[type="submit"]:focus-visible,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="submit"]:focus-visible {
+		outline: 2px solid #176342;
+		outline-offset: 2px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] *,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] *::before,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] *::after {
+		scroll-behavior: auto !important;
+		animation-duration: .01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: .01ms !important;
+	}
+
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__cta:hover,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__close:hover,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area button[type="submit"]:hover,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="submit"]:hover,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area button[type="submit"]:active,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="submit"]:active {
+		transform: none;
+	}
+}
+
+/* RAYSLEAD FORM STYLING CONTRACT — COMPATIBILITY */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayscontact-form {
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text);
+}
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayscontact-field { min-width: 0; }
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayscontact-control { box-sizing: border-box; max-width: 100%; }
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayscontact-control:focus { outline-offset: 2px; }
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayscontact-control:disabled { cursor: not-allowed; }
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayscontact-control:read-only { cursor: default; }
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayscontact-control::placeholder { font-size: inherit; }
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+	width: auto;
+	max-width: 100%;
+}
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+	.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="saffron-craftsman-house"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 212, 61, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

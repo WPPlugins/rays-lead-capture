@@ -1,0 +1,2842 @@
+/**
+ * ================================================================
+ * RAYSLEAD THEME 10 — ARCTIC COMPLIANCE BUREAU
+ * ================================================================
+ *
+ * Style: Platinum / Cold / Light
+ *
+ * Design direction:
+ * A refined regulatory compliance and governance interface inspired
+ * by official policy dossiers, verification certificates, audit
+ * registers, legal checklists and institutional document systems.
+ *
+ * PRIMARY PALETTE
+ * Compliance Teal       #168D85
+ * Regulatory Emerald    #218F6D
+ * Governance Petrol     #35777D
+ *
+ * ACCENT PALETTE
+ * Verification Mint     #68E0AD
+ * Approval Chartreuse   #C2E64A
+ *
+ * BACKGROUND
+ * Compliance Glacier    #EDFCF5
+ *
+ * DISTINCTIVE VISUAL LANGUAGE
+ * - Frosted platinum dossier with vertical filing tabs
+ * - Embossed certification marks and offset document corners
+ * - Thin legal-document rules and micro-index typography
+ * - Compact verification rows with isolated icon compartments
+ * - Mint and chartreuse approval indicators
+ * - Clean, narrow form controls with document-edge detailing
+ * - Split-seal CTA instead of conventional rounded buttons
+ *
+ * All decoration uses CSS, gradients, borders, shadows and text.
+ * No SVG, external graphics, imported fonts or image URLs.
+ *
+ * Extended RAYSLEAD CSS Contract / Standard Form Contract v1
+ * ================================================================
+ */
+
+
+/* ================================================================
+   1. THEME TOKENS
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+    --rayslead-theme-font:
+        "Candara", "Segoe UI", Arial, sans-serif;
+
+    --rayslead-theme-heading-font:
+        "Constantia", "Cambria", Georgia, serif;
+
+    --rayslead-theme-display-font:
+        "Corbel", "Trebuchet MS", Arial, sans-serif;
+
+    --rayslead-theme-ui-font:
+        "Tahoma", "Verdana", sans-serif;
+
+    --rayslead-theme-mono-font:
+        "Lucida Console", "Consolas", monospace;
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    /* Specified colors */
+    --compliance-teal: #168D85;
+    --regulatory-emerald: #218F6D;
+    --governance-petrol: #35777D;
+    --verification-mint: #68E0AD;
+    --approval-chartreuse: #C2E64A;
+    --compliance-glacier: #EDFCF5;
+
+    /* Supporting institutional palette */
+    --bureau-teal-deep: #106D68;
+    --bureau-emerald-deep: #176F55;
+    --bureau-petrol-deep: #255E65;
+    --bureau-teal-light: #39B8AB;
+    --bureau-mint-light: #A3F1CD;
+    --bureau-chartreuse-light: #DDF58B;
+
+    --bureau-paper: #FBFFFD;
+    --bureau-platinum: #F3FAF8;
+    --bureau-frost: #E0F4EB;
+    --bureau-ice: #D2EDE5;
+    --bureau-line: #B4D7CD;
+    --bureau-line-strong: #80B8AB;
+    --bureau-ink: #193F42;
+    --bureau-copy: #42696B;
+    --bureau-muted: #729493;
+
+    /* Theme contract */
+    --rayslead-theme-bg: var(--compliance-glacier);
+    --rayslead-theme-text: var(--bureau-ink);
+    --rayslead-theme-border: var(--bureau-line);
+    --rayslead-theme-primary: var(--compliance-teal);
+    --rayslead-theme-accent: var(--approval-chartreuse);
+    --rayslead-theme-success: var(--regulatory-emerald);
+    --rayslead-theme-error: #C44860;
+
+    --rayslead-theme-shell-background:
+        radial-gradient(
+            ellipse at 92% 9%,
+            rgba(104, 224, 173, .29),
+            transparent 34%
+        ),
+        radial-gradient(
+            ellipse at 8% 88%,
+            rgba(194, 230, 74, .15),
+            transparent 38%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 39px,
+            rgba(22, 141, 133, .045) 39px 40px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(53, 119, 125, .055) 0 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            145deg,
+            #FFFFFF,
+            #EDFCF5 61%,
+            #DDF3E9
+        );
+
+    --rayslead-theme-field-background: #FFFFFF;
+    --rayslead-theme-field-border: 1px solid #A8CDC2;
+    --rayslead-theme-field-text: #193F42;
+    --rayslead-theme-cta-background: #168D85;
+    --rayslead-theme-cta-text: #FFFFFF;
+
+    /* Standard Form Contract v1 */
+    --rayslead-form-label-color: #356C68;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 600;
+    --rayslead-form-help-color: #779793;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #C44860;
+
+    --rayslead-form-field-bg: #FFFFFF;
+    --rayslead-form-field-text: #193F42;
+    --rayslead-form-field-placeholder: #8AA9A2;
+    --rayslead-form-field-border: 1px solid #A8CDC2;
+    --rayslead-form-field-radius: 3px 3px 3px 11px;
+    --rayslead-form-field-shadow:
+        inset 0 -2px 0 rgba(22, 141, 133, .07),
+        0 2px 6px rgba(21, 94, 83, .035);
+
+    --rayslead-form-hover-border: #55B6A3;
+    --rayslead-form-focus-border: #168D85;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(104, 224, 173, .24);
+
+    --rayslead-form-choice-bg: #FFFFFF;
+    --rayslead-form-choice-border: 1px solid #8FBFB2;
+    --rayslead-form-choice-active: #168D85;
+    --rayslead-form-choice-check: #FFFFFF;
+
+    --rayslead-form-disabled-bg: #E6EFEB;
+    --rayslead-form-disabled-text: #8A9D98;
+
+    --rayslead-form-error: #C44860;
+    --rayslead-form-error-bg: #FFF0F2;
+    --rayslead-form-success: #218F6D;
+    --rayslead-form-success-bg: #E0F9E9;
+    --rayslead-form-warning: #A0781C;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(105deg, #168D85, #218F6D);
+    --rayslead-form-submit-text: #FFFFFF;
+    --rayslead-form-submit-border: 1px solid #106D68;
+    --rayslead-form-submit-radius: 3px 3px 3px 13px;
+    --rayslead-form-submit-shadow:
+        0 3px 0 #176E66,
+        0 9px 19px rgba(22, 141, 133, .16);
+
+    --rayslead-form-upload-bg: #F4FCF8;
+    --rayslead-form-upload-border: 1px dashed #86BCAF;
+    --rayslead-form-section-border: #C4DED4;
+
+    background: var(--compliance-glacier);
+    color: var(--bureau-ink);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-font-size);
+}
+
+
+/* ================================================================
+   2. UNIVERSAL BOX SIZING
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] *,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] *::before,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ================================================================
+   3. CAMPAIGN SHELL — PLATINUM GOVERNANCE DOSSIER
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    overflow: hidden;
+
+    border: 1px solid #B2D4C9;
+    border-top: 5px solid var(--compliance-teal);
+    border-right: 4px solid var(--regulatory-emerald);
+    border-radius: 4px 4px 27px 4px;
+
+    background: var(--rayslead-theme-shell-background);
+
+    color: var(--bureau-ink);
+
+    box-shadow:
+        inset 0 0 0 5px rgba(255, 255, 255, .56),
+        inset 0 -1px 0 rgba(22, 141, 133, .12),
+        8px 8px 0 rgba(53, 119, 125, .11),
+        13px 13px 0 rgba(104, 224, 173, .12),
+        0 25px 55px rgba(24, 88, 78, .13);
+}
+
+/* Official registry tab */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__inner::before {
+    content: "ACB / 010";
+
+    position: absolute;
+
+    z-index: 1;
+    top: 18px;
+    right: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 96px;
+    height: 28px;
+
+    border-left: 3px solid var(--approval-chartreuse);
+    border-bottom: 1px solid #0F7069;
+    border-radius: 4px 0 0 4px;
+
+    background: var(--compliance-teal);
+    color: #FFFFFF;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+
+    box-shadow: -4px 4px 0 rgba(22, 141, 133, .10);
+
+    pointer-events: none;
+}
+
+/* Document footer registration */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__inner::after {
+    content: "ARCTIC COMPLIANCE BUREAU  /  GOVERNANCE • POLICY • VERIFICATION  /  REGISTER 010";
+
+    position: absolute;
+    z-index: 1;
+    right: 28px;
+    bottom: 11px;
+    left: 28px;
+
+    overflow: hidden;
+
+    color: #7EAAA0;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.375rem;
+    font-weight: 700;
+    letter-spacing: .065em;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    pointer-events: none;
+}
+
+
+/* ================================================================
+   4. POPUP / INLINE MODIFIERS
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 860px);
+    max-height: min(92vh, 980px);
+    margin: 4vh auto;
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+
+/* ================================================================
+   5. CONTENT LAYERS
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ================================================================
+   6. CONTENT — LEGAL FILING SHEET
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    min-width: 0;
+    padding: 66px 53px 54px;
+}
+
+/* Twin registry rules */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__content::before {
+    content: "";
+
+    position: absolute;
+    top: 29px;
+    left: 34px;
+
+    width: min(64%, 475px);
+    height: 11px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #168D85 0 31%,
+            #218F6D 31% 57%,
+            #35777D 57% 77%,
+            #68E0AD 77% 91%,
+            #C2E64A 91% 100%
+        ) left top / 100% 3px no-repeat,
+        repeating-linear-gradient(
+            90deg,
+            #8ABDB1 0 1px,
+            transparent 1px 10px
+        ) left bottom / 100% 3px no-repeat;
+
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__content::after {
+    content: "REGULATORY DOSSIER / CONTROL RECORD 010";
+
+    position: absolute;
+    top: 15px;
+    left: 34px;
+
+    padding-right: 8px;
+
+    background: #F8FEFA;
+    color: var(--governance-petrol);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.4375rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+
+    pointer-events: none;
+}
+
+
+/* ================================================================
+   7. EYEBROW — DOCUMENT CLASSIFICATION STRIP
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__eyebrow {
+    position: relative;
+
+    display: inline-grid;
+    grid-template-columns: 30px minmax(0, auto);
+    align-items: center;
+    align-self: flex-start;
+
+    min-height: 27px;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 11px 0 0;
+
+    border: 1px solid #A7CFC3;
+    border-radius: 3px 3px 11px 3px;
+
+    background: #F8FFFB;
+    color: var(--bureau-teal-deep);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+
+    box-shadow: 2px 2px 0 #D5EEE3;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__eyebrow::before {
+    content: "§";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 26px;
+    margin-right: 9px;
+
+    border-right: 1px solid #A6D5C6;
+    border-radius: 2px 0 0 2px;
+
+    background: var(--verification-mint);
+    color: #145B4A;
+
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+
+/* ================================================================
+   8. HEADLINE — INSTITUTIONAL EDITORIAL TYPOGRAPHY
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 19em;
+    margin: 0;
+    padding: 0 0 30px;
+
+    color: var(--bureau-ink);
+
+    font-family: var(--rayslead-theme-heading-font);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.09;
+    letter-spacing: -.026em;
+
+    text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__headline::after {
+    content: "POLICY  /  CONTROL  /  ASSURANCE  /  APPROVAL";
+
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+
+    width: min(100%, 580px);
+    height: 20px;
+    padding-top: 7px;
+
+    border-top: 1px solid #A9D3C6;
+
+    background:
+        linear-gradient(
+            90deg,
+            #168D85 0 28%,
+            #218F6D 28% 53%,
+            #35777D 53% 76%,
+            #C2E64A 76% 100%
+        ) left bottom / 100% 2px no-repeat;
+
+    color: #668D85;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.4375rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .045em;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__headline strong {
+    color: var(--compliance-teal);
+    font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__headline em {
+    color: var(--regulatory-emerald);
+    font-style: normal;
+    font-weight: 400;
+}
+
+
+/* ================================================================
+   9. BODY COPY — GOVERNANCE SUMMARY
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__body {
+    position: relative;
+
+    max-width: 75ch;
+    margin: 0;
+    padding: 12px 53px 12px 15px;
+
+    border: 1px solid #B6D8CD;
+    border-left: 3px solid var(--governance-petrol);
+    border-radius: 3px 3px 15px 3px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 24px,
+            rgba(22, 141, 133, 0.9) 24px 25px
+        ),
+        linear-gradient(115deg, #FFFFFF, #F0FAF5);
+
+    color: var(--bureau-copy);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.52;
+
+    box-shadow:
+        inset 0 0 0 3px rgba(255, 255, 255, .55),
+        4px 4px 0 rgba(33, 143, 109, .07);
+}
+
+/* Audit approval seal */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__body::before {
+    content: "OK";
+
+    position: absolute;
+    top: 50%;
+    right: 11px;
+
+    display: grid;
+    place-items: center;
+
+    width: 29px;
+    height: 29px;
+
+    transform: translateY(-50%);
+
+    border: 2px double #61BA91;
+    border-radius: 50%;
+
+    background: #E5F9E9;
+    color: var(--regulatory-emerald);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+
+    box-shadow: 0 0 0 3px #F4FFF8;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__body strong {
+    color: var(--bureau-teal-deep);
+    font-weight: 700;
+}
+
+
+/* ================================================================
+   10. FEATURES — COMPACT COMPLIANCE CHECKLIST
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__features {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 7px;
+
+    width: 100%;
+    margin: 7px 0 0;
+    padding: 20px 0 0;
+
+    border-top: 1px solid #A7CEC2;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__features::before {
+    content: "CONTROL CHECKLIST / VERIFIED ITEMS";
+
+    position: absolute;
+    top: -7px;
+    left: 0;
+
+    padding-right: 10px;
+
+    background: var(--compliance-glacier);
+    color: var(--governance-petrol);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.4375rem;
+    font-weight: 700;
+    line-height: 14px;
+    letter-spacing: .05em;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__feature {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 7px;
+
+    min-width: 0;
+    min-height: 31px;
+    padding: 3px 5px 3px 3px;
+
+    border: 1px solid #B4D6CA;
+    border-radius: 3px 3px 11px 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(104, 224, 173, 0.9),
+            #FFFFFF 37%
+        );
+
+    color: #315E5B;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 500;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        inset 0 -1px 0 rgba(22, 141, 133, .08);
+
+    transition:
+        border-color .15s ease,
+        transform .15s ease,
+        box-shadow .15s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__feature::before {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 23px;
+
+    border: 1px solid #A5D5C4;
+    border-radius: 2px 2px 8px 2px;
+
+    background: #E5F9EF;
+    color: var(--bureau-teal-deep);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.4375rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__feature::after {
+    content: "✓";
+
+    display: grid;
+    place-items: center;
+
+    width: 18px;
+    height: 18px;
+
+    border: 1px solid #B3D96A;
+    border-radius: 50%;
+
+    background: #EAF8C6;
+    color: #467B27;
+
+    font-family: Arial, sans-serif;
+    font-size: 0.625rem;
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__feature:nth-child(1)::before {
+    content: "GOV";
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__feature:nth-child(2)::before {
+    content: "AUD";
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__feature:nth-child(3)::before {
+    content: "POL";
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__feature:nth-child(4)::before {
+    content: "DOC";
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__feature:hover {
+    transform: translateX(2px);
+
+    border-color: #5EB6A3;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(104, 224, 173, .24),
+        3px 3px 0 rgba(33, 143, 109, .09);
+}
+
+
+/* ================================================================
+   11. MEDIA — EVIDENCE DOCUMENT VIEWPORT
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+    padding: 5px 5px 30px;
+    overflow: hidden;
+
+    border: 1px solid #A6CEC1;
+    border-top: 3px solid var(--governance-petrol);
+    border-radius: 3px 3px 19px 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #168D85 0 30%,
+            #218F6D 30% 56%,
+            #68E0AD 56% 82%,
+            #C2E64A 82% 100%
+        ) left bottom / 100% 4px no-repeat,
+        #F8FEFA;
+
+    box-shadow:
+        5px 5px 0 rgba(53, 119, 125, .10),
+        9px 9px 0 rgba(104, 224, 173, .08);
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__media::before {
+    content: "EVIDENCE FILE 010  /  REVIEWED • REGISTERED • VERIFIED";
+
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    left: 12px;
+
+    overflow: hidden;
+
+    color: #608C81;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.4375rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid #B5D6CB;
+    border-radius: 2px 2px 12px 2px;
+
+    filter: saturate(1.05) contrast(1.03);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, .6);
+}
+
+
+/* ================================================================
+   12. OFFER — CERTIFICATION NOTICE
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 12px 14px;
+	overflow: hidden;
+	border: 1px solid #A7D0C0;
+	border-left: 4px solid var(--regulatory-emerald);
+	border-radius: 3px 3px 17px 3px;
+	background: repeating-linear-gradient(
+            90deg,
+            transparent 0 30px,
+            rgba(22, 141, 133, 0.9) 30px 31px
+        ),
+        linear-gradient(115deg, #FFFFFF, #E6F8ED);
+	box-shadow: inset 0 -2px 0 rgba(104, 224, 173, .19),
+        4px 4px 0 rgba(33, 143, 109, .08);
+}
+
+
+/* ================================================================
+   13. OFFER VALUE
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	color: var(--bureau-teal-deep);
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.12;
+	letter-spacing: -.02em;
+	overflow-wrap: normal;
+}
+
+
+/* ================================================================
+   14. COUPON — DETACHABLE APPROVAL CERTIFICATE
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: flex;
+    align-items: stretch;
+
+    min-height: 43px;
+    overflow: hidden;
+
+    border: 1px solid #9CC6B9;
+    border-radius: 3px 3px 15px 3px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 10px,
+            rgba(22, 141, 133, 0.9) 10px 11px
+        ),
+        #FFFFFF;
+
+    box-shadow: 4px 4px 0 #D8EDE3;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__coupon::before {
+    content: "FILE";
+
+    flex: 0 0 59px;
+
+    display: grid;
+    place-items: center;
+
+    width: 59px;
+
+    border-right: 1px dashed #D1F2DF;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--governance-petrol),
+            var(--compliance-teal)
+        );
+
+    color: #FFFFFF;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__coupon::after {
+    content: "APPROVED";
+
+    position: absolute;
+    top: 50%;
+    right: 9px;
+
+    transform: translateY(-50%);
+
+    padding: 5px 7px;
+
+    border: 1px solid #A8CB58;
+    border-radius: 2px 2px 7px 2px;
+
+    background: #EAF8C9;
+    color: #4B732B;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.375rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    padding: 8px 87px 8px 13px;
+
+    color: var(--bureau-ink);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ================================================================
+   15. FORM AREA — STANDARD FORM CONTRACT v1
+   Document verification controls
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    width: 100%;
+    min-width: 0;
+    padding: 7px 0;
+}
+
+/* Embedded shell normalization */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    color: var(--bureau-ink) !important;
+
+    box-shadow: none !important;
+}
+
+/* Field wrappers */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent !important;
+    color: inherit;
+
+    box-shadow: none;
+}
+
+/* Labels */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+
+    margin: 0 0 3px;
+
+    color: var(--rayslead-form-label-color) !important;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.3;
+    letter-spacing: .025em;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+/* Compact document-entry controls */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 34px;
+
+    padding: 6px 10px;
+
+    border: var(--rayslead-form-field-border) !important;
+    border-bottom: 2px solid #8DC9B7 !important;
+    border-radius: var(--rayslead-form-field-radius);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(104, 224, 173, 0.9),
+            transparent 16%
+        ),
+        var(--rayslead-form-field-bg) !important;
+
+    color: var(--rayslead-form-field-text) !important;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.3;
+
+    caret-color: var(--compliance-teal);
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color .15s ease,
+        box-shadow .15s ease,
+        background .15s ease;
+}
+
+/* Explicit text input types */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="text"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="email"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="tel"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="url"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="search"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="password"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="number"] {
+    color: var(--rayslead-form-field-text) !important;
+    -webkit-text-fill-color: var(--rayslead-form-field-text);
+}
+
+/* Placeholder */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+/* Ruled document textarea */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area textarea {
+    min-height: 62px;
+    resize: vertical;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 20px,
+            rgba(22, 141, 133, 0.9) 20px 21px
+        ),
+        #FFFFFF !important;
+}
+
+/* Selects */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 76px;
+    padding: 6px 9px;
+}
+
+/* Hover */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area select:hover,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area textarea:hover {
+    border-color: var(--rayslead-form-hover-border) !important;
+    border-bottom-color: var(--compliance-teal) !important;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(104, 224, 173, .17),
+        0 3px 9px rgba(22, 141, 133, .07);
+}
+
+/* Focus */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: var(--rayslead-form-focus-border) !important;
+    border-bottom-color: var(--regulatory-emerald) !important;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(104, 224, 173, .22),
+        var(--rayslead-form-focus-ring) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid var(--compliance-teal);
+    outline-offset: 2px;
+}
+
+/* Checkbox — official approval square */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 2px 2px 6px 2px;
+
+    background: var(--rayslead-form-choice-bg);
+
+    cursor: pointer;
+
+    box-shadow: inset 0 0 0 2px #F2FBF7;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: var(--bureau-teal-deep);
+
+    background: var(--rayslead-form-choice-active);
+
+    box-shadow: 0 0 0 2px rgba(104, 224, 173, .23);
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--rayslead-form-choice-check);
+
+    font-family: Arial, sans-serif;
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Radio — approval seal */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: 1px solid #89BCAF;
+    border-radius: 50%;
+
+    background: #FFFFFF;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: var(--compliance-teal);
+
+    background: var(--approval-chartreuse);
+
+    box-shadow:
+        inset 0 0 0 4px #FFFFFF,
+        0 0 0 2px rgba(22, 141, 133, .15);
+}
+
+/* Choice rows */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+
+    color: var(--bureau-copy) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Toggle — policy state */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 62px;
+    height: 22px;
+    padding: 2px;
+
+    border: 1px solid #9EC9BB;
+    border-radius: 3px 3px 9px 3px;
+
+    background: #E5F2EC;
+
+    cursor: pointer;
+
+    box-shadow: inset 0 1px 3px rgba(32, 93, 78, .08);
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "OFF";
+
+    display: grid;
+    place-items: center;
+
+    width: 27px;
+    height: 16px;
+
+    border: 1px solid #B4D0C5;
+    border-radius: 2px 2px 6px 2px;
+
+    background: #FFFFFF;
+    color: #66877E;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.375rem;
+    font-weight: 700;
+
+    transition: transform .15s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+    border-color: #70B999;
+    background: #BDEFD3;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+    content: "ON";
+
+    transform: translateX(30px);
+
+    border-color: #14766B;
+
+    background: var(--compliance-teal);
+    color: #FFFFFF;
+}
+
+/* File input */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 4px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 3px 3px 12px 3px;
+
+    background: var(--rayslead-form-upload-bg);
+
+    color: var(--bureau-copy);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 11px;
+
+    border: 1px solid #167D75;
+    border-radius: 2px 2px 8px 2px;
+
+    background: var(--compliance-teal);
+    color: #FFFFFF;
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+/* Upload drop zone */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 10px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 3px 3px 13px 3px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(22, 141, 133, 0.9) 0 1px,
+            transparent 1px 26px
+        ),
+        #F5FCF8;
+
+    color: #668E83;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: var(--compliance-teal);
+    background-color: #DFF8E9;
+
+    box-shadow: inset 0 0 0 2px rgba(104, 224, 173, .22);
+}
+
+/* Range */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="range"] {
+    width: 100%;
+    accent-color: var(--compliance-teal);
+    cursor: pointer;
+}
+
+/* Color */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 44px;
+    height: 30px;
+    padding: 2px;
+
+    border: 1px solid #A1CBBE;
+    border-radius: 3px 3px 9px 3px;
+
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+/* Date / time */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="date"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="time"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="month"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="week"] {
+    color: var(--rayslead-form-field-text) !important;
+    color-scheme: light;
+}
+
+/* Readonly */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #E9F2ED !important;
+    color: #69877E !important;
+    cursor: default;
+}
+
+/* Disabled */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg) !important;
+    color: var(--rayslead-form-disabled-text) !important;
+    cursor: not-allowed;
+    opacity: .75;
+}
+
+/* Autofill *
+
+/* Help */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+/* Input prefix / suffix */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+    min-width: 34px;
+    padding: 0 8px;
+
+    border: 1px solid #A7CFC3;
+
+    background: #E5F7ED;
+    color: var(--bureau-teal-deep);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+}
+
+/* Fieldset / legend */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 9px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 6px;
+    padding: 0 10px 0 0;
+
+    color: var(--governance-petrol);
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+/* Rows */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Choice cards */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 29px;
+    padding: 5px 10px;
+
+    border: 1px solid #A7CEC2;
+    border-bottom: 2px solid #9CCDBD;
+    border-radius: 3px 3px 10px 3px;
+
+    background: #FFFFFF;
+    color: #386C66;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: var(--compliance-teal);
+    border-bottom-color: var(--regulatory-emerald);
+
+    background: #DFF9E8;
+    color: var(--bureau-teal-deep);
+
+    box-shadow: inset 0 0 0 1px rgba(104, 224, 173, .32);
+}
+
+/* Submit */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 38px;
+    padding: 7px 20px;
+
+    border: var(--rayslead-form-submit-border) !important;
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg) !important;
+    color: var(--rayslead-form-submit-text) !important;
+
+    font-family: var(--rayslead-theme-display-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease,
+        filter .15s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+
+    box-shadow:
+        0 5px 0 #176E66,
+        0 13px 23px rgba(22, 141, 133, .21);
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+    outline: 2px solid var(--governance-petrol);
+    outline-offset: 3px;
+}
+
+/* Reset / secondary / repeater */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 29px;
+    padding: 5px 10px;
+
+    border: 1px solid #9DC7BB;
+    border-radius: 3px 3px 9px 3px;
+
+    background: #F7FFFA;
+    color: #386F65;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* Validation */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(196, 72, 96, .28),
+        0 0 0 2px rgba(196, 72, 96, .09) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(104, 224, 173, .40),
+        0 0 0 2px rgba(104, 224, 173, .13) !important;
+}
+
+/* Field messages */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-error);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 3px;
+
+    color: var(--rayslead-form-success);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* Form messages */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 8px 11px;
+
+    border: 1px solid #BCD7CD;
+    border-left-width: 3px;
+    border-radius: 3px 3px 11px 3px;
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-success {
+    border-left-color: var(--rayslead-form-success);
+    background: var(--rayslead-form-success-bg);
+    color: #1B7354;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-error {
+    border-left-color: var(--rayslead-form-error);
+    background: var(--rayslead-form-error-bg);
+    color: #A7354D;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .form-warning {
+    border-left-color: #D4B53B;
+    background: #FFF8D8;
+    color: #88651C;
+}
+
+/* Loading */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: .55;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+    cursor: wait;
+    filter: saturate(.65);
+}
+
+/* Rating */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rating-stars {
+    color: var(--regulatory-emerald);
+    font-size: 0.9375rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #B5CFC4;
+}
+
+/* Signature pad */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 86px;
+
+    border: 1px solid #A8CEC2;
+    border-bottom: 2px solid var(--governance-petrol);
+    border-radius: 3px 3px 12px 3px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 23px,
+            rgba(22, 141, 133, 0.9) 23px 24px
+        ),
+        #FFFFFF;
+}
+
+/* Captcha */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 5px 0;
+    overflow: hidden;
+}
+
+/* Conditional visibility */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+/* Repeater */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 8px;
+
+    border: 1px solid #B2D4C8;
+    border-left: 3px solid var(--governance-petrol);
+    border-radius: 3px 3px 12px 3px;
+
+    background: #F8FEFA;
+}
+
+/* Numeric scale / Likert */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+/* Upload metadata */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px 8px;
+
+    border: 1px solid #A8CCC0;
+    border-radius: 3px 3px 7px 3px;
+
+    background: #FFFFFF;
+    color: var(--bureau-teal-deep);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.5625rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* Input group */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* OTP verification */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    max-width: 300px;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+    padding-right: 2px;
+    padding-left: 2px;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* ================================================================
+   FORM RESPONSIVE CONTRACT — MAX 560PX
+   ================================================================ */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area textarea {
+        width: 100%;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 185px;
+    }
+}
+
+
+/* ================================================================
+   16. CTA
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-grid;
+    grid-template-columns: 48px minmax(0, 1fr) 43px;
+    align-items: center;
+
+    min-height: 44px;
+    padding: 0;
+
+    font-family: var(--rayslead-theme-display-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .065em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease,
+        filter .15s ease;
+}
+
+
+/* ================================================================
+   17. PRIMARY CTA — CERTIFICATION AUTHORIZATION BAR
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid #126E67;
+    border-radius: 3px 3px 17px 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #35777D 0 48px,
+            #168D85 48px calc(100% - 43px),
+            #C2E64A calc(100% - 43px)
+        );
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 4px 0 #176B64,
+        0 12px 22px rgba(22, 141, 133, .20);
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__cta--primary::before {
+    content: "§";
+
+    grid-column: 1;
+
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 100%;
+
+    border-right: 1px solid rgba(255, 255, 255, .18);
+
+    color: #E2FFF0;
+
+    font-family: Georgia, serif;
+    font-size: 1.3125rem;
+    font-weight: 400;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__cta--primary::after {
+    content: "✓";
+
+    grid-column: 3;
+
+    display: grid;
+    place-items: center;
+
+    width: 43px;
+    height: 100%;
+
+    border-left: 1px solid rgba(41, 88, 31, .14);
+
+    color: #285D32;
+
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__cta--primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+
+    box-shadow:
+        0 6px 0 #176B64,
+        0 16px 26px rgba(22, 141, 133, .25);
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__cta--primary:hover::after {
+    color: #164E28;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__cta--primary:active {
+    transform: translateY(3px);
+
+    box-shadow:
+        0 1px 0 #176B64,
+        0 6px 13px rgba(22, 141, 133, .17);
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__cta--primary:focus-visible {
+    outline: 2px solid var(--governance-petrol);
+    outline-offset: 4px;
+}
+
+
+/* ================================================================
+   18. FINE PRINT
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 5px 0 0 22px;
+
+    color: var(--bureau-muted);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__fine-print::before {
+    content: "§";
+
+    position: absolute;
+    top: 4px;
+    left: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 15px;
+    height: 15px;
+
+    border: 1px solid #A4D3C0;
+    border-radius: 50%;
+
+    background: #E1F8E9;
+    color: var(--bureau-teal-deep);
+
+    font-family: Georgia, serif;
+    font-size: 0.625rem;
+}
+
+
+/* ================================================================
+   19. CLOSE
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 10px;
+    right: 10px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+    padding: 0;
+
+    border: 1px solid #A4CBBF;
+    border-radius: 3px 3px 10px 3px;
+
+    background: #F8FFFA;
+    color: var(--bureau-petrol-deep);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.6875rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 2px 2px 0 #D6EEE3;
+
+    transition:
+        background .15s ease,
+        color .15s ease,
+        transform .15s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__close:hover {
+    transform: translateY(-1px);
+
+    border-color: var(--compliance-teal);
+    background: var(--compliance-teal);
+    color: #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid var(--governance-petrol);
+    outline-offset: 3px;
+}
+
+
+/* ================================================================
+   20. SUCCESS / ERROR
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-error {
+    padding: 8px 11px;
+
+    border: 1px solid #B4D5C9;
+    border-left-width: 3px;
+    border-radius: 3px 3px 11px 3px;
+
+    background: #FFFFFF;
+    color: var(--bureau-copy);
+
+    font-family: var(--rayslead-theme-ui-font);
+    font-size: 0.625rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-success {
+    border-left-color: var(--rayslead-theme-success);
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-error {
+    border-left-color: var(--rayslead-theme-error);
+}
+
+
+/* ================================================================
+   21. CONTRACT COMPATIBILITY
+   ================================================================ */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* ================================================================
+   22. TABLET — MAX 782PX
+   ================================================================ */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] {
+        --rayslead-theme-headline-size: clamp(1.6875rem, 5vw, 2.25rem);
+        --rayslead-theme-offer-size: clamp(1.3125rem, 4vw, 1.6875rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__content {
+        gap: 10px;
+        padding: 59px 31px 45px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__content::after {
+        left: 31px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* ================================================================
+   23. MOBILE — MAX 480PX
+   ================================================================ */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] {
+        --rayslead-theme-font-size: 0.875rem;
+        --rayslead-theme-headline-size: 1.625rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.625em;
+        --rayslead-theme-offer-size: 1.3125rem;
+        --rayslead-theme-coupon-size: 0.625em;
+        --rayslead-theme-field-size: 0.75em;
+        --rayslead-theme-cta-size: 0.625em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__inner {
+        border-radius: 3px 3px 17px 3px;
+
+        box-shadow:
+            inset 0 0 0 3px rgba(255, 255, 255, .4),
+            5px 5px 0 rgba(53, 119, 125, .10),
+            0 18px 34px rgba(24, 88, 78, .12);
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__inner::before {
+        top: 8px;
+        width: 78px;
+        height: 25px;
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__inner::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__content {
+        gap: 8px;
+        padding: 47px 14px 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__content::before {
+        left: 14px;
+        width: 190px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__content::after {
+        left: 14px;
+        font-size: 0.375rem;
+        letter-spacing: .035em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__headline {
+        max-width: 100%;
+        padding-bottom: 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__headline::after {
+        font-size: 0.375rem;
+        letter-spacing: .015em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__body {
+        padding: 10px 45px 10px 11px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__body::before {
+        right: 8px;
+        width: 27px;
+        height: 27px;
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__features {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+        padding-top: 19px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__feature {
+        min-height: 29px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__media {
+        padding-bottom: 27px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__media::before {
+        font-size: 0.375rem;
+        letter-spacing: 0;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__offer {
+	padding: 10px;
+}
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 49px;
+        width: 49px;
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__coupon::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__coupon-code {
+        padding: 8px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 33px;
+        padding: 6px 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 56px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__cta {
+        grid-template-columns: 39px minmax(0, 1fr) 36px;
+        width: 100%;
+        min-height: 40px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                90deg,
+                #35777D 0 39px,
+                #168D85 39px calc(100% - 36px),
+                #C2E64A calc(100% - 36px)
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__cta--primary::before {
+        width: 39px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__cta--primary::after {
+        width: 36px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__close {
+        top: 7px;
+        right: 7px;
+        width: 27px;
+        height: 27px;
+    }
+}
+
+
+/* ================================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ================================================================ */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] {
+        --rayslead-theme-headline-size: 1.5rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-offer-size: 1.1875rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__content {
+        padding: 45px 10px 25px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__content::after {
+        left: 10px;
+        font-size: 0.3125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__eyebrow {
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__headline::after {
+        font-size: 0.3125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__features::before {
+        font-size: 0.375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__offer {
+        padding-right: 49px;
+        padding-left: 8px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 43px;
+        width: 43px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__cta {
+        grid-template-columns: 33px minmax(0, 1fr) 31px;
+        min-height: 39px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                90deg,
+                #35777D 0 33px,
+                #168D85 33px calc(100% - 31px),
+                #C2E64A calc(100% - 31px)
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__cta--primary::before {
+        width: 33px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__cta--primary::after {
+        width: 31px;
+    }
+}
+
+
+/* ================================================================
+   25. HIGH CONTRAST
+   ================================================================ */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__inner {
+        border-width: 2px;
+        border-top-width: 5px;
+        border-color: var(--bureau-teal-deep);
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__headline {
+        color: #102F32;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__feature {
+        border-color: #377D70;
+        color: #173F3A;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area textarea {
+        border-width: 2px !important;
+        border-color: var(--bureau-teal-deep) !important;
+        color: #102F32 !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area input[type="checkbox"],
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area input[type="radio"] {
+        border-width: 2px;
+        border-color: var(--bureau-teal-deep);
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__cta--primary {
+        border-width: 2px;
+        border-color: #104E4B;
+    }
+}
+
+
+/* ================================================================
+   26. REDUCED MOTION
+   ================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] *,
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] *::before,
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__cta--primary:hover,
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__close:hover,
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+    .rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none;
+    }
+}
+
+/* RAYSLEAD FORM STYLING CONTRACT — COMPATIBILITY */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayscontact-form {
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text);
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayscontact-field {
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayscontact-control {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayscontact-control:focus {
+	outline-offset: 2px;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayscontact-control:disabled {
+	cursor: not-allowed;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayscontact-control:read-only {
+	cursor: default;
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayscontact-control::placeholder {
+	font-size: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+	width: auto;
+	max-width: 100%;
+}
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="arctic-compliance-bureau"] .rayslead-campaign__form-area {
+	background-color: rgba(104, 224, 173, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

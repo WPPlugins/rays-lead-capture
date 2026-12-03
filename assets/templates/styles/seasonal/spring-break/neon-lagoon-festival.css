@@ -1,0 +1,3057 @@
+/*
+===============================================================================
+RAYSLEAD THEME 12 — NEON LAGOON FESTIVAL
+===============================================================================
+
+Theme Slug:
+  neon-lagoon-festival
+
+Design Direction:
+  Modern / Cool / Dark
+
+Concept:
+  A high-energy tropical electronic music festival after sunset.
+  Fluorescent beach lighting, luminous lagoon reflections, rhythmic
+  neon bands, festival wristbands, electric typography and nightlife
+  admission details create an immersive premium summer atmosphere.
+
+Primary Colors:
+  Neon Lagoon Cyan     #23D5E8
+  Electric Turquoise   #35E6CF
+  Festival Peacock     #159BC5
+
+Accent Colors:
+  Neon Festival Pink   #FF54A8
+  Electric Lime        #D9EF3B
+
+Background:
+  Lagoon Nightfall     #071D32
+
+Visual Identity:
+  - Electric cyan illuminated frame
+  - CSS-only rhythmic light bars and concentric lagoon ripples
+  - Festival admission badge and fluorescent marker details
+  - Asymmetric typography with condensed geometric headings
+  - Compact two-column festival benefits
+  - Dedicated icon compartments without text overlap
+  - Neon wristband-inspired offer and ticket-style coupon
+  - Compact illuminated form controls
+  - Pink/cyan/lime ticket-gate CTA
+  - Responsive layouts and accessible interaction states
+
+Typography:
+  Display: Century Gothic / Avenir Next / Trebuchet MS
+  Body:    Segoe UI / Helvetica Neue / Arial
+  Numeric: Consolas / Lucida Console / monospace
+
+Contract:
+  Extended RAYSLEAD CSS Contract
+  Standard Form Contract v1
+
+Restrictions:
+  CSS-only decorative effects
+  No SVG
+  No external images
+  No imported fonts
+  No external graphics
+
+===============================================================================
+*/
+
+
+/* ============================================================================
+   01. ROOT — DESIGN TOKENS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] {
+	--rayslead-theme-micro-size: 0.5625em;
+    --nlf-cyan: #23D5E8;
+    --nlf-turquoise: #35E6CF;
+    --nlf-peacock: #159BC5;
+    --nlf-pink: #FF54A8;
+    --nlf-lime: #D9EF3B;
+    --nlf-night: #071D32;
+
+    --nlf-deep: #041222;
+    --nlf-navy: #092641;
+    --nlf-surface: #0B3048;
+    --nlf-raised: #10435A;
+    --nlf-electric: #11617A;
+
+    --nlf-white: #F4FFFF;
+    --nlf-text: #D8F8FF;
+    --nlf-muted: #A5D7E5;
+
+    --nlf-border: rgba(35, 213, 232, .37);
+    --nlf-border-strong: rgba(53, 230, 207, .72);
+
+    --nlf-display:
+        "Century Gothic",
+        "Avenir Next",
+        "Trebuchet MS",
+        sans-serif;
+
+    --nlf-font:
+        "Segoe UI",
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+
+    --nlf-mono:
+        Consolas,
+        "Lucida Console",
+        monospace;
+
+    --rayslead-theme-font: var(--nlf-font);
+    --rayslead-theme-heading-font: var(--nlf-display);
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-bg: #071D32;
+    --rayslead-theme-text: #F4FFFF;
+    --rayslead-theme-border: rgba(35, 213, 232, .37);
+    --rayslead-theme-primary: #23D5E8;
+    --rayslead-theme-accent: #FF54A8;
+    --rayslead-theme-success: #35E6CF;
+    --rayslead-theme-error: #FF769F;
+
+    --rayslead-theme-shell-background:
+        radial-gradient(
+            ellipse 55% 39% at 91% 12%,
+            rgba(255, 84, 168, .19),
+            transparent 76%
+        ),
+        radial-gradient(
+            ellipse 62% 43% at 8% 82%,
+            rgba(35, 213, 232, .19),
+            transparent 76%
+        ),
+        radial-gradient(
+            ellipse 35% 34% at 66% 63%,
+            rgba(53, 230, 207, .10),
+            transparent 76%
+        ),
+        linear-gradient(
+            137deg,
+            #0B3048 0%,
+            #071D32 51%,
+            #041627 100%
+        );
+
+    --rayslead-theme-field-background: #0B3048;
+    --rayslead-theme-field-border:
+        1px solid rgba(35, 213, 232, .42);
+    --rayslead-theme-field-text: #F4FFFF;
+
+    --rayslead-theme-cta-background:
+        linear-gradient(105deg, #23D5E8, #35E6CF);
+    --rayslead-theme-cta-text: #052536;
+
+    /* Standard Form Contract v1 */
+
+    --rayslead-form-label-color: #DFFBFF;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 650;
+
+    --rayslead-form-help-color: #A5D7E5;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #FF54A8;
+
+    --rayslead-form-field-bg: #0B3048;
+    --rayslead-form-field-text: #F4FFFF;
+    --rayslead-form-field-placeholder: #94C2D0;
+    --rayslead-form-field-border:
+        1px solid rgba(35, 213, 232, .42);
+    --rayslead-form-field-radius: 6px;
+    --rayslead-form-field-shadow:
+        inset 3px 0 0 rgba(35, 213, 232, .24),
+        inset 0 1px 3px rgba(0, 11, 22, .27);
+
+    --rayslead-form-hover-border: #35E6CF;
+    --rayslead-form-focus-border: #D9EF3B;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(217, 239, 59, .16);
+
+    --rayslead-form-choice-bg: #103B54;
+    --rayslead-form-choice-border:
+        1px solid rgba(35, 213, 232, .65);
+    --rayslead-form-choice-active: #35E6CF;
+    --rayslead-form-choice-check: #052536;
+
+    --rayslead-form-disabled-bg: #1B3548;
+    --rayslead-form-disabled-text: #849FAB;
+
+    --rayslead-form-error: #FF769F;
+    --rayslead-form-error-bg: #43283F;
+    --rayslead-form-success: #35E6CF;
+    --rayslead-form-success-bg: #103F48;
+    --rayslead-form-warning: #D9EF3B;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(105deg, #23D5E8, #35E6CF);
+    --rayslead-form-submit-text: #052536;
+    --rayslead-form-submit-border:
+        1px solid rgba(169, 255, 247, .82);
+    --rayslead-form-submit-radius: 6px;
+    --rayslead-form-submit-shadow:
+        0 8px 22px rgba(35, 213, 232, .24),
+        inset 0 1px 0 rgba(255, 255, 255, .34);
+
+    --rayslead-form-upload-bg: #0B3048;
+    --rayslead-form-upload-border:
+        1px dashed rgba(255, 84, 168, .66);
+    --rayslead-form-section-border:
+        rgba(35, 213, 232, .31);
+
+    position: relative;
+
+    background: var(--nlf-night);
+    color: var(--nlf-white);
+
+    font-family: var(--nlf-font);
+    font-size: var(--rayslead-theme-font-size);
+    line-height: 1.55;
+
+    color-scheme: dark;
+}
+
+
+/* ============================================================================
+   02. UNIVERSAL BOX MODEL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] *,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] *::before,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================================
+   03. SHELL — NEON BEACH STAGE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(35, 213, 232, .60);
+    border-radius: 12px 24px 12px 24px;
+
+    background: var(--rayslead-theme-shell-background);
+
+    box-shadow:
+        0 30px 75px rgba(0, 8, 19, .58),
+        0 0 0 4px rgba(35, 213, 232, .035),
+        0 0 37px rgba(35, 213, 232, .13),
+        inset 0 0 0 1px rgba(255, 255, 255, .045);
+}
+
+/*
+ * Festival lighting truss:
+ * An interrupted sequence of alternating neon color segments.
+ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 1;
+
+    top: 0;
+    right: 0;
+    left: 0;
+
+    height: 7px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #23D5E8 0 46px,
+            #35E6CF 46px 78px,
+            #FF54A8 78px 94px,
+            #071D32 94px 99px,
+            #D9EF3B 99px 108px,
+            #159BC5 108px 145px
+        );
+
+    box-shadow:
+        0 4px 17px rgba(35, 213, 232, .35),
+        0 1px 0 rgba(255, 255, 255, .21);
+
+    pointer-events: none;
+}
+
+/*
+ * CSS-only lagoon illumination:
+ * Concentric water ripples, narrow festival beams and diffuse color pools.
+ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__inner::after {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    inset: 7px 0 0;
+
+    background:
+        radial-gradient(
+            ellipse 63% 16% at 81% 86%,
+            transparent 53%,
+            rgba(35, 213, 232, .13) 54% 55%,
+            transparent 56% 65%,
+            rgba(53, 230, 207, .08) 66% 67%,
+            transparent 68%
+        ),
+        radial-gradient(
+            ellipse 60% 18% at 19% 73%,
+            transparent 52%,
+            rgba(255, 84, 168, .09) 53% 54%,
+            transparent 55% 64%,
+            rgba(35, 213, 232, .09) 65% 66%,
+            transparent 67%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 42px,
+            rgba(35, 213, 232, .035) 42px 43px,
+            transparent 43px 81px
+        ),
+        linear-gradient(
+            112deg,
+            transparent 0 17%,
+            rgba(35, 213, 232, .055) 17% 17.5%,
+            transparent 17.5% 29%,
+            rgba(255, 84, 168, .045) 29% 29.4%,
+            transparent 29.4% 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* ============================================================================
+   04. POPUP / INLINE VARIANTS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 940px);
+    max-height: min(92vh, 1000px);
+
+    margin: 4vh auto;
+
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+}
+
+
+/* ============================================================================
+   05. LAYER ORDER
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+}
+
+
+/* ============================================================================
+   06. CONTENT — FESTIVAL CONTROL DECK
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    padding: 91px 43px 43px;
+}
+
+/*
+ * Small festival transmission label.
+ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__content::before {
+    content: "◉  LAGOON FREQUENCY  /  AFTER DARK";
+
+    position: absolute;
+
+    top: 39px;
+    left: 43px;
+
+    max-width: calc(100% - 170px);
+
+    color: #D9EF3B;
+
+    font-family: var(--nlf-mono);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .065em;
+}
+
+/*
+ * Abstract equalizer motif.
+ * The bars are CSS gradient strips rather than an image.
+ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__content::after {
+    content: "";
+
+    position: absolute;
+
+    top: 30px;
+    right: 43px;
+
+    width: 88px;
+    height: 31px;
+
+    border-bottom: 1px solid rgba(35, 213, 232, .48);
+
+    background:
+        linear-gradient(#23D5E8, #23D5E8)
+            0 17px / 5px 13px no-repeat,
+        linear-gradient(#35E6CF, #35E6CF)
+            11px 8px / 5px 22px no-repeat,
+        linear-gradient(#FF54A8, #FF54A8)
+            22px 1px / 5px 29px no-repeat,
+        linear-gradient(#D9EF3B, #D9EF3B)
+            33px 12px / 5px 18px no-repeat,
+        linear-gradient(#23D5E8, #23D5E8)
+            44px 5px / 5px 25px no-repeat,
+        linear-gradient(#FF54A8, #FF54A8)
+            55px 16px / 5px 14px no-repeat,
+        linear-gradient(#35E6CF, #35E6CF)
+            66px 9px / 5px 21px no-repeat,
+        linear-gradient(#D9EF3B, #D9EF3B)
+            77px 19px / 5px 11px no-repeat;
+
+    filter: drop-shadow(0 0 5px rgba(35, 213, 232, .27));
+
+    pointer-events: none;
+}
+
+
+/* ============================================================================
+   07. EYEBROW — ACCESS FREQUENCY
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__eyebrow {
+    display: inline-grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: center;
+
+    gap: 9px;
+
+    align-self: flex-start;
+
+    max-width: 100%;
+    min-height: 28px;
+
+    margin: 0;
+    padding: 2px 13px 2px 2px;
+
+    border: 1px solid rgba(255, 84, 168, .67);
+    border-radius: 5px 18px 18px 5px;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(255, 84, 168, 0.9),
+            rgba(35, 213, 232, 0.9)
+        );
+
+    color: #FFB2D7;
+
+    font-family: var(--nlf-mono);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+
+    box-shadow: 0 0 15px rgba(255, 84, 168, .08);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__eyebrow::before {
+    content: "♫";
+
+    display: grid;
+    place-items: center;
+
+    width: 24px;
+    height: 24px;
+
+    border-radius: 3px 12px 12px 3px;
+
+    background: #FF54A8;
+    color: #10182E;
+
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+
+/* ============================================================================
+   08. HEADLINE — ELECTRIC FESTIVAL TYPOGRAPHY
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 21em;
+
+    margin: 0;
+    padding-bottom: 24px;
+
+    color: #F4FFFF;
+
+    font-family: var(--nlf-display);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 500;
+    line-height: 1.13;
+    letter-spacing: -.045em;
+
+    text-wrap: balance;
+
+    text-shadow:
+        0 0 23px rgba(35, 213, 232, .10),
+        0 3px 12px rgba(0, 9, 21, .20);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__headline strong {
+    color: #52F5F0;
+    font-weight: 650;
+
+    text-shadow: 0 0 20px rgba(35, 213, 232, .23);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__headline em {
+    color: #FF76BA;
+    font-style: normal;
+    font-weight: 500;
+
+    text-shadow: 0 0 20px rgba(255, 84, 168, .18);
+}
+
+/*
+ * Frequency separator:
+ * A sequence of illuminated audio peaks.
+ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__headline::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: min(100%, 290px);
+    height: 11px;
+
+    background:
+        linear-gradient(#FF54A8, #FF54A8)
+            0 4px / 32px 3px no-repeat,
+        linear-gradient(#23D5E8, #23D5E8)
+            39px 1px / 4px 9px no-repeat,
+        linear-gradient(#35E6CF, #35E6CF)
+            49px 3px / 4px 7px no-repeat,
+        linear-gradient(#D9EF3B, #D9EF3B)
+            59px 0 / 4px 11px no-repeat,
+        linear-gradient(#23D5E8, #23D5E8)
+            69px 3px / 4px 7px no-repeat,
+        linear-gradient(#FF54A8, #FF54A8)
+            79px 5px / 4px 5px no-repeat,
+        linear-gradient(
+            90deg,
+            #35E6CF,
+            rgba(35, 213, 232, .55),
+            transparent
+        ) 95px 5px / calc(100% - 95px) 2px no-repeat;
+
+    filter: drop-shadow(0 0 5px rgba(35, 213, 232, .30));
+}
+
+
+/* ============================================================================
+   09. BODY — BACKSTAGE MESSAGE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__body {
+    position: relative;
+
+    max-width: 77ch;
+
+    margin: 0;
+    padding: 15px 18px;
+
+    border: 1px solid rgba(35, 213, 232, .31);
+    border-radius: 10px 3px 10px 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(35, 213, 232, 0.9) 0 3px,
+            transparent 3px
+        ),
+        linear-gradient(
+            115deg,
+            rgba(21, 155, 197, 0.9),
+            rgba(9, 40, 63, .87) 63%,
+            rgba(255, 84, 168, 0.9)
+        );
+
+    color: #D8F8FF;
+
+    font-family: var(--nlf-font);
+    font-size: var(--rayslead-theme-body-size);
+    line-height: 1.7;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .055),
+        0 6px 17px rgba(0, 11, 24, .14);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__body::before {
+    content: "LIVE";
+
+    position: absolute;
+
+    top: -10px;
+    right: 13px;
+
+    padding: 2px 8px;
+
+    border: 1px solid rgba(217, 239, 59, .65);
+    border-radius: 3px;
+
+    background: #1D3740;
+    color: #D9EF3B;
+
+    font-family: var(--nlf-mono);
+    font-size: 0.5rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .09em;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__body strong {
+    color: #D9EF3B;
+    font-weight: 700;
+}
+
+
+/* ============================================================================
+   10. FEATURES — COMPACT FESTIVAL ACCESS CHANNELS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__features {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin: 3px 0 0;
+    padding: 23px 0 0;
+
+    border-top: 1px solid rgba(35, 213, 232, .30);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__features::before {
+    content: "✦  FESTIVAL ACCESS CHANNELS";
+
+    position: absolute;
+
+    top: -9px;
+    left: 0;
+
+    padding-right: 12px;
+
+    background: #09273D;
+    color: #D9EF3B;
+
+    font-family: var(--nlf-mono);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 17px;
+    letter-spacing: .075em;
+}
+
+/*
+ * Dedicated icon compartment:
+ * 32px motif / flexible label / 9px channel indicator.
+ * Icons remain in their own grid track and never overlap labels.
+ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__feature {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 9px;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 43px;
+
+    padding: 5px 9px 5px 5px;
+
+    border: 1px solid rgba(35, 213, 232, .33);
+    border-radius: 8px 3px 8px 3px;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(21, 155, 197, 0.9),
+            rgba(9, 47, 69, .88) 56%,
+            rgba(35, 213, 232, 0.9)
+        );
+
+    color: #E8FCFF;
+
+    font-family: var(--nlf-font);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 600;
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+
+    transition:
+        border-color .18s ease,
+        transform .18s ease,
+        background .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__feature::before {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    border: 1px solid rgba(35, 213, 232, .47);
+    border-radius: 7px 2px 7px 2px;
+
+    background: rgba(35, 213, 232, .12);
+    color: #67F4FF;
+
+    font-family: Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1;
+
+    text-shadow: 0 0 8px rgba(35, 213, 232, .23);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__feature::after {
+    content: "";
+
+    justify-self: center;
+
+    width: 5px;
+    height: 14px;
+
+    border-radius: 2px;
+
+    background: #D9EF3B;
+
+    box-shadow: 0 0 8px rgba(217, 239, 59, .28);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__feature:nth-child(1)::before {
+    content: "♫";
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__feature:nth-child(2)::before {
+    content: "✦";
+
+    border-color: rgba(255, 84, 168, .55);
+
+    background: rgba(255, 84, 168, .12);
+    color: #FF8CC5;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__feature:nth-child(3)::before {
+    content: "≈";
+
+    border-color: rgba(53, 230, 207, .52);
+
+    background: rgba(53, 230, 207, .13);
+    color: #6DFBE3;
+
+    font-family: var(--nlf-display);
+    font-size: 1.5rem;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__feature:nth-child(4)::before {
+    content: "☼";
+
+    border-color: rgba(217, 239, 59, .53);
+
+    background: rgba(217, 239, 59, .10);
+    color: #D9EF3B;
+
+    font-size: 1.375rem;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__feature:nth-child(even)::after {
+    background: #FF54A8;
+
+    box-shadow: 0 0 8px rgba(255, 84, 168, .33);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-2px);
+
+    border-color: rgba(217, 239, 59, .66);
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(35, 213, 232, .23),
+            rgba(13, 60, 83, .96)
+        );
+}
+
+
+/* ============================================================================
+   11. MEDIA — FESTIVAL LIGHTBOX
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+
+    padding: 38px 8px 8px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 84, 168, .56);
+    border-radius: 11px 3px 11px 3px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #23D5E8 0 32px,
+            #FF54A8 32px 45px,
+            #D9EF3B 45px 52px,
+            #35E6CF 52px 84px
+        ) top / 100% 3px no-repeat,
+        linear-gradient(
+            180deg,
+            #153A57 0 32px,
+            #061A2D 32px 100%
+        );
+
+    box-shadow:
+        0 10px 28px rgba(0, 11, 24, .31),
+        0 0 16px rgba(255, 84, 168, .09);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__media::before {
+    content: "●  LAGOON LIVE FEED   /   SUMMER NIGHTS";
+
+    position: absolute;
+
+    top: 13px;
+    left: 13px;
+
+    max-width: calc(100% - 26px);
+
+    overflow: hidden;
+
+    color: #D9EF3B;
+
+    font-family: var(--nlf-mono);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: .045em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid rgba(35, 213, 232, .38);
+    border-radius: 6px;
+
+    background: #092641;
+
+    filter: saturate(1.17) contrast(1.05);
+}
+
+
+/* ============================================================================
+   12. OFFER — HEADLINER ACCESS PASS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 17px 21px;
+	overflow: hidden;
+	border: 1px solid rgba(255, 84, 168, .75);
+	border-radius: 13px 3px 13px 3px;
+	background: repeating-linear-gradient(
+            115deg,
+            transparent 0 24px,
+            rgba(35, 213, 232, 0.9) 24px 26px,
+            transparent 26px 49px
+        ),
+        radial-gradient(
+            ellipse at 90% 40%,
+            rgba(255, 84, 168, 0.9),
+            transparent 44%
+        ),
+        linear-gradient(
+            110deg,
+            #113F62,
+            #0B3656 57%,
+            #242C59
+        );
+	box-shadow: 0 11px 28px rgba(0, 10, 22, .28),
+        0 0 17px rgba(255, 84, 168, .10),
+        inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+
+/*
+ * Circular frequency dial:
+ * Neon ring, segmented ticks and music glyph.
+ */
+
+
+
+
+/* ============================================================================
+   13. OFFER VALUE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	color: #F4FFFF;
+	font-family: var(--nlf-display);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 500;
+	line-height: 1.13;
+	letter-spacing: -.04em;
+	overflow-wrap: normal;
+	text-shadow: 0 0 16px rgba(35, 213, 232, .17),
+        0 2px 12px rgba(0, 12, 26, .26);
+}
+
+
+/* ============================================================================
+   14. COUPON — DIGITAL FESTIVAL WRISTBAND
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 50px minmax(0, 1fr);
+    align-items: stretch;
+
+    min-height: 51px;
+
+    overflow: hidden;
+
+    border: 1px dashed rgba(35, 213, 232, .78);
+    border-radius: 5px 12px 5px 12px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 18px,
+            rgba(35, 213, 232, 0.9) 18px 19px
+        ),
+        #0B3048;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__coupon::before {
+    content: "✦";
+
+    display: grid;
+    place-items: center;
+
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 50px;
+
+    border-right: 1px dashed rgba(7, 29, 50, .45);
+
+    background:
+        linear-gradient(
+            150deg,
+            #FF54A8,
+            #F44A9D
+        );
+
+    color: #FFFFFF;
+
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__coupon::after {
+    content: "SCAN / GO";
+
+    position: absolute;
+
+    top: 50%;
+    right: 12px;
+
+    transform: translateY(-50%);
+
+    padding: 5px 7px;
+
+    border: 1px solid rgba(217, 239, 59, .56);
+    border-radius: 3px;
+
+    background: rgba(217, 239, 59, .09);
+    color: #D9EF3B;
+
+    font-family: var(--nlf-mono);
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: .025em;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+
+    padding: 9px 103px 9px 15px;
+
+    color: #69F5F0;
+
+    font-family: var(--nlf-mono);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: .10em;
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================================
+   15. STANDARD FORM CONTRACT V1
+   ============================================================================ */
+
+/* --------------------------------------------------------------------------
+   Form area
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 7px 0;
+
+    color: var(--nlf-white);
+}
+
+
+/* --------------------------------------------------------------------------
+   Embedded form containers
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    color: var(--nlf-white) !important;
+
+    box-shadow: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Field wrappers
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+
+    margin-bottom: 9px;
+
+    background: transparent !important;
+    color: inherit;
+
+    box-shadow: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   Labels
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color) !important;
+
+    font-family: var(--nlf-font);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.35;
+    letter-spacing: .045em;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* --------------------------------------------------------------------------
+   Base text controls
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 37px;
+
+    margin: 0;
+    padding: 8px 11px;
+
+    border: var(--rayslead-form-field-border) !important;
+    border-radius: var(--rayslead-form-field-radius);
+
+    background: var(--rayslead-form-field-bg) !important;
+    color: var(--rayslead-form-field-text) !important;
+
+    font-family: var(--nlf-font);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    caret-color: #D9EF3B;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color .18s ease,
+        box-shadow .18s ease,
+        background .18s ease;
+}
+
+
+/* --------------------------------------------------------------------------
+   Explicit text input types
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="text"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="email"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="tel"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="url"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="search"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="password"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="number"] {
+    color: #F4FFFF !important;
+    -webkit-text-fill-color: #F4FFFF;
+}
+
+
+/* --------------------------------------------------------------------------
+   Placeholders
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   Textarea
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area textarea {
+    min-height: 75px;
+
+    resize: vertical;
+
+    background:
+        linear-gradient(
+            135deg,
+            #10415B,
+            #0B3048 67%
+        ) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Select
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: dark;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area select option {
+    background: #0B3048;
+    color: #F4FFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 98px;
+    padding: 7px 9px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Hover states
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):hover,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area select:hover,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area textarea:hover {
+    border-color: var(--rayslead-form-hover-border) !important;
+
+    box-shadow:
+        inset 3px 0 0 #35E6CF,
+        0 0 0 1px rgba(53, 230, 207, .12),
+        0 0 10px rgba(35, 213, 232, .07);
+}
+
+
+/* --------------------------------------------------------------------------
+   Focus states
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):focus,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: var(--rayslead-form-focus-border) !important;
+
+    box-shadow:
+        inset 3px 0 0 #D9EF3B,
+        var(--rayslead-form-focus-ring),
+        0 0 15px rgba(217, 239, 59, .08) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid #D9EF3B;
+    outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Checkbox
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 4px;
+
+    background: var(--rayslead-form-choice-bg);
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #35E6CF;
+
+    background: var(--rayslead-form-choice-active);
+
+    box-shadow: 0 0 0 2px rgba(53, 230, 207, .16);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--rayslead-form-choice-check);
+
+    font-family: Arial, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   Radio
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: 1px solid rgba(35, 213, 232, .73);
+    border-radius: 50%;
+
+    background: #103B54;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #FF54A8;
+
+    background: #FF54A8;
+
+    box-shadow:
+        inset 0 0 0 4px #103B54,
+        0 0 0 2px rgba(255, 84, 168, .16);
+}
+
+
+/* --------------------------------------------------------------------------
+   Choice rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: #D8F8FF !important;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+
+    margin: 0;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Toggle
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 53px;
+    height: 25px;
+    padding: 3px;
+
+    border: 1px solid rgba(35, 213, 232, .53);
+    border-radius: 15px;
+
+    background: #16435B;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    display: block;
+
+    width: 17px;
+    height: 17px;
+
+    border-radius: 50%;
+
+    background: #9AC8D3;
+
+    transition: transform .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+    border-color: #D9EF3B;
+
+    background: #159BC5;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+    transform: translateX(28px);
+
+    background: #D9EF3B;
+
+    box-shadow: 0 0 9px rgba(217, 239, 59, .42);
+}
+
+
+/* --------------------------------------------------------------------------
+   File input
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 5px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 6px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: #A5D7E5;
+
+    font-family: var(--nlf-font);
+    font-size: 0.625rem;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(255, 84, 168, .57);
+    border-radius: 4px;
+
+    background: #54294C;
+    color: #FFB2D7;
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Drop zone
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 15px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 6px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(255, 84, 168, 0.9) 0 10px,
+            transparent 10px 20px
+        ),
+        #0B3048;
+
+    color: #A5D7E5;
+
+    font-size: 0.6875rem;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: #D9EF3B;
+
+    background-color: #234453;
+
+    box-shadow: inset 0 0 0 2px rgba(217, 239, 59, .14);
+}
+
+
+/* --------------------------------------------------------------------------
+   Range
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="range"] {
+    width: 100%;
+
+    accent-color: #23D5E8;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Color
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 43px;
+    height: 34px;
+
+    padding: 2px;
+
+    border: 1px solid rgba(35, 213, 232, .55);
+    border-radius: 5px;
+
+    background: #0B3048;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Date / time
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="date"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="time"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="month"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="week"] {
+    color: #F4FFFF !important;
+    color-scheme: dark;
+}
+
+
+/* --------------------------------------------------------------------------
+   Readonly
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #1B3448 !important;
+    color: #B0C8D2 !important;
+
+    cursor: default;
+}
+
+
+/* --------------------------------------------------------------------------
+   Disabled
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg) !important;
+    color: var(--rayslead-form-disabled-text) !important;
+
+    cursor: not-allowed;
+    opacity: .72;
+}
+
+
+/* --------------------------------------------------------------------------
+   Autofill
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #F4FFFF;
+
+    caret-color: #D9EF3B;
+
+    -webkit-box-shadow: 0 0 0 1000px #0B3048 inset;
+}
+
+
+/* --------------------------------------------------------------------------
+   Help text
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.45;
+}
+
+
+/* --------------------------------------------------------------------------
+   Prefix / suffix
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    min-width: 36px;
+    padding: 0 9px;
+
+    border: 1px solid rgba(255, 84, 168, .48);
+    border-radius: 5px;
+
+    background: #3D2D50;
+    color: #FFB2D7;
+
+    font-family: var(--nlf-mono);
+    font-size: 0.625rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   Fieldset / legend
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 12px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 7px;
+    padding: 0 12px 0 0;
+
+    color: #D9EF3B;
+
+    font-family: var(--nlf-mono);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: .065em;
+    text-transform: uppercase;
+}
+
+
+/* --------------------------------------------------------------------------
+   Form rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* --------------------------------------------------------------------------
+   Button / image / icon choices
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 12px;
+
+    border: 1px solid rgba(35, 213, 232, .46);
+    border-radius: 6px 3px 6px 3px;
+
+    background: #103C56;
+    color: #DFFBFF;
+
+    font-family: var(--nlf-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: #D9EF3B;
+
+    background: #294C50;
+    color: #E9FF84;
+
+    box-shadow: 0 0 0 2px rgba(217, 239, 59, .13);
+}
+
+
+/* --------------------------------------------------------------------------
+   Submit
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 43px;
+
+    padding: 10px 23px;
+
+    border: var(--rayslead-form-submit-border) !important;
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg) !important;
+    color: var(--rayslead-form-submit-text) !important;
+
+    font-family: var(--nlf-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .055em;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform .18s ease,
+        filter .18s ease,
+        box-shadow .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.07);
+
+    box-shadow:
+        0 12px 25px rgba(35, 213, 232, .32),
+        0 0 0 3px rgba(255, 84, 168, .13);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+    outline: 2px solid #D9EF3B;
+    outline-offset: 3px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Reset / repeater controls
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 12px;
+
+    border: 1px solid rgba(255, 84, 168, .49);
+    border-radius: 5px;
+
+    background: #3D2D50;
+    color: #FFB2D7;
+
+    font-family: var(--nlf-font);
+    font-size: 0.625rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Validation
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        inset 3px 0 0 #FF769F,
+        0 0 0 2px rgba(255, 118, 159, .16) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        inset 3px 0 0 #35E6CF,
+        0 0 0 2px rgba(53, 230, 207, .15) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Field messages
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-error);
+
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-success);
+
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+
+/* --------------------------------------------------------------------------
+   Form notices
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 11px 13px;
+
+    border: 1px solid rgba(35, 213, 232, .30);
+    border-left-width: 3px;
+    border-radius: 6px;
+
+    font-size: 0.6875rem;
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-success {
+    border-left-color: #35E6CF;
+
+    background: #103F48;
+    color: #A8FFF1;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-error {
+    border-left-color: #FF769F;
+
+    background: #43283F;
+    color: #FFC2D8;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .form-warning {
+    border-left-color: #D9EF3B;
+
+    background: #343D2E;
+    color: #F0FFA8;
+}
+
+
+/* --------------------------------------------------------------------------
+   Loading
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: .55;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+    cursor: wait;
+    filter: saturate(.6);
+}
+
+
+/* --------------------------------------------------------------------------
+   Rating
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rating-stars {
+    color: #D9EF3B;
+
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #52758A;
+}
+
+
+/* --------------------------------------------------------------------------
+   Signature pad
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 98px;
+
+    border: 1px solid rgba(35, 213, 232, .47);
+    border-bottom: 2px solid #FF54A8;
+    border-radius: 6px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 22px,
+            rgba(35, 213, 232, 0.9) 22px 23px
+        ),
+        #0B3048;
+}
+
+
+/* --------------------------------------------------------------------------
+   Captcha
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 5px 0;
+
+    overflow: hidden;
+}
+
+
+/* --------------------------------------------------------------------------
+   Conditional visibility
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Repeater
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 11px;
+
+    border: 1px solid rgba(35, 213, 232, .38);
+    border-left: 2px solid #FF54A8;
+    border-radius: 6px;
+
+    background: #103B54;
+}
+
+
+/* --------------------------------------------------------------------------
+   Numeric scale / Likert
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Upload metadata
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 9px;
+
+    border: 1px solid rgba(255, 84, 168, .57);
+    border-radius: 5px;
+
+    background: rgba(255, 84, 168, 0.9);
+    color: #FFB2D7;
+
+    font-size: 0.625rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Input group
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   OTP fields
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 6px;
+    max-width: 320px;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 2px;
+    padding-left: 2px;
+
+    font-family: var(--nlf-mono);
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* ============================================================================
+   FORM RESPONSIVE — MAX 560PX
+   ============================================================================ */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="hidden"]),
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area textarea {
+        width: 100%;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 195px;
+    }
+}
+
+
+/* ============================================================================
+   16. CTA BASE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr) 56px;
+    align-items: center;
+
+    min-height: 53px;
+
+    padding: 0 0 0 17px;
+
+    font-family: var(--nlf-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: .075em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform .18s ease,
+        filter .18s ease,
+        box-shadow .18s ease;
+}
+
+
+/* ============================================================================
+   17. PRIMARY CTA — FESTIVAL ENTRY GATE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid rgba(169, 255, 247, .82);
+    border-radius: 7px 16px 7px 16px;
+
+    background:
+        linear-gradient(
+            105deg,
+            #159BC5 0%,
+            #23D5E8 37%,
+            #35E6CF calc(100% - 56px),
+            #FF54A8 calc(100% - 56px) 100%
+        );
+
+    color: #052536;
+
+    box-shadow:
+        0 10px 25px rgba(35, 213, 232, .27),
+        0 0 18px rgba(35, 213, 232, .10),
+        inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+
+/*
+ * Lime ticket perforation marker.
+ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__cta--primary::before {
+    content: "";
+
+    position: absolute;
+
+    top: 10px;
+    bottom: 10px;
+    left: 8px;
+
+    width: 3px;
+
+    border-radius: 3px;
+
+    background: #D9EF3B;
+
+    box-shadow: 0 0 8px rgba(217, 239, 59, .57);
+}
+
+/*
+ * Separate pink entry compartment.
+ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__cta--primary::after {
+    content: "➜";
+
+    grid-column: 2;
+
+    display: grid;
+    place-items: center;
+
+    width: 56px;
+    height: 100%;
+
+    border-left: 1px dashed rgba(5, 37, 54, .33);
+
+    color: #FFFFFF;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+
+    transition:
+        background .18s ease,
+        color .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__cta--primary:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.08);
+
+    box-shadow:
+        0 14px 29px rgba(35, 213, 232, .35),
+        0 0 0 3px rgba(255, 84, 168, .13);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__cta--primary:hover::after {
+    background: #D9EF3B;
+    color: #052536;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__cta--primary:active {
+    transform: translateY(1px);
+
+    box-shadow: 0 4px 12px rgba(35, 213, 232, .18);
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__cta--primary:focus-visible {
+    outline: 2px solid #D9EF3B;
+    outline-offset: 4px;
+}
+
+
+/* ============================================================================
+   18. FINE PRINT
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 5px 0 0 25px;
+
+    color: #A5D7E5;
+
+    font-family: var(--nlf-font);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.6;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__fine-print::before {
+    content: "♪";
+
+    position: absolute;
+
+    top: 5px;
+    left: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 17px;
+    height: 17px;
+
+    border: 1px solid rgba(255, 84, 168, .53);
+    border-radius: 4px;
+
+    background: rgba(255, 84, 168, .11);
+    color: #FF8CC5;
+
+    font-family: Georgia, serif;
+    font-size: 0.8125rem;
+    line-height: 1;
+}
+
+
+/* ============================================================================
+   19. CLOSE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 20px;
+    right: 16px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    border: 1px solid rgba(35, 213, 232, .56);
+    border-radius: 7px;
+
+    background: #0C314B;
+    color: #73F6FF;
+
+    font-family: var(--nlf-font);
+    font-size: 1.0625rem;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 11px rgba(35, 213, 232, .10);
+
+    transition:
+        border-color .18s ease,
+        background .18s ease,
+        color .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__close:hover {
+    border-color: #FF54A8;
+
+    background: #FF54A8;
+    color: #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid #D9EF3B;
+    outline-offset: 3px;
+}
+
+
+/* ============================================================================
+   20. SUCCESS / ERROR
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-error {
+    padding: 12px 14px;
+
+    border: 1px solid rgba(35, 213, 232, .31);
+    border-left-width: 3px;
+    border-radius: 6px;
+
+    background: #0B3048;
+    color: #E8FCFF;
+
+    font-size: 0.6875rem;
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-success {
+    border-left-color: #35E6CF;
+    background: #103F48;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-error {
+    border-left-color: #FF769F;
+    background: #43283F;
+}
+
+
+/* ============================================================================
+   21. COMPATIBILITY
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* ============================================================================
+   22. TABLET — MAX 782PX
+   ============================================================================ */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] {
+        --rayslead-theme-headline-size: clamp(1.8125rem, 5vw, 2.625rem);
+        --rayslead-theme-offer-size: clamp(1.6875rem, 4vw, 2.25rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__content {
+        gap: 13px;
+        padding: 79px 28px 35px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__content::before {
+        top: 35px;
+        left: 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__content::after {
+        top: 29px;
+        right: 28px;
+
+        transform: scale(.85);
+        transform-origin: top right;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* ============================================================================
+   23. MOBILE — MAX 480PX
+   ============================================================================ */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] {
+        --rayslead-theme-headline-size: 1.875rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.625em;
+        --rayslead-theme-offer-size: 1.75rem;
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-field-size: 0.75em;
+        --rayslead-theme-cta-size: 0.6875em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__inner {
+        border-radius: 9px 15px 9px 15px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__content {
+        gap: 11px;
+        padding: 67px 17px 28px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__content::before {
+        top: 31px;
+        left: 17px;
+
+        font-size: 0.5rem;
+        letter-spacing: .025em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__content::after {
+        top: 25px;
+        right: 17px;
+
+        transform: scale(.55);
+        transform-origin: top right;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__eyebrow {
+        padding-right: 9px;
+
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__headline {
+        max-width: 100%;
+        padding-bottom: 20px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__body {
+        padding: 12px 13px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__features {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 6px;
+        padding-top: 21px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__features::before {
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__feature {
+        min-height: 39px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__media {
+        padding: 34px 7px 7px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__media::before {
+        top: 12px;
+        left: 10px;
+
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__offer {
+	padding: 14px 13px;
+}
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__coupon {
+        grid-template-columns: 40px minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__coupon::before {
+        width: 40px;
+
+        font-size: 1.25rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__coupon::after {
+        right: 7px;
+
+        padding: 4px 5px;
+
+        font-size: 0.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 86px;
+        padding-left: 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 36px;
+        padding: 7px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 69px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__cta {
+        grid-template-columns: minmax(0, 1fr) 42px;
+
+        width: 100%;
+        min-height: 47px;
+
+        padding-left: 13px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                105deg,
+                #159BC5 0%,
+                #23D5E8 37%,
+                #35E6CF calc(100% - 42px),
+                #FF54A8 calc(100% - 42px) 100%
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__cta--primary::after {
+        width: 42px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__close {
+        top: 17px;
+        right: 10px;
+
+        width: 26px;
+        height: 26px;
+    }
+}
+
+
+/* ============================================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ============================================================================ */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] {
+        --rayslead-theme-headline-size: 1.6875rem;
+        --rayslead-theme-offer-size: 1.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__content {
+        padding: 61px 12px 25px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__content::before {
+        left: 12px;
+
+        font-size: 0.4375rem;
+        letter-spacing: 0;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__content::after {
+        right: 12px;
+
+        transform: scale(.42);
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__offer {
+        padding-right: 58px;
+        padding-left: 11px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__coupon::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__cta {
+        grid-template-columns: minmax(0, 1fr) 36px;
+
+        min-height: 44px;
+        padding-left: 11px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                105deg,
+                #159BC5 0%,
+                #23D5E8 37%,
+                #35E6CF calc(100% - 36px),
+                #FF54A8 calc(100% - 36px) 100%
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__cta--primary::after {
+        width: 36px;
+
+        font-size: 1.25rem;
+    }
+}
+
+
+/* ============================================================================
+   25. HIGH CONTRAST
+   ============================================================================ */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__inner {
+        border: 2px solid #23D5E8;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__headline {
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__feature {
+        border-color: #35E6CF;
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="hidden"]),
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area textarea {
+        border: 2px solid #D9EF3B !important;
+        color: #FFFFFF !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area input[type="checkbox"],
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area input[type="radio"] {
+        border: 2px solid #D9EF3B;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__cta--primary {
+        border: 2px solid #FFFFFF;
+    }
+}
+
+
+/* ============================================================================
+   26. REDUCED MOTION
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] *,
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] *::before,
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__cta--primary:hover,
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+    .rayslead-campaign[data-rayslead-style="neon-lagoon-festival"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] input,
+	.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] select,
+	.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] textarea,
+	.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="neon-lagoon-festival"] .rayslead-campaign__form-area {
+	background-color: rgba(21, 155, 197, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

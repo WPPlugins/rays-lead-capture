@@ -1,0 +1,3433 @@
+/**
+ * ============================================================
+ * RAYSLEAD — Cerulean Fitness Institute
+ * Extended CSS Contract v1
+ * Executive / Cold / Light
+ *
+ * Design direction:
+ * Professional fitness education, trainer certification,
+ * evidence-based coaching, corporate wellness and assessment.
+ *
+ * Visual language:
+ * Frost-white assessment sheets, cerulean measurement rails,
+ * crisp blue institutional structure, teal evaluation markers,
+ * cyan performance signals and vivid metric-green approvals.
+ * Compact metric cells, calibration ticks, certification stamps
+ * and data-led controls distinguish this theme from prior styles.
+ * ============================================================
+ */
+
+
+/* ==========================================================
+   1. THEME TOKENS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+	/* Typography */
+	--rayslead-theme-font:
+		"Arial",
+		"Helvetica Neue",
+		sans-serif;
+
+	--rayslead-theme-heading-font:
+		"Palatino Linotype",
+		"Book Antiqua",
+		Palatino,
+		serif;
+
+	--rayslead-theme-display-font:
+		"Century Gothic",
+		"Trebuchet MS",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-ui-font:
+		"Verdana",
+		"Segoe UI",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-mono-font:
+		"Lucida Console",
+		Monaco,
+		"Courier New",
+		monospace;
+
+	--rayslead-theme-font-size: 1rem;
+	--rayslead-theme-eyebrow-size: 0.75em;
+	--rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+	--rayslead-theme-body-size: 1em;
+	--rayslead-theme-feature-size: 0.8125em;
+	--rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+	--rayslead-theme-coupon-size: 0.875em;
+	--rayslead-theme-field-size: 1em;
+	--rayslead-theme-cta-size: 0.875em;
+	--rayslead-theme-fine-print-size: 0.75em;
+
+	/* Required palette */
+	--fitness-cerulean: #2589BD;
+	--fitness-cerulean-deep: #176C9A;
+	--fitness-cerulean-light: #54B7DE;
+
+	--institute-blue: #3C70C7;
+	--institute-blue-deep: #2857A7;
+	--institute-blue-light: #7199E0;
+
+	--assessment-teal: #279A9D;
+	--assessment-teal-deep: #197B7E;
+	--assessment-teal-light: #55BFC0;
+
+	--performance-cyan: #3BD5D6;
+	--performance-cyan-light: #74EBE8;
+
+	--metric-green: #69D878;
+	--metric-green-deep: #3DBB59;
+	--metric-green-light: #96EA9F;
+
+	--fitness-frost: #EDF8FB;
+
+	/* Supporting surfaces */
+	--fitness-white: #FFFFFF;
+	--fitness-ice: #F8FDFE;
+	--fitness-mist: #DDF2F6;
+	--fitness-line: #B9DCE5;
+	--fitness-line-strong: #86C5D4;
+	--fitness-ink: #173B50;
+	--fitness-copy: #365D6D;
+	--fitness-muted: #6B8C99;
+
+	/* Core contract */
+	--rayslead-theme-bg: var(--fitness-frost);
+	--rayslead-theme-text: var(--fitness-ink);
+	--rayslead-theme-border: #A8D5DF;
+	--rayslead-theme-primary: var(--fitness-cerulean);
+	--rayslead-theme-accent: var(--performance-cyan);
+	--rayslead-theme-success: var(--metric-green-deep);
+	--rayslead-theme-error: #D94F72;
+
+	/*
+	 * Assessment-sheet background:
+	 * cool calibration grid, measurement ticks and clean
+	 * institutional color lanes.
+	 */
+	--rayslead-theme-shell-background:
+		linear-gradient(
+			90deg,
+			rgba(37, 137, 189, 0.09) 0 1px,
+			transparent 1px 100%
+		)
+		0 0 / 34px 100%,
+		linear-gradient(
+			0deg,
+			rgba(39, 154, 157, 0.055) 0 1px,
+			transparent 1px 100%
+		)
+		0 0 / 100% 34px,
+		linear-gradient(
+			110deg,
+			transparent 0 72%,
+			rgba(59, 213, 214, 0.10) 72% 76%,
+			transparent 76%
+		),
+		radial-gradient(
+			circle at 8% 15%,
+			rgba(105, 216, 120, 0.18),
+			transparent 24%
+		),
+		radial-gradient(
+			circle at 93% 8%,
+			rgba(60, 112, 199, 0.15),
+			transparent 25%
+		),
+		linear-gradient(
+			145deg,
+			#FFFFFF 0%,
+			#EDF8FB 57%,
+			#E5F5F8 100%
+		);
+
+	--rayslead-theme-field-background: #FFFFFF;
+	--rayslead-theme-field-border: 1px solid #A9D4DE;
+	--rayslead-theme-field-text: #173B50;
+
+	--rayslead-theme-cta-background: var(--fitness-cerulean);
+	--rayslead-theme-cta-text: #FFFFFF;
+
+	/* Standard Form Contract v1 */
+	--rayslead-form-label-color: #315D70;
+	--rayslead-form-label-size: 0.8125em;
+	--rayslead-form-label-weight: 600;
+
+	--rayslead-form-help-color: #708F9A;
+	--rayslead-form-help-size: 0.75em;
+
+	--rayslead-form-required-color: #D94F72;
+
+	--rayslead-form-field-bg: #FFFFFF;
+	--rayslead-form-field-text: #173B50;
+	--rayslead-form-field-placeholder: #89A5AF;
+	--rayslead-form-field-border: 1px solid #A9D4DE;
+	--rayslead-form-field-radius: 8px 2px 8px 2px;
+
+	--rayslead-form-field-shadow:
+		inset 0 -2px 0 rgba(37, 137, 189, 0.07),
+		0 2px 7px rgba(35, 103, 128, 0.06);
+
+	--rayslead-form-hover-border: #54B7DE;
+	--rayslead-form-focus-border: #2589BD;
+
+	--rayslead-form-focus-ring:
+		0 0 0 2px rgba(59, 213, 214, 0.18),
+		0 0 0 4px rgba(60, 112, 199, 0.07);
+
+	--rayslead-form-choice-bg: #FFFFFF;
+	--rayslead-form-choice-border: 1px solid #8BC7D4;
+	--rayslead-form-choice-active: #2589BD;
+	--rayslead-form-choice-check: #FFFFFF;
+
+	--rayslead-form-disabled-bg: #E5EFF2;
+	--rayslead-form-disabled-text: #8AA0A8;
+
+	--rayslead-form-error: #D94F72;
+	--rayslead-form-error-bg: #FFF0F4;
+
+	--rayslead-form-success: #37AD50;
+	--rayslead-form-success-bg: #EEFAF0;
+
+	--rayslead-form-warning: #D99528;
+
+	--rayslead-form-submit-bg:
+		linear-gradient(
+			100deg,
+			#2589BD 0 68%,
+			#279A9D 68% 88%,
+			#69D878 88% 100%
+		);
+
+	--rayslead-form-submit-text: #FFFFFF;
+	--rayslead-form-submit-border: 1px solid #176C9A;
+	--rayslead-form-submit-radius: 9px 2px 9px 2px;
+
+	--rayslead-form-submit-shadow:
+		0 4px 0 #2857A7,
+		0 9px 18px rgba(37, 137, 189, 0.18);
+
+	--rayslead-form-upload-bg: #F8FDFE;
+	--rayslead-form-upload-border: 1px dashed #79BECD;
+	--rayslead-form-section-border: rgba(37, 137, 189, 0.18);
+
+	box-sizing: border-box;
+
+	background: var(--fitness-frost);
+	color: var(--fitness-ink);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-font-size);
+}
+
+
+/* ==========================================================
+   2. UNIVERSAL BOX SIZING
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] *,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] *::before,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] *::after {
+	box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   3. CAMPAIGN SHELL
+   Professional fitness assessment dossier.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__inner {
+	position: relative;
+	isolation: isolate;
+
+	width: 100%;
+
+	overflow: hidden;
+
+	border: 1px solid #9DCDD8;
+	border-top: 5px solid var(--fitness-cerulean);
+	border-left: 2px solid var(--assessment-teal);
+	border-radius: 18px 3px 18px 3px;
+
+	background-color: var(--fitness-frost);
+	background-image: var(--rayslead-theme-shell-background);
+
+	color: var(--fitness-ink);
+
+	box-shadow:
+		inset 0 0 0 5px rgba(255, 255, 255, 0.58),
+		inset 0 -1px 0 rgba(39, 154, 157, 0.14),
+		8px 8px 0 rgba(59, 213, 214, 0.18),
+		13px 13px 0 rgba(60, 112, 199, 0.08),
+		0 24px 45px rgba(34, 98, 121, 0.16);
+}
+
+
+/* Institute calibration badge */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__inner::before {
+	content: "CFI";
+
+	position: absolute;
+	z-index: 1;
+
+	top: 17px;
+	right: 21px;
+
+	display: grid;
+	place-items: center;
+
+	width: 48px;
+	height: 48px;
+
+	border: 1px solid #83C7D5;
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#FFFFFF 0 52%,
+			#DDF6F7 53% 65%,
+			#2589BD 66% 72%,
+			#FFFFFF 73%
+		);
+
+	color: var(--institute-blue);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.08em;
+
+	box-shadow:
+		0 0 0 4px rgba(59, 213, 214, 0.12),
+		4px 4px 0 rgba(105, 216, 120, 0.30);
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__inner::after {
+	content: "CERULEAN FITNESS INSTITUTE • ASSESSMENT / EDUCATION / PERFORMANCE • RECORD 01";
+
+	position: absolute;
+	z-index: 1;
+
+	right: 28px;
+	bottom: 9px;
+	left: 28px;
+
+	overflow: hidden;
+
+	color: #6595A6;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.09em;
+	text-align: right;
+	text-overflow: ellipsis;
+	text-transform: uppercase;
+	white-space: nowrap;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   4. POPUP / INLINE MODIFIERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+	width: min(94vw, 860px);
+	max-height: min(92vh, 980px);
+
+	margin: 4vh auto;
+
+	overflow-y: auto;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+	max-width: 100%;
+
+	margin: 0;
+}
+
+
+/* ==========================================================
+   5. CONTENT LAYERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* ==========================================================
+   6. CONTENT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__content {
+	display: flex;
+	flex-direction: column;
+
+	gap: 10px;
+
+	padding: 65px 55px 53px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__content::before {
+	content: "";
+
+	position: absolute;
+	z-index: -1;
+
+	top: 30px;
+	left: 32px;
+
+	width: min(61%, 460px);
+	height: 13px;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			var(--fitness-cerulean) 0 1px,
+			transparent 1px 10px
+		)
+		left top / 100% 5px no-repeat,
+		linear-gradient(
+			90deg,
+			var(--fitness-cerulean) 0 29%,
+			var(--performance-cyan) 29% 51%,
+			var(--assessment-teal) 51% 72%,
+			var(--metric-green) 72% 88%,
+			var(--institute-blue) 88% 100%
+		)
+		left bottom / 100% 3px no-repeat;
+
+	opacity: 0.95;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__content::after {
+	content: "PERFORMANCE ASSESSMENT / INSTITUTE FILE";
+
+	position: absolute;
+
+	top: 18px;
+	left: 32px;
+
+	padding-right: 10px;
+
+	background: #F5FCFD;
+
+	color: var(--fitness-cerulean-deep);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.11em;
+	text-transform: uppercase;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   7. EYEBROW
+   Compact certification label.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__eyebrow {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: 30px minmax(0, auto);
+	align-items: center;
+
+	align-self: flex-start;
+
+	min-height: 27px;
+	max-width: 100%;
+
+	margin: 0;
+	padding: 0 12px 0 0;
+
+	overflow: hidden;
+
+	border: 1px solid #83C7D5;
+	border-radius: 13px 3px 13px 3px;
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--fitness-cerulean) 0 30px,
+			#FFFFFF 30px
+		);
+
+	color: #28647C;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-eyebrow-size);
+	font-weight: 600;
+	line-height: 1.2;
+
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+
+	box-shadow:
+		0 3px 0 rgba(59, 213, 214, 0.23);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__eyebrow::before {
+	content: "✓";
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 30px;
+	height: 26px;
+
+	margin-right: 9px;
+
+	color: #FFFFFF;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   8. HEADLINE
+   Academic-professional typography with metric baseline.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__headline {
+	position: relative;
+
+	max-width: 19em;
+
+	margin: 0;
+	padding: 0 0 31px;
+
+	color: var(--fitness-ink);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-headline-size);
+	font-weight: 400;
+	line-height: 1.08;
+
+	letter-spacing: -0.026em;
+
+	text-wrap: balance;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__headline::after {
+	content: "ASSESS • EDUCATE • COACH • PERFORM";
+
+	position: absolute;
+
+	left: 0;
+	bottom: 3px;
+
+	width: min(590px, 98%);
+	height: 20px;
+
+	padding-top: 7px;
+
+	border-top: 1px solid #B9DCE5;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			#2589BD 0 1px,
+			transparent 1px 14px
+		)
+		left top / 100% 4px no-repeat,
+		linear-gradient(
+			90deg,
+			#2589BD 0 27%,
+			#3BD5D6 27% 50%,
+			#279A9D 50% 72%,
+			#69D878 72% 88%,
+			#3C70C7 88% 100%
+		)
+		left bottom / 100% 2px no-repeat;
+
+	color: #668B99;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__headline strong {
+	color: var(--fitness-cerulean-deep);
+
+	font-weight: 500;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__headline em {
+	color: var(--assessment-teal);
+
+	font-style: normal;
+	font-weight: 400;
+}
+
+
+/* ==========================================================
+   9. BODY COPY
+   Evidence-note treatment.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__body {
+	position: relative;
+
+	max-width: 72ch;
+
+	margin: 0;
+	padding: 11px 48px 11px 14px;
+
+	border: 1px solid #C1E0E7;
+	border-left: 4px solid var(--assessment-teal);
+	border-radius: 10px 2px 10px 2px;
+
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 22px,
+			rgba(37, 137, 189, 0.9) 22px 23px
+		),
+		rgba(255, 255, 255, 0.88);
+
+	color: var(--fitness-copy);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-body-size);
+	font-weight: 400;
+	line-height: 1.5;
+
+	box-shadow:
+		inset 0 -3px 0 rgba(59, 213, 214, 0.09),
+		4px 4px 0 rgba(60, 112, 199, 0.06);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__body::before {
+	content: "01";
+
+	position: absolute;
+
+	right: 10px;
+	top: 50%;
+
+	display: grid;
+	place-items: center;
+
+	width: 28px;
+	height: 28px;
+
+	transform: translateY(-50%);
+
+	border: 1px solid #8DCCD7;
+	border-radius: 50%;
+
+	background: #EDF9FA;
+
+	color: var(--fitness-cerulean);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	box-shadow:
+		3px 3px 0 rgba(105, 216, 120, 0.30);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__body strong {
+	color: #205C76;
+
+	font-weight: 600;
+}
+
+
+/* ==========================================================
+   10. FEATURES
+   Compact assessment metrics.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__features {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px 7px;
+
+	width: 100%;
+
+	margin: 7px 0 0;
+	padding: 20px 0 0;
+
+	border-top: 1px solid #B7DDE5;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__features::before {
+	content: "PERFORMANCE METRICS";
+
+	position: absolute;
+
+	top: -7px;
+	left: 0;
+
+	padding-right: 10px;
+
+	background: #F3FBFC;
+
+	color: var(--fitness-cerulean-deep);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 14px;
+
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__feature {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: 34px minmax(0, 1fr) 17px;
+	align-items: center;
+
+	gap: 7px;
+
+	min-width: 0;
+	min-height: 30px;
+
+	padding: 3px 5px 3px 3px;
+
+	overflow: hidden;
+
+	border: 1px solid #C2E0E6;
+	border-radius: 9px 2px 9px 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(59, 213, 214, 0.9),
+			rgba(255, 255, 255, 0.94) 42%
+		);
+
+	color: #315E70;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-feature-size);
+	font-weight: 500;
+	line-height: 1.2;
+
+	overflow-wrap: anywhere;
+
+	box-shadow:
+		inset 0 -2px 0 rgba(37, 137, 189, 0.08);
+
+	transition:
+		transform 140ms ease,
+		border-color 140ms ease,
+		box-shadow 140ms ease,
+		background 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__feature::before {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 31px;
+	height: 22px;
+
+	border-radius: 7px 2px 7px 2px;
+
+	background:
+		linear-gradient(
+			135deg,
+			var(--fitness-cerulean),
+			var(--assessment-teal)
+		);
+
+	color: #FFFFFF;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.04em;
+
+	box-shadow:
+		2px 2px 0 rgba(59, 213, 214, 0.25);
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__feature::after {
+	content: "●";
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 17px;
+
+	color: var(--metric-green-deep);
+
+	font-size: 0.5rem;
+	line-height: 1;
+
+	text-shadow:
+		0 0 7px rgba(105, 216, 120, 0.38);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__feature:nth-child(1)::before {
+	content: "VO₂";
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__feature:nth-child(2)::before {
+	content: "HR";
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__feature:nth-child(3)::before {
+	content: "PWR";
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__feature:nth-child(4)::before {
+	content: "REC";
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__feature:hover {
+	transform: translateX(2px);
+
+	border-color: var(--fitness-cerulean-light);
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(59, 213, 214, 0.16),
+			#FFFFFF 45%
+		);
+
+	box-shadow:
+		inset 0 -3px 0 rgba(105, 216, 120, 0.24),
+		3px 3px 0 rgba(60, 112, 199, 0.08);
+}
+
+
+/* ==========================================================
+   11. MEDIA
+   Assessment observation frame.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__media {
+	position: relative;
+
+	width: 100%;
+
+	padding: 6px 6px 29px;
+
+	overflow: hidden;
+
+	border: 1px solid #9DD0DA;
+	border-radius: 15px 3px 15px 3px;
+
+	background:
+		linear-gradient(
+			90deg,
+			#2589BD 0 29%,
+			#3BD5D6 29% 52%,
+			#279A9D 52% 73%,
+			#69D878 73% 88%,
+			#3C70C7 88% 100%
+		)
+		left bottom / 100% 4px no-repeat,
+		#FFFFFF;
+
+	box-shadow:
+		6px 6px 0 rgba(59, 213, 214, 0.14),
+		10px 10px 0 rgba(60, 112, 199, 0.06),
+		0 13px 25px rgba(36, 105, 130, 0.12);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__media::before {
+	content: "ASSESSMENT LAB • PERFORMANCE RECORD • SESSION 01";
+
+	position: absolute;
+	z-index: 2;
+
+	right: 11px;
+	bottom: 9px;
+	left: 11px;
+
+	overflow: hidden;
+
+	color: #568495;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.08em;
+	text-align: right;
+	text-overflow: ellipsis;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__image {
+	display: block;
+
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+
+	border: 1px solid #B2D9E1;
+	border-radius: 10px 2px 10px 2px;
+
+	filter:
+		saturate(1.07)
+		contrast(1.03)
+		brightness(1.02);
+
+	box-shadow:
+		inset 0 0 0 1px rgba(255, 255, 255, 0.56);
+}
+
+
+/* ==========================================================
+   12. OFFER
+   Professional assessment outcome.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 11px 14px;
+	overflow: hidden;
+	border: 1px solid #A6D5DE;
+	border-left: 5px solid var(--institute-blue);
+	border-radius: 12px 2px 12px 2px;
+	background: repeating-linear-gradient(
+			90deg,
+			transparent 0 28px,
+			rgba(37, 137, 189, 0.9) 28px 29px
+		),
+		linear-gradient(
+			120deg,
+			#FFFFFF,
+			#E8F8FA
+		);
+	box-shadow: inset 0 -4px 0 rgba(59, 213, 214, 0.16),
+		5px 5px 0 rgba(60, 112, 199, 0.08);
+}
+
+
+/* ==========================================================
+   13. OFFER VALUE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	color: #1D5874;
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.08;
+	letter-spacing: -0.018em;
+	overflow-wrap: normal;
+}
+
+
+/* ==========================================================
+   14. COUPON
+   Institute assessment credential.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__coupon {
+	position: relative;
+
+	display: flex;
+	align-items: stretch;
+
+	min-height: 42px;
+
+	overflow: hidden;
+
+	border: 1px solid #A3D2DC;
+	border-radius: 11px 2px 11px 2px;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 23px,
+			rgba(39, 154, 157, 0.9) 23px 24px
+		),
+		#FFFFFF;
+
+	color: var(--fitness-ink);
+
+	box-shadow:
+		4px 4px 0 rgba(59, 213, 214, 0.16);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__coupon::before {
+	content: "CERT";
+
+	flex: 0 0 62px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 62px;
+
+	border-right: 1px dashed rgba(255, 255, 255, 0.52);
+
+	background:
+		linear-gradient(
+			135deg,
+			var(--institute-blue),
+			var(--fitness-cerulean)
+		);
+
+	color: #FFFFFF;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.10em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__coupon::after {
+	content: "✓ ACTIVE";
+
+	position: absolute;
+
+	right: 9px;
+	top: 50%;
+
+	transform: translateY(-50%);
+
+	padding: 4px 7px;
+
+	border: 1px solid #45BE5A;
+	border-radius: 8px 2px 8px 2px;
+
+	background: #E9FCEC;
+
+	color: #27883B;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.3125rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__coupon-code {
+	position: relative;
+	z-index: 1;
+
+	display: flex;
+	align-items: center;
+
+	min-width: 0;
+
+	padding: 8px 82px 8px 12px;
+
+	color: #285B70;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-theme-coupon-size);
+	font-weight: 700;
+	line-height: 1.3;
+
+	letter-spacing: 0.055em;
+	text-transform: uppercase;
+
+	overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   15. FORM AREA — STANDARD FORM CONTRACT v1
+   Compact evidence-based assessment controls.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area {
+	display: flex;
+	flex-direction: column;
+
+	gap: 5px;
+
+	width: 100%;
+	min-width: 0;
+
+	padding: 7px 0;
+}
+
+
+/* Embedded form shell normalization */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	border: 0 !important;
+	border-radius: 0 !important;
+
+	background: transparent !important;
+
+	color: var(--fitness-ink) !important;
+
+	box-shadow: none !important;
+}
+
+
+/* Field wrappers */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+	width: 100%;
+	min-width: 0;
+
+	background: transparent !important;
+
+	color: inherit;
+
+	box-shadow: none;
+}
+
+
+/* Labels */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rcf-label {
+	display: block;
+
+	margin: 0 0 3px;
+
+	color: var(--rayslead-form-label-color) !important;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-label-size);
+	font-weight: var(--rayslead-form-label-weight);
+	line-height: 1.3;
+
+	letter-spacing: 0.025em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .is-required {
+	color: var(--rayslead-form-required-color);
+}
+
+
+/* Text controls */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area textarea {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 34px;
+
+	padding: 6px 10px;
+
+	border: var(--rayslead-form-field-border) !important;
+	border-left: 3px solid rgba(37, 137, 189, 0.60) !important;
+	border-radius: var(--rayslead-form-field-radius);
+
+	background:
+		linear-gradient(
+			90deg,
+			transparent 0 calc(100% - 5px),
+			rgba(59, 213, 214, 0.9) calc(100% - 5px)
+		),
+		var(--rayslead-form-field-bg) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-field-size);
+	font-weight: 400;
+	line-height: 1.3;
+
+	caret-color: var(--fitness-cerulean);
+
+	box-shadow: var(--rayslead-form-field-shadow);
+
+	transition:
+		border-color 140ms ease,
+		box-shadow 140ms ease,
+		background 140ms ease;
+}
+
+
+/* Explicit text-like inputs */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="number"] {
+	color: var(--rayslead-form-field-text) !important;
+
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+}
+
+
+/* Placeholder */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area textarea::placeholder {
+	color: var(--rayslead-form-field-placeholder);
+
+	opacity: 0.92;
+}
+
+
+/* Textarea */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area textarea {
+	min-height: 62px;
+
+	resize: vertical;
+
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 19px,
+			rgba(37, 137, 189, 0.9) 19px 20px
+		),
+		linear-gradient(
+			90deg,
+			transparent 0 calc(100% - 5px),
+			rgba(59, 213, 214, 0.9) calc(100% - 5px)
+		),
+		#FFFFFF !important;
+}
+
+
+/* Select */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area select {
+	appearance: auto;
+	-webkit-appearance: menulist;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area select[multiple] {
+	min-height: 76px;
+
+	padding: 6px 9px;
+}
+
+
+/* Hover */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area textarea:hover {
+	border-color: var(--rayslead-form-hover-border) !important;
+	border-left-color: var(--assessment-teal) !important;
+
+	box-shadow:
+		inset 0 -2px 0 rgba(59, 213, 214, 0.20),
+		0 3px 9px rgba(37, 137, 189, 0.08);
+}
+
+
+/* Focus */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area textarea:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border) !important;
+	border-left-color: var(--institute-blue) !important;
+
+	background-color: #FFFFFF !important;
+
+	box-shadow:
+		inset 4px 0 0 rgba(59, 213, 214, 0.38),
+		inset 0 -2px 0 rgba(105, 216, 120, 0.44),
+		var(--rayslead-form-focus-ring) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area :focus-visible {
+	outline: none;
+}
+
+
+/* Custom checkbox */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	flex: 0 0 16px;
+
+	width: 16px;
+	height: 16px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 5px 1px 5px 1px;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+
+	box-shadow:
+		2px 2px 0 rgba(59, 213, 214, 0.18);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+	border-color: var(--fitness-cerulean);
+
+	background:
+		linear-gradient(
+			135deg,
+			var(--fitness-cerulean),
+			var(--assessment-teal)
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+	content: "✓";
+
+	position: absolute;
+	inset: 0;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	color: var(--rayslead-form-choice-check);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+/* Custom radio */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	flex: 0 0 16px;
+
+	width: 16px;
+	height: 16px;
+
+	margin: 0;
+
+	border: 1px solid #82BFCC;
+	border-radius: 50%;
+
+	background: #FFFFFF;
+
+	cursor: pointer;
+
+	box-shadow:
+		inset 0 0 0 3px #FFFFFF,
+		2px 2px 0 rgba(60, 112, 199, 0.12);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+	border-color: var(--fitness-cerulean);
+
+	background: var(--fitness-cerulean);
+
+	box-shadow:
+		inset 0 0 0 4px #FFFFFF,
+		0 0 0 1px var(--fitness-cerulean),
+		2px 2px 0 rgba(105, 216, 120, 0.28);
+}
+
+
+/* Choice rows */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .terms-field {
+	display: flex;
+	align-items: flex-start;
+
+	gap: 7px;
+
+	color: var(--rayslead-form-label-color) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+	display: inline;
+
+	margin: 0;
+
+	cursor: pointer;
+}
+
+
+/* Performance toggle */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: 55px;
+	height: 21px;
+
+	padding: 2px;
+
+	border: 1px solid #8AC5D1;
+	border-radius: 11px 3px 11px 3px;
+
+	background: #E3F2F5;
+
+	cursor: pointer;
+
+	box-shadow:
+		inset 0 1px 4px rgba(34, 98, 121, 0.09);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+	content: "—";
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 18px;
+	height: 15px;
+
+	border-radius: 8px 2px 8px 2px;
+
+	background: #FFFFFF;
+
+	color: #7294A0;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	box-shadow:
+		1px 2px 4px rgba(37, 137, 189, 0.15);
+
+	transition:
+		transform 140ms ease,
+		background 140ms ease,
+		color 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+	border-color: var(--fitness-cerulean);
+
+	background:
+		linear-gradient(
+			90deg,
+			var(--fitness-cerulean),
+			var(--performance-cyan)
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+	content: "✓";
+
+	transform: translateX(31px);
+
+	background: var(--metric-green);
+
+	color: #174A29;
+}
+
+
+/* File input */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+
+	padding: 4px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 10px 2px 10px 2px;
+
+	background: var(--rayslead-form-upload-bg);
+
+	color: #638793;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+	margin-right: 8px;
+
+	padding: 6px 10px;
+
+	border: 1px solid #2589BD;
+	border-radius: 8px 2px 8px 2px;
+
+	background:
+		linear-gradient(
+			110deg,
+			var(--fitness-cerulean),
+			var(--assessment-teal)
+		);
+
+	color: #FFFFFF;
+
+	font: inherit;
+	font-weight: 600;
+
+	cursor: pointer;
+
+	box-shadow:
+		0 3px 0 rgba(105, 216, 120, 0.65);
+}
+
+
+/* File drop zone */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .file-drop-zone {
+	padding: 9px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 11px 2px 11px 2px;
+
+	background:
+		repeating-linear-gradient(
+			90deg,
+			rgba(37, 137, 189, 0.9) 0 1px,
+			transparent 1px 19px
+		),
+		#F8FDFE;
+
+	color: #648996;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	text-align: center;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+	border-color: var(--fitness-cerulean);
+
+	background-color: #EDFBFC;
+
+	box-shadow:
+		inset 0 -3px 0 var(--metric-green),
+		0 0 0 2px rgba(59, 213, 214, 0.16);
+}
+
+
+/* Range */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="range"] {
+	width: 100%;
+
+	accent-color: var(--fitness-cerulean);
+
+	cursor: pointer;
+}
+
+
+/* Color */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="color"] {
+	width: 43px;
+	height: 29px;
+
+	padding: 2px;
+
+	border: 1px solid #8CC7D3;
+	border-radius: 8px 2px 8px 2px;
+
+	background: #FFFFFF;
+
+	cursor: pointer;
+
+	box-shadow:
+		2px 2px 0 rgba(59, 213, 214, 0.18);
+}
+
+
+/* Date / time controls */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="time"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="week"] {
+	color: var(--rayslead-form-field-text) !important;
+
+	color-scheme: light;
+}
+
+
+/* Readonly */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area textarea[readonly] {
+	background: #EDF4F6 !important;
+
+	color: #718A94 !important;
+
+	cursor: default;
+}
+
+
+/* Disabled */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area :disabled {
+	background: var(--rayslead-form-disabled-bg) !important;
+
+	color: var(--rayslead-form-disabled-text) !important;
+
+	cursor: not-allowed;
+
+	opacity: 0.74;
+}
+
+
+/* WebKit autofill *
+
+
+/* Help text */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-description {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+/* Prefix / suffix */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .input-suffix {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	flex: 0 0 auto;
+
+	min-width: 34px;
+
+	padding: 0 8px;
+
+	border: 1px solid #A6D1DA;
+
+	background:
+		linear-gradient(
+			145deg,
+			#EDF9FB,
+			#DDF2F6
+		);
+
+	color: var(--fitness-cerulean-deep);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+}
+
+
+/* Fieldset / legend */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area fieldset {
+	min-width: 0;
+
+	margin: 0;
+	padding: 9px 0;
+
+	border: 0;
+	border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area legend {
+	margin: 0 0 6px;
+	padding: 0 10px 0 0;
+
+	color: var(--fitness-cerulean-deep);
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+	line-height: 1.3;
+
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+
+
+/* Form rows */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* Button / image / icon choices */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .icon-choice {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 29px;
+
+	padding: 5px 10px;
+
+	border: 1px solid #A6D1DA;
+	border-bottom: 2px solid #72B8C7;
+	border-radius: 9px 2px 9px 2px;
+
+	background: #FFFFFF;
+
+	color: #3B6575;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 600;
+
+	cursor: pointer;
+
+	box-shadow:
+		2px 2px 0 rgba(59, 213, 214, 0.11);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+	border-color: var(--fitness-cerulean);
+
+	background:
+		linear-gradient(
+			110deg,
+			var(--fitness-cerulean),
+			var(--assessment-teal)
+		);
+
+	color: #FFFFFF;
+
+	box-shadow:
+		0 3px 0 var(--metric-green);
+}
+
+
+/* Submit */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	max-width: 100%;
+	min-height: 38px;
+
+	padding: 7px 19px;
+
+	border: var(--rayslead-form-submit-border) !important;
+	border-radius: var(--rayslead-form-submit-radius);
+
+	background: var(--rayslead-form-submit-bg) !important;
+
+	color: var(--rayslead-form-submit-text) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 600;
+	line-height: 1.2;
+
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	box-shadow: var(--rayslead-form-submit-shadow);
+
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+	transform: translateY(-2px);
+
+	filter: saturate(1.12) brightness(1.04);
+
+	box-shadow:
+		0 6px 0 #2857A7,
+		0 12px 21px rgba(37, 137, 189, 0.22);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+	outline: 2px solid var(--performance-cyan);
+	outline-offset: 3px;
+}
+
+
+/* Reset / secondary / repeater controls */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .repeater-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	min-height: 29px;
+
+	padding: 5px 10px;
+
+	border: 1px solid #9DCBD5;
+	border-radius: 8px 2px 8px 2px;
+
+	background:
+		linear-gradient(
+			145deg,
+			#FFFFFF,
+			#E9F6F8
+		);
+
+	color: #356579;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+
+	cursor: pointer;
+
+	box-shadow:
+		0 3px 0 rgba(37, 137, 189, 0.12);
+}
+
+
+/* Validation */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+	border-color: var(--rayslead-form-error) !important;
+
+	box-shadow:
+		inset 4px 0 0 rgba(217, 79, 114, 0.48),
+		0 0 0 2px var(--rayslead-form-error-bg) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .is-valid {
+	border-color: var(--rayslead-form-success) !important;
+
+	box-shadow:
+		inset 4px 0 0 rgba(105, 216, 120, 0.65),
+		0 0 0 2px var(--rayslead-form-success-bg) !important;
+}
+
+
+/* Field messages */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .error-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-error);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .success-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-success);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+
+/* Form messages */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-warning {
+	padding: 7px 10px;
+
+	border: 1px solid #B6DCE4;
+	border-left-width: 4px;
+	border-radius: 9px 2px 9px 2px;
+
+	background: #FFFFFF;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-success {
+	border-left-color: var(--rayslead-form-success);
+
+	color: #27883B;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-error {
+	border-left-color: var(--rayslead-form-error);
+
+	color: #B83B5D;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .form-warning {
+	border-left-color: var(--rayslead-form-warning);
+
+	color: #9A681B;
+}
+
+
+/* Loading */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .is-loading {
+	opacity: 0.56;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+	cursor: wait;
+
+	filter: saturate(0.68);
+}
+
+
+/* Rating */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rating-stars {
+	color: var(--metric-green-deep);
+
+	font-size: 0.9375rem;
+	line-height: 1;
+
+	text-shadow:
+		0 0 7px rgba(105, 216, 120, 0.25);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rating .is-inactive,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+	color: #B7D1D7;
+
+	text-shadow: none;
+}
+
+
+/* Signature pad */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .signature-pad {
+	min-height: 86px;
+
+	border: 1px solid #A7D2DB;
+	border-radius: 11px 2px 11px 2px;
+
+	background:
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 21px,
+			rgba(37, 137, 189, 0.9) 21px 22px
+		),
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 39px,
+			rgba(39, 154, 157, 0.9) 39px 40px
+		),
+		#FFFFFF;
+
+	box-shadow:
+		inset 4px 0 0 rgba(59, 213, 214, 0.20),
+		inset 0 -3px 0 rgba(105, 216, 120, 0.12);
+}
+
+
+/* Captcha */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .captcha-wrapper {
+	margin: 5px 0;
+
+	max-width: 100%;
+
+	overflow: hidden;
+}
+
+
+/* Conditional */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+	display: none !important;
+}
+
+
+/* Repeater row */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .repeater-row {
+	padding: 7px;
+
+	border: 1px solid #B1D8E0;
+	border-left: 4px solid var(--institute-blue);
+	border-radius: 10px 2px 10px 2px;
+
+	background:
+		linear-gradient(
+			110deg,
+			rgba(60, 112, 199, 0.9),
+			#FFFFFF 42%
+		);
+
+	box-shadow:
+		inset 0 -2px 0 rgba(59, 213, 214, 0.11);
+}
+
+
+/* Numeric scale / Likert */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .likert {
+	display: flex;
+	flex-wrap: wrap;
+
+	gap: 4px;
+}
+
+
+/* Upload metadata */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .file-name,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .upload-status {
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .file-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	padding: 4px 8px;
+
+	border: 1px solid #A5D0D9;
+	border-radius: 7px 2px 7px 2px;
+
+	background: #FFFFFF;
+
+	color: #416F7E;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 600;
+
+	cursor: pointer;
+}
+
+
+/* Input group */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .input-group {
+	display: flex;
+
+	width: 100%;
+	min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .input-group > select {
+	flex: 1 1 auto;
+
+	min-width: 0;
+}
+
+
+/* OTP assessment cells */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .otp-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+
+	gap: 4px;
+
+	max-width: 300px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__form-area .otp-fields input {
+	min-width: 0;
+
+	padding-right: 2px;
+	padding-left: 2px;
+
+	text-align: center;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-weight: 700;
+}
+
+
+/* ==========================================================
+   FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================== */
+
+@media (max-width: 560px) {
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area textarea {
+		width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area .form-row,
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area .form-row--3 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area .input-group {
+		flex-wrap: wrap;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area .otp-fields {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+
+		max-width: 180px;
+	}
+}
+
+
+/* ==========================================================
+   16. CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__cta {
+	position: relative;
+
+	display: inline-grid;
+	grid-template-columns: 46px minmax(0, 1fr) 40px;
+	align-items: center;
+
+	min-height: 43px;
+
+	padding: 0;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 600;
+	line-height: 1.2;
+
+	letter-spacing: 0.09em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	transition:
+		transform 140ms ease,
+		box-shadow 140ms ease,
+		filter 140ms ease;
+}
+
+
+/* ==========================================================
+   17. PRIMARY CTA
+   Institute action bar with performance confirmation.
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__cta--primary {
+	overflow: hidden;
+
+	border: 1px solid #176C9A;
+	border-radius: 12px 2px 12px 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			#3C70C7 0 46px,
+			#2589BD 46px calc(100% - 40px),
+			#69D878 calc(100% - 40px)
+		);
+
+	color: #FFFFFF;
+
+	box-shadow:
+		0 5px 0 #279A9D,
+		0 10px 20px rgba(37, 137, 189, 0.20);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__cta--primary::before {
+	content: "CF";
+
+	grid-column: 1;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 46px;
+	height: 100%;
+
+	border-right: 1px solid rgba(255, 255, 255, 0.23);
+
+	color: #FFFFFF;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1;
+
+	letter-spacing: 0.06em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__cta--primary::after {
+	content: "✓";
+
+	grid-column: 3;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 40px;
+	height: 100%;
+
+	border-left: 1px solid rgba(20, 89, 56, 0.15);
+
+	color: #174A29;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	line-height: 1;
+
+	transition: transform 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__cta--primary:hover {
+	transform: translateY(-2px);
+
+	filter: saturate(1.12) brightness(1.04);
+
+	box-shadow:
+		0 7px 0 #279A9D,
+		0 14px 23px rgba(37, 137, 189, 0.24);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__cta--primary:hover::after {
+	transform: scale(1.13);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__cta--primary:active {
+	transform: translateY(3px);
+
+	box-shadow:
+		0 2px 0 #279A9D,
+		0 6px 12px rgba(37, 137, 189, 0.18);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__cta--primary:focus-visible {
+	outline: 2px solid var(--performance-cyan);
+	outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   18. FINE PRINT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__fine-print {
+	position: relative;
+
+	margin: 0;
+	padding: 5px 0 0 20px;
+
+	color: #6E919D;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-fine-print-size);
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__fine-print::before {
+	content: "•";
+
+	position: absolute;
+
+	left: 0;
+	top: 5px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 14px;
+	height: 14px;
+
+	border: 1px solid #89CAD4;
+	border-radius: 50%;
+
+	background: #F5FEFE;
+
+	color: var(--assessment-teal);
+
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   19. CLOSE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__close {
+	position: absolute;
+	z-index: 5;
+
+	top: 9px;
+	right: 9px;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 29px;
+	height: 29px;
+
+	padding: 0;
+
+	border: 1px solid #96CBD5;
+	border-bottom: 3px solid var(--performance-cyan);
+	border-radius: 50%;
+
+	background: #FFFFFF;
+
+	color: var(--fitness-cerulean-deep);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 700;
+	line-height: 1;
+
+	cursor: pointer;
+
+	box-shadow:
+		3px 3px 0 rgba(60, 112, 199, 0.14);
+
+	transition:
+		transform 140ms ease,
+		background 140ms ease,
+		color 140ms ease,
+		border-color 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__close:hover {
+	transform: translateY(-1px);
+
+	border-color: var(--fitness-cerulean);
+
+	background: var(--fitness-cerulean);
+
+	color: #FFFFFF;
+
+	box-shadow:
+		3px 3px 0 rgba(105, 216, 120, 0.50);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__close:focus-visible {
+	outline: 2px solid var(--performance-cyan);
+	outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   20. SUCCESS / ERROR
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-success,
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-error {
+	padding: 7px 10px;
+
+	border: 1px solid #B2D9E1;
+	border-left-width: 4px;
+	border-radius: 9px 2px 9px 2px;
+
+	background: #FFFFFF;
+
+	color: #315D6E;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 500;
+	line-height: 1.4;
+
+	box-shadow:
+		0 3px 0 rgba(37, 137, 189, 0.09);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-success {
+	border-left-color: var(--rayslead-theme-success);
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-error {
+	border-left-color: var(--rayslead-theme-error);
+}
+
+
+/* ==========================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__body p {
+	color: inherit;
+
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__body p:first-child {
+	margin-top: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+.rayslead-campaign__body p:last-child {
+	margin-bottom: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+[hidden] {
+	display: none !important;
+}
+
+
+/* ==========================================================
+   22. TABLET — MAX 782PX
+   ========================================================== */
+
+@media (max-width: 782px) {
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] {
+		--rayslead-theme-headline-size: clamp(1.6875rem, 5vw, 2.25rem);
+		--rayslead-theme-offer-size: clamp(1.3125rem, 4vw, 1.6875rem);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"].rayslead-campaign--popup
+	.rayslead-campaign__inner {
+		width: calc(100vw - 24px);
+		max-height: calc(100vh - 24px);
+
+		margin: 12px auto;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__content {
+		gap: 9px;
+
+		padding: 57px 31px 44px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__content::after {
+		left: 31px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__cta {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   23. MOBILE — MAX 480PX
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] {
+		--rayslead-theme-font-size: 0.9375rem;
+		--rayslead-theme-eyebrow-size: 0.5em;
+		--rayslead-theme-headline-size: 1.625rem;
+		--rayslead-theme-body-size: 0.8125em;
+		--rayslead-theme-feature-size: 0.625em;
+		--rayslead-theme-offer-size: 1.3125rem;
+		--rayslead-theme-coupon-size: 0.5625em;
+		--rayslead-theme-field-size: 0.75em;
+		--rayslead-theme-cta-size: 0.5625em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__inner {
+		border-radius: 13px 2px 13px 2px;
+
+		box-shadow:
+			inset 0 0 0 4px rgba(255, 255, 255, 0.50),
+			5px 5px 0 rgba(59, 213, 214, 0.15),
+			0 18px 31px rgba(34, 98, 121, 0.14);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__inner::before {
+		top: 8px;
+		right: 8px;
+
+		width: 42px;
+		height: 42px;
+
+		font-size: 0.4375rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__inner::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__content {
+		gap: 8px;
+
+		padding: 47px 14px 27px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__content::before {
+		left: 14px;
+
+		width: 188px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__content::after {
+		left: 14px;
+
+		font-size: 0.3125rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__headline {
+		max-width: 100%;
+
+		padding-bottom: 28px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__headline::after {
+		font-size: 0.3125rem;
+
+		letter-spacing: 0.06em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__body {
+		padding: 10px 40px 10px 10px;
+
+		line-height: 1.46;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__body::before {
+		right: 7px;
+
+		width: 25px;
+		height: 25px;
+
+		font-size: 0.375rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__features {
+		grid-template-columns: 1fr;
+
+		gap: 4px;
+
+		padding-top: 19px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__feature {
+		grid-template-columns: 31px minmax(0, 1fr) 15px;
+
+		min-height: 29px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__feature::before {
+		width: 28px;
+		height: 20px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__media {
+		padding: 5px 5px 27px;
+
+		border-radius: 11px 2px 11px 2px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__media::before {
+		font-size: 0.3125rem;
+
+		letter-spacing: 0.05em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__offer {
+	padding: 10px;
+}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__coupon {
+		min-height: 40px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 49px;
+
+		width: 49px;
+
+		font-size: 0.375rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__coupon::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__coupon-code {
+		padding: 8px 10px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area textarea {
+		min-height: 33px;
+
+		padding: 6px 9px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area textarea {
+		min-height: 56px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__cta {
+		grid-template-columns: 38px minmax(0, 1fr) 35px;
+
+		width: 100%;
+		min-height: 40px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__cta--primary {
+		background:
+			linear-gradient(
+				90deg,
+				#3C70C7 0 38px,
+				#2589BD 38px calc(100% - 35px),
+				#69D878 calc(100% - 35px)
+			);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__cta--primary::before {
+		width: 38px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__cta--primary::after {
+		width: 35px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__close {
+		top: 7px;
+		right: 7px;
+
+		width: 27px;
+		height: 27px;
+	}
+}
+
+
+/* ==========================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] {
+		--rayslead-theme-headline-size: 1.5rem;
+		--rayslead-theme-body-size: 0.75em;
+		--rayslead-theme-offer-size: 1.1875rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__content {
+		padding: 45px 10px 24px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__content::after {
+		left: 10px;
+
+		letter-spacing: 0.055em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__eyebrow {
+		letter-spacing: 0.05em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__features::before {
+		font-size: 0.3125rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__offer {
+		padding-right: 47px;
+		padding-left: 8px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 42px;
+
+		width: 42px;
+
+		font-size: 0.3125rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__coupon-code {
+		padding: 7px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__cta {
+		grid-template-columns: 32px minmax(0, 1fr) 31px;
+
+		min-height: 39px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__cta--primary {
+		background:
+			linear-gradient(
+				90deg,
+				#3C70C7 0 32px,
+				#2589BD 32px calc(100% - 31px),
+				#69D878 calc(100% - 31px)
+			);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__cta--primary::before {
+		width: 32px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__cta--primary::after {
+		width: 31px;
+	}
+}
+
+
+/* ==========================================================
+   25. HIGH CONTRAST
+   ========================================================== */
+
+@media (prefers-contrast: more) {
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__inner {
+		border-width: 2px;
+		border-top-width: 5px;
+
+		border-color: var(--fitness-cerulean-deep);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__headline {
+		color: #092F46;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__body,
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__feature {
+		color: #173B50;
+
+		border-color: #579EB1;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area textarea {
+		border-width: 2px !important;
+		border-color: var(--fitness-cerulean-deep) !important;
+
+		color: #0B3044 !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area input[type="checkbox"],
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area input[type="radio"] {
+		border-width: 2px;
+		border-color: var(--fitness-cerulean-deep);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__cta--primary {
+		border-width: 2px;
+		border-color: #164F7B;
+	}
+}
+
+
+/* ==========================================================
+   26. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] *,
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] *::before,
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__feature:hover,
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__cta--primary:hover,
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__close:hover,
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area button[type="submit"]:hover,
+
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"]
+	.rayslead-campaign__form-area input[type="submit"]:hover {
+		transform: none;
+	}
+}
+
+/* RAYSLEAD FORM STYLING CONTRACT — COMPATIBILITY */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayscontact-form {
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text);
+}
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayscontact-field { min-width: 0; }
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayscontact-control { box-sizing: border-box; max-width: 100%; }
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayscontact-control:focus { outline-offset: 2px; }
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayscontact-control:disabled { cursor: not-allowed; }
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayscontact-control:read-only { cursor: default; }
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayscontact-control::placeholder { font-size: inherit; }
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+}
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+	.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="cerulean-fitness-institute"] .rayslead-campaign__form-area {
+	background-color: rgba(59, 213, 214, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

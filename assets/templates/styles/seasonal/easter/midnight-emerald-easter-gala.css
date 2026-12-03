@@ -1,0 +1,3033 @@
+/*
+===============================================================================
+RAYSLEAD THEME 02 — MIDNIGHT EMERALD EASTER GALA
+===============================================================================
+
+Theme Slug:
+  midnight-emerald-easter-gala
+
+Design Direction:
+  Royal / Cool / Dark
+
+Concept:
+  A prestigious Easter evening celebration inspired by emerald-painted eggs,
+  elegant spring florals, champagne-gold candleholders, malachite inlays,
+  botanical engravings and grand royal reception halls.
+
+Primary Palette:
+  Easter Royal Emerald   #159C70
+  Spring Jade            #24BE8A
+  Imperial Malachite     #117D61
+
+Accent Palette:
+  Easter Champagne Gold  #F2C762
+  Enchanted Orchid       #C17AED
+
+Background:
+  Emerald Easter Midnight #09251D
+
+Design Signature:
+  - Royal emerald lacquer with fine malachite striations
+  - Slim champagne-gold architectural borders
+  - CSS-only oval Easter-egg ornament and botanical flourishes
+  - Engraved invitation typography and editorial separators
+  - Compact jewel-set feature rows with dedicated icon columns
+  - Candlelit offer panel with golden oval medallion
+  - Perforated gala-ticket coupon
+  - Jade-and-champagne ceremonial CTA
+  - Compact lacquered form controls with gold focus details
+  - Fully responsive layouts and accessible interaction states
+
+Typography:
+  Headings: Palatino Linotype / Book Antiqua / Georgia
+  Body: Avenir Next / Optima / Segoe UI
+  Utility: Trebuchet MS / Verdana
+
+Implementation:
+  Extended RAYSLEAD CSS Contract
+  Standard Form Contract v1
+  Fully scoped theme selectors
+  CSS-only decorative effects
+  No SVG, external images or imported fonts
+
+===============================================================================
+*/
+
+
+/* ============================================================================
+   01. ROOT VARIABLES
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] {
+	--rayslead-theme-micro-size: 0.5625em;
+    --mee-emerald: #159C70;
+    --mee-jade: #24BE8A;
+    --mee-malachite: #117D61;
+    --mee-gold: #F2C762;
+    --mee-orchid: #C17AED;
+    --mee-night: #09251D;
+
+    --mee-deep: #051A15;
+    --mee-forest: #0D3227;
+    --mee-velvet: #103D30;
+    --mee-lacquer: #164B3B;
+    --mee-light-lacquer: #1D5B47;
+    --mee-bright-jade: #46DDA7;
+    --mee-pale-gold: #FFE6A2;
+    --mee-ivory: #FFF9E9;
+    --mee-soft-ivory: #F0EBD9;
+    --mee-muted: #B9D9C9;
+    --mee-pale-orchid: #E5C5FF;
+
+    --mee-font-heading:
+        "Palatino Linotype",
+        "Book Antiqua",
+        Palatino,
+        Georgia,
+        serif;
+
+    --mee-font-body:
+        "Avenir Next",
+        Optima,
+        "Segoe UI",
+        sans-serif;
+
+    --mee-font-utility:
+        "Trebuchet MS",
+        Verdana,
+        sans-serif;
+
+    --rayslead-theme-font: var(--mee-font-body);
+    --rayslead-theme-heading-font: var(--mee-font-heading);
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-bg: #09251D;
+    --rayslead-theme-text: #FFF9E9;
+    --rayslead-theme-primary: #159C70;
+    --rayslead-theme-accent: #F2C762;
+    --rayslead-theme-border: rgba(242, 199, 98, .65);
+    --rayslead-theme-success: #46DDA7;
+    --rayslead-theme-error: #FF9EA9;
+
+    --rayslead-theme-shell-background:
+        radial-gradient(
+            ellipse 53% 46% at 91% 13%,
+            rgba(36, 190, 138, .20),
+            transparent 78%
+        ),
+        radial-gradient(
+            ellipse 43% 52% at 5% 85%,
+            rgba(193, 122, 237, .13),
+            transparent 77%
+        ),
+        radial-gradient(
+            ellipse 50% 40% at 72% 88%,
+            rgba(242, 199, 98, .085),
+            transparent 76%
+        ),
+        linear-gradient(
+            145deg,
+            #124635 0%,
+            #09251D 51%,
+            #051A15 100%
+        );
+
+    --rayslead-theme-field-background: #103D30;
+    --rayslead-theme-field-border:
+        1px solid rgba(36, 190, 138, .58);
+    --rayslead-theme-field-text: #FFF9E9;
+
+    --rayslead-theme-cta-background:
+        linear-gradient(112deg, #117D61, #159C70, #24BE8A);
+    --rayslead-theme-cta-text: #FFF9E9;
+
+    /*
+     * Standard Form Contract v1
+     */
+
+    --rayslead-form-label-color: #F0EBD9;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 650;
+
+    --rayslead-form-help-color: #B9D9C9;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #F2C762;
+
+    --rayslead-form-field-bg: #103D30;
+    --rayslead-form-field-text: #FFF9E9;
+    --rayslead-form-field-placeholder: #A8C8B7;
+    --rayslead-form-field-border:
+        1px solid rgba(36, 190, 138, .58);
+    --rayslead-form-field-radius: 4px 11px 4px 11px;
+    --rayslead-form-field-shadow:
+        inset 0 2px 5px rgba(2, 13, 10, .30),
+        inset 0 -1px 0 rgba(242, 199, 98, .19);
+
+    --rayslead-form-hover-border: #F2C762;
+    --rayslead-form-focus-border: #F2C762;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(242, 199, 98, .16);
+
+    --rayslead-form-choice-bg: #164B3B;
+    --rayslead-form-choice-border:
+        1px solid rgba(242, 199, 98, .73);
+    --rayslead-form-choice-active: #F2C762;
+    --rayslead-form-choice-check: #09251D;
+
+    --rayslead-form-disabled-bg: #263C32;
+    --rayslead-form-disabled-text: #A6B9AE;
+
+    --rayslead-form-error: #FFB2B9;
+    --rayslead-form-error-bg: #47252D;
+    --rayslead-form-success: #A1F3CC;
+    --rayslead-form-success-bg: #174734;
+    --rayslead-form-warning: #FFE0A1;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(112deg, #117D61, #159C70, #24BE8A);
+    --rayslead-form-submit-text: #FFF9E9;
+    --rayslead-form-submit-border:
+        1px solid rgba(242, 199, 98, .83);
+    --rayslead-form-submit-radius: 4px 13px 4px 13px;
+    --rayslead-form-submit-shadow:
+        0 11px 25px rgba(2, 18, 13, .43),
+        inset 0 1px 0 rgba(255, 249, 233, .19);
+
+    --rayslead-form-upload-bg: #103D30;
+    --rayslead-form-upload-border:
+        1px dashed rgba(242, 199, 98, .69);
+    --rayslead-form-section-border:
+        rgba(242, 199, 98, .35);
+
+    position: relative;
+
+    background: var(--mee-night);
+    color: var(--mee-ivory);
+
+    font-family: var(--mee-font-body);
+    font-size: var(--rayslead-theme-font-size);
+    line-height: 1.55;
+
+    color-scheme: dark;
+}
+
+
+/* ============================================================================
+   02. BOX SIZING
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] *,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] *::before,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================================
+   03. ROYAL EMERALD SHELL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(242, 199, 98, .78);
+    border-radius: 15px 15px 44px 44px;
+
+    background: var(--rayslead-theme-shell-background);
+
+    box-shadow:
+        0 35px 88px rgba(1, 12, 9, .76),
+        0 0 0 4px rgba(21, 156, 112, .085),
+        inset 0 1px 0 rgba(255, 230, 162, .21);
+}
+
+/*
+ * Malachite-like linear striations and fine botanical geometry.
+ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    inset: 0;
+
+    background:
+        repeating-radial-gradient(
+            ellipse at 94% 5%,
+            transparent 0 24px,
+            rgba(36, 190, 138, .060) 25px 26px,
+            transparent 27px 46px
+        ),
+        repeating-radial-gradient(
+            ellipse at 3% 94%,
+            transparent 0 29px,
+            rgba(242, 199, 98, .035) 30px 31px,
+            transparent 32px 54px
+        ),
+        repeating-linear-gradient(
+            112deg,
+            transparent 0 49px,
+            rgba(36, 190, 138, .032) 50px,
+            transparent 51px 99px
+        ),
+        radial-gradient(
+            circle at 17% 12%,
+            rgba(242, 199, 98, .72) 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 83% 27%,
+            rgba(193, 122, 237, .70) 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 68% 77%,
+            rgba(242, 199, 98, .56) 0 1px,
+            transparent 2px
+        );
+
+    pointer-events: none;
+}
+
+/*
+ * Fine double-frame royal gilding.
+ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__inner::after {
+    content: "";
+
+    position: absolute;
+    z-index: 1;
+
+    inset: 9px;
+
+    border: 1px solid rgba(242, 199, 98, .30);
+    border-radius: 8px 8px 35px 35px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(242, 199, 98, .68),
+            transparent
+        ) center top / 72% 1px no-repeat,
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(242, 199, 98, .44),
+            transparent
+        ) center bottom / 72% 1px no-repeat;
+
+    pointer-events: none;
+}
+
+
+/* ============================================================================
+   04. POPUP / INLINE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 940px);
+    max-height: min(92vh, 1000px);
+
+    margin: 4vh auto;
+
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+}
+
+
+/* ============================================================================
+   05. LAYERING
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+}
+
+
+/* ============================================================================
+   06. CONTENT — THE GRAND EASTER INVITATION
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    padding: 106px 43px 45px;
+}
+
+/*
+ * Engraved invitation masthead.
+ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__content::before {
+    content: "❧   THE EMERALD EASTER GALA   ❧";
+
+    position: absolute;
+
+    top: 35px;
+    left: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: min(77%, 390px);
+    min-height: 35px;
+
+    transform: translateX(-50%);
+
+    border-top: 1px solid rgba(242, 199, 98, .74);
+    border-bottom: 1px solid rgba(242, 199, 98, .74);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(21, 156, 112, .30),
+            transparent
+        );
+
+    color: #FFE6A2;
+
+    font-family: var(--mee-font-heading);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: .12em;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/*
+ * Emerald-painted Easter egg ornament.
+ * An oval lacquered shape with CSS-only gilded patterning.
+ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__content::after {
+    content: "✦";
+
+    position: absolute;
+
+    top: 24px;
+    right: 36px;
+
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 38px;
+
+    border: 1px solid #F2C762;
+    border-radius: 48% 48% 46% 46% / 57% 57% 43% 43%;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 7px,
+            rgba(242, 199, 98, .45) 8px,
+            transparent 9px 13px
+        ),
+        linear-gradient(
+            130deg,
+            #24BE8A,
+            #117D61
+        );
+
+    color: #FFE6A2;
+
+    font-family: Georgia, serif;
+    font-size: 0.875rem;
+    line-height: 1;
+
+    box-shadow:
+        0 0 0 3px rgba(242, 199, 98, .09),
+        0 4px 13px rgba(0, 0, 0, .26);
+
+    transform: rotate(14deg);
+}
+
+
+/* ============================================================================
+   07. EYEBROW — SPRING COURT EMBLEM
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__eyebrow {
+    display: inline-grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    align-items: center;
+
+    gap: 9px;
+
+    align-self: flex-start;
+
+    max-width: 100%;
+    min-height: 30px;
+
+    margin: 0;
+    padding: 2px 12px 2px 2px;
+
+    border: 1px solid rgba(193, 122, 237, .79);
+    border-radius: 4px 15px 4px 15px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(193, 122, 237, 0.9),
+            rgba(13, 50, 39, .90)
+        );
+
+    color: #E5C5FF;
+
+    font-family: var(--mee-font-utility);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__eyebrow::before {
+    content: "✿";
+
+    display: grid;
+    place-items: center;
+
+    width: 26px;
+    height: 26px;
+
+    border-radius: 3px 12px 3px 12px;
+
+    background: #C17AED;
+    color: #09251D;
+
+    font-family: Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+
+/* ============================================================================
+   08. HEADLINE — ROYAL EASTER EDITORIAL
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 22em;
+
+    margin: 0;
+    padding-bottom: 27px;
+
+    color: #FFF9E9;
+
+    font-family: var(--mee-font-heading);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.17;
+    letter-spacing: -.034em;
+
+    text-wrap: balance;
+
+    text-shadow: 0 4px 24px rgba(36, 190, 138, .16);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__headline strong {
+    color: #F2C762;
+    font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__headline em {
+    color: #69E5B5;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/*
+ * Engraved botanical divider.
+ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__headline::after {
+    content: "❧    ✦    ❧";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: min(100%, 275px);
+    height: 19px;
+
+    border-bottom: 1px solid rgba(242, 199, 98, .70);
+
+    color: #F2C762;
+
+    font-family: Georgia, serif;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: .16em;
+}
+
+
+/* ============================================================================
+   09. BODY — EMERALD VELVET INVITATION NOTE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__body {
+    position: relative;
+
+    max-width: 76ch;
+
+    margin: 0;
+    padding: 19px 20px 17px;
+
+    border: 1px solid rgba(242, 199, 98, .48);
+    border-left: 3px solid #F2C762;
+    border-radius: 3px 17px 3px 17px;
+
+    background:
+        linear-gradient(
+            115deg,
+            rgba(29, 91, 71, 0.9),
+            rgba(9, 37, 29, .93)
+        );
+
+    color: #F0EBD9;
+
+    font-family: var(--mee-font-body);
+    font-size: var(--rayslead-theme-body-size);
+    line-height: 1.75;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 230, 162, .10),
+        0 9px 24px rgba(1, 13, 9, .30);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__body::before {
+    content: "✿  AN EVENING IN BLOOM";
+
+    position: absolute;
+
+    top: -10px;
+    right: 15px;
+
+    padding: 3px 10px;
+
+    border: 1px solid rgba(242, 199, 98, .72);
+    border-radius: 12px;
+
+    background: #164B3B;
+    color: #FFE6A2;
+
+    font-family: var(--mee-font-heading);
+    font-size: 0.5625rem;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: .05em;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__body strong {
+    color: #FFE6A2;
+    font-weight: 700;
+}
+
+
+/* ============================================================================
+   10. FEATURES — GILDED EASTER PLACE CARDS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__features {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin: 5px 0 0;
+    padding: 24px 0 0;
+
+    border-top: 1px solid rgba(242, 199, 98, .53);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__features::before {
+    content: "✦  GALA HIGHLIGHTS";
+
+    position: absolute;
+
+    top: -9px;
+    left: 0;
+
+    padding: 0 12px 0 0;
+
+    background: #0C2F25;
+    color: #FFE6A2;
+
+    font-family: var(--mee-font-heading);
+    font-size: 0.625rem;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: .06em;
+}
+
+/*
+ * Dedicated icon grid column:
+ * 29px ornament | flexible text | 8px gold marker.
+ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__feature {
+    display: grid;
+    grid-template-columns: 29px minmax(0, 1fr) 8px;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 42px;
+
+    padding: 5px 9px 5px 5px;
+
+    border: 1px solid rgba(36, 190, 138, .57);
+    border-radius: 4px 15px 4px 15px;
+
+    background:
+        linear-gradient(
+            105deg,
+            rgba(21, 156, 112, 0.9),
+            rgba(16, 61, 48, .91)
+        );
+
+    color: #FFF9E9;
+
+    font-family: var(--mee-font-body);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 650;
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+
+    transition:
+        transform .18s ease,
+        border-color .18s ease,
+        box-shadow .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__feature::before {
+    content: "✿";
+
+    display: grid;
+    place-items: center;
+
+    width: 29px;
+    height: 29px;
+
+    border: 1px solid rgba(242, 199, 98, .77);
+    border-radius: 48% 48% 44% 44% / 57% 57% 43% 43%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #24BE8A,
+            #117D61
+        );
+
+    color: #FFE6A2;
+
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1;
+
+    box-shadow: inset 0 0 0 2px rgba(9, 37, 29, .21);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__feature::after {
+    content: "◆";
+
+    justify-self: center;
+
+    color: #F2C762;
+
+    font-family: Georgia, serif;
+    font-size: 0.4375rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__feature:nth-child(1)::before {
+    content: "❀";
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__feature:nth-child(2)::before {
+    content: "✦";
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__feature:nth-child(3)::before {
+    content: "❧";
+    color: #E5C5FF;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__feature:nth-child(4)::before {
+    content: "♛";
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-2px);
+
+    border-color: #F2C762;
+
+    box-shadow:
+        0 8px 20px rgba(2, 20, 14, .34),
+        inset 0 0 0 1px rgba(242, 199, 98, .09);
+}
+
+
+/* ============================================================================
+   11. MEDIA — GRAND GALA PORTRAIT FRAME
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+    padding: 8px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(242, 199, 98, .83);
+    border-radius: 10px 10px 34px 34px;
+
+    background:
+        repeating-linear-gradient(
+            45deg,
+            rgba(242, 199, 98, .12) 0 1px,
+            transparent 1px 10px
+        ),
+        #164B3B;
+
+    box-shadow:
+        0 17px 40px rgba(1, 14, 10, .48),
+        inset 0 0 0 4px rgba(242, 199, 98, .065);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__media::before {
+    content: "❧  SPRING IN SPLENDOUR  ❧";
+
+    position: absolute;
+    z-index: 2;
+
+    top: 17px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    max-width: calc(100% - 30px);
+
+    padding: 7px 14px;
+
+    border: 1px solid rgba(242, 199, 98, .84);
+    border-radius: 3px 12px 3px 12px;
+
+    background: rgba(9, 37, 29, .94);
+    color: #FFE6A2;
+
+    font-family: var(--mee-font-heading);
+    font-size: 0.625rem;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: .055em;
+    text-align: center;
+    white-space: nowrap;
+
+    box-shadow: 0 7px 19px rgba(0, 0, 0, .34);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 1px solid rgba(242, 199, 98, .49);
+    border-radius: 5px 5px 27px 27px;
+
+    background: #164B3B;
+
+    filter: saturate(1.10) contrast(1.04);
+}
+
+
+/* ============================================================================
+   12. OFFER — ROYAL EASTER GIFT
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	padding: 17px 21px;
+	overflow: hidden;
+	border: 1px solid rgba(242, 199, 98, .83);
+	border-radius: 5px 21px 5px 21px;
+	background: radial-gradient(
+            ellipse at 86% 51%,
+            rgba(242, 199, 98, 0.9),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 8% 15%,
+            rgba(193, 122, 237, 0.9),
+            transparent 60%
+        ),
+        linear-gradient(
+            115deg,
+            #1D5B47,
+            #103D30 59%,
+            #09251D
+        );
+	box-shadow: 0 14px 32px rgba(2, 19, 14, .45),
+        inset 0 0 0 4px rgba(242, 199, 98, .07);
+}
+
+/*
+ * Champagne-gold Easter egg medallion.
+ */
+
+
+
+
+/* ============================================================================
+   13. OFFER VALUE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	color: #FFF9E9;
+	font-family: var(--mee-font-heading);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.14;
+	letter-spacing: -.03em;
+	overflow-wrap: normal;
+	text-shadow: 0 3px 18px rgba(242, 199, 98, .17);
+}
+
+
+/* ============================================================================
+   14. COUPON — GILDED GALA TICKET
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 49px minmax(0, 1fr);
+    align-items: stretch;
+
+    min-height: 54px;
+
+    overflow: hidden;
+
+    border: 1px dashed rgba(242, 199, 98, .80);
+    border-radius: 4px 16px 4px 16px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(242, 199, 98, 0.9) 0 1px,
+            transparent 1px 12px
+        ),
+        #103D30;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__coupon::before {
+    content: "❀";
+
+    display: grid;
+    place-items: center;
+
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 49px;
+
+    border-right: 1px solid rgba(9, 37, 29, .34);
+
+    background:
+        linear-gradient(
+            145deg,
+            #F2C762,
+            #D9AB47
+        );
+
+    color: #09251D;
+
+    font-family: Georgia, serif;
+    font-size: 1.625rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__coupon::after {
+    content: "✦  GALA PASS";
+
+    position: absolute;
+
+    top: 50%;
+    right: 11px;
+
+    transform: translateY(-50%);
+
+
+    padding: 5px 8px;
+
+    border: 1px solid rgba(193, 122, 237, .70);
+    border-radius: 4px 10px 4px 10px;
+
+    background: rgba(193, 122, 237, .15);
+    color: #E5C5FF;
+
+    font-family: var(--mee-font-heading);
+    font-size: 0.5625rem;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+
+    padding: 9px 113px 9px 15px;
+
+    color: #FFF9E9;
+
+    font-family: var(--mee-font-utility);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: .085em;
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================================
+   15. STANDARD FORM CONTRACT V1
+   ============================================================================ */
+
+
+/* --------------------------------------------------------------------------
+   Form area
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 7px 0;
+
+    color: #FFF9E9;
+}
+
+
+/* --------------------------------------------------------------------------
+   Embedded form containers
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    color: #FFF9E9 !important;
+
+    box-shadow: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Field wrappers
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+
+    margin-bottom: 9px;
+
+    background: transparent !important;
+    color: inherit;
+
+    box-shadow: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   Labels
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: var(--rayslead-form-label-color) !important;
+
+    font-family: var(--mee-font-body);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.35;
+    letter-spacing: .035em;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* --------------------------------------------------------------------------
+   Text inputs, selects, textarea
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 38px;
+
+    margin: 0;
+    padding: 8px 12px;
+
+    border: var(--rayslead-form-field-border) !important;
+    border-radius: var(--rayslead-form-field-radius);
+
+    background: var(--rayslead-form-field-bg) !important;
+    color: var(--rayslead-form-field-text) !important;
+
+    font-family: var(--mee-font-body);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    caret-color: #F2C762;
+
+    box-shadow: var(--rayslead-form-field-shadow);
+
+    transition:
+        border-color .18s ease,
+        box-shadow .18s ease,
+        background .18s ease;
+}
+
+
+/* --------------------------------------------------------------------------
+   Explicit input types
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="text"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="email"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="tel"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="url"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="search"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="password"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="number"] {
+    color: #FFF9E9 !important;
+    -webkit-text-fill-color: #FFF9E9;
+}
+
+
+/* --------------------------------------------------------------------------
+   Placeholders
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   Textarea
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area textarea {
+    min-height: 76px;
+
+    resize: vertical;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(242, 199, 98, 0.9) 0 1px,
+            transparent 1px 21px
+        ),
+        #103D30 !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Select
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: dark;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area select option {
+    background: #103D30;
+    color: #FFF9E9;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 105px;
+    padding: 7px 10px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Hover
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):hover,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area select:hover,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area textarea:hover {
+    border-color: var(--rayslead-form-hover-border) !important;
+
+    box-shadow:
+        inset 0 -2px 0 rgba(242, 199, 98, .42),
+        0 0 0 1px rgba(242, 199, 98, .12);
+}
+
+
+/* --------------------------------------------------------------------------
+   Focus
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):focus,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: var(--rayslead-form-focus-border) !important;
+
+    box-shadow:
+        inset 0 -2px 0 #F2C762,
+        var(--rayslead-form-focus-ring) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid #F2C762;
+    outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Checkbox
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 3px 6px 3px 6px;
+
+    background: var(--rayslead-form-choice-bg);
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #F2C762;
+
+    background: var(--rayslead-form-choice-active);
+
+    box-shadow: 0 0 0 2px rgba(242, 199, 98, .14);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--rayslead-form-choice-check);
+
+    font-family: Arial, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   Radio
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 16px;
+
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    border: 1px solid rgba(242, 199, 98, .83);
+    border-radius: 50%;
+
+    background: #164B3B;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #F2C762;
+
+    background: #F2C762;
+
+    box-shadow:
+        inset 0 0 0 4px #103D30,
+        0 0 0 2px rgba(242, 199, 98, .15);
+}
+
+
+/* --------------------------------------------------------------------------
+   Choice rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    color: #F0EBD9 !important;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+
+    margin: 0;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Toggle
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 52px;
+    height: 25px;
+    padding: 3px;
+
+    border: 1px solid rgba(242, 199, 98, .73);
+    border-radius: 15px;
+
+    background: #164B3B;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    display: block;
+
+    width: 17px;
+    height: 17px;
+
+    border-radius: 50%;
+
+    background: #A9C7B8;
+
+    transition: transform .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+    border-color: #F2C762;
+
+    background: #117D61;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+    transform: translateX(27px);
+
+    background: #F2C762;
+}
+
+
+/* --------------------------------------------------------------------------
+   File input
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 5px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 8px;
+
+    background: var(--rayslead-form-upload-bg);
+    color: #B9D9C9;
+
+    font-family: var(--mee-font-body);
+    font-size: 0.625rem;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 9px;
+    padding: 6px 11px;
+
+    border: 1px solid rgba(242, 199, 98, .73);
+    border-radius: 4px 9px 4px 9px;
+
+    background: #1D5B47;
+    color: #FFF9E9;
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Drop zone
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 15px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 4px 15px 4px 15px;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(242, 199, 98, 0.9),
+            transparent 75%
+        ),
+        #103D30;
+
+    color: #B9D9C9;
+
+    font-size: 0.6875rem;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: #F2C762;
+
+    background-color: #1D5B47;
+
+    box-shadow: inset 0 0 0 2px rgba(242, 199, 98, .14);
+}
+
+
+/* --------------------------------------------------------------------------
+   Range
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="range"] {
+    width: 100%;
+
+    accent-color: #F2C762;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Color
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 44px;
+    height: 34px;
+
+    padding: 2px;
+
+    border: 1px solid rgba(242, 199, 98, .77);
+    border-radius: 7px;
+
+    background: #103D30;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Date / time
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="date"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="time"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="month"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="week"] {
+    color: #FFF9E9 !important;
+    color-scheme: dark;
+}
+
+
+/* --------------------------------------------------------------------------
+   Readonly
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #263C32 !important;
+    color: #B5C8BD !important;
+
+    cursor: default;
+}
+
+
+/* --------------------------------------------------------------------------
+   Disabled
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg) !important;
+    color: var(--rayslead-form-disabled-text) !important;
+
+    cursor: not-allowed;
+    opacity: .73;
+}
+
+
+/* --------------------------------------------------------------------------
+   Autofill
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #FFF9E9;
+
+    caret-color: #F2C762;
+
+    -webkit-box-shadow: 0 0 0 1000px #103D30 inset;
+}
+
+
+/* --------------------------------------------------------------------------
+   Help text
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.45;
+}
+
+
+/* --------------------------------------------------------------------------
+   Input prefix / suffix
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    min-width: 36px;
+    padding: 0 9px;
+
+    border: 1px solid rgba(242, 199, 98, .70);
+    border-radius: 4px 9px 4px 9px;
+
+    background: #1D5B47;
+    color: #FFE6A2;
+
+    font-family: var(--mee-font-utility);
+    font-size: 0.625rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   Fieldset / legend
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 12px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 7px;
+    padding: 0 12px 0 0;
+
+    color: #FFE6A2;
+
+    font-family: var(--mee-font-heading);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: .05em;
+}
+
+
+/* --------------------------------------------------------------------------
+   Form rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* --------------------------------------------------------------------------
+   Button / image / icon choices
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 33px;
+    padding: 6px 12px;
+
+    border: 1px solid rgba(36, 190, 138, .65);
+    border-radius: 4px 12px 4px 12px;
+
+    background: #164B3B;
+    color: #F0EBD9;
+
+    font-family: var(--mee-font-body);
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: #F2C762;
+
+    background: #1D5B47;
+    color: #FFE6A2;
+
+    box-shadow: 0 0 0 2px rgba(242, 199, 98, .12);
+}
+
+
+/* --------------------------------------------------------------------------
+   Submit
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 43px;
+
+    padding: 10px 24px;
+
+    border: var(--rayslead-form-submit-border) !important;
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg) !important;
+    color: var(--rayslead-form-submit-text) !important;
+
+    font-family: var(--mee-font-body);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: .06em;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform .18s ease,
+        filter .18s ease,
+        box-shadow .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.09);
+
+    box-shadow:
+        0 15px 30px rgba(2, 18, 13, .54),
+        0 0 0 3px rgba(242, 199, 98, .10);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+    outline: 2px solid #F2C762;
+    outline-offset: 3px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Reset / repeater controls
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 12px;
+
+    border: 1px solid rgba(242, 199, 98, .70);
+    border-radius: 4px 10px 4px 10px;
+
+    background: #1D5B47;
+    color: #F0EBD9;
+
+    font-family: var(--mee-font-body);
+    font-size: 0.625rem;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Validation
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        inset 0 -2px 0 #FFB2B9,
+        0 0 0 2px rgba(255, 178, 185, .14) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        inset 0 -2px 0 #A1F3CC,
+        0 0 0 2px rgba(161, 243, 204, .13) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Field messages
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-error);
+
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 4px;
+
+    color: var(--rayslead-form-success);
+
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+
+/* --------------------------------------------------------------------------
+   Form notices
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 11px 13px;
+
+    border: 1px solid rgba(242, 199, 98, .38);
+    border-left-width: 3px;
+    border-radius: 4px 13px 4px 13px;
+
+    font-size: 0.6875rem;
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-success {
+    border-left-color: #A1F3CC;
+
+    background: #174734;
+    color: #D8FFE9;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-error {
+    border-left-color: #FFB2B9;
+
+    background: #47252D;
+    color: #FFD7DB;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .form-warning {
+    border-left-color: #FFE0A1;
+
+    background: #433723;
+    color: #FFF0CB;
+}
+
+
+/* --------------------------------------------------------------------------
+   Loading
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: .56;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+    cursor: wait;
+    filter: saturate(.65);
+}
+
+
+/* --------------------------------------------------------------------------
+   Rating
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rating-stars {
+    color: #F2C762;
+
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #6C9780;
+}
+
+
+/* --------------------------------------------------------------------------
+   Signature
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 100px;
+
+    border: 1px solid rgba(36, 190, 138, .69);
+    border-bottom: 2px solid #F2C762;
+    border-radius: 5px 13px 5px 13px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 22px,
+            rgba(242, 199, 98, 0.9) 22px 23px
+        ),
+        #103D30;
+}
+
+
+/* --------------------------------------------------------------------------
+   Captcha
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+    margin: 5px 0;
+
+    overflow: hidden;
+}
+
+
+/* --------------------------------------------------------------------------
+   Conditional visibility
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Repeater rows
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 11px;
+
+    border: 1px solid rgba(36, 190, 138, .52);
+    border-left: 3px solid #F2C762;
+    border-radius: 4px 13px 4px 13px;
+
+    background: #164B3B;
+}
+
+
+/* --------------------------------------------------------------------------
+   Numeric / Likert
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+
+/* --------------------------------------------------------------------------
+   Upload metadata
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 9px;
+
+    border: 1px solid rgba(193, 122, 237, .76);
+    border-radius: 4px 10px 4px 10px;
+
+    background: rgba(193, 122, 237, 0.9);
+    color: #E5C5FF;
+
+    font-size: 0.625rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* --------------------------------------------------------------------------
+   Input groups
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   OTP fields
+   -------------------------------------------------------------------------- */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 6px;
+    max-width: 320px;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 2px;
+    padding-left: 2px;
+
+    font-family: var(--mee-font-utility);
+    font-weight: 750;
+    text-align: center;
+}
+
+
+/* ============================================================================
+   FORM RESPONSIVE — MAX 560PX
+   ============================================================================ */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area textarea {
+        width: 100%;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 195px;
+    }
+}
+
+
+/* ============================================================================
+   16. CTA BASE
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr) 53px;
+    align-items: center;
+
+    min-height: 53px;
+
+    padding: 0 0 0 19px;
+
+    font-family: var(--mee-font-body);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: .075em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform .18s ease,
+        filter .18s ease,
+        box-shadow .18s ease;
+}
+
+
+/* ============================================================================
+   17. PRIMARY CTA — THE CEREMONIAL INVITATION
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid rgba(242, 199, 98, .88);
+    border-radius: 4px 17px 4px 17px;
+
+    background:
+        linear-gradient(
+            112deg,
+            #117D61 0%,
+            #159C70 53%,
+            #24BE8A calc(100% - 53px),
+            #F2C762 calc(100% - 53px) 100%
+        );
+
+    color: #FFF9E9;
+
+    box-shadow:
+        0 13px 28px rgba(2, 20, 14, .49),
+        0 0 0 3px rgba(242, 199, 98, .075),
+        inset 0 1px 0 rgba(255, 249, 233, .23);
+}
+
+/*
+ * Delicate spring flourish.
+ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__cta--primary::before {
+    content: "❧";
+
+    position: absolute;
+
+    top: 50%;
+    left: 10px;
+
+    transform: translateY(-50%);
+
+    color: #FFE6A2;
+
+    font-family: Georgia, serif;
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+/*
+ * Separate champagne-gold arrow compartment.
+ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__cta--primary::after {
+    content: "➜";
+
+    grid-column: 2;
+
+    display: grid;
+    place-items: center;
+
+    width: 53px;
+    height: 100%;
+
+    border-left: 1px solid rgba(9, 37, 29, .28);
+
+    color: #09251D;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.4375rem;
+    font-weight: 700;
+    line-height: 1;
+
+    transition:
+        background .18s ease,
+        color .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__cta--primary:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.09);
+
+    box-shadow:
+        0 18px 35px rgba(2, 20, 14, .57),
+        0 0 0 3px rgba(242, 199, 98, .13);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__cta--primary:hover::after {
+    background: #FFE6A2;
+    color: #09251D;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__cta--primary:active {
+    transform: translateY(1px);
+
+    box-shadow: 0 6px 14px rgba(2, 20, 14, .34);
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__cta--primary:focus-visible {
+    outline: 2px solid #F2C762;
+    outline-offset: 4px;
+}
+
+
+/* ============================================================================
+   18. FINE PRINT
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 5px 0 0 23px;
+
+    color: #B9D9C9;
+
+    font-family: var(--mee-font-body);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.65;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__fine-print::before {
+    content: "✦";
+
+    position: absolute;
+
+    top: 4px;
+    left: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 17px;
+    height: 17px;
+
+    border: 1px solid rgba(242, 199, 98, .76);
+    border-radius: 50%;
+
+    background: rgba(242, 199, 98, .10);
+    color: #F2C762;
+
+    font-family: Georgia, serif;
+    font-size: 0.625rem;
+    line-height: 1;
+}
+
+
+/* ============================================================================
+   19. CLOSE BUTTON
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 18px;
+    right: 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    border: 1px solid rgba(242, 199, 98, .76);
+    border-radius: 50%;
+
+    background: #164B3B;
+    color: #FFF9E9;
+
+    font-family: var(--mee-font-body);
+    font-size: 1.0625rem;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition:
+        border-color .18s ease,
+        background .18s ease,
+        color .18s ease;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__close:hover {
+    border-color: #F2C762;
+
+    background: #F2C762;
+    color: #09251D;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid #F2C762;
+    outline-offset: 3px;
+}
+
+
+/* ============================================================================
+   20. SUCCESS / ERROR
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-success,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-error {
+    padding: 12px 14px;
+
+    border: 1px solid rgba(242, 199, 98, .43);
+    border-left-width: 3px;
+    border-radius: 4px 13px 4px 13px;
+
+    background: #103D30;
+    color: #FFF9E9;
+
+    font-size: 0.6875rem;
+    line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-success {
+    border-left-color: #A1F3CC;
+    background: #174734;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-error {
+    border-left-color: #FFB2B9;
+    background: #47252D;
+}
+
+
+/* ============================================================================
+   21. BODY COMPATIBILITY / HIDDEN ELEMENTS
+   ============================================================================ */
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+[hidden],
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+input[type="hidden"] {
+    display: none !important;
+}
+
+
+/* ============================================================================
+   22. TABLET — MAX 782PX
+   ============================================================================ */
+
+@media (max-width: 782px) {
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] {
+        --rayslead-theme-headline-size: clamp(1.875rem, 5vw, 2.5625rem);
+        --rayslead-theme-offer-size: clamp(1.75rem, 4vw, 2.375rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+
+        margin: 12px auto;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__content {
+        gap: 14px;
+        padding: 98px 28px 36px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__content::before {
+        top: 34px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__content::after {
+        top: 24px;
+        right: 27px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* ============================================================================
+   23. MOBILE — MAX 480PX
+   ============================================================================ */
+
+@media (max-width: 480px) {
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] {
+        --rayslead-theme-headline-size: 1.875rem;
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.625em;
+        --rayslead-theme-offer-size: 1.75rem;
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-field-size: 0.75em;
+        --rayslead-theme-cta-size: 0.6875em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__inner {
+        border-radius: 10px 10px 27px 27px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__inner::after {
+        inset: 6px;
+        border-radius: 5px 5px 21px 21px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__content {
+        gap: 12px;
+        padding: 87px 17px 29px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__content::before {
+        top: 31px;
+
+        width: min(76%, 295px);
+        min-height: 29px;
+
+        font-size: 0.5625rem;
+        letter-spacing: .045em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__content::after {
+        top: 27px;
+        right: 16px;
+
+        width: 21px;
+        height: 29px;
+
+        font-size: 0.6875rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__eyebrow {
+        font-size: 0.5625rem;
+        letter-spacing: .03em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__headline {
+        max-width: 100%;
+        padding-bottom: 24px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__body {
+        padding: 15px 14px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__features {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 6px;
+        padding-top: 22px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__feature {
+        min-height: 40px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__media {
+        padding: 6px;
+        border-radius: 7px 7px 24px 24px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__image {
+        border-radius: 4px 4px 18px 18px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__media::before {
+        top: 13px;
+        font-size: 0.5625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__offer {
+	padding: 14px;
+	border-radius: 4px 15px 4px 15px;
+}
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__coupon {
+        grid-template-columns: 40px minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__coupon::before {
+        width: 40px;
+        font-size: 1.4375rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__coupon::after {
+        right: 7px;
+
+        padding: 4px 6px;
+
+        font-size: 0.5rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 105px;
+        padding-left: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 36px;
+        padding: 7px 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 70px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__cta {
+        grid-template-columns: minmax(0, 1fr) 43px;
+
+        width: 100%;
+        min-height: 47px;
+
+        padding-left: 13px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                112deg,
+                #117D61 0%,
+                #159C70 53%,
+                #24BE8A calc(100% - 43px),
+                #F2C762 calc(100% - 43px) 100%
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__cta--primary::before {
+        left: 7px;
+        font-size: 0.8125rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__cta--primary::after {
+        width: 43px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__close {
+        top: 12px;
+        right: 12px;
+
+        width: 26px;
+        height: 26px;
+    }
+}
+
+
+/* ============================================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ============================================================================ */
+
+@media (max-width: 360px) {
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] {
+        --rayslead-theme-headline-size: 1.6875rem;
+        --rayslead-theme-offer-size: 1.5625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__content {
+        padding: 81px 13px 25px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__content::before {
+        width: 73%;
+
+        font-size: 0.5rem;
+        letter-spacing: .015em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__offer {
+        padding-right: 61px;
+        padding-left: 11px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__coupon::after {
+        display: none;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__coupon-code {
+        padding-right: 10px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__cta {
+        grid-template-columns: minmax(0, 1fr) 36px;
+
+        min-height: 44px;
+        padding-left: 11px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__cta--primary {
+        background:
+            linear-gradient(
+                112deg,
+                #117D61 0%,
+                #159C70 53%,
+                #24BE8A calc(100% - 36px),
+                #F2C762 calc(100% - 36px) 100%
+            );
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__cta--primary::after {
+        width: 36px;
+        font-size: 1.25rem;
+    }
+}
+
+
+/* ============================================================================
+   25. HIGH CONTRAST
+   ============================================================================ */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__inner {
+        border: 2px solid #F2C762;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__headline {
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__feature {
+        border-color: #F2C762;
+        color: #FFFFFF;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area textarea {
+        border: 2px solid #FFE6A2 !important;
+        color: #FFFFFF !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area input[type="checkbox"],
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area input[type="radio"] {
+        border: 2px solid #F2C762;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__cta--primary {
+        border: 2px solid #F2C762;
+    }
+}
+
+
+/* ============================================================================
+   26. REDUCED MOTION
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] *,
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] *::before,
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__feature:hover,
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__cta--primary:hover,
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+    .rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none;
+    }
+}
+
+/*
+===============================================================================
+END — MIDNIGHT EMERALD EASTER GALA
+===============================================================================
+*/
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] input,
+	.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] select,
+	.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] textarea,
+	.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="midnight-emerald-easter-gala"] .rayslead-campaign__form-area {
+	background-color: rgba(21, 156, 112, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

@@ -1,0 +1,3455 @@
+/**
+ * =====================================================================
+ * RAYSLEAD EXTENDED CSS CONTRACT v1
+ * THEME 04 — ROYAL AMETHYST MIDNIGHT FIREWORKS
+ * =====================================================================
+ *
+ * Design Direction : Royal / Luxury / Dark
+ * Occasion         : New Year's Eve / Midnight Countdown
+ *
+ * Inspiration:
+ * Violet fireworks, glamorous evening gowns, polished amethyst jewels,
+ * royal countdown parties, sparkling champagne and midnight celebrations.
+ *
+ * PRIMARY COLORS
+ * Royal Amethyst       #9449D2
+ * Firework Orchid      #B267ED
+ * Imperial Violet      #6E30AB
+ *
+ * ACCENT COLORS
+ * Firework Gold        #F0C460
+ * Electric Fuchsia     #E64FB0
+ *
+ * BACKGROUND
+ * Amethyst Firework Midnight  #190F2D
+ *
+ * DISTINCTIVE DESIGN FEATURES
+ * - Radial midnight firework bursts using CSS gradients
+ * - Concentric countdown-clock engraving
+ * - Amethyst-cut angular invitation borders
+ * - Violet satin and shimmering gold metallic surfaces
+ * - Jewel-numbered compact benefit strips
+ * - Midnight countdown offer display
+ * - Perforated VIP celebration ticket
+ * - Twin-compartment midnight invitation CTA
+ * - Compact, fully themed extended form controls
+ *
+ * TYPOGRAPHY
+ * Display : Didot / Bodoni MT / Times New Roman
+ * Body    : Candara / Segoe UI / sans-serif
+ * UI      : Century Gothic / Trebuchet MS / sans-serif
+ * Mono    : Consolas / Lucida Console / monospace
+ *
+ * IMPLEMENTATION
+ * CSS only. No SVG, external imagery, external fonts or libraries.
+ *
+ * Selector:
+ * .rayslead-campaign[
+ *   data-rayslead-style="royal-amethyst-midnight-fireworks"
+ * ]
+ *
+ * Responsive: 782px / 560px / 480px / 360px
+ * =====================================================================
+ */
+
+
+/* =====================================================================
+   01. THEME TOKENS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] {
+	--rayslead-theme-micro-size: 0.5625em;
+    --ramf-amethyst: #9449D2;
+    --ramf-orchid: #B267ED;
+    --ramf-violet: #6E30AB;
+    --ramf-gold: #F0C460;
+    --ramf-fuchsia: #E64FB0;
+    --ramf-midnight: #190F2D;
+
+    --ramf-deep: #10091F;
+    --ramf-velvet: #25143E;
+    --ramf-plum: #382052;
+    --ramf-purple-glass: #4A286C;
+    --ramf-light: #F8ECFF;
+    --ramf-lilac: #E4C5FF;
+    --ramf-champagne: #FFE7A5;
+    --ramf-muted: #D6C1E8;
+
+    --ramf-display:
+        "Didot",
+        "Bodoni MT",
+        "Times New Roman",
+        serif;
+
+    --ramf-body:
+        "Candara",
+        "Segoe UI",
+        sans-serif;
+
+    --ramf-ui:
+        "Century Gothic",
+        "Trebuchet MS",
+        sans-serif;
+
+    --ramf-mono:
+        "Consolas",
+        "Lucida Console",
+        monospace;
+
+    --ramf-firework:
+        repeating-conic-gradient(
+            from 9deg,
+            transparent 0deg 12deg,
+            rgba(240, 196, 96, .56) 12deg 13deg,
+            transparent 13deg 29deg,
+            rgba(178, 103, 237, .52) 29deg 30deg,
+            transparent 30deg 45deg
+        );
+
+    --ramf-satin:
+        linear-gradient(
+            126deg,
+            #4B286A 0%,
+            #29163F 24%,
+            #190F2D 52%,
+            #382052 77%,
+            #211237 100%
+        );
+
+    --ramf-gem:
+        linear-gradient(
+            137deg,
+            #E4B4FF 0%,
+            #B267ED 25%,
+            #6E30AB 53%,
+            #9449D2 78%,
+            #E64FB0 100%
+        );
+
+    --ramf-metal:
+        linear-gradient(
+            115deg,
+            #FFF0BD 0%,
+            #F0C460 31%,
+            #BA862D 54%,
+            #FFE7A5 76%,
+            #D8A646 100%
+        );
+
+    --rayslead-theme-bg: #190F2D;
+    --rayslead-theme-text: #F8ECFF;
+    --rayslead-theme-primary: #9449D2;
+    --rayslead-theme-secondary: #B267ED;
+    --rayslead-theme-accent: #F0C460;
+    --rayslead-theme-border: #B267ED;
+
+    --rayslead-theme-font: var(--ramf-body);
+    --rayslead-theme-heading-font: var(--ramf-display);
+    --rayslead-theme-display-font: var(--ramf-display);
+    --rayslead-theme-ui-font: var(--ramf-ui);
+    --rayslead-theme-mono-font: var(--ramf-mono);
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-shell-background: var(--ramf-satin);
+
+    --rayslead-theme-field-background:
+        linear-gradient(180deg, #392052, #241438);
+
+    --rayslead-theme-field-border:
+        1px solid rgba(178, 103, 237, .82);
+
+    --rayslead-theme-field-text: #F8ECFF;
+
+    --rayslead-theme-cta-background:
+        linear-gradient(110deg, #9449D2, #B267ED 52%, #E64FB0);
+
+    --rayslead-theme-cta-text: #FFFFFF;
+
+    /* Complete extended RAYSLEAD form tokens */
+
+    --rayslead-form-label-color: #FFE7A5;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 700;
+    --rayslead-form-help-color: #D6C1E8;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #FF91D4;
+
+    --rayslead-form-field-bg:
+        linear-gradient(180deg, #392052, #241438);
+
+    --rayslead-form-field-text: #F8ECFF;
+    --rayslead-form-field-placeholder: #D6B8E9;
+
+    --rayslead-form-field-border:
+        1px solid rgba(178, 103, 237, .82);
+
+    --rayslead-form-field-radius: 4px;
+
+    --rayslead-form-field-shadow:
+        inset 0 1px 0 rgba(248, 236, 255, .10),
+        inset 3px 0 0 rgba(230, 79, 176, .55),
+        0 3px 10px rgba(0, 0, 0, .34);
+
+    --rayslead-form-hover-border: #F0C460;
+    --rayslead-form-focus-border: #F0C460;
+
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(240, 196, 96, .20);
+
+    --rayslead-form-choice-bg: #382052;
+
+    --rayslead-form-choice-border:
+        1px solid #B267ED;
+
+    --rayslead-form-choice-active: #B267ED;
+    --rayslead-form-choice-check: #190F2D;
+
+    --rayslead-form-disabled-bg: #332842;
+    --rayslead-form-disabled-text: #BDB0CA;
+
+    --rayslead-form-error: #FF9BCF;
+    --rayslead-form-error-bg: rgba(230, 79, 176, .16);
+
+    --rayslead-form-success: #B7FFE4;
+    --rayslead-form-success-bg: rgba(68, 207, 158, .14);
+
+    --rayslead-form-warning: #FFE7A5;
+
+    --rayslead-form-submit-bg:
+        linear-gradient(110deg, #9449D2, #B267ED 52%, #E64FB0);
+
+    --rayslead-form-submit-text: #FFFFFF;
+
+    --rayslead-form-submit-border:
+        1px solid #F0C460;
+
+    --rayslead-form-submit-radius: 4px;
+
+    --rayslead-form-submit-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .28),
+        0 3px 0 #59258A,
+        0 8px 19px rgba(0, 0, 0, .48);
+
+    --rayslead-form-upload-bg: rgba(148, 73, 210, .12);
+
+    --rayslead-form-upload-border:
+        1px dashed rgba(240, 196, 96, .76);
+
+    --rayslead-form-section-border:
+        rgba(178, 103, 237, .52);
+
+    box-sizing: border-box;
+
+    background: #190F2D;
+    color: #F8ECFF;
+
+    font-family: var(--ramf-body);
+    font-size: var(--rayslead-theme-font-size);
+
+    color-scheme: dark;
+}
+
+
+/* =====================================================================
+   02. UNIVERSAL BOX SIZING
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] *,
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] *::before,
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* =====================================================================
+   03. CAMPAIGN SHELL — MIDNIGHT FIREWORK SKY
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    border: 1px solid #B267ED;
+    border-radius: 3px 17px 3px 17px;
+
+    background-color: #190F2D;
+
+    background-image:
+        radial-gradient(
+            circle at 80% 18%,
+            rgba(240, 196, 96, .24) 0 2px,
+            transparent 4px
+        ),
+        radial-gradient(
+            circle at 18% 28%,
+            rgba(230, 79, 176, .30) 0 2px,
+            transparent 5px
+        ),
+        radial-gradient(
+            circle at 78% 74%,
+            rgba(178, 103, 237, .27) 0 3px,
+            transparent 6px
+        ),
+        radial-gradient(
+            ellipse at 78% 15%,
+            rgba(148, 73, 210, .35),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 12% 80%,
+            rgba(230, 79, 176, .19),
+            transparent 43%
+        ),
+        repeating-linear-gradient(
+            118deg,
+            transparent 0 45px,
+            rgba(178, 103, 237, .035) 46px,
+            transparent 47px 92px
+        ),
+        var(--ramf-satin);
+
+    color: #F8ECFF;
+
+    box-shadow:
+        inset 0 0 0 3px #10091F,
+        inset 0 0 0 5px rgba(240, 196, 96, .58),
+        inset 0 0 0 8px #25143E,
+        0 26px 72px rgba(0, 0, 0, .69),
+        0 0 38px rgba(148, 73, 210, .23);
+}
+
+
+/* First firework burst */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    top: -98px;
+    right: -95px;
+
+    width: 355px;
+    height: 355px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #FFE7A5 0 3px,
+            #F0C460 4px 7px,
+            transparent 8px 28px,
+            rgba(230, 79, 176, .40) 29px 30px,
+            transparent 31px 72px,
+            rgba(178, 103, 237, .20) 73px 74px,
+            transparent 75px
+        ),
+        var(--ramf-firework);
+
+    -webkit-mask-image:
+        radial-gradient(
+            circle,
+            transparent 0 17px,
+            #000 23px 43%,
+            transparent 72%
+        );
+
+    mask-image:
+        radial-gradient(
+            circle,
+            transparent 0 17px,
+            #000 23px 43%,
+            transparent 72%
+        );
+
+    opacity: .67;
+
+    transform: rotate(15deg);
+
+    pointer-events: none;
+}
+
+
+/* Second burst and scattered starlight */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__inner::after {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    bottom: -115px;
+    left: -110px;
+
+    width: 310px;
+    height: 310px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #E64FB0 0 5px,
+            transparent 6px 22px,
+            rgba(240, 196, 96, .40) 23px 24px,
+            transparent 25px 60px,
+            rgba(178, 103, 237, .35) 61px 62px,
+            transparent 63px
+        ),
+        repeating-conic-gradient(
+            from 5deg,
+            transparent 0 16deg,
+            rgba(230, 79, 176, .65) 16deg 17deg,
+            transparent 17deg 36deg,
+            rgba(240, 196, 96, .47) 36deg 37deg,
+            transparent 37deg 54deg
+        );
+
+    -webkit-mask-image:
+        radial-gradient(
+            circle,
+            transparent 0 14px,
+            #000 20px 42%,
+            transparent 73%
+        );
+
+    mask-image:
+        radial-gradient(
+            circle,
+            transparent 0 14px,
+            #000 20px 42%,
+            transparent 73%
+        );
+
+    opacity: .55;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================================
+   04. POPUP / INLINE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 780px);
+    max-height: min(92vh, 960px);
+
+    margin: 4vh auto;
+
+    overflow-y: auto;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    max-width: 100%;
+    margin: 0;
+}
+
+
+/* =====================================================================
+   05. CONTENT LAYERS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =====================================================================
+   06. CONTENT — MIDNIGHT BALL INVITATION
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding: 52px 39px 37px;
+}
+
+
+/* Fine satin thread texture */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__content::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 5px,
+            rgba(248, 236, 255, .016) 6px,
+            transparent 7px 12px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 71px,
+            rgba(240, 196, 96, .027) 72px,
+            transparent 73px 144px
+        );
+
+    pointer-events: none;
+}
+
+
+/* Countdown dial, independent of text flow */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__content::after {
+    content: "XII";
+
+    position: absolute;
+    z-index: -1;
+
+    top: 31px;
+    right: 26px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 116px;
+    height: 116px;
+
+    padding-top: 12px;
+
+    border: 1px solid rgba(240, 196, 96, .44);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            transparent 0 35px,
+            rgba(240, 196, 96, .28) 36px 37px,
+            transparent 38px
+        ),
+        repeating-conic-gradient(
+            from 0deg,
+            rgba(240, 196, 96, .48) 0deg 1deg,
+            transparent 1deg 30deg
+        );
+
+    color: rgba(240, 196, 96, .62);
+
+    font-family: var(--ramf-display);
+    font-size: 0.875rem;
+
+    opacity: .58;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================================
+   07. EYEBROW — MIDNIGHT ACCESS PASS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__eyebrow {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 28px;
+
+    margin: 0;
+    padding: 6px 13px 6px 43px;
+
+    border: 1px solid #F0C460;
+    border-radius: 12px 2px 12px 2px;
+
+    background:
+        linear-gradient(125deg, #562A79, #25143E);
+
+    color: #FFE7A5;
+
+    font-family: var(--ramf-ui);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 700;
+    line-height: 1.25;
+
+    letter-spacing: .12em;
+    text-transform: uppercase;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .13),
+        0 5px 14px rgba(0, 0, 0, .37);
+}
+
+
+/* Fixed sparkle compartment */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__eyebrow::before {
+    content: "✷";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 33px;
+
+    border-right: 1px solid #F0C460;
+    border-radius: 10px 0 0 0;
+
+    background: var(--ramf-gem);
+
+    color: #FFFFFF;
+
+    font-size: 1.125rem;
+    line-height: 1;
+
+    text-shadow: 0 0 5px rgba(255, 255, 255, .48);
+}
+
+
+/* =====================================================================
+   08. HEADLINE — MIDNIGHT EDITORIAL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 24em;
+
+    margin: 0;
+    padding: 0 0 25px;
+
+    color: #F8ECFF;
+
+    font-family: var(--ramf-display);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.16;
+
+    letter-spacing: -.016em;
+
+    text-wrap: balance;
+
+    text-shadow:
+        0 3px 13px rgba(0, 0, 0, .55),
+        0 0 23px rgba(178, 103, 237, .18);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__headline strong {
+    color: #FFE7A5;
+    font-weight: 500;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__headline em {
+    color: #F69ED8;
+    font-weight: 400;
+}
+
+
+/* Firework trail separator */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__headline::after {
+    content: "✦";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: min(330px, 100%);
+    height: 18px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #9449D2,
+            #F0C460 40%,
+            transparent 40% 60%,
+            #F0C460 60%,
+            #E64FB0
+        ) center / 100% 1px no-repeat;
+
+    color: #F0C460;
+
+    font-size: 1.125rem;
+    line-height: 1;
+
+    text-shadow: 0 0 9px rgba(240, 196, 96, .65);
+}
+
+
+/* =====================================================================
+   09. BODY — VIOLET SATIN INVITATION
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__body {
+    position: relative;
+
+    max-width: 70ch;
+
+    margin: 0;
+    padding: 12px 15px;
+
+    border: 1px solid rgba(178, 103, 237, .80);
+    border-left: 3px solid #E64FB0;
+    border-radius: 2px 12px 2px 12px;
+
+    background:
+        linear-gradient(
+            112deg,
+            rgba(230, 79, 176, 0.9),
+            transparent 65%
+        ),
+        linear-gradient(145deg, #43265F, #241438 76%);
+
+    color: #F8ECFF;
+
+    font-family: var(--ramf-body);
+    font-size: var(--rayslead-theme-body-size);
+    line-height: 1.5;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .10),
+        0 7px 16px rgba(0, 0, 0, .38);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__body::after {
+    content: "✧";
+
+    position: absolute;
+
+    top: 5px;
+    right: 10px;
+
+    color: #F0C460;
+
+    font-size: 1.1875rem;
+
+    pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__body strong {
+    color: #FFE7A5;
+}
+
+
+/* =====================================================================
+   10. FEATURES — COMPACT JEWELED COUNTDOWN STRIPS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__features {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 5px;
+
+    width: 100%;
+
+    margin: 3px 0 0;
+    padding: 17px 0 0;
+
+    border-top: 1px solid rgba(240, 196, 96, .80);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__features::before {
+    content: "✷  MIDNIGHT PRIVILEGES";
+
+    position: absolute;
+
+    top: -7px;
+    left: 0;
+
+    padding-right: 10px;
+
+    background: #25143E;
+
+    color: #FFE7A5;
+
+    font-family: var(--ramf-ui);
+    font-size: 0.5rem;
+    font-weight: 700;
+    line-height: 12px;
+
+    letter-spacing: .09em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__feature {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 34px;
+
+    padding: 5px 13px 5px 5px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(178, 103, 237, .75);
+    border-radius: 9px 2px 9px 2px;
+
+    background:
+        linear-gradient(
+            105deg,
+            #502B6D,
+            #2B1842 63%,
+            #190F2D
+        );
+
+    color: #F8ECFF;
+
+    font-family: var(--ramf-body);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 700;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        inset 0 1px 0 rgba(248, 236, 255, .07),
+        0 3px 9px rgba(0, 0, 0, .30);
+
+    transition:
+        transform 150ms ease,
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+
+/* Fixed icon compartment — never overlaps text */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__feature::before {
+    content: "✦";
+
+    flex: 0 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    border: 1px solid #F0C460;
+    border-radius: 7px 1px 7px 1px;
+
+    background: var(--ramf-gem);
+
+    color: #FFFFFF;
+
+    font-size: 0.9375rem;
+    line-height: 1;
+
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .42);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__feature:nth-child(2)::before {
+    content: "✷";
+    background: #E64FB0;
+    color: #FFFFFF;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__feature:nth-child(3)::before {
+    content: "◆";
+    background: var(--ramf-metal);
+    color: #382052;
+    font-size: 0.75rem;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__feature:nth-child(4)::before {
+    content: "✧";
+    background: #6E30AB;
+    color: #FFE7A5;
+    font-size: 1.125rem;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__feature:nth-child(5)::before {
+    content: "★";
+    background: #9449D2;
+    color: #FFFFFF;
+    font-size: 0.8125rem;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__feature:nth-child(6)::before {
+    content: "✺";
+    background: #A42A85;
+    color: #FFE7A5;
+    font-size: 1rem;
+}
+
+
+/* Small gold spark at trailing edge */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__feature::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    right: 6px;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #F0C460;
+
+    box-shadow: 0 0 6px rgba(240, 196, 96, .65);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-1px);
+
+    border-color: #F0C460;
+
+    box-shadow:
+        0 7px 15px rgba(0, 0, 0, .43),
+        0 0 13px rgba(178, 103, 237, .28);
+}
+
+
+/* =====================================================================
+   11. MEDIA — MIDNIGHT GALA DISPLAY FRAME
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__media {
+    position: relative;
+
+    width: 100%;
+
+    padding: 7px;
+
+    overflow: hidden;
+
+    border: 1px solid #F0C460;
+    border-radius: 3px 14px 3px 14px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #9449D2,
+            #F0C460 48%,
+            #E64FB0
+        ) top / 100% 3px no-repeat,
+        linear-gradient(135deg, #42245E, #10091F);
+
+    box-shadow:
+        inset 0 0 0 3px #190F2D,
+        0 13px 28px rgba(0, 0, 0, .48);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__media::before {
+    content: "✷  MIDNIGHT EDITION";
+
+    position: absolute;
+    z-index: 2;
+
+    top: 15px;
+    left: 15px;
+
+    padding: 6px 9px;
+
+    border: 1px solid #F0C460;
+    border-radius: 7px 1px 7px 1px;
+
+    background: rgba(25, 15, 45, .94);
+
+    color: #FFE7A5;
+
+    font-family: var(--ramf-ui);
+    font-size: 0.5rem;
+    font-weight: 700;
+
+    letter-spacing: .06em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__media::after {
+    content: "◆  ROYAL GALA";
+
+    position: absolute;
+    z-index: 2;
+
+    right: 15px;
+    bottom: 15px;
+
+    padding: 6px 9px;
+
+    border: 1px solid #E64FB0;
+    border-radius: 7px 1px 7px 1px;
+
+    background: rgba(25, 15, 45, .94);
+
+    color: #F8ECFF;
+
+    font-family: var(--ramf-ui);
+    font-size: 0.5rem;
+    font-weight: 700;
+
+    letter-spacing: .06em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border-radius: 2px 9px 2px 9px;
+}
+
+
+/* =====================================================================
+   12. OFFER — MIDNIGHT COUNTDOWN CHAMBER
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 12px 14px;
+	overflow: hidden;
+	border: 1px solid #F0C460;
+	border-radius: 12px 2px 12px 2px;
+	background: radial-gradient(
+            ellipse at 8% 18%,
+            rgba(230, 79, 176, 0.9),
+            transparent 49%
+        ),
+        radial-gradient(
+            ellipse at 94% 90%,
+            rgba(240, 196, 96, 0.9),
+            transparent 46%
+        ),
+        linear-gradient(
+            125deg,
+            #542A76,
+            #29163F 58%,
+            #190F2D
+        );
+	box-shadow: inset 0 0 0 3px #190F2D,
+        inset 0 0 0 4px rgba(178, 103, 237, .46),
+        0 11px 25px rgba(0, 0, 0, .46);
+}
+
+
+/* Miniature countdown clock medallion */
+
+
+
+
+/* Midnight golden sparkle rail */
+
+
+
+
+/* =====================================================================
+   13. OFFER VALUE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__offer-value {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	color: #FFE7A5;
+	font-family: var(--ramf-display);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.15;
+	letter-spacing: -.014em;
+	overflow-wrap: normal;
+	text-shadow: 0 3px 10px rgba(0, 0, 0, .55),
+        0 0 17px rgba(240, 196, 96, .16);
+}
+
+
+/* =====================================================================
+   14. COUPON — VIP MIDNIGHT CELEBRATION TICKET
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__coupon {
+    position: relative;
+
+    display: flex;
+    align-items: stretch;
+
+    min-height: 47px;
+
+    overflow: hidden;
+
+    border: 1px dashed #F0C460;
+    border-radius: 9px 2px 9px 2px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 16px,
+            rgba(240, 196, 96, 0.9) 17px,
+            transparent 18px 34px
+        ),
+        linear-gradient(
+            115deg,
+            #4A286C,
+            #25143E 66%,
+            #190F2D
+        );
+}
+
+
+/* Fixed gold VIP seal */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__coupon::before {
+    content: "✷";
+
+    flex: 0 0 51px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 51px;
+
+    border-right: 1px dashed #F0C460;
+
+    background:
+        radial-gradient(
+            circle,
+            #F0C460 0 17px,
+            #A77929 18px 21px,
+            #382052 22px
+        );
+
+    color: #382052;
+
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__coupon::after {
+    content: "EXCLUSIVE MIDNIGHT ACCESS";
+
+    position: absolute;
+
+    top: 7px;
+    right: 10px;
+
+    color: #F6A3DA;
+
+    font-family: var(--ramf-ui);
+    font-size: 0.4375rem;
+    font-weight: 700;
+
+    letter-spacing: .065em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 9px 185px 9px 12px;
+
+    color: #FFE7A5;
+
+    font-family: var(--ramf-mono);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 700;
+    line-height: 1.3;
+
+    letter-spacing: .055em;
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================================
+   15. COMPLETE EXTENDED FORM SYSTEM
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 6px 0;
+
+    color: #F8ECFF;
+}
+
+
+/* 15.1 — Form shell normalization */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    color: #F8ECFF !important;
+
+    box-shadow: none !important;
+}
+
+
+/* 15.2 — Compact field wrappers */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 5px;
+
+    background: transparent !important;
+    color: inherit;
+
+    box-shadow: none;
+}
+
+
+/* 15.3 — Labels */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+
+    margin: 0 0 3px;
+
+    color: var(--rayslead-form-label-color) !important;
+
+    font-family: var(--ramf-ui);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.25;
+
+    letter-spacing: .045em;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .is-required {
+    color: var(--rayslead-form-required-color);
+}
+
+
+/* 15.4 — All standard text controls */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 38px;
+
+    padding: 6px 11px;
+
+    border: var(--rayslead-form-field-border) !important;
+    border-radius: var(--rayslead-form-field-radius) !important;
+
+    background: var(--rayslead-form-field-bg) !important;
+
+    color: var(--rayslead-form-field-text) !important;
+
+    font-family: var(--ramf-body);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.3;
+
+    box-shadow: var(--rayslead-form-field-shadow) !important;
+
+    transition:
+        border-color 150ms ease,
+        background 150ms ease,
+        box-shadow 150ms ease;
+}
+
+
+/* 15.5 — Explicit input types */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="number"] {
+    border: var(--rayslead-form-field-border) !important;
+
+    background: var(--rayslead-form-field-bg) !important;
+
+    color: var(--rayslead-form-field-text) !important;
+
+    -webkit-text-fill-color: var(--rayslead-form-field-text);
+
+    box-shadow: var(--rayslead-form-field-shadow) !important;
+}
+
+
+/* 15.6 — Placeholders */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: var(--rayslead-form-field-placeholder);
+    opacity: 1;
+}
+
+
+/* 15.7 — Textarea */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area textarea {
+    min-height: 72px;
+    resize: vertical;
+}
+
+
+/* 15.8 — Select */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area select option {
+    background: #382052;
+    color: #F8ECFF;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 92px;
+    padding: 6px;
+}
+
+
+/* 15.9 — Hover */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):hover,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area textarea:hover {
+    border-color: var(--rayslead-form-hover-border) !important;
+}
+
+
+/* 15.10 — Focus */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):focus,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: var(--rayslead-form-focus-border) !important;
+
+    background:
+        linear-gradient(180deg, #482766, #29163F) !important;
+
+    box-shadow:
+        inset 3px 0 0 #E64FB0,
+        inset 0 -1px 0 #F0C460,
+        var(--rayslead-form-focus-ring),
+        0 5px 12px rgba(0, 0, 0, .40) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid #F0C460;
+    outline-offset: 2px;
+}
+
+
+/* 15.11 — Checkbox */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 17px;
+
+    width: 17px;
+    height: 17px;
+
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 3px;
+
+    background: var(--rayslead-form-choice-bg);
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #FFE7A5;
+
+    background: #B267ED;
+
+    box-shadow: 0 0 0 2px rgba(240, 196, 96, .20);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #190F2D;
+
+    font-size: 0.6875rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+
+/* 15.12 — Radio */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 17px;
+
+    width: 17px;
+    height: 17px;
+
+    margin: 0;
+
+    border: var(--rayslead-form-choice-border);
+    border-radius: 50%;
+
+    background: #382052;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #FFE7A5;
+
+    background: #E64FB0;
+
+    box-shadow:
+        inset 0 0 0 4px #25143E,
+        0 0 0 2px rgba(240, 196, 96, .23);
+}
+
+
+/* 15.13 — Choice rows */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 7px;
+
+    min-height: 22px;
+
+    color: #F8ECFF !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+    display: inline;
+
+    margin: 0;
+
+    cursor: pointer;
+}
+
+
+/* 15.14 — Toggle */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 44px;
+    height: 22px;
+
+    padding: 2px;
+
+    border: 1px solid #B267ED;
+    border-radius: 12px;
+
+    background: #382052;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    width: 16px;
+    height: 16px;
+
+    border-radius: 50%;
+
+    background: #D6C1E8;
+
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .40);
+
+    transition:
+        transform 150ms ease,
+        background 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"] {
+    border-color: #F0C460;
+    background: #9449D2;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"]::after {
+    transform: translateX(21px);
+    background: #F0C460;
+}
+
+
+/* 15.15 — File input */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 6px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 5px;
+
+    background: var(--rayslead-form-upload-bg);
+
+    color: #F8ECFF;
+
+    font-family: var(--ramf-body);
+    font-size: 0.625rem;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 8px;
+
+    padding: 6px 10px;
+
+    border: 1px solid #F0C460;
+    border-radius: 4px;
+
+    background: #542A76;
+    color: #FFE7A5;
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* 15.16 — Drop zone */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .file-drop-zone {
+    position: relative;
+
+    padding: 12px;
+
+    border: var(--rayslead-form-upload-border);
+    border-radius: 7px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0,
+            rgba(178, 103, 237, 0.9),
+            transparent 70%
+        ),
+        linear-gradient(135deg, #382052, #190F2D);
+
+    color: #F8ECFF;
+
+    text-align: center;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .file-drop-zone::before {
+    content: "⇧";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    margin: 0 auto 4px;
+
+    border: 1px solid #F0C460;
+    border-radius: 8px 2px 8px 2px;
+
+    background: #9449D2;
+    color: #FFFFFF;
+
+    font-size: 1.1875rem;
+    font-weight: 700;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: #F0C460;
+
+    background: #4A286C;
+
+    box-shadow: var(--rayslead-form-focus-ring);
+}
+
+
+/* 15.17 — Range */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    height: 19px;
+
+    margin: 0;
+
+    background: transparent;
+
+    accent-color: #B267ED;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+    height: 5px;
+
+    border: 1px solid #B267ED;
+    border-radius: 3px;
+
+    background: linear-gradient(90deg, #6E30AB, #E64FB0, #F0C460);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 15px;
+    height: 15px;
+
+    margin-top: -6px;
+
+    border: 2px solid #FFE7A5;
+    border-radius: 4px;
+
+    background: #E64FB0;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .43);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+    height: 5px;
+
+    border: 1px solid #B267ED;
+    border-radius: 3px;
+
+    background: #6E30AB;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-progress {
+    height: 5px;
+    border-radius: 3px;
+    background: #E64FB0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+
+    border: 2px solid #FFE7A5;
+    border-radius: 4px;
+
+    background: #9449D2;
+}
+
+
+/* 15.18 — Color input */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 44px;
+    height: 34px;
+
+    padding: 2px;
+
+    border: 1px solid #B267ED;
+    border-radius: 5px;
+
+    background: #382052;
+
+    cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 2px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="color"]::-webkit-color-swatch {
+    border: 0;
+    border-radius: 3px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="color"]::-moz-color-swatch {
+    border: 0;
+    border-radius: 3px;
+}
+
+
+/* 15.19 — Date and time */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="time"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="week"] {
+    color: #F8ECFF !important;
+    color-scheme: dark;
+}
+
+
+/* 15.20 — Readonly */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area textarea[readonly] {
+    background: #332842 !important;
+    cursor: default;
+}
+
+
+/* 15.21 — Disabled */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area :disabled {
+    background: var(--rayslead-form-disabled-bg) !important;
+    color: var(--rayslead-form-disabled-text) !important;
+
+    cursor: not-allowed;
+    opacity: .78;
+}
+
+
+/* 15.22 — Autofill */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #F8ECFF;
+
+    caret-color: #F8ECFF;
+
+    -webkit-box-shadow:
+        0 0 0 1000px #392052 inset;
+}
+
+
+/* 15.23 — Help text */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-help-color);
+
+    font-family: var(--ramf-body);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.3;
+}
+
+
+/* 15.24 — Prefix / suffix */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 34px;
+
+    padding: 0 8px;
+
+    border: 1px solid #F0C460;
+    border-radius: 4px;
+
+    background: #6E30AB;
+    color: #FFE7A5;
+
+    font-family: var(--ramf-mono);
+    font-size: 0.5625rem;
+    font-weight: 700;
+}
+
+
+/* 15.25 — Fieldset / legend */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 10px 0;
+
+    border: 0;
+    border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 6px;
+    padding: 0 10px 0 0;
+
+    color: #FFE7A5;
+
+    font-family: var(--ramf-ui);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+
+/* 15.26 — Form rows */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 5px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* 15.27 — Choice buttons */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+
+    padding: 5px 10px;
+
+    border: 1px solid rgba(178, 103, 237, .83);
+    border-radius: 8px 2px 8px 2px;
+
+    background: linear-gradient(135deg, #4A286C, #190F2D);
+    color: #F8ECFF;
+
+    font-family: var(--ramf-ui);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.2;
+
+    cursor: pointer;
+
+    transition:
+        border-color 140ms ease,
+        background 140ms ease,
+        box-shadow 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .button-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .image-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .icon-choice:hover {
+    border-color: #F0C460;
+
+    box-shadow: 0 5px 11px rgba(0, 0, 0, .40);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: #F0C460;
+
+    background: #9449D2;
+    color: #FFFFFF;
+
+    box-shadow: inset 0 -2px 0 #E64FB0;
+}
+
+
+/* 15.28 — Form submit */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 39px;
+
+    padding: 7px 21px;
+
+    border: var(--rayslead-form-submit-border) !important;
+    border-radius: var(--rayslead-form-submit-radius);
+
+    background: var(--rayslead-form-submit-bg) !important;
+
+    color: var(--rayslead-form-submit-text) !important;
+
+    font-family: var(--ramf-ui);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: .075em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    box-shadow: var(--rayslead-form-submit-shadow);
+
+    transition:
+        transform 140ms ease,
+        filter 140ms ease,
+        box-shadow 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+    transform: translateY(-1px);
+
+    filter: saturate(1.16) brightness(1.09);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .36),
+        0 4px 0 #59258A,
+        0 12px 23px rgba(0, 0, 0, .53);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+    outline: 2px solid #F0C460;
+    outline-offset: 3px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+    cursor: wait;
+}
+
+
+/* 15.29 — Reset / repeater buttons */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    min-height: 31px;
+
+    padding: 5px 11px;
+
+    border: 1px solid #B267ED;
+    border-radius: 4px;
+
+    background: #382052;
+    color: #FFE7A5;
+
+    font-family: var(--ramf-ui);
+    font-size: 0.5625rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* 15.30 — Validation */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: var(--rayslead-form-error) !important;
+
+    box-shadow:
+        inset 3px 0 0 var(--rayslead-form-error),
+        0 0 0 2px var(--rayslead-form-error-bg) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: var(--rayslead-form-success) !important;
+
+    box-shadow:
+        inset 3px 0 0 var(--rayslead-form-success),
+        0 0 0 2px var(--rayslead-form-success-bg) !important;
+}
+
+
+/* 15.31 — Field messages */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-error);
+
+    font-family: var(--ramf-body);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 2px;
+
+    color: var(--rayslead-form-success);
+
+    font-family: var(--ramf-body);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+
+/* 15.32 — Form messages */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 8px 11px;
+
+    border-radius: 5px;
+
+    font-family: var(--ramf-body);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid rgba(183, 255, 228, .65);
+    border-left: 3px solid #44CF9E;
+
+    background: var(--rayslead-form-success-bg);
+    color: var(--rayslead-form-success);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid rgba(255, 155, 207, .65);
+    border-left: 3px solid #E64FB0;
+
+    background: var(--rayslead-form-error-bg);
+    color: var(--rayslead-form-error);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid rgba(240, 196, 96, .70);
+    border-left: 3px solid #F0C460;
+
+    background: rgba(240, 196, 96, 0.9);
+    color: var(--rayslead-form-warning);
+}
+
+
+/* 15.33 — Loading */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: .64;
+    pointer-events: none;
+}
+
+
+/* 15.34 — Rating */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rating-stars {
+    color: #F0C460;
+
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rating .is-inactive,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #A68FB7;
+}
+
+
+/* 15.35 — Signature pad */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 102px;
+
+    border: var(--rayslead-form-field-border);
+    border-radius: 5px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 23px,
+            rgba(178, 103, 237, 0.9) 23px 24px
+        ),
+        linear-gradient(145deg, #392052, #190F2D);
+
+    box-shadow: inset 0 -3px 0 #E64FB0;
+}
+
+
+/* 15.36 — CAPTCHA */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    margin: 4px 0;
+
+    max-width: 100%;
+    overflow: hidden;
+}
+
+
+/* 15.37 — Conditional fields */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+
+/* 15.38 — Repeater row */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 9px;
+
+    border: 1px solid var(--rayslead-form-section-border);
+    border-left: 3px solid #E64FB0;
+    border-radius: 5px;
+
+    background: linear-gradient(125deg, #392052, #190F2D);
+}
+
+
+/* 15.39 — Numeric scale / Likert */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 4px;
+}
+
+
+/* 15.40 — Upload metadata */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .file-name,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .upload-status {
+    color: var(--rayslead-form-help-color);
+
+    font-family: var(--ramf-mono);
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.3;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+
+    padding: 3px 8px;
+
+    border: 1px solid rgba(255, 155, 207, .75);
+    border-radius: 4px;
+
+    background: var(--rayslead-form-error-bg);
+    color: var(--rayslead-form-error);
+
+    font-family: var(--ramf-body);
+    font-size: 0.5625rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* 15.41 — Input group */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+
+/* 15.42 — OTP */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 4px;
+
+    max-width: 306px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 3px;
+    padding-left: 3px;
+
+    text-align: center;
+
+    font-family: var(--ramf-mono);
+    font-weight: 700;
+}
+
+
+/* =====================================================================
+   16. CTA BASE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__cta {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+
+    padding: 9px 65px;
+
+    font-family: var(--ramf-ui);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: .085em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        transform 150ms ease,
+        filter 150ms ease,
+        box-shadow 150ms ease;
+}
+
+
+/* =====================================================================
+   17. PRIMARY CTA — MIDNIGHT FIREWORK INVITATION
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__cta--primary {
+    overflow: hidden;
+
+    border: 1px solid #F0C460;
+    border-radius: 11px 2px 11px 2px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #6E30AB,
+            #9449D2 35%,
+            #B267ED 63%,
+            #E64FB0
+        );
+
+    color: #FFFFFF;
+
+    text-shadow: 0 1px 3px rgba(25, 15, 45, .45);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .29),
+        inset 0 -2px 0 rgba(42, 11, 80, .36),
+        0 4px 0 #59258A,
+        0 12px 25px rgba(0, 0, 0, .52);
+}
+
+
+/* Fixed left firework icon compartment */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__cta--primary::before {
+    content: "✷";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 100%;
+
+    border-right: 1px solid #F0C460;
+    border-radius: 9px 0 0 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(255, 231, 165, .26),
+            transparent 65%
+        ),
+        #57258B;
+
+    color: #FFE7A5;
+
+    font-size: 1.4375rem;
+    line-height: 1;
+
+    text-shadow: 0 0 7px rgba(240, 196, 96, .55);
+}
+
+
+/* Fixed right midnight arrow compartment */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__cta--primary::after {
+    content: "➜";
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 100%;
+
+    border-left: 1px solid #F0C460;
+    border-radius: 0 0 9px 0;
+
+    background: var(--ramf-metal);
+
+    color: #382052;
+
+    font-family: var(--ramf-body);
+    font-size: 1.1875rem;
+    font-weight: 700;
+
+    transition:
+        background 150ms ease,
+        color 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__cta:hover {
+    transform: translateY(-1px);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__cta--primary:hover {
+    filter: saturate(1.18) brightness(1.09);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .35),
+        0 5px 0 #59258A,
+        0 16px 30px rgba(0, 0, 0, .57),
+        0 0 18px rgba(178, 103, 237, .30);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__cta--primary:hover::after {
+    background: #FFE7A5;
+    color: #190F2D;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__cta:active {
+    transform: translateY(3px);
+
+    box-shadow:
+        0 1px 0 #59258A,
+        0 5px 11px rgba(0, 0, 0, .42);
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__cta:focus-visible {
+    outline: 2px solid #F0C460;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================================
+   18. FINE PRINT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 0;
+    padding: 5px 0 0 17px;
+
+    color: #D6C1E8;
+
+    font-family: var(--ramf-body);
+    font-size: var(--rayslead-theme-fine-print-size);
+    line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__fine-print::before {
+    content: "✦";
+
+    position: absolute;
+
+    top: 7px;
+    left: 0;
+
+    color: #F0C460;
+    font-size: 0.625rem;
+}
+
+
+/* =====================================================================
+   19. CLOSE CONTROL
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 5;
+
+    top: 13px;
+    right: 13px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 31px;
+    height: 31px;
+
+    padding: 0;
+
+    border: 1px solid #F0C460;
+    border-radius: 9px 2px 9px 2px;
+
+    background: linear-gradient(135deg, #4A286C, #190F2D);
+
+    color: #FFE7A5;
+
+    font-family: var(--ramf-body);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 0 0 3px #190F2D,
+        0 5px 12px rgba(0, 0, 0, .44);
+
+    transition:
+        background 140ms ease,
+        color 140ms ease,
+        border-color 140ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__close:hover {
+    border-color: #FFE7A5;
+
+    background: #E64FB0;
+    color: #FFFFFF;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid #F0C460;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================================
+   20. SUCCESS / ERROR
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-success,
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-error {
+    padding: 9px 12px;
+
+    border-radius: 5px;
+
+    font-family: var(--ramf-body);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-success {
+    border: 1px solid rgba(183, 255, 228, .65);
+    border-left: 3px solid #44CF9E;
+
+    background: var(--rayslead-form-success-bg);
+    color: #B7FFE4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-error {
+    border: 1px solid rgba(255, 155, 207, .65);
+    border-left: 3px solid #E64FB0;
+
+    background: var(--rayslead-form-error-bg);
+    color: #FF9BCF;
+}
+
+
+/* =====================================================================
+   21. COMPATIBILITY
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__body p {
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__body p:first-child {
+    margin-top: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================================================
+   22. FORM RESPONSIVE — MAX 560PX
+   ===================================================================== */
+
+@media (max-width: 560px) {
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area .form-row,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 190px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area .numeric-scale,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area .likert {
+        gap: 3px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area select,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 36px;
+        padding: 6px 10px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area textarea {
+        min-height: 66px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area button[type="submit"],
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area input[type="submit"] {
+        min-height: 37px;
+    }
+}
+
+
+/* =====================================================================
+   23. TABLET — MAX 782PX
+   ===================================================================== */
+
+@media (max-width: 782px) {
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] {
+        --rayslead-theme-headline-size:
+            clamp(1.5625rem, 5vw, 2.1875rem);
+
+        --rayslead-theme-offer-size:
+            clamp(1.375rem, 4.2vw, 1.875rem);
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"].rayslead-campaign--popup
+    .rayslead-campaign__inner {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+
+        margin: 12px auto;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__content {
+        gap: 11px;
+        padding: 48px 27px 31px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__content::after {
+        width: 95px;
+        height: 95px;
+
+        opacity: .40;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__cta {
+        width: 100%;
+    }
+}
+
+
+/* =====================================================================
+   24. MOBILE — MAX 480PX
+   ===================================================================== */
+
+@media (max-width: 480px) {
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] {
+        --rayslead-theme-font-size: 0.8125rem;
+        --rayslead-theme-eyebrow-size: 0.5em;
+
+        --rayslead-theme-headline-size:
+            clamp(1.4375rem, 6.2vw, 1.875rem);
+
+        --rayslead-theme-body-size: 0.75em;
+        --rayslead-theme-feature-size: 0.625em;
+
+        --rayslead-theme-offer-size:
+            clamp(1.3125rem, 5.6vw, 1.75rem);
+
+        --rayslead-theme-coupon-size: 0.6875em;
+        --rayslead-theme-field-size: 0.75em;
+        --rayslead-theme-cta-size: 0.625em;
+        --rayslead-theme-fine-print-size: 0.5625em;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__inner {
+        border-radius: 2px 12px 2px 12px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__inner::before {
+        top: -74px;
+        right: -86px;
+
+        width: 250px;
+        height: 250px;
+
+        opacity: .43;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__inner::after {
+        width: 240px;
+        height: 240px;
+
+        opacity: .37;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__content {
+        gap: 10px;
+        padding: 46px 16px 25px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__content::after {
+        top: 14px;
+        right: 13px;
+
+        width: 74px;
+        height: 74px;
+
+        font-size: 0.625rem;
+        opacity: .30;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__eyebrow {
+        min-height: 25px;
+        padding: 4px 10px 4px 38px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__eyebrow::before {
+        width: 29px;
+        font-size: 1rem;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__headline {
+        max-width: 100%;
+        padding-bottom: 23px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__body {
+        padding: 10px 11px;
+        line-height: 1.45;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__features {
+        grid-template-columns: 1fr;
+
+        gap: 4px;
+        padding-top: 18px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__feature {
+        min-height: 32px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__feature::before {
+        flex-basis: 23px;
+
+        width: 23px;
+        height: 22px;
+
+        font-size: 0.8125rem;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__media {
+        padding: 5px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__offer {
+	gap: 0;
+	padding: 10px;
+}
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__coupon::before {
+        flex-basis: 42px;
+
+        width: 42px;
+        font-size: 1.25rem;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__coupon-code {
+        padding: 19px 9px 7px 10px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__coupon::after {
+        top: 6px;
+        right: 8px;
+
+        font-size: 0.375rem;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__cta {
+        min-height: 43px;
+        padding: 8px 51px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__cta--primary::before,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__cta--primary::after {
+        width: 40px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__close {
+        top: 8px;
+        right: 8px;
+
+        width: 28px;
+        height: 28px;
+    }
+}
+
+
+/* =====================================================================
+   25. VERY SMALL MOBILE — MAX 360PX
+   ===================================================================== */
+
+@media (max-width: 360px) {
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] {
+        --rayslead-theme-headline-size: 1.4375rem;
+        --rayslead-theme-offer-size: 1.3125rem;
+        --rayslead-theme-feature-size: 0.5625em;
+        --rayslead-theme-cta-size: 0.5625em;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__content {
+        gap: 9px;
+        padding: 43px 12px 21px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__feature {
+        gap: 6px;
+        padding-right: 8px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__offer {
+	gap: 0;
+	padding: 8px;
+}
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__cta {
+        min-height: 42px;
+
+        padding-right: 43px;
+        padding-left: 43px;
+
+        letter-spacing: .035em;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__cta--primary::before,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__cta--primary::after {
+        width: 34px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__media::before,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__media::after {
+        padding: 5px 6px;
+        font-size: 0.375rem;
+    }
+}
+
+
+/* =====================================================================
+   26. HIGH CONTRAST
+   ===================================================================== */
+
+@media (prefers-contrast: more) {
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] {
+        --rayslead-form-label-color: #FFFFFF;
+        --rayslead-form-help-color: #FFFFFF;
+        --rayslead-form-field-placeholder: #F8ECFF;
+
+        --rayslead-form-field-border:
+            2px solid #F0C460;
+
+        --rayslead-form-choice-border:
+            2px solid #F0C460;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__inner {
+        border: 2px solid #F0C460;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__headline,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__body,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__feature {
+        color: #FFFFFF;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__feature,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__offer,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__coupon {
+        border-width: 2px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__cta--primary {
+        border-width: 2px;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area :focus-visible {
+        outline: 3px solid #F0C460;
+        outline-offset: 3px;
+    }
+}
+
+
+/* =====================================================================
+   27. REDUCED MOTION
+   ===================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] *,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] *::before,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__feature:hover,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__cta:hover,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__cta:active,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area button[type="submit"]:hover,
+
+    .rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"]
+    .rayslead-campaign__form-area input[type="submit"]:hover {
+        transform: none !important;
+    }
+}
+
+
+/* =====================================================================
+   END — ROYAL AMETHYST MIDNIGHT FIREWORKS
+   ===================================================================== */
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="royal-amethyst-midnight-fireworks"] .rayslead-campaign__form-area {
+	background-color: rgba(80, 43, 109, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

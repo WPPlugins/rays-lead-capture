@@ -1,0 +1,2628 @@
+
+/* ==========================================================================
+   RAYSLEAD THEME 19 — ALPINE CRANBERRY HOLIDAY CHALET
+   ==========================================================================
+   Slug: alpine-cranberry-holiday-chalet
+   Direction: Classic / Cozy / Premium / Light
+
+   Inspiration:
+   Snow-covered alpine cabins, cranberry-red winter berries, forest-green
+   garlands, rustic holiday markets, warm fireplaces, chalet hospitality,
+   hand-wrapped seasonal gifts and traditional winter celebrations.
+
+   OFFICIAL PALETTE
+   Alpine Cranberry       #D83F53
+   Winter Berry Red       #F15B68
+   Festive Pomegranate    #B92B43
+   Alpine Forest Green    #228C65
+   Warm Fireplace Gold    #EFB94D
+   Alpine Snow Cream      #FFF7E9
+
+   Visual language:
+   - Chalet-style cream stationery with crimson enamel detailing
+   - CSS-only timber-grain pinstripes and alpine roofline accents
+   - Snowfall dots, evergreen garland motifs and berry clusters
+   - Warm fireplace-gold trims and holiday market ticket details
+   - Traditional Georgia headings with light editorial proportions
+   - Compact forest-green gift-list features with separate icon cells
+   - Snow-window media frame and cranberry offer ribbon
+   - Perforated gift-voucher coupon
+   - Comprehensive compact form system
+   - Accessible focus, validation and responsive layouts
+
+   Implementation:
+   CSS only. No SVG, external graphics, image assets, imported fonts,
+   icon libraries or canvas. Decorative effects use CSS and Unicode.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. PALETTE AND DESIGN TOKENS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] {
+	--rayslead-theme-micro-size: 0.5625em;
+    --alpine-cranberry: #D83F53;
+    --winter-berry: #F15B68;
+    --festive-pomegranate: #B92B43;
+    --alpine-forest: #228C65;
+    --fireplace-gold: #EFB94D;
+    --alpine-cream: #FFF7E9;
+
+    --chalet-white: #FFFFFF;
+    --snow-white: #FFFEFA;
+    --snow-warm: #FFFBEF;
+    --berry-mist: #FFE8E7;
+    --berry-soft: #FFD5D5;
+    --forest-mist: #E6F7EE;
+    --gold-mist: #FFF0C9;
+
+    --cranberry-ink: #752436;
+    --forest-ink: #155C44;
+    --gold-ink: #775016;
+    --warm-copy: #76584D;
+    --wood-ink: #835D48;
+
+    --rayslead-theme-font:
+        "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+
+    --rayslead-theme-heading-font:
+        Georgia, "Palatino Linotype", "Book Antiqua", serif;
+
+    --rayslead-theme-display-font:
+        "Franklin Gothic Medium", "Trebuchet MS", Arial, sans-serif;
+
+    --rayslead-theme-mono-font:
+        "Lucida Console", "Courier New", monospace;
+
+    --rayslead-theme-font-size: 1rem;
+    --rayslead-theme-eyebrow-size: 0.75em;
+    --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+    --rayslead-theme-body-size: 1em;
+    --rayslead-theme-feature-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+    --rayslead-theme-coupon-size: 0.875em;
+    --rayslead-theme-field-size: 1em;
+    --rayslead-theme-cta-size: 0.875em;
+    --rayslead-theme-fine-print-size: 0.75em;
+
+    --rayslead-theme-bg: #FFF7E9;
+    --rayslead-theme-text: #752436;
+    --rayslead-theme-primary: #D83F53;
+    --rayslead-theme-accent: #228C65;
+    --rayslead-theme-error: #B92B43;
+    --rayslead-theme-success: #155C44;
+
+    --rayslead-theme-field-background: #FFFFFF;
+    --rayslead-theme-field-text: #752436;
+    --rayslead-theme-field-border: #E9ADA8;
+    --rayslead-theme-cta-background: #B92B43;
+    --rayslead-theme-cta-text: #FFFFFF;
+
+    /* Extended RAYSLEAD form variables */
+
+    --rayslead-form-label-color: #752436;
+    --rayslead-form-label-size: 0.8125em;
+    --rayslead-form-label-weight: 600;
+    --rayslead-form-help-color: #76584D;
+    --rayslead-form-help-size: 0.75em;
+    --rayslead-form-required-color: #B92B43;
+
+    --rayslead-form-field-bg: #FFFFFF;
+    --rayslead-form-field-text: #752436;
+    --rayslead-form-field-placeholder: #A3817D;
+    --rayslead-form-field-border: 1px solid #E9ADA8;
+    --rayslead-form-field-radius: 5px;
+    --rayslead-form-field-shadow:
+        inset 0 1px 0 #FFFFFF,
+        0 2px 7px rgba(185, 43, 67, 0.045);
+
+    --rayslead-form-hover-border: #D83F53;
+    --rayslead-form-focus-border: #228C65;
+    --rayslead-form-focus-ring:
+        0 0 0 3px rgba(34, 140, 101, 0.17);
+
+    --rayslead-form-choice-bg: #FFFFFF;
+    --rayslead-form-choice-border: #D83F53;
+    --rayslead-form-choice-active: #228C65;
+    --rayslead-form-choice-check: #FFFFFF;
+
+    --rayslead-form-disabled-bg: #F5EBE1;
+    --rayslead-form-disabled-text: #9D8A7E;
+
+    --rayslead-form-error: #B92B43;
+    --rayslead-form-error-bg: #FFE8E7;
+    --rayslead-form-success: #155C44;
+    --rayslead-form-success-bg: #E6F7EE;
+    --rayslead-form-warning: #775016;
+
+    --rayslead-form-submit-bg: #B92B43;
+    --rayslead-form-submit-text: #FFFFFF;
+    --rayslead-form-submit-border: 1px solid #922036;
+    --rayslead-form-submit-radius: 6px;
+    --rayslead-form-submit-shadow:
+        0 8px 18px rgba(185, 43, 67, 0.19);
+
+    --rayslead-form-upload-bg: #FFFEFA;
+    --rayslead-form-upload-border: 1px dashed #D83F53;
+    --rayslead-form-section-border: rgba(185, 43, 67, 0.22);
+
+    background: var(--alpine-cream);
+    color: var(--cranberry-ink);
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-font-size);
+
+    color-scheme: light;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] *,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] *::before,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] *::after {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================================
+   02. CHALET STATIONERY SHELL
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__inner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid #B92B43;
+    border-radius: 12px;
+
+    background:
+        radial-gradient(
+            circle at 7% 15%,
+            rgba(255, 255, 255, 0.98) 0 2px,
+            transparent 3px
+        ),
+        radial-gradient(
+            circle at 19% 34%,
+            rgba(255, 255, 255, 0.95) 0 2px,
+            transparent 3px
+        ),
+        radial-gradient(
+            circle at 81% 12%,
+            rgba(255, 255, 255, 0.95) 0 2px,
+            transparent 3px
+        ),
+        radial-gradient(
+            circle at 92% 61%,
+            rgba(255, 255, 255, 0.92) 0 2px,
+            transparent 3px
+        ),
+        radial-gradient(
+            ellipse at 94% 0%,
+            rgba(34, 140, 101, 0.13),
+            transparent 36%
+        ),
+        radial-gradient(
+            ellipse at 3% 100%,
+            rgba(239, 185, 77, 0.18),
+            transparent 42%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 27px,
+            rgba(131, 93, 72, 0.027) 27px 28px
+        ),
+        linear-gradient(
+            135deg,
+            #FFFEFA,
+            #FFF7E9 65%,
+            #FFF0DE
+        );
+
+    box-shadow:
+        0 24px 60px rgba(117, 36, 54, 0.15),
+        0 5px 14px rgba(185, 43, 67, 0.09),
+        inset 0 0 0 5px #FFFEFA,
+        inset 0 0 0 6px rgba(185, 43, 67, 0.19);
+}
+
+/* Cranberry enamel and fireplace-gold roofline */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    top: 0;
+    right: 0;
+    left: 0;
+
+    height: 15px;
+
+    border-bottom: 2px solid #EFB94D;
+
+    background:
+        repeating-linear-gradient(
+            120deg,
+            transparent 0 20px,
+
+            rgba(255, 255, 255, 0.21) 20px 23px,
+            transparent 23px 43px
+        ),
+        linear-gradient(
+            90deg,
+            #B92B43,
+            #D83F53 30%,
+            #F15B68 51%,
+            #D83F53 74%,
+            #B92B43
+        );
+
+    pointer-events: none;
+}
+
+/* Evergreen hanging ornament and cranberry berries */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__inner::after {
+    content: "✦";
+
+    position: absolute;
+    z-index: 0;
+
+    top: 68px;
+    right: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 69px;
+    height: 69px;
+
+    border: 2px solid #228C65;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 25% 23%,
+            #F15B68 0 7px,
+            transparent 8px
+        ),
+        radial-gradient(
+            circle at 75% 70%,
+            #D83F53 0 7px,
+            transparent 8px
+        ),
+        radial-gradient(
+            circle at 77% 20%,
+            #EFB94D 0 4px,
+            transparent 5px
+        ),
+        radial-gradient(
+            circle at 20% 78%,
+            #EFB94D 0 4px,
+            transparent 5px
+        ),
+        #E6F7EE;
+
+    color: #228C65;
+
+    font-family: var(--rayslead-theme-heading-font);
+    font-size: 1.6875rem;
+    font-weight: 400;
+
+    box-shadow:
+        0 -13px 0 -10px #228C65,
+        0 -20px 0 -18px #EFB94D,
+        0 6px 17px rgba(34, 140, 101, 0.15);
+
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   03. POPUP AND INLINE MODES
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+    width: min(94vw, 900px);
+    max-height: min(92vh, 960px);
+
+    margin: 4vh auto;
+
+    overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+}
+
+
+/* ==========================================================================
+   04. CONTENT AND HOLIDAY MARKET HEADER
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__content {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 55px 46px 43px;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__content::before {
+    content: "✳  ALPINE HOLIDAY MARKET  ✳";
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    align-self: flex-start;
+
+    max-width: 100%;
+
+    padding: 8px 14px;
+
+    border: 1px solid #228C65;
+    border-radius: 3px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.06) 0 2px,
+            transparent 2px 8px
+        ),
+        #228C65;
+
+    color: #FFFFFF;
+
+    font-family: var(--rayslead-theme-display-font);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.3;
+
+    letter-spacing: 0.12em;
+
+    box-shadow:
+        0 3px 0 #EFB94D,
+        0 7px 12px rgba(34, 140, 101, 0.12);
+}
+
+
+/* ==========================================================================
+   05. EYEBROW
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 9px;
+
+    align-self: flex-start;
+
+    margin: 0;
+
+    color: #B92B43;
+
+    font-family: var(--rayslead-theme-display-font);
+    font-size: var(--rayslead-theme-eyebrow-size);
+    font-weight: 600;
+    line-height: 1.4;
+
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__eyebrow::before {
+    content: "❄";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 27px;
+
+    width: 27px;
+    height: 27px;
+
+    border: 1px solid #228C65;
+    border-radius: 4px;
+
+    background: #E6F7EE;
+    color: #155C44;
+
+    font-size: 1.0625rem;
+    line-height: 1;
+}
+
+
+/* ==========================================================================
+   06. HEADLINE
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__headline {
+    position: relative;
+
+    max-width: 18em;
+
+    margin: 0;
+    padding-bottom: 19px;
+
+    color: #B92B43;
+
+    font-family: var(--rayslead-theme-heading-font);
+    font-size: var(--rayslead-theme-headline-size);
+    font-weight: 400;
+    line-height: 1.15;
+
+    letter-spacing: -0.034em;
+
+    text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__headline strong {
+    color: #D83F53;
+    font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__headline em {
+    color: #228C65;
+    font-weight: 400;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__headline::after {
+    content: "❄";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 224px;
+    max-width: 100%;
+    height: 13px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #D83F53,
+            #EFB94D 52%,
+            #228C65
+        ) center / 100% 2px no-repeat;
+
+    color: #228C65;
+
+    font-family: var(--rayslead-theme-display-font);
+    font-size: 1.0625rem;
+
+    text-shadow:
+        -3px 0 #FFF7E9,
+        3px 0 #FFF7E9;
+}
+
+
+/* ==========================================================================
+   07. BODY
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__body {
+    max-width: 65ch;
+
+    margin: 0;
+
+    color: #76584D;
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-body-size);
+    font-weight: 400;
+    line-height: 1.68;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__body strong {
+    color: #B92B43;
+    font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__body em {
+    color: #228C65;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__body a {
+    color: #155C44;
+    text-decoration-color: #EFB94D;
+    text-underline-offset: 3px;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__body p {
+    margin: 0 0 0.7em;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__body p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================================
+   08. FEATURES — COMPACT ALPINE GIFT LIST
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 7px 11px;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__feature {
+    display: grid;
+    grid-template-columns: 31px minmax(0, 1fr);
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 40px;
+
+    margin: 0;
+    padding: 4px 10px 4px 4px;
+
+    border: 1px solid #E6C9B6;
+    border-left: 2px solid #228C65;
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #FFFFFF,
+            #FFFBEF
+        );
+
+    color: #752436;
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-feature-size);
+    font-weight: 500;
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+
+    box-shadow:
+        0 2px 8px rgba(117, 36, 54, 0.05),
+        inset 0 1px 0 #FFFFFF;
+
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__feature::before {
+    content: "✦";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 31px;
+    height: 31px;
+
+    border: 1px solid #228C65;
+    border-radius: 3px;
+
+    background: #E6F7EE;
+    color: #155C44;
+
+    font-size: 0.9375rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__feature:nth-child(4n + 2)::before {
+    content: "❄";
+
+    border-color: #D83F53;
+
+    background: #FFE8E7;
+    color: #B92B43;
+
+    font-size: 1.0625rem;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__feature:nth-child(4n + 3)::before {
+    content: "✓";
+
+    border-color: #D4A13B;
+
+    background: #FFF0C9;
+    color: #775016;
+
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__feature:nth-child(4n + 4)::before {
+    content: "✧";
+
+    border-color: #D83F53;
+
+    background: #FFD5D5;
+    color: #B92B43;
+
+    font-family: var(--rayslead-theme-heading-font);
+    font-size: 1.375rem;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__feature:hover {
+    transform: translateY(-1px);
+
+    border-color: #228C65;
+
+    box-shadow: 0 5px 13px rgba(34, 140, 101, 0.11);
+}
+
+
+/* ==========================================================================
+   09. MEDIA — SNOWY CHALET WINDOW
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__media {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+
+    padding: 9px;
+
+    overflow: hidden;
+
+    border: 2px solid #228C65;
+    border-radius: 11px 11px 5px 5px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #228C65 0 19px,
+            #155C44 19px 21px,
+            #228C65 21px 40px
+        );
+
+    box-shadow:
+        0 0 0 4px #FFF7E9,
+        0 0 0 5px rgba(34, 140, 101, 0.28),
+        0 12px 24px rgba(34, 140, 101, 0.13);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__media::before {
+    content: "❄  CHALET HOLIDAY COLLECTION";
+
+    position: absolute;
+    z-index: 3;
+
+    top: 18px;
+    left: 18px;
+
+    max-width: calc(100% - 100px);
+
+    padding: 8px 11px;
+
+    border: 1px solid #EFB94D;
+    border-radius: 3px;
+
+    background: rgba(255, 247, 233, 0.97);
+    color: #B92B43;
+
+    font-family: var(--rayslead-theme-display-font);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.3;
+
+    letter-spacing: 0.07em;
+
+    box-shadow: 0 4px 11px rgba(117, 36, 54, 0.13);
+
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__media::after {
+    content: "✦";
+
+    position: absolute;
+    z-index: 3;
+
+    right: 18px;
+    bottom: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 49px;
+    height: 49px;
+
+    border: 2px solid #FFF7E9;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 30% 24%,
+            #F15B68,
+            #D83F53 55%,
+            #B92B43
+        );
+
+    color: #FFF7E9;
+
+    font-size: 1.5rem;
+
+    box-shadow:
+        0 0 0 2px #EFB94D,
+        0 5px 13px rgba(117, 36, 54, 0.17);
+
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border: 3px solid #FFFEFA;
+    border-radius: 5px;
+}
+
+
+/* ==========================================================================
+   10. OFFER — CRANBERRY FIREPLACE RIBBON
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 13px 17px 13px 12px;
+	overflow: hidden;
+	border: 1px solid #B92B43;
+	border-bottom: 4px solid #EFB94D;
+	border-radius: 7px;
+	background: repeating-linear-gradient(
+            125deg,
+            rgba(255, 255, 255, 0.9) 0 2px,
+            transparent 2px 19px
+        ),
+        linear-gradient(
+            115deg,
+            #B92B43,
+            #D83F53 55%,
+            #F15B68
+        );
+	box-shadow: 0 9px 21px rgba(185, 43, 67, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: #FFFFFF;
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.13;
+	letter-spacing: -0.035em;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: normal;
+	text-shadow: 0 2px 5px rgba(117, 36, 54, 0.12);
+}
+
+
+/* ==========================================================================
+   11. COUPON — PERFORATED HOLIDAY MARKET VOUCHER
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__coupon {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+
+    min-height: 53px;
+
+    overflow: hidden;
+
+    border: 1px dashed #B92B43;
+    border-radius: 5px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 14px,
+            rgba(239, 185, 77, 0.9) 14px 15px
+        ),
+        #FFFEFA;
+
+    box-shadow:
+        inset 0 0 0 3px #FFF7E9,
+        0 3px 10px rgba(117, 36, 54, 0.06);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__coupon::before {
+    content: "✦";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+
+    border-right: 2px dotted #FFF7E9;
+
+    background: #228C65;
+    color: #FFFFFF;
+
+    font-size: 1.375rem;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__coupon-code {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 10px 15px;
+
+    color: #B92B43;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: var(--rayslead-theme-coupon-size);
+    font-weight: 600;
+    line-height: 1.4;
+
+    letter-spacing: 0.085em;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================================
+   12. FORM AREA
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 8px 0;
+}
+
+
+/* ==========================================================================
+   13. FORM SHELL NORMALIZATION
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area form,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rays-contact-form,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rcf-form,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-container,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    box-shadow: none !important;
+}
+
+
+/* ==========================================================================
+   14. FIELD WRAPPERS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-field,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .field,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-group,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rays-form-field,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rcf-field,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 6px;
+
+    background: transparent !important;
+}
+
+
+/* ==========================================================================
+   15. LABELS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rcf-label {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: #752436 !important;
+
+    font-family: var(--rayslead-theme-display-font);
+    font-size: var(--rayslead-form-label-size);
+    font-weight: var(--rayslead-form-label-weight);
+    line-height: 1.4;
+
+    letter-spacing: 0.025em;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .required,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .is-required {
+    color: #B92B43;
+}
+
+
+/* ==========================================================================
+   16. STANDARD INPUTS, SELECTS AND TEXTAREAS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area textarea {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 42px;
+
+    padding: 9px 12px;
+
+    border: 1px solid #E9ADA8 !important;
+    border-left: 3px solid #228C65 !important;
+    border-radius: 5px !important;
+
+    background:
+        linear-gradient(
+            100deg,
+            #FFFFFF,
+            #FFFEFA
+        ) !important;
+
+    color: #752436 !important;
+    -webkit-text-fill-color: #752436;
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-field-size);
+    font-weight: 400;
+    line-height: 1.35;
+
+    caret-color: #228C65;
+
+    box-shadow:
+        inset 0 1px 0 #FFFFFF,
+        0 2px 7px rgba(185, 43, 67, 0.045) !important;
+
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease,
+        background 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="text"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="email"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="tel"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="url"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="search"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="password"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="number"] {
+    color: #752436 !important;
+    -webkit-text-fill-color: #752436;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area textarea::placeholder {
+    color: #A3817D;
+    opacity: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area select {
+    appearance: auto;
+    -webkit-appearance: menulist;
+
+    color-scheme: light;
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area select option {
+    background: #FFFFFF;
+    color: #752436;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area select[multiple] {
+    min-height: 115px;
+    padding: 7px 10px;
+}
+
+
+/* ==========================================================================
+   17. INPUT HOVER AND FOCUS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):hover,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area select:hover,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area textarea:hover {
+    border-color: #D83F53 !important;
+
+    box-shadow:
+        0 4px 11px rgba(185, 43, 67, 0.09) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):focus,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area select:focus,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area textarea:focus {
+    outline: none;
+
+    border-color: #228C65 !important;
+
+    background: #FFFFFF !important;
+
+    box-shadow:
+        0 0 0 3px rgba(34, 140, 101, 0.17),
+        0 4px 12px rgba(34, 140, 101, 0.09) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area :focus-visible {
+    outline: 2px solid #155C44;
+    outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   18. CHECKBOXES
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+
+    border: 1.5px solid #228C65;
+    border-radius: 3px;
+
+    background: #FFFFFF;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+    border-color: #228C65;
+    background: #228C65;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFFFFF;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+
+/* ==========================================================================
+   19. RADIO BUTTONS AND CHOICE ROWS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+
+    border: 1.5px solid #228C65;
+    border-radius: 50%;
+
+    background: #FFFFFF;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+    border-color: #228C65;
+
+    background: #D83F53;
+
+    box-shadow: inset 0 0 0 4px #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .checkbox-option,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .radio-option,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .choice-option,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .consent-field,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .terms-field {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    color: #76584D;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .checkbox-option label,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .radio-option label,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .consent-field label,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .terms-field label {
+    margin-bottom: 0;
+    line-height: 1.45;
+}
+
+
+/* ==========================================================================
+   20. TOGGLE SWITCH
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 46px;
+    height: 25px;
+
+    padding: 2px;
+
+    border: 1px solid #D83F53;
+    border-radius: 30px;
+
+    background: #FFD5D5;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+    content: "";
+
+    width: 19px;
+    height: 19px;
+
+    border: 1px solid #D83F53;
+    border-radius: 50%;
+
+    background: #FFFFFF;
+
+    box-shadow: 0 2px 5px rgba(117, 36, 54, 0.13);
+
+    transition: transform 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"] {
+    border-color: #155C44;
+    background: #228C65;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rayslead-form-toggle[aria-checked="true"]::after {
+    transform: translateX(21px);
+    border-color: #FFFFFF;
+}
+
+
+/* ==========================================================================
+   21. FILE UPLOADS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 7px 9px;
+
+    border: 1px dashed #D83F53;
+    border-radius: 5px;
+
+    background: #FFFEFA;
+    color: #76584D;
+
+    font-family: var(--rayslead-theme-font);
+    font-size: 0.8125rem;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 7px 12px;
+
+    border: 1px solid #228C65;
+    border-radius: 4px;
+
+    background: #E6F7EE;
+    color: #155C44;
+
+    font: inherit;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .file-drop-zone {
+    padding: 16px;
+
+    border: 1px dashed #D83F53;
+    border-radius: 6px;
+
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(239, 185, 77, 0.9) 0 6px,
+            transparent 6px 13px
+        ),
+        #FFFEFA;
+
+    color: #76584D;
+    text-align: center;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+    border-color: #228C65;
+    background-color: #E6F7EE;
+
+    box-shadow: 0 0 0 3px rgba(34, 140, 101, 0.14);
+}
+
+
+/* ==========================================================================
+   22. RANGE INPUT
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    height: 6px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #228C65,
+            #EFB94D 52%,
+            #D83F53
+        );
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 20px;
+    height: 20px;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    background: #B92B43;
+
+    box-shadow: 0 2px 7px rgba(185, 43, 67, 0.22);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    background: #B92B43;
+}
+
+
+/* ==========================================================================
+   23. COLOR, DATE AND TIME INPUTS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="color"] {
+    width: 48px;
+    height: 40px;
+
+    padding: 3px;
+
+    border: 1px solid #D83F53;
+    border-radius: 5px;
+
+    background: #FFFFFF;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="date"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="time"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="month"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="week"] {
+    color-scheme: light;
+    color: #752436 !important;
+}
+
+
+/* ==========================================================================
+   24. READONLY, DISABLED AND AUTOFILL
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[readonly],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area textarea[readonly] {
+    border-style: dashed !important;
+    background: #FFF0C9 !important;
+
+    cursor: default;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area :disabled {
+    background: #F5EBE1 !important;
+
+    color: #9D8A7E !important;
+    -webkit-text-fill-color: #9D8A7E !important;
+
+    cursor: not-allowed;
+    opacity: 0.82;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input:-webkit-autofill,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input:-webkit-autofill:hover,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #752436 !important;
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+
+    caret-color: #228C65;
+}
+
+
+/* ==========================================================================
+   25. HELP TEXT AND INPUT ADDONS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-description {
+    margin-top: 3px;
+
+    color: #76584D;
+
+    font-size: var(--rayslead-form-help-size);
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .input-prefix,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .input-suffix {
+    display: flex;
+    align-items: center;
+
+    padding: 0 10px;
+
+    border: 1px solid #EFB94D;
+    border-radius: 4px;
+
+    background: #FFF0C9;
+    color: #775016;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+
+/* ==========================================================================
+   26. FIELDSETS AND FORM ROWS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: 12px 0;
+
+    border: 0;
+    border-top: 1px solid rgba(185, 43, 67, 0.22);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area legend {
+    margin: 0 0 7px;
+    padding: 0 10px 0 0;
+
+    color: #B92B43;
+
+    font-family: var(--rayslead-theme-heading-font);
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ==========================================================================
+   27. BUTTON, IMAGE AND ICON CHOICES
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .button-choice,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .image-choice,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .icon-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 36px;
+
+    padding: 7px 12px;
+
+    border: 1px solid #E9ADA8;
+    border-radius: 5px;
+
+    background: #FFFFFF;
+    color: #752436;
+
+    font-family: var(--rayslead-theme-display-font);
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+    border-color: #228C65;
+
+    background: #E6F7EE;
+    color: #155C44;
+
+    box-shadow:
+        inset 0 0 0 1px #228C65,
+        0 3px 8px rgba(34, 140, 101, 0.09);
+}
+
+
+/* ==========================================================================
+   28. FORM SUBMIT
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 44px;
+
+    padding: 10px 23px;
+
+    border: 1px solid #922036 !important;
+    border-bottom: 3px solid #EFB94D !important;
+    border-radius: 6px !important;
+
+    background:
+        linear-gradient(
+            115deg,
+            #B92B43,
+            #D83F53 58%,
+            #F15B68
+        ) !important;
+
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+
+    font-family: var(--rayslead-theme-display-font);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+
+    letter-spacing: 0.025em;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 18px rgba(185, 43, 67, 0.19),
+        inset 0 1px 0 rgba(255, 255, 255, 0.19);
+
+    transition:
+        transform 160ms ease,
+        filter 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.04);
+
+    box-shadow:
+        0 12px 23px rgba(185, 43, 67, 0.24);
+}
+
+
+/* ==========================================================================
+   29. RESET AND REPEATER CONTROLS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area button[type="reset"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="reset"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .repeater-add,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .repeater-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 36px;
+
+    padding: 7px 12px;
+
+    border: 1px solid #228C65;
+    border-radius: 5px;
+
+    background: #E6F7EE;
+    color: #155C44;
+
+    font-family: var(--rayslead-theme-font);
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================================================
+   30. VALIDATION STATES
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .is-invalid,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+    border-color: #B92B43 !important;
+
+    box-shadow:
+        0 0 0 3px rgba(185, 43, 67, 0.15) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .is-valid {
+    border-color: #228C65 !important;
+
+    box-shadow:
+        0 0 0 3px rgba(34, 140, 101, 0.15) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .error-message {
+    margin-top: 3px;
+
+    color: #B92B43;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .success-message {
+    margin-top: 3px;
+
+    color: #155C44;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+/* ==========================================================================
+   31. FORM FEEDBACK
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-warning {
+    padding: 10px 12px;
+
+    border-radius: 6px;
+
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-success {
+    border: 1px solid #228C65;
+
+    background: #E6F7EE;
+    color: #155C44;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-error {
+    border: 1px solid #D83F53;
+
+    background: #FFE8E7;
+    color: #B92B43;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .form-warning {
+    border: 1px solid #D4A13B;
+
+    background: #FFF0C9;
+    color: #775016;
+}
+
+
+/* ==========================================================================
+   32. LOADING
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .is-loading {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+    cursor: wait;
+    filter: saturate(0.7);
+}
+
+
+/* ==========================================================================
+   33. RATINGS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rating,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rating-stars {
+    color: #D83F53;
+
+    font-size: 1.375rem;
+    line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rating .is-inactive,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .rating-stars .is-inactive {
+    color: #E9ADA8;
+}
+
+
+/* ==========================================================================
+   34. SIGNATURE AND CAPTCHA
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .signature-pad {
+    min-height: 125px;
+
+    border: 1px solid #E9ADA8;
+    border-radius: 6px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #FFFFFF 0 30px,
+            #FFF0C9 30px 31px
+        );
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .captcha-wrapper {
+    max-width: 100%;
+
+    margin: 5px 0;
+
+    overflow: hidden;
+
+    border: 1px solid #E9ADA8;
+    border-radius: 6px;
+}
+
+
+/* ==========================================================================
+   35. CONDITIONAL FIELDS AND REPEATERS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area [hidden],
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+    display: none !important;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .repeater-row {
+    padding: 10px;
+
+    border: 1px solid #E9ADA8;
+    border-left: 3px solid #228C65;
+    border-radius: 6px;
+
+    background: #FFFFFF;
+}
+
+
+/* ==========================================================================
+   36. NUMERIC AND LIKERT SCALES
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .numeric-scale,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .likert {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+
+/* ==========================================================================
+   37. FILE STATUS
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .file-name,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .upload-status {
+    color: #76584D;
+
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .file-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 10px;
+
+    border: 1px solid #D83F53;
+    border-radius: 4px;
+
+    background: #FFE8E7;
+    color: #B92B43;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================================================
+   38. INPUT GROUPS AND OTP
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .input-group {
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .input-group > input,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .input-group > select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .otp-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 6px;
+
+    max-width: 366px;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__form-area .otp-fields input {
+    min-width: 0;
+
+    padding-right: 4px;
+    padding-left: 4px;
+
+    text-align: center;
+
+    font-family: var(--rayslead-theme-mono-font);
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================================
+   39. CTA BASE
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__cta {
+    position: relative;
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    max-width: 100%;
+    min-height: 50px;
+
+    padding: 11px 24px;
+
+    font-family: var(--rayslead-theme-display-font);
+    font-size: var(--rayslead-theme-cta-size);
+    font-weight: 600;
+    line-height: 1.2;
+
+    letter-spacing: 0.025em;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        filter 160ms ease;
+}
+
+
+/* ==========================================================================
+   40. PRIMARY CTA — CRANBERRY HOLIDAY GIFT
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__cta--primary {
+    padding-right: 78px;
+    padding-left: 25px;
+
+    border: 1px solid #922036;
+    border-bottom: 3px solid #EFB94D;
+    border-radius: 6px;
+
+    background:
+        repeating-linear-gradient(
+            125deg,
+            rgba(255, 255, 255, 0.9) 0 2px,
+            transparent 2px 15px
+        ),
+        linear-gradient(
+            110deg,
+            #B92B43,
+            #D83F53 57%,
+            #F15B68
+        );
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 10px 22px rgba(185, 43, 67, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.19);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__cta--primary::before {
+    content: "";
+
+    position: absolute;
+
+    top: 8px;
+    right: 53px;
+    bottom: 8px;
+
+    width: 1px;
+
+    background: rgba(255, 255, 255, 0.48);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__cta--primary::after {
+    content: "➜";
+
+    position: absolute;
+
+    top: 50%;
+    right: 9px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 34px;
+
+    border: 1px solid #EFB94D;
+    border-radius: 4px;
+
+    background: #FFF0C9;
+    color: #155C44;
+
+    font-size: 1.3125rem;
+    font-weight: 500;
+    line-height: 1;
+
+    transform: translateY(-50%);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__cta--primary:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.04);
+
+    box-shadow:
+        0 14px 27px rgba(185, 43, 67, 0.27);
+}
+
+
+/* ==========================================================================
+   41. SECONDARY CTA
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__cta--secondary {
+    min-height: 44px;
+
+    padding: 9px 21px;
+
+    border: 1px solid #228C65;
+    border-bottom: 3px solid #EFB94D;
+    border-radius: 5px;
+
+    background: #E6F7EE;
+    color: #155C44;
+
+    box-shadow: 0 3px 9px rgba(34, 140, 101, 0.08);
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__cta--secondary:hover {
+    transform: translateY(-1px);
+    background: #FFFFFF;
+}
+
+
+/* ==========================================================================
+   42. CLOSE CONTROL
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__close {
+    position: absolute;
+    z-index: 10;
+
+    top: 25px;
+    right: 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 31px;
+    height: 31px;
+
+    padding: 0;
+
+    border: 1px solid #D83F53;
+    border-radius: 5px;
+
+    background: #FFF7E9;
+    color: #B92B43;
+
+    font-family: var(--rayslead-theme-font);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 3px 9px rgba(185, 43, 67, 0.11),
+        inset 0 0 0 2px #FFFFFF;
+
+    transition:
+        background 160ms ease,
+        color 160ms ease,
+        transform 160ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__close:hover {
+    transform: rotate(6deg);
+
+    background: #B92B43;
+    color: #FFFFFF;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__close:focus-visible {
+    outline: 2px solid #155C44;
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================================
+   43. FINE PRINT
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__fine-print {
+    position: relative;
+
+    margin: 5px 0 0;
+    padding: 19px 0 0;
+
+    border-top: 1px solid rgba(185, 43, 67, 0.32);
+
+    color: #76584D;
+
+    font-family: var(--rayslead-theme-font);
+    font-size: var(--rayslead-theme-fine-print-size);
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__fine-print::before {
+    content: "❄  SEASON'S GREETINGS";
+
+    position: absolute;
+
+    top: -8px;
+    right: 0;
+
+    padding: 0 8px;
+
+    background: #FFF7E9;
+    color: #155C44;
+
+    font-family: var(--rayslead-theme-display-font);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    line-height: 1.3;
+
+    letter-spacing: 0.09em;
+}
+
+
+/* ==========================================================================
+   44. CONTENT SAFETY
+   ========================================================================== */
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__content > * {
+    min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__offer-value,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__coupon-code,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+.rayslead-campaign__fine-print {
+	overflow-wrap: normal;
+}
+
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] [hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================================================
+   45. TABLET — 760PX
+   ========================================================================== */
+
+@media (max-width: 760px) {
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] {
+        --rayslead-theme-headline-size: clamp(2.0625rem, 6vw, 2.75rem);
+        --rayslead-theme-body-size: 1em;
+        --rayslead-theme-feature-size: 0.875em;
+        --rayslead-theme-offer-size: clamp(1.875rem, 6vw, 2.5rem);
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__content {
+        gap: 12px;
+        padding: 49px 31px 36px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__features {
+        grid-template-columns: 1fr;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__inner::after {
+        right: 22px;
+        opacity: 0.45;
+    }
+}
+
+
+/* ==========================================================================
+   46. MOBILE — 560PX
+   ========================================================================== */
+
+@media (max-width: 560px) {
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] {
+        --rayslead-theme-font-size: 1rem;
+        --rayslead-theme-headline-size: clamp(1.875rem, 7.3vw, 2.4375rem);
+        --rayslead-theme-body-size: 1em;
+        --rayslead-theme-feature-size: 0.875em;
+        --rayslead-theme-offer-size: clamp(1.75rem, 7vw, 2.3125rem);
+        --rayslead-theme-field-size: 1em;
+        --rayslead-theme-cta-size: 1em;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__inner {
+        border-radius: 9px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__content {
+        gap: 11px;
+        padding: 49px 21px 30px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__content::before {
+        padding: 7px 10px;
+        font-size: 0.5625rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__feature {
+        min-height: 39px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 11px;
+}
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__coupon {
+        grid-template-columns: 44px minmax(0, 1fr);
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__coupon::before {
+        width: 44px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__close {
+        top: 25px;
+        right: 15px;
+
+        width: 29px;
+        height: 29px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__inner::after {
+        top: 112px;
+        right: 10px;
+
+        width: 44px;
+        height: 44px;
+
+        font-size: 1.25rem;
+        opacity: 0.25;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__form-area textarea {
+        font-size: 1rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__form-area .form-row,
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__form-area .form-row--3 {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__form-area .input-group {
+        flex-wrap: wrap;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__form-area .otp-fields {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 225px;
+    }
+}
+
+
+/* ==========================================================================
+   47. COMPACT MOBILE — 390PX
+   ========================================================================== */
+
+@media (max-width: 390px) {
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] {
+        --rayslead-theme-headline-size: 1.875rem;
+        --rayslead-theme-feature-size: 0.8125em;
+        --rayslead-theme-offer-size: 1.75rem;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__content {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__feature {
+        gap: 8px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__cta--primary {
+        padding-right: 64px;
+        padding-left: 16px;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__form-area .otp-fields {
+        max-width: 210px;
+    }
+}
+
+
+/* ==========================================================================
+   48. ACCESSIBILITY — HIGH CONTRAST
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__inner {
+        border-color: #752436;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__headline,
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__body,
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__feature,
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__fine-print {
+        color: #752436;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__feature,
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__media {
+        border-color: #155C44;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__form-area
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__form-area select,
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__form-area textarea {
+        border-width: 2px !important;
+        border-color: #155C44 !important;
+    }
+
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"]
+    .rayslead-campaign__cta--primary {
+        border-color: #752436;
+    }
+}
+
+
+/* ==========================================================================
+   49. ACCESSIBILITY — REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] *,
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] *::before,
+    .rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] input,
+	.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] select,
+	.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] textarea,
+	.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] button {
+		font-size: 1rem;
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="alpine-cranberry-holiday-chalet"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 255, 255, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

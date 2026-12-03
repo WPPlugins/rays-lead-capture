@@ -1,0 +1,3711 @@
+/* ==========================================================
+   RAYSLEAD — OXBLOOD ASSURANCE GUILD
+   File: oxblood-assurance-guild.css
+   Industry: Finance, Insurance & Accounting
+   Direction: Royal / Warm / Dark
+
+   Design language:
+   Historic assurance certificates, underwriting registers,
+   embossed policy seals, archival copper rules, protection
+   crests and formal brokerage-document detailing.
+
+   All ornamentation is CSS-only.
+   No SVG, external graphics or external fonts.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. THEME TOKENS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+	--assurance-oxblood: #7F2931;
+	--assurance-oxblood-deep: #5D1D25;
+	--assurance-oxblood-bright: #A33A43;
+
+	--guild-copper: #B66032;
+	--guild-copper-dark: #8F4526;
+	--guild-copper-bright: #D47A43;
+
+	--policy-aubergine: #65334C;
+	--policy-aubergine-deep: #472337;
+	--policy-aubergine-bright: #864666;
+
+	--assurance-brass: #E0A935;
+	--assurance-brass-light: #F0C85E;
+	--assurance-brass-dark: #B97E1F;
+
+	--protection-turquoise: #31B6A5;
+	--protection-turquoise-light: #55D5C4;
+	--protection-turquoise-dark: #208C80;
+
+	--guild-claret: #26191D;
+	--guild-claret-soft: #321D24;
+	--guild-claret-raised: #3C222A;
+	--guild-parchment: #F3DFC0;
+	--guild-cream: #FFEBCB;
+
+	--rayslead-theme-bg: var(--guild-claret);
+	--rayslead-theme-text: #F5E5CE;
+	--rayslead-theme-primary: var(--assurance-oxblood);
+	--rayslead-theme-accent: var(--assurance-brass);
+	--rayslead-theme-border: rgba(224, 169, 53, 0.34);
+	--rayslead-theme-success: #42C29C;
+	--rayslead-theme-error: #F06D6A;
+
+	/* Distinct formal-insurance typography */
+	--rayslead-theme-font:
+		"Lucida Bright",
+		"Book Antiqua",
+		Georgia,
+		serif;
+
+	--rayslead-theme-heading-font:
+		"Baskerville",
+		"Palatino Linotype",
+		Palatino,
+		Georgia,
+		serif;
+
+	--rayslead-theme-display-font:
+		"Franklin Gothic Medium",
+		"Arial Narrow",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-ui-font:
+		"Segoe UI",
+		"Helvetica Neue",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-mono-font:
+		"Lucida Console",
+		Monaco,
+		monospace;
+
+	--rayslead-theme-font-size: 1rem;
+	--rayslead-theme-eyebrow-size: 0.75em;
+	--rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+	--rayslead-theme-body-size: 1em;
+	--rayslead-theme-feature-size: 0.8125em;
+	--rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+	--rayslead-theme-coupon-size: 0.875em;
+	--rayslead-theme-field-size: 1em;
+	--rayslead-theme-cta-size: 0.875em;
+	--rayslead-theme-fine-print-size: 0.75em;
+
+	/* Extended form contract */
+	--rayslead-form-label-color: #E8C982;
+	--rayslead-form-label-size: 0.8125em;
+	--rayslead-form-label-weight: 700;
+	--rayslead-form-help-color: #BFA99F;
+	--rayslead-form-help-size: 0.75em;
+	--rayslead-form-required-color: #55D5C4;
+
+	--rayslead-form-field-bg:
+		linear-gradient(
+			180deg,
+			#3A2028 0%,
+			#2D1B22 100%
+		);
+
+	--rayslead-form-field-text: #F8E9D3;
+	--rayslead-form-field-placeholder: #A98D89;
+	--rayslead-form-field-border: 1px solid rgba(224, 169, 53, 0.32);
+	--rayslead-form-field-radius: 7px 1px 7px 1px;
+	--rayslead-form-field-shadow:
+		inset 0 1px 0 rgba(255, 235, 203, 0.04),
+		inset -3px 0 0 rgba(182, 96, 50, 0.12);
+
+	--rayslead-form-hover-border: #E0A935;
+	--rayslead-form-focus-border: #31B6A5;
+	--rayslead-form-focus-ring:
+		0 0 0 2px rgba(49, 182, 165, 0.13),
+		0 5px 13px rgba(0, 0, 0, 0.20);
+
+	--rayslead-form-choice-bg: #321D24;
+	--rayslead-form-choice-border: 1px solid #B66032;
+	--rayslead-form-choice-active: #31B6A5;
+	--rayslead-form-choice-check: #26191D;
+
+	--rayslead-form-disabled-bg: #302329;
+	--rayslead-form-disabled-text: #756A6B;
+
+	--rayslead-form-error: #F06D6A;
+	--rayslead-form-error-bg: rgba(240, 109, 106, 0.11);
+
+	--rayslead-form-success: #49C79F;
+	--rayslead-form-success-bg: rgba(73, 199, 159, 0.10);
+
+	--rayslead-form-warning: #E7B84C;
+
+	--rayslead-form-submit-bg:
+		linear-gradient(
+			110deg,
+			#E0A935 0%,
+			#C77B2E 52%,
+			#B66032 100%
+		);
+
+	--rayslead-form-submit-text: #28191D;
+	--rayslead-form-submit-border: 1px solid #F0C85E;
+	--rayslead-form-submit-radius: 2px 10px 2px 10px;
+	--rayslead-form-submit-shadow:
+		4px 4px 0 #7F2931,
+		7px 7px 0 rgba(49, 182, 165, 0.20);
+
+	--rayslead-form-upload-bg:
+		repeating-linear-gradient(
+			-45deg,
+			rgba(224, 169, 53, 0.035) 0 5px,
+			rgba(127, 41, 49, 0.04) 5px 10px
+		),
+		#321D24;
+
+	--rayslead-form-upload-border: 1px dashed rgba(224, 169, 53, 0.50);
+	--rayslead-form-section-border: rgba(224, 169, 53, 0.22);
+
+	box-sizing: border-box;
+
+	color: var(--rayslead-theme-text);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 1rem;
+}
+
+
+/* ==========================================================
+   2. UNIVERSAL BOX SIZING
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] *,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] *::before,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] *::after {
+	box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   3. CAMPAIGN SHELL
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__inner {
+	position: relative;
+	isolation: isolate;
+
+	width: 100%;
+
+	overflow: hidden;
+
+	border: 1px solid #B66032;
+	border-radius: 14px 2px 14px 2px;
+
+	background:
+		/* archival certificate hatch */
+		repeating-linear-gradient(
+			118deg,
+			transparent 0 23px,
+			rgba(224, 169, 53, 0.026) 23px 24px,
+			transparent 24px 47px
+		),
+
+		/* underwriting ledger rules */
+		repeating-linear-gradient(
+			0deg,
+			transparent 0 34px,
+			rgba(49, 182, 165, 0.022) 34px 35px
+		),
+
+		/* warm assurance glows */
+		radial-gradient(
+			circle at 91% 16%,
+			rgba(224, 169, 53, 0.15),
+			transparent 0 20%
+		),
+
+		radial-gradient(
+			ellipse at 7% 91%,
+			rgba(49, 182, 165, 0.09),
+			transparent 0 28%
+		),
+
+		linear-gradient(
+			142deg,
+			#321D24 0%,
+			#26191D 43%,
+			#381C27 72%,
+			#25161C 100%
+		);
+
+	box-shadow:
+		inset 0 0 0 3px rgba(38, 25, 29, 0.95),
+		inset 0 0 0 4px rgba(224, 169, 53, 0.20),
+		inset 0 0 55px rgba(127, 41, 49, 0.18),
+		0 26px 58px rgba(20, 8, 13, 0.42);
+}
+
+
+/* Large CSS-only underwriting seal */
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__inner::before {
+	content: "A";
+
+	position: absolute;
+	z-index: 0;
+
+	right: -49px;
+	top: 73px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 230px;
+	height: 230px;
+
+	border: 1px solid rgba(224, 169, 53, 0.12);
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			transparent 0 32%,
+			rgba(224, 169, 53, 0.05) 32.5% 33.5%,
+			transparent 34% 45%,
+			rgba(49, 182, 165, 0.045) 45.5% 46.5%,
+			transparent 47%
+		),
+
+		repeating-conic-gradient(
+			from 8deg,
+			rgba(182, 96, 50, 0.055) 0 1.5deg,
+			transparent 1.5deg 8deg
+		);
+
+	color: rgba(224, 169, 53, 0.10);
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 4.5rem;
+	font-weight: 400;
+	font-style: italic;
+
+	transform: rotate(-7deg);
+
+	pointer-events: none;
+}
+
+
+/* Historic policy register strip */
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__inner::after {
+	content: "ASSURANCE GUILD  •  POLICY REGISTER  •  EST.";
+
+	position: absolute;
+	z-index: 3;
+
+	left: 28px;
+	top: 16px;
+
+	padding: 4px 11px;
+
+	border-left: 3px double #E0A935;
+	border-right: 1px solid rgba(49, 182, 165, 0.52);
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(127, 41, 49, 0.82),
+			rgba(101, 51, 76, 0.48),
+			transparent
+		);
+
+	color: #F0C85E;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1.25;
+
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   4. POPUP / INLINE MODIFIERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+	width: min(94vw, 820px);
+	max-height: min(92vh, 960px);
+
+	margin: 4vh auto;
+
+	overflow-y: auto;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+	max-width: 100%;
+
+	margin: 0;
+}
+
+
+/* ==========================================================
+   5. CONTENT LAYERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* ==========================================================
+   6. CONTENT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__content {
+	display: flex;
+	flex-direction: column;
+
+	gap: 9px;
+
+	padding: 57px 45px 42px;
+}
+
+
+/* Vertical policy-registration marks */
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__content::before {
+	content: "";
+
+	position: absolute;
+
+	left: 20px;
+	top: 96px;
+	bottom: 54px;
+
+	width: 11px;
+
+	background:
+		linear-gradient(
+			90deg,
+			transparent 0 2px,
+			#B66032 2px 3px,
+			transparent 3px 6px,
+			rgba(224, 169, 53, 0.52) 6px 7px,
+			transparent 7px
+		),
+
+		repeating-linear-gradient(
+			to bottom,
+			#31B6A5 0 2px,
+			transparent 2px 24px,
+			#7F2931 24px 27px,
+			transparent 27px 46px
+		);
+
+	opacity: 0.78;
+
+	pointer-events: none;
+}
+
+
+/* Certificate footer rule */
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__content::after {
+	content: "";
+
+	position: absolute;
+
+	left: 45px;
+	right: 45px;
+	bottom: 17px;
+
+	height: 8px;
+
+	border-top: 1px solid rgba(224, 169, 53, 0.44);
+	border-bottom: 1px solid rgba(182, 96, 50, 0.34);
+
+	background:
+		linear-gradient(
+			90deg,
+			#31B6A5 0 8%,
+			transparent 8% 10%,
+			#E0A935 10% 30%,
+			transparent 30% 32%,
+			#B66032 32% 49%,
+			transparent 49% 51%,
+			#7F2931 51% 79%,
+			transparent 79%
+		)
+		left center / 100% 2px no-repeat;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   7. EYEBROW
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__eyebrow {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: fit-content;
+	max-width: 100%;
+
+	margin: 0;
+	padding: 5px 15px 5px 35px;
+
+	border: 1px solid rgba(224, 169, 53, 0.62);
+	border-left: 0;
+	border-radius: 0 14px 14px 0;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(127, 41, 49, 0.88),
+			rgba(101, 51, 76, 0.9)
+		);
+
+	color: #F3CF77;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-eyebrow-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 235, 203, 0.06),
+		3px 3px 0 rgba(49, 182, 165, 0.10);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__eyebrow::before {
+	content: "♜";
+
+	position: absolute;
+
+	left: -2px;
+	top: 50%;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 27px;
+	height: 27px;
+
+	transform: translateY(-50%);
+
+	border: 1px solid #E0A935;
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#7F2931 0 50%,
+			#65334C 51% 100%
+		);
+
+	color: #F0C85E;
+
+	font-family: Georgia, serif;
+	font-size: 0.6875rem;
+	font-weight: 400;
+
+	box-shadow:
+		0 0 0 2px #26191D,
+		0 0 0 3px rgba(182, 96, 50, 0.72);
+}
+
+
+/* ==========================================================
+   8. HEADLINE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__headline {
+	position: relative;
+
+	max-width: 18em;
+
+	margin: 0;
+	padding: 0 0 14px;
+
+	color: #F8E5C7;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-headline-size);
+	font-weight: 400;
+	line-height: 1.04;
+
+	letter-spacing: -0.025em;
+
+	text-wrap: balance;
+
+	text-shadow:
+		0 2px 16px rgba(0, 0, 0, 0.24);
+}
+
+
+/* Fine royal certificate underline */
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__headline::after {
+	content: "";
+
+	position: absolute;
+
+	left: 0;
+	bottom: 3px;
+
+	width: min(430px, 90%);
+	height: 7px;
+
+	background:
+		linear-gradient(
+			90deg,
+			#E0A935 0 15%,
+			transparent 15% 17%,
+			#31B6A5 17% 27%,
+			transparent 27% 29%,
+			#B66032 29% 58%,
+			transparent 58%
+		)
+		left top / 100% 2px no-repeat,
+
+		linear-gradient(
+			90deg,
+			rgba(224, 169, 53, 0.42),
+			rgba(224, 169, 53, 0)
+		)
+		left bottom / 76% 1px no-repeat;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__headline strong {
+	color: #F0C85E;
+
+	font-weight: 500;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__headline em {
+	color: #55D5C4;
+
+	font-style: italic;
+	font-weight: 400;
+}
+
+
+/* ==========================================================
+   9. BODY COPY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__body {
+	position: relative;
+
+	max-width: 70ch;
+
+	margin: 0;
+	padding: 10px 14px 10px 46px;
+
+	border-top: 1px solid rgba(224, 169, 53, 0.19);
+	border-right: 1px solid rgba(182, 96, 50, 0.14);
+	border-bottom: 1px solid rgba(224, 169, 53, 0.19);
+	border-left: 3px double #B66032;
+
+	border-radius: 0 9px 0 9px;
+
+	background:
+		repeating-linear-gradient(
+			to bottom,
+			transparent 0 21px,
+			rgba(224, 169, 53, 0.9) 21px 22px
+		),
+
+		linear-gradient(
+			100deg,
+			rgba(127, 41, 49, 0.9),
+			rgba(101, 51, 76, 0.9)
+		);
+
+	color: #D9C8BA;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-body-size);
+	font-weight: 400;
+	line-height: 1.52;
+
+	box-shadow:
+		inset 5px 0 0 rgba(49, 182, 165, 0.08);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__body::before {
+	content: "A";
+
+	position: absolute;
+
+	left: 10px;
+	top: 10px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 25px;
+	height: 25px;
+
+	border: 1px solid #E0A935;
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#7F2931 0 48%,
+			#4B2634 49% 59%,
+			#26191D 60%
+		);
+
+	color: #F0C85E;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.6875rem;
+	font-weight: 400;
+
+	box-shadow:
+		0 0 0 2px rgba(224, 169, 53, 0.10);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__body strong {
+	color: #F0C85E;
+
+	font-weight: 600;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__body p {
+	color: inherit;
+
+	font: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__body p:first-child {
+	margin-top: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__body p:last-child {
+	margin-bottom: 0;
+}
+
+
+/* ==========================================================
+   10. FEATURES
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__features {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px 7px;
+
+	width: 100%;
+
+	margin: 4px 0 0;
+	padding: 18px 0 0;
+
+	border-top: 1px solid rgba(224, 169, 53, 0.28);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__features::before {
+	content: "ASSURANCE PRIVILEGES";
+
+	position: absolute;
+
+	left: 0;
+	top: -6px;
+
+	padding: 0 10px 0 0;
+
+	background: #26191D;
+
+	color: #E0A935;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 11px;
+
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__feature {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr);
+	align-items: center;
+
+	column-gap: 7px;
+
+	min-width: 0;
+	min-height: 30px;
+
+	padding: 3px 8px 3px 3px;
+
+	border: 1px solid rgba(224, 169, 53, 0.16);
+	border-bottom: 2px solid rgba(182, 96, 50, 0.52);
+	border-radius: 8px 1px 8px 1px;
+
+	background:
+		linear-gradient(
+			105deg,
+			rgba(127, 41, 49, 0.9),
+			rgba(101, 51, 76, 0.9)
+		);
+
+	color: #E5D3C4;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-feature-size);
+	font-weight: 600;
+	line-height: 1.25;
+
+	overflow-wrap: anywhere;
+
+	box-shadow:
+		inset 0 1px 0 rgba(255, 235, 203, 0.035);
+
+	transition:
+		transform 150ms ease,
+		border-color 150ms ease,
+		background 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__feature::before {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 23px;
+	height: 23px;
+
+	border: 1px solid #B66032;
+	border-radius: 50%;
+
+	background: #321D24;
+
+	color: #E0A935;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.5625rem;
+	font-weight: 400;
+	line-height: 1;
+
+	box-shadow:
+		inset 0 0 0 2px #26191D,
+		0 0 0 1px rgba(49, 182, 165, 0.16);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__feature:nth-child(1)::before {
+	content: "§";
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__feature:nth-child(2)::before {
+	content: "✓";
+
+	color: #55D5C4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__feature:nth-child(3)::before {
+	content: "◇";
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__feature:nth-child(4)::before {
+	content: "∞";
+
+	color: #55D5C4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__feature:nth-child(4n + 5)::before {
+	content: "◆";
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__feature:hover {
+	transform: translateY(-1px);
+
+	border-color: rgba(224, 169, 53, 0.48);
+
+	background:
+		linear-gradient(
+			105deg,
+			rgba(127, 41, 49, 0.38),
+			rgba(49, 182, 165, 0.08)
+		);
+}
+
+
+/* ==========================================================
+   11. MEDIA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__media {
+	position: relative;
+
+	width: 100%;
+
+	padding: 7px;
+
+	border: 1px solid #E0A935;
+	border-radius: 13px 2px 13px 2px;
+
+	background:
+		linear-gradient(
+			135deg,
+			#E0A935 0 16%,
+			#7F2931 16% 34%,
+			#B66032 34% 52%,
+			#31B6A5 52% 61%,
+			#65334C 61% 100%
+		);
+
+	box-shadow:
+		5px 5px 0 rgba(127, 41, 49, 0.55),
+		9px 9px 0 rgba(49, 182, 165, 0.12),
+		0 18px 34px rgba(0, 0, 0, 0.28);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__media::before {
+	content: "ASSURANCE CERTIFICATE • GUILD SERIES";
+
+	position: absolute;
+	z-index: 2;
+
+	left: 14px;
+	top: 14px;
+
+	padding: 5px 9px;
+
+	border: 1px solid rgba(224, 169, 53, 0.66);
+	border-radius: 0 8px 0 8px;
+
+	background:
+		rgba(38, 25, 29, 0.88);
+
+	color: #F0C85E;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+
+	box-shadow:
+		3px 3px 0 rgba(182, 96, 50, 0.45);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__media::after {
+	content: "AG";
+
+	position: absolute;
+	z-index: 2;
+
+	right: 15px;
+	bottom: 15px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 47px;
+	height: 47px;
+
+	border: 1px solid #E0A935;
+	border-radius: 50%;
+
+	background:
+		repeating-conic-gradient(
+			from 0deg,
+			#7F2931 0 8deg,
+			#65334C 8deg 16deg
+		);
+
+	color: #FFE5A1;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.6875rem;
+	font-weight: 400;
+
+	box-shadow:
+		inset 0 0 0 5px #321D24,
+		inset 0 0 0 6px rgba(49, 182, 165, 0.62),
+		0 0 0 3px rgba(38, 25, 29, 0.72);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__image {
+	display: block;
+
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+
+	border: 1px solid rgba(255, 235, 203, 0.18);
+	border-radius: 8px 1px 8px 1px;
+
+	filter:
+		saturate(1.06)
+		contrast(1.03);
+}
+
+
+/* ==========================================================
+   12. OFFER
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 10px 8px;
+	border: 1px solid rgba(224, 169, 53, 0.60);
+	border-radius: 11px 1px 11px 1px;
+	background: repeating-linear-gradient(
+			135deg,
+			rgba(224, 169, 53, 0.9) 0 4px,
+			transparent 4px 9px
+		),
+
+		linear-gradient(
+			105deg,
+			#54232D,
+			#3D2029 55%,
+			#2D1A20
+		);
+	color: #F5E1C3;
+	box-shadow: inset 0 0 0 3px rgba(38, 25, 29, 0.70),
+		inset 0 0 0 4px rgba(182, 96, 50, 0.23),
+		4px 4px 0 rgba(49, 182, 165, 0.10);
+}
+
+
+/* ==========================================================
+   13. OFFER VALUE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: #F4CE72;
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.08;
+	letter-spacing: -0.015em;
+	overflow-wrap: normal;
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+}
+
+
+/* ==========================================================
+   14. COUPON
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__coupon {
+	position: relative;
+
+	display: flex;
+	align-items: stretch;
+
+	min-height: 39px;
+
+	overflow: hidden;
+
+	border: 1px solid #B66032;
+	border-radius: 8px 1px 8px 1px;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(224, 169, 53, 0.9) 0 3px,
+			transparent 3px 7px
+		),
+		#321D24;
+
+	box-shadow:
+		inset 0 0 0 2px rgba(224, 169, 53, 0.06);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__coupon::before {
+	content: "§";
+
+	flex: 0 0 49px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 49px;
+
+	border-right: 1px dashed rgba(240, 200, 94, 0.72);
+
+	background:
+		linear-gradient(
+			180deg,
+			#7F2931,
+			#5D1D25
+		);
+
+	color: #F0C85E;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.875rem;
+	font-weight: 400;
+
+	box-shadow:
+		inset -4px 0 0 rgba(49, 182, 165, 0.13);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__coupon::after {
+	content: "POLICY CODE";
+
+	position: absolute;
+
+	right: 10px;
+	top: 50%;
+
+	transform: translateY(-50%);
+
+	padding-left: 8px;
+
+	border-left: 1px solid rgba(49, 182, 165, 0.40);
+
+	color: #55D5C4;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__coupon-code {
+	display: flex;
+	align-items: center;
+
+	min-width: 0;
+
+	padding: 8px 83px 8px 11px;
+
+	color: #F0C85E;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-theme-coupon-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+
+	overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   15. FORM AREA — STANDARD/EXTENDED FORM CONTRACT v1
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area {
+	display: flex;
+	flex-direction: column;
+
+	gap: 4px;
+
+	width: 100%;
+	min-width: 0;
+
+	padding: 4px 0;
+}
+
+
+/* ---------- Embedded form shells ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	border: 0 !important;
+
+	background: transparent !important;
+
+	color: inherit !important;
+
+	box-shadow: none !important;
+}
+
+
+/* ---------- Field wrappers ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+	width: 100%;
+	min-width: 0;
+
+	margin: 0 0 5px;
+}
+
+
+/* ---------- Labels ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rcf-label {
+	display: block;
+
+	margin: 0 0 3px;
+
+	color: var(--rayslead-form-label-color) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-form-label-size);
+	font-weight: var(--rayslead-form-label-weight);
+	line-height: 1.3;
+
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .is-required {
+	color: var(--rayslead-form-required-color);
+}
+
+
+/* ---------- Standard controls ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area textarea {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 35px;
+
+	padding: 6px 10px;
+
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius);
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-field-size);
+	font-weight: 400;
+	line-height: 1.25;
+
+	box-shadow: var(--rayslead-form-field-shadow);
+
+	transition:
+		border-color 150ms ease,
+		box-shadow 150ms ease,
+		background 150ms ease;
+}
+
+
+/* ---------- Explicit common input compatibility ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="number"] {
+	font-variant-numeric: lining-nums tabular-nums;
+}
+
+
+/* ---------- Placeholders ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area textarea::placeholder {
+	color: var(--rayslead-form-field-placeholder);
+
+	opacity: 0.92;
+}
+
+
+/* ---------- Textarea ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area textarea {
+	min-height: 59px;
+
+	resize: vertical;
+
+	background:
+		linear-gradient(
+			90deg,
+			transparent 0 12px,
+			rgba(182, 96, 50, 0.9) 12px 13px,
+			transparent 13px
+		),
+
+		repeating-linear-gradient(
+			to bottom,
+			transparent 0 20px,
+			rgba(224, 169, 53, 0.9) 20px 21px
+		),
+
+		linear-gradient(
+			180deg,
+			#3A2028,
+			#2D1B22
+		) !important;
+}
+
+
+/* ---------- Select ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area select {
+	appearance: auto;
+	-webkit-appearance: menulist;
+
+	color-scheme: dark;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area select option {
+	background: #321D24;
+
+	color: #F8E9D3;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area select[multiple] {
+	min-height: 78px;
+
+	padding: 6px;
+}
+
+
+/* ---------- Hover ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area textarea:hover {
+	border-color: var(--rayslead-form-hover-border) !important;
+
+	box-shadow:
+		inset -4px 0 0 rgba(182, 96, 50, 0.22),
+		0 0 0 1px rgba(224, 169, 53, 0.05);
+}
+
+
+/* ---------- Focus ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area textarea:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border) !important;
+
+	background:
+		linear-gradient(
+			180deg,
+			#42242D,
+			#301D24
+		) !important;
+
+	box-shadow:
+		inset -4px 0 0 #31B6A5,
+		inset -7px 0 0 rgba(224, 169, 53, 0.28),
+		var(--rayslead-form-focus-ring) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area :focus-visible {
+	outline: 2px solid #31B6A5;
+	outline-offset: 2px;
+}
+
+
+/* ---------- Checkbox ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	flex: 0 0 16px;
+
+	width: 16px;
+	height: 16px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 5px 1px 5px 1px;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+
+	box-shadow:
+		inset 0 0 0 2px #26191D;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+	border-color: #55D5C4;
+
+	background:
+		linear-gradient(
+			135deg,
+			#55D5C4,
+			#31B6A5
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+	content: "✓";
+
+	position: absolute;
+	inset: 0;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	color: var(--rayslead-form-choice-check);
+
+	font-family: Arial, sans-serif;
+	font-size: 0.5625rem;
+	font-weight: 900;
+	line-height: 1;
+}
+
+
+/* ---------- Radio ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	flex: 0 0 16px;
+
+	width: 16px;
+	height: 16px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 50%;
+
+	background: #321D24;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+	border-color: #E0A935;
+
+	background:
+		radial-gradient(
+			circle,
+			#31B6A5 0 3px,
+			#26191D 3.5px 5px,
+			#E0A935 5.5px 6.5px,
+			#321D24 7px
+		);
+}
+
+
+/* ---------- Choice rows ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .terms-field {
+	display: flex;
+	align-items: flex-start;
+
+	gap: 7px;
+
+	color: #CDBBB0 !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+	display: inline;
+
+	margin: 0;
+
+	color: #CDBBB0 !important;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 400;
+
+	letter-spacing: 0;
+	text-transform: none;
+
+	cursor: pointer;
+}
+
+
+/* ---------- Toggle ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: 45px;
+	height: 19px;
+
+	padding: 2px;
+
+	border: 1px solid #B66032;
+	border-radius: 10px 2px 10px 2px;
+
+	background:
+		linear-gradient(
+			90deg,
+			#321D24,
+			#4A242E
+		);
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+	content: "§";
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 13px;
+	height: 13px;
+
+	border: 1px solid #E0A935;
+	border-radius: 50%;
+
+	background: #7F2931;
+
+	color: #F0C85E;
+
+	font-family: Georgia, serif;
+	font-size: 0.4375rem;
+
+	transition: transform 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+	border-color: #55D5C4;
+
+	background:
+		linear-gradient(
+			90deg,
+			#208C80,
+			#31B6A5
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+	transform: translateX(25px);
+
+	border-color: #F0C85E;
+
+	background: #26191D;
+}
+
+
+/* ---------- File upload ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+
+	padding: 5px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 7px 1px 7px 1px;
+
+	background: var(--rayslead-form-upload-bg);
+
+	color: #C6B3A8;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+	margin-right: 8px;
+
+	padding: 5px 10px;
+
+	border: 1px solid #B66032;
+	border-radius: 1px 7px 1px 7px;
+
+	background:
+		linear-gradient(
+			180deg,
+			#7F2931,
+			#5D1D25
+		);
+
+	color: #F0C85E;
+
+	font: inherit;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button:hover {
+	border-color: #31B6A5;
+
+	color: #55D5C4;
+}
+
+
+/* ---------- Drag-and-drop ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .file-drop-zone {
+	position: relative;
+
+	padding: 9px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 9px 1px 9px 1px;
+
+	background: var(--rayslead-form-upload-bg);
+
+	color: #C6B3A8;
+
+	text-align: center;
+
+	transition:
+		border-color 150ms ease,
+		background 150ms ease,
+		box-shadow 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .file-drop-zone::before {
+	content: "⇧";
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 27px;
+	height: 27px;
+
+	margin: 0 auto 5px;
+
+	border: 1px solid #E0A935;
+	border-radius: 50%;
+
+	background: #7F2931;
+
+	color: #F0C85E;
+
+	font-size: 0.6875rem;
+
+	box-shadow:
+		0 0 0 2px rgba(182, 96, 50, 0.24);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .file-drop-zone:hover,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+	border-color: #31B6A5;
+
+	background:
+		repeating-linear-gradient(
+			-45deg,
+			rgba(49, 182, 165, 0.06) 0 5px,
+			rgba(224, 169, 53, 0.04) 5px 10px
+		),
+		#352029;
+
+	box-shadow:
+		inset 4px 0 0 rgba(49, 182, 165, 0.22);
+}
+
+
+/* ---------- Range ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="range"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 100%;
+	height: 18px;
+
+	margin: 1px 0;
+
+	background: transparent;
+
+	cursor: pointer;
+
+	accent-color: #31B6A5;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+	height: 4px;
+
+	border: 1px solid rgba(224, 169, 53, 0.38);
+
+	background:
+		linear-gradient(
+			90deg,
+			#7F2931,
+			#B66032 34%,
+			#E0A935 65%,
+			#31B6A5
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 14px;
+	height: 14px;
+
+	margin-top: -6px;
+
+	border: 2px solid #E0A935;
+	border-radius: 50%;
+
+	background: #26191D;
+
+	box-shadow:
+		0 0 0 2px #31B6A5;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+	height: 4px;
+
+	border: 1px solid rgba(224, 169, 53, 0.38);
+
+	background:
+		linear-gradient(
+			90deg,
+			#7F2931,
+			#B66032 34%,
+			#E0A935 65%,
+			#31B6A5
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+	width: 11px;
+	height: 11px;
+
+	border: 2px solid #E0A935;
+	border-radius: 50%;
+
+	background: #26191D;
+
+	box-shadow:
+		0 0 0 2px #31B6A5;
+}
+
+
+/* ---------- Color ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="color"] {
+	width: 42px;
+	height: 30px;
+
+	padding: 3px;
+
+	border: 1px solid #B66032;
+	border-radius: 7px 1px 7px 1px;
+
+	background: #321D24;
+
+	cursor: pointer;
+}
+
+
+/* ---------- Date / time ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="time"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="week"] {
+	color-scheme: dark;
+}
+
+
+/* ---------- Disabled / readonly ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area :disabled {
+	opacity: 0.60;
+
+	cursor: not-allowed;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):disabled,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area select:disabled,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area textarea:disabled {
+	background: var(--rayslead-form-disabled-bg) !important;
+
+	color: var(--rayslead-form-disabled-text) !important;
+
+	-webkit-text-fill-color: var(--rayslead-form-disabled-text);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area textarea[readonly] {
+	background:
+		repeating-linear-gradient(
+			135deg,
+			#312329 0 6px,
+			#2B1E23 6px 12px
+		) !important;
+
+	border-style: dashed !important;
+}
+
+
+/* ---------- Autofill ---------- *
+
+
+/* ---------- Help text ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-description {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+/* ---------- Fieldsets / legends ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area fieldset {
+	min-width: 0;
+
+	margin: 6px 0 0;
+	padding: 10px 0 0;
+
+	border: 0;
+	border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area legend {
+	margin: 0 0 5px;
+	padding: 0 9px 0 0;
+
+	background: #26191D;
+
+	color: #E0A935;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+}
+
+
+/* ---------- Form rows ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px;
+
+	width: 100%;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ---------- Input groups ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .input-group {
+	display: flex;
+
+	width: 100%;
+	min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .input-group > select {
+	flex: 1 1 auto;
+
+	min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .input-group > * + * {
+	margin-left: -1px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .input-suffix {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	flex: 0 0 auto;
+
+	min-width: 35px;
+
+	padding: 0 8px;
+
+	border: 1px solid #B66032;
+
+	background:
+		linear-gradient(
+			180deg,
+			#7F2931,
+			#5D1D25
+		);
+
+	color: #F0C85E;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+}
+
+
+/* ---------- OTP ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .otp-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+
+	gap: 4px;
+
+	max-width: 285px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .otp-fields input {
+	min-width: 0;
+
+	padding-right: 3px;
+	padding-left: 3px;
+
+	text-align: center;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-weight: 700;
+}
+
+
+/* ---------- Button / image / icon choices ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .icon-choice {
+	display: flex;
+	align-items: center;
+
+	gap: 7px;
+
+	min-height: 30px;
+
+	padding: 5px 8px;
+
+	border: 1px solid rgba(224, 169, 53, 0.23);
+	border-bottom: 2px solid #7F2931;
+	border-radius: 7px 1px 7px 1px;
+
+	background:
+		linear-gradient(
+			105deg,
+			rgba(127, 41, 49, 0.9),
+			rgba(101, 51, 76, 0.9)
+		);
+
+	color: #DCC9BA;
+
+	cursor: pointer;
+
+	transition:
+		border-color 150ms ease,
+		box-shadow 150ms ease,
+		transform 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .button-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .image-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .icon-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+	border-color: #31B6A5;
+
+	box-shadow:
+		inset 4px 0 0 rgba(49, 182, 165, 0.18),
+		3px 3px 0 rgba(224, 169, 53, 0.08);
+}
+
+
+/* ---------- Validation ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+	border-color: var(--rayslead-form-error) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--rayslead-form-error),
+		0 0 0 2px var(--rayslead-form-error-bg) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .is-valid {
+	border-color: var(--rayslead-form-success) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--rayslead-form-success),
+		0 0 0 2px var(--rayslead-form-success-bg) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .error-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-error);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .success-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-success);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .warning-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-warning);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+
+/* ---------- Submit ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="submit"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	max-width: 100%;
+	min-height: 36px;
+
+	padding: 7px 20px;
+
+	border: var(--rayslead-form-submit-border) !important;
+	border-radius: var(--rayslead-form-submit-radius);
+
+	background: var(--rayslead-form-submit-bg) !important;
+
+	color: var(--rayslead-form-submit-text) !important;
+
+	-webkit-text-fill-color: var(--rayslead-form-submit-text);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.10em;
+	text-align: center;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	box-shadow: var(--rayslead-form-submit-shadow);
+
+	transition:
+		transform 150ms ease,
+		box-shadow 150ms ease,
+		filter 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+	transform: translate(-1px, -1px);
+
+	filter: saturate(1.10) brightness(1.05);
+
+	box-shadow:
+		5px 5px 0 #7F2931,
+		9px 9px 0 rgba(49, 182, 165, 0.24);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area button[type="submit"]:active,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="submit"]:active {
+	transform: translate(3px, 3px);
+
+	box-shadow:
+		1px 1px 0 #7F2931;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+	outline: 2px solid #55D5C4;
+	outline-offset: 3px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+	opacity: 0.66;
+
+	pointer-events: none;
+}
+
+
+/* ---------- Secondary / reset ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area button[type="button"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="button"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .repeater-remove {
+	min-height: 29px;
+
+	padding: 5px 10px;
+
+	border: 1px solid #B66032;
+	border-radius: 7px 1px 7px 1px;
+
+	background:
+		linear-gradient(
+			180deg,
+			#45232D,
+			#321D24
+		);
+
+	color: #E9C86F;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+
+/* ---------- Repeater ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .repeater-row {
+	margin: 0 0 5px;
+	padding: 7px;
+
+	border: 1px solid rgba(224, 169, 53, 0.22);
+	border-right: 3px solid #B66032;
+	border-radius: 8px 1px 8px 1px;
+
+	background:
+		linear-gradient(
+			105deg,
+			rgba(127, 41, 49, 0.9),
+			rgba(101, 51, 76, 0.9)
+		);
+}
+
+
+/* ---------- Form-level messages ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-message,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-warning {
+	padding: 7px 9px;
+
+	border: 1px solid rgba(224, 169, 53, 0.22);
+	border-left: 3px solid #B66032;
+	border-radius: 0 7px 0 7px;
+
+	background: #321D24;
+
+	color: #D8C5B7;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-error {
+	border-left-color: var(--rayslead-form-error);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-success {
+	border-left-color: var(--rayslead-form-success);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .form-warning {
+	border-left-color: var(--rayslead-form-warning);
+}
+
+
+/* ---------- Loading ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .is-loading {
+	position: relative;
+
+	opacity: 0.68;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .is-loading::after,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"]::after {
+	content: "";
+
+	position: absolute;
+
+	right: 10px;
+	top: 50%;
+
+	width: 12px;
+	height: 12px;
+
+	margin-top: -6px;
+
+	border: 2px solid rgba(38, 25, 29, 0.28);
+	border-top-color: #31B6A5;
+	border-right-color: #7F2931;
+	border-radius: 50%;
+
+	animation:
+		rayslead-oxblood-assurance-spin 720ms linear infinite;
+}
+
+
+@keyframes rayslead-oxblood-assurance-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+
+/* ---------- Rating aliases ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rating-stars,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rating-field {
+	display: inline-flex;
+	align-items: center;
+
+	gap: 3px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rating button,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rating-stars button,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rating-field button,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rating-option {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 25px;
+	height: 25px;
+
+	padding: 0;
+
+	border: 1px solid #B66032;
+	border-radius: 50%;
+
+	background: #321D24;
+
+	color: #E0A935;
+
+	font-size: 0.625rem;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rating button:hover,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rating-stars button:hover,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rating-field button:hover,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .rating-option.is-active {
+	border-color: #55D5C4;
+
+	background: #7F2931;
+
+	color: #F0C85E;
+
+	box-shadow:
+		0 0 0 2px rgba(49, 182, 165, 0.32);
+}
+
+
+/* ---------- Signature ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .signature-pad {
+	min-height: 88px;
+
+	border: 1px solid #B66032;
+	border-radius: 8px 1px 8px 1px;
+
+	background:
+		linear-gradient(
+			to bottom,
+			transparent calc(100% - 22px),
+			#E0A935 calc(100% - 22px),
+			#E0A935 calc(100% - 21px),
+			transparent calc(100% - 21px)
+		),
+
+		repeating-linear-gradient(
+			135deg,
+			rgba(224, 169, 53, 0.9) 0 4px,
+			transparent 4px 9px
+		),
+
+		#321D24;
+}
+
+
+/* ---------- CAPTCHA ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .captcha-wrapper {
+	max-width: 100%;
+
+	padding: 6px;
+
+	overflow: auto;
+
+	border: 1px solid rgba(224, 169, 53, 0.22);
+	border-radius: 7px 1px 7px 1px;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(224, 169, 53, 0.9) 0 3px,
+			transparent 3px 7px
+		),
+		#321D24;
+}
+
+
+/* ---------- Numeric / Likert ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .likert-scale {
+	display: flex;
+	flex-wrap: wrap;
+
+	gap: 3px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .numeric-scale label,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .likert-scale label {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-width: 28px;
+	min-height: 26px;
+
+	margin: 0;
+	padding: 4px 6px;
+
+	border: 1px solid #B66032;
+	border-radius: 6px 1px 6px 1px;
+
+	background: #321D24;
+
+	color: #E9C86F !important;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5625rem;
+
+	letter-spacing: 0;
+	text-transform: none;
+
+	cursor: pointer;
+}
+
+
+/* ---------- File info / remove ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .file-info {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+
+	gap: 7px;
+
+	margin-top: 4px;
+	padding: 5px 7px;
+
+	border: 1px solid rgba(224, 169, 53, 0.22);
+
+	background: #321D24;
+
+	color: #C6B3A8;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .file-remove {
+	flex: 0 0 auto;
+
+	border: 0;
+
+	background: transparent;
+
+	color: #55D5C4;
+
+	font-size: 0.5625rem;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+
+/* ---------- Conditional hidden ---------- */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+	display: none !important;
+}
+
+
+/* ==========================================================
+   FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================== */
+
+@media (max-width: 560px) {
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area textarea {
+		width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area .form-row,
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area .form-row--3 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area .input-group {
+		flex-wrap: wrap;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area .otp-fields {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+
+		max-width: 175px;
+	}
+}
+
+
+/* ==========================================================
+   16. CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__cta {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 42px;
+
+	padding: 9px 59px;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.11em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	transition:
+		transform 150ms ease,
+		box-shadow 150ms ease,
+		filter 150ms ease;
+}
+
+
+/* ==========================================================
+   17. PRIMARY CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__cta--primary {
+	overflow: hidden;
+
+	border: 1px solid #F0C85E;
+	border-radius: 2px 12px 2px 12px;
+
+	background:
+		linear-gradient(
+			110deg,
+			#E0A935 0%,
+			#D38A30 50%,
+			#B66032 100%
+		);
+
+	color: #28191D;
+
+	box-shadow:
+		4px 4px 0 #7F2931,
+		8px 8px 0 rgba(49, 182, 165, 0.18),
+		0 16px 28px rgba(0, 0, 0, 0.26);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__cta--primary::before {
+	content: "§";
+
+	position: absolute;
+
+	left: 14px;
+	top: 50%;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 27px;
+	height: 27px;
+
+	transform: translateY(-50%);
+
+	border: 1px solid rgba(38, 25, 29, 0.60);
+	border-radius: 50%;
+
+	background: rgba(127, 41, 49, 0.14);
+
+	color: #5D1D25;
+
+	font-family: Georgia, serif;
+	font-size: 0.8125rem;
+	font-weight: 700;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__cta--primary::after {
+	content: "›";
+
+	position: absolute;
+
+	right: 17px;
+	top: 50%;
+
+	transform: translateY(-54%);
+
+	color: #55202A;
+
+	font-family: Georgia, serif;
+	font-size: 1.125rem;
+	font-weight: 400;
+
+	transition: transform 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__cta--primary:hover {
+	transform: translate(-1px, -1px);
+
+	filter:
+		saturate(1.10)
+		brightness(1.04);
+
+	box-shadow:
+		5px 5px 0 #7F2931,
+		10px 10px 0 rgba(49, 182, 165, 0.22),
+		0 19px 32px rgba(0, 0, 0, 0.29);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__cta--primary:hover::after {
+	transform: translate(3px, -54%);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__cta:active {
+	transform: translate(3px, 3px);
+
+	box-shadow:
+		1px 1px 0 #7F2931,
+		3px 3px 0 rgba(49, 182, 165, 0.12);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__cta:focus-visible {
+	outline: 2px solid #55D5C4;
+	outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   18. FINE PRINT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__fine-print {
+	position: relative;
+
+	margin: 0;
+	padding: 4px 0 0 18px;
+
+	color: #AFA09A;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-fine-print-size);
+	font-weight: 400;
+	line-height: 1.45;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__fine-print::before {
+	content: "§";
+
+	position: absolute;
+
+	left: 2px;
+	top: 3px;
+
+	color: #31B6A5;
+
+	font-family: Georgia, serif;
+	font-size: 0.625rem;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   19. CLOSE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__close {
+	position: absolute;
+	z-index: 5;
+
+	top: 10px;
+	right: 12px;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 30px;
+	height: 30px;
+
+	padding: 0;
+
+	border: 1px solid #E0A935;
+	border-radius: 8px 1px 8px 1px;
+
+	background:
+		linear-gradient(
+			145deg,
+			#7F2931,
+			#4C222D
+		);
+
+	color: #F0C85E;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.8125rem;
+	font-weight: 400;
+
+	cursor: pointer;
+
+	box-shadow:
+		3px 3px 0 #B66032,
+		5px 5px 0 rgba(49, 182, 165, 0.16);
+
+	transition:
+		transform 150ms ease,
+		background 150ms ease,
+		color 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__close:hover {
+	transform: rotate(45deg);
+
+	border-color: #55D5C4;
+
+	background:
+		linear-gradient(
+			145deg,
+			#31B6A5,
+			#208C80
+		);
+
+	color: #26191D;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-campaign__close:focus-visible {
+	outline: 2px solid #55D5C4;
+	outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   20. SUCCESS / ERROR
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-success,
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-error {
+	padding: 7px 9px;
+
+	border: 1px solid rgba(224, 169, 53, 0.22);
+	border-left: 3px solid #B66032;
+	border-radius: 0 7px 0 7px;
+
+	background:
+		linear-gradient(
+			105deg,
+			rgba(127, 41, 49, 0.18),
+			rgba(101, 51, 76, 0.10)
+		);
+
+	color: #DCCABC;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-success {
+	border-left-color: var(--rayslead-theme-success);
+}
+
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+.rayslead-error {
+	border-left-color: var(--rayslead-theme-error);
+}
+
+
+/* ==========================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+[hidden] {
+	display: none !important;
+}
+
+
+/* ==========================================================
+   22. TABLET — MAX 782PX
+   ========================================================== */
+
+@media (max-width: 782px) {
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] {
+		--rayslead-theme-headline-size:
+			clamp(1.625rem, 5vw, 2.1875rem);
+
+		--rayslead-theme-offer-size:
+			clamp(1.1875rem, 4vw, 1.5rem);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"].rayslead-campaign--popup
+	.rayslead-campaign__inner {
+		width: calc(100vw - 24px);
+		max-height: calc(100vh - 24px);
+
+		margin: 12px auto;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__content {
+		gap: 9px;
+
+		padding: 54px 31px 39px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__content::after {
+		left: 31px;
+		right: 31px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__cta {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   23. MOBILE — MAX 480PX
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] {
+		--rayslead-theme-headline-size:
+			clamp(1.4375rem, 7vw, 1.875rem);
+
+		--rayslead-theme-body-size: 0.75em;
+		--rayslead-theme-feature-size: 0.625em;
+
+		--rayslead-theme-offer-size:
+			clamp(1.125rem, 6vw, 1.4375rem);
+
+		--rayslead-theme-coupon-size: 0.625em;
+		--rayslead-theme-field-size: 0.6875em;
+		--rayslead-theme-cta-size: 0.5625em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__inner {
+		border-radius: 9px 1px 9px 1px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__inner::before {
+		right: -92px;
+		top: 82px;
+
+		width: 190px;
+		height: 190px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__inner::after {
+		left: 13px;
+
+		max-width: calc(100% - 58px);
+
+		overflow: hidden;
+
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__content {
+		gap: 8px;
+
+		padding: 47px 16px 30px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__content::before {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__content::after {
+		left: 16px;
+		right: 16px;
+		bottom: 12px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__features {
+		grid-template-columns: 1fr;
+
+		gap: 4px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__feature {
+		grid-template-columns: 25px minmax(0, 1fr);
+
+		column-gap: 6px;
+
+		min-height: 29px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__feature::before {
+		width: 21px;
+		height: 21px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 8px;
+}
+
+
+	
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__coupon::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__coupon-code {
+		padding-right: 10px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area select {
+		min-height: 34px;
+
+		padding: 6px 9px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area textarea {
+		min-height: 55px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__cta {
+		width: 100%;
+		min-height: 41px;
+
+		padding: 8px 42px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__close {
+		top: 7px;
+		right: 7px;
+
+		width: 28px;
+		height: 28px;
+	}
+}
+
+
+/* ==========================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] {
+		--rayslead-theme-headline-size:
+			clamp(1.375rem, 7vw, 1.6875rem);
+
+		--rayslead-theme-offer-size:
+			clamp(1.125rem, 5.8vw, 1.375rem);
+
+		--rayslead-theme-field-size: 0.6875em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__content {
+		padding: 45px 12px 27px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__eyebrow {
+		padding-right: 8px;
+		padding-left: 31px;
+
+		letter-spacing: 0.07em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__body {
+		padding-left: 40px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__feature {
+		grid-template-columns: 23px minmax(0, 1fr);
+
+		column-gap: 6px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__feature::before {
+		width: 20px;
+		height: 20px;
+
+		font-size: 0.5rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 40px;
+
+		width: 40px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__cta {
+		min-height: 40px;
+
+		padding: 8px 37px;
+	}
+}
+
+
+/* ==========================================================
+   25. HIGH CONTRAST
+   ========================================================== */
+
+@media (prefers-contrast: more) {
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__inner {
+		border-width: 2px;
+		border-color: #F0C85E;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__headline {
+		color: #FFF2D9;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__body,
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__feature,
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__fine-print {
+		color: #F1DED0;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__feature {
+		border-color: #E0A935;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area textarea {
+		border-width: 2px !important;
+		border-color: #E0A935 !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area input[type="checkbox"],
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area input[type="radio"] {
+		border-width: 2px;
+		border-color: #F0C85E;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__cta--primary {
+		outline: 2px solid #FFF0CC;
+		outline-offset: 2px;
+	}
+}
+
+
+/* ==========================================================
+   26. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] *,
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] *::before,
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__feature:hover,
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__cta:hover,
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__close:hover,
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"]
+	.rayslead-campaign__form-area button:hover {
+		transform: none;
+	}
+}
+
+/* ==========================================================
+   RAYSLEAD FORM STYLING CONTRACT — COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayscontact-form {
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text);
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayscontact-field {
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayscontact-control {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayscontact-control:focus {
+	outline-offset: 2px;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayscontact-control:disabled {
+	cursor: not-allowed;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayscontact-control:read-only {
+	cursor: default;
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayscontact-control::placeholder {
+	font-size: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+}
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="oxblood-assurance-guild"] .rayslead-campaign__form-area {
+	background-color: rgba(127, 41, 49, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

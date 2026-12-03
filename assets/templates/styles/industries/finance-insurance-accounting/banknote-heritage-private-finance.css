@@ -1,0 +1,3699 @@
+/* ==========================================================
+   RAYSLEAD — BANKNOTE HERITAGE PRIVATE FINANCE
+   File: banknote-heritage-private-finance.css
+   Industry: Finance, Insurance & Accounting
+   Direction: Classic / Warm / Light
+
+   Design language:
+   Engraved banknote borders, security-paper linework,
+   accounting ledger rules, certificate stamps, denomination
+   markers and private-finance document detailing.
+
+   CSS-only graphics. No SVG, external imagery or webfonts.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. THEME TOKENS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+	--banknote-green: #39785C;
+	--banknote-green-dark: #285E47;
+	--banknote-green-bright: #489A72;
+
+	--engraved-carmine: #A43E4C;
+	--engraved-carmine-dark: #7E2938;
+	--engraved-carmine-bright: #C4505F;
+
+	--ledger-petrol: #356B70;
+	--ledger-petrol-dark: #27545A;
+	--ledger-petrol-bright: #47878B;
+
+	--bullion-gold: #E5B43B;
+	--bullion-gold-dark: #BC8921;
+	--bullion-gold-light: #F4D477;
+
+	--security-coral: #ED6C52;
+	--security-coral-dark: #C54B37;
+
+	--currency-ivory: #FFF7E5;
+	--currency-paper: #FFFDF5;
+	--currency-cream: #F7E9C9;
+	--currency-fiber: #E9D6AE;
+
+	--ink-dark: #253F38;
+	--ink-medium: #526A60;
+	--ink-muted: #7A806F;
+
+	--rayslead-theme-bg: var(--currency-ivory);
+	--rayslead-theme-text: var(--ink-dark);
+	--rayslead-theme-primary: var(--banknote-green);
+	--rayslead-theme-accent: var(--bullion-gold);
+	--rayslead-theme-border: rgba(57, 120, 92, 0.30);
+	--rayslead-theme-success: #2D8C62;
+	--rayslead-theme-error: #C43F4F;
+
+	/* Traditional financial-document typography */
+	--rayslead-theme-font:
+		"Book Antiqua",
+		Palatino,
+		Georgia,
+		serif;
+
+	--rayslead-theme-heading-font:
+		"Times New Roman",
+		Georgia,
+		serif;
+
+	--rayslead-theme-display-font:
+		"Arial Narrow",
+		"Franklin Gothic Medium",
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-ui-font:
+		Tahoma,
+		Verdana,
+		Arial,
+		sans-serif;
+
+	--rayslead-theme-mono-font:
+		"Courier New",
+		Courier,
+		monospace;
+
+	--rayslead-theme-font-size: 1rem;
+	--rayslead-theme-eyebrow-size: 0.75em;
+	--rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+	--rayslead-theme-body-size: 1em;
+	--rayslead-theme-feature-size: 0.8125em;
+	--rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+	--rayslead-theme-coupon-size: 0.875em;
+	--rayslead-theme-field-size: 1em;
+	--rayslead-theme-cta-size: 0.875em;
+	--rayslead-theme-fine-print-size: 0.75em;
+
+	/* Extended form contract */
+	--rayslead-form-label-color: #356B70;
+	--rayslead-form-label-size: 0.8125em;
+	--rayslead-form-label-weight: 700;
+	--rayslead-form-help-color: #788477;
+	--rayslead-form-help-size: 0.75em;
+	--rayslead-form-required-color: #A43E4C;
+
+	--rayslead-form-field-bg:
+		linear-gradient(
+			180deg,
+			#FFFEF8 0%,
+			#FFF9E9 100%
+		);
+
+	--rayslead-form-field-text: #29463D;
+	--rayslead-form-field-placeholder: #989A88;
+	--rayslead-form-field-border: 1px solid rgba(57, 120, 92, 0.34);
+	--rayslead-form-field-radius: 1px;
+	--rayslead-form-field-shadow:
+		inset 3px 0 0 rgba(53, 107, 112, 0.08),
+		inset 0 -1px 0 rgba(229, 180, 59, 0.18);
+
+	--rayslead-form-hover-border: #39785C;
+	--rayslead-form-focus-border: #A43E4C;
+	--rayslead-form-focus-ring:
+		0 0 0 2px rgba(164, 62, 76, 0.09),
+		0 4px 11px rgba(53, 107, 112, 0.08);
+
+	--rayslead-form-choice-bg: #FFFDF5;
+	--rayslead-form-choice-border: 1px solid #39785C;
+	--rayslead-form-choice-active: #39785C;
+	--rayslead-form-choice-check: #FFF7E5;
+
+	--rayslead-form-disabled-bg: #EEE7D5;
+	--rayslead-form-disabled-text: #969487;
+
+	--rayslead-form-error: #B93245;
+	--rayslead-form-error-bg: rgba(185, 50, 69, 0.08);
+
+	--rayslead-form-success: #2F825C;
+	--rayslead-form-success-bg: rgba(47, 130, 92, 0.08);
+
+	--rayslead-form-warning: #B47C19;
+
+	--rayslead-form-submit-bg:
+		linear-gradient(
+			180deg,
+			#438866 0%,
+			#39785C 55%,
+			#2E654D 100%
+		);
+
+	--rayslead-form-submit-text: #FFFBEF;
+	--rayslead-form-submit-border: 1px solid #285E47;
+	--rayslead-form-submit-radius: 2px;
+	--rayslead-form-submit-shadow:
+		3px 3px 0 #E5B43B,
+		6px 6px 0 rgba(164, 62, 76, 0.15);
+
+	--rayslead-form-upload-bg:
+		repeating-linear-gradient(
+			135deg,
+			rgba(57, 120, 92, 0.04) 0 5px,
+			rgba(229, 180, 59, 0.05) 5px 10px
+		),
+		#FFFCF1;
+
+	--rayslead-form-upload-border: 1px dashed rgba(53, 107, 112, 0.52);
+	--rayslead-form-section-border: rgba(57, 120, 92, 0.22);
+
+	box-sizing: border-box;
+
+	color: var(--rayslead-theme-text);
+
+	font-family: var(--rayslead-theme-font);
+	font-size: 1rem;
+}
+
+
+/* ==========================================================
+   2. UNIVERSAL BOX SIZING
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] *,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] *::before,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] *::after {
+	box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   3. CAMPAIGN SHELL
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__inner {
+	position: relative;
+	isolation: isolate;
+
+	width: 100%;
+
+	overflow: hidden;
+
+	border: 1px solid #39785C;
+	border-radius: 3px;
+
+	background:
+		/* security-paper fibers */
+		repeating-linear-gradient(
+			23deg,
+			transparent 0 19px,
+			rgba(53, 107, 112, 0.025) 19px 20px,
+			transparent 20px 39px
+		),
+
+		repeating-linear-gradient(
+			-31deg,
+			transparent 0 27px,
+			rgba(164, 62, 76, 0.018) 27px 28px,
+			transparent 28px 53px
+		),
+
+		/* banknote guilloche rings */
+		repeating-radial-gradient(
+			ellipse at 91% 22%,
+			transparent 0 13px,
+			rgba(57, 120, 92, 0.045) 14px 15px,
+			transparent 16px 27px
+		),
+
+		radial-gradient(
+			circle at 89% 20%,
+			rgba(229, 180, 59, 0.13),
+			transparent 0 17%
+		),
+
+		radial-gradient(
+			ellipse at 5% 91%,
+			rgba(237, 108, 82, 0.08),
+			transparent 38%
+		),
+
+		linear-gradient(
+			145deg,
+			#FFFDF5 0%,
+			#FFF7E5 47%,
+			#F9EBCB 100%
+		);
+
+	box-shadow:
+		inset 0 0 0 4px rgba(255, 253, 245, 0.82),
+		inset 0 0 0 5px rgba(57, 120, 92, 0.22),
+		inset 0 0 0 9px rgba(229, 180, 59, 0.05),
+		0 25px 55px rgba(45, 62, 52, 0.18);
+}
+
+
+/* Engraved certificate corner motif */
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__inner::before {
+	content: "¤";
+
+	position: absolute;
+	z-index: 0;
+
+	right: -32px;
+	top: 61px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 210px;
+	height: 210px;
+
+	border: 1px solid rgba(57, 120, 92, 0.14);
+	border-radius: 50%;
+
+	background:
+		repeating-radial-gradient(
+			circle,
+			transparent 0 11px,
+			rgba(53, 107, 112, 0.07) 12px 13px,
+			transparent 14px 23px
+		),
+
+		repeating-conic-gradient(
+			from 0deg,
+			rgba(164, 62, 76, 0.045) 0 2deg,
+			transparent 2deg 10deg
+		);
+
+	color: rgba(57, 120, 92, 0.16);
+
+	font-family: Georgia, serif;
+	font-size: 4.125rem;
+	font-weight: 400;
+
+	transform: rotate(-8deg);
+
+	pointer-events: none;
+}
+
+
+/* Certificate serial strip */
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__inner::after {
+	content: "PRIVATE LEDGER • SERIES PF-01";
+
+	position: absolute;
+	z-index: 3;
+
+	left: 27px;
+	top: 15px;
+
+	padding: 4px 12px 4px 28px;
+
+	border-top: 1px solid rgba(57, 120, 92, 0.34);
+	border-bottom: 1px solid rgba(57, 120, 92, 0.34);
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(229, 180, 59, 0.13),
+			rgba(255, 247, 229, 0.82)
+		);
+
+	color: #356B70;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.11em;
+	text-transform: uppercase;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   4. POPUP / INLINE MODIFIERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+	width: min(94vw, 820px);
+	max-height: min(92vh, 960px);
+
+	margin: 4vh auto;
+
+	overflow-y: auto;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+	max-width: 100%;
+
+	margin: 0;
+}
+
+
+/* ==========================================================
+   5. CONTENT LAYERS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__content,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__media,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* ==========================================================
+   6. CONTENT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__content {
+	display: flex;
+	flex-direction: column;
+
+	gap: 9px;
+
+	padding: 56px 45px 41px;
+}
+
+
+/* Ledger margin rail */
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__content::before {
+	content: "";
+
+	position: absolute;
+
+	left: 20px;
+	top: 94px;
+	bottom: 54px;
+
+	width: 10px;
+
+	background:
+		linear-gradient(
+			90deg,
+			transparent 0 2px,
+			#A43E4C 2px 3px,
+			transparent 3px 6px,
+			rgba(57, 120, 92, 0.38) 6px 7px,
+			transparent 7px
+		),
+
+		repeating-linear-gradient(
+			to bottom,
+			#E5B43B 0 2px,
+			transparent 2px 29px
+		);
+
+	opacity: 0.75;
+
+	pointer-events: none;
+}
+
+
+/* Banknote-style bottom denomination rule */
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__content::after {
+	content: "";
+
+	position: absolute;
+
+	left: 45px;
+	right: 45px;
+	bottom: 17px;
+
+	height: 7px;
+
+	background:
+		linear-gradient(
+			90deg,
+			#39785C 0 16%,
+			transparent 16% 18%,
+			#E5B43B 18% 29%,
+			transparent 29% 31%,
+			#A43E4C 31% 44%,
+			transparent 44% 46%,
+			#356B70 46% 72%,
+			transparent 72%
+		)
+		left top / 100% 2px no-repeat,
+
+		repeating-linear-gradient(
+			90deg,
+			rgba(57, 120, 92, 0.40) 0 3px,
+			transparent 3px 8px
+		)
+		left bottom / 100% 1px no-repeat;
+
+	pointer-events: none;
+}
+
+
+/* ==========================================================
+   7. EYEBROW
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__eyebrow {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: fit-content;
+	max-width: 100%;
+
+	margin: 0;
+	padding: 5px 14px 5px 34px;
+
+	border-top: 1px solid #39785C;
+	border-bottom: 1px solid #39785C;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(57, 120, 92, 0.9),
+			rgba(229, 180, 59, 0.9)
+		);
+
+	color: #356B70;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-eyebrow-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__eyebrow::before {
+	content: "§";
+
+	position: absolute;
+
+	left: 6px;
+	top: 50%;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 20px;
+	height: 20px;
+
+	transform: translateY(-50%);
+
+	border: 1px double #39785C;
+	border-radius: 50%;
+
+	background: #FFF7E5;
+
+	color: #A43E4C;
+
+	font-family: Georgia, serif;
+	font-size: 0.6875rem;
+	font-weight: 400;
+
+	box-shadow:
+		0 0 0 2px #FFF7E5,
+		0 0 0 3px rgba(229, 180, 59, 0.50);
+}
+
+
+/* ==========================================================
+   8. HEADLINE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__headline {
+	position: relative;
+
+	max-width: 18em;
+
+	margin: 0;
+	padding: 0 0 14px;
+
+	color: #284D3E;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-headline-size);
+	font-weight: 400;
+	line-height: 1.04;
+
+	letter-spacing: -0.025em;
+
+	text-wrap: balance;
+
+	text-shadow:
+		0 1px 0 rgba(255, 255, 255, 0.70);
+}
+
+
+/* Engraved double-rule underline */
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__headline::after {
+	content: "";
+
+	position: absolute;
+
+	left: 0;
+	bottom: 3px;
+
+	width: min(420px, 88%);
+	height: 7px;
+
+	border-top: 1px solid #39785C;
+	border-bottom: 1px solid rgba(53, 107, 112, 0.35);
+
+	background:
+		linear-gradient(
+			90deg,
+			#A43E4C 0 11%,
+			transparent 11% 13%,
+			#E5B43B 13% 27%,
+			transparent 27% 29%,
+			#39785C 29% 54%,
+			transparent 54%
+		)
+		left center / 100% 2px no-repeat;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__headline strong {
+	color: #A43E4C;
+
+	font-weight: 500;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__headline em {
+	color: #356B70;
+
+	font-style: italic;
+	font-weight: 400;
+}
+
+
+/* ==========================================================
+   9. BODY COPY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__body {
+	position: relative;
+
+	max-width: 70ch;
+
+	margin: 0;
+	padding: 9px 13px 9px 44px;
+
+	border-top: 1px solid rgba(57, 120, 92, 0.20);
+	border-bottom: 1px solid rgba(57, 120, 92, 0.20);
+
+	background:
+		repeating-linear-gradient(
+			to bottom,
+			transparent 0 21px,
+			rgba(53, 107, 112, 0.9) 21px 22px
+		),
+		rgba(255, 253, 245, 0.9);
+
+	color: #50665C;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-body-size);
+	font-weight: 400;
+	line-height: 1.52;
+
+	box-shadow:
+		inset 3px 0 0 #39785C,
+		inset 6px 0 0 rgba(229, 180, 59, 0.40);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__body::before {
+	content: "PF";
+
+	position: absolute;
+
+	left: 10px;
+	top: 9px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 24px;
+	height: 24px;
+
+	border: 1px solid #39785C;
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#FFFDF5 0 47%,
+			#F4E6C4 48% 58%,
+			#FFFDF5 59%
+		);
+
+	color: #A43E4C;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+
+	box-shadow:
+		0 0 0 2px rgba(57, 120, 92, 0.08);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__body strong {
+	color: #315C49;
+
+	font-weight: 700;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__body p {
+	color: inherit;
+
+	font: inherit;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__body p:first-child {
+	margin-top: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__body p:last-child {
+	margin-bottom: 0;
+}
+
+
+/* ==========================================================
+   10. FEATURES
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__features {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px 7px;
+
+	width: 100%;
+
+	margin: 4px 0 0;
+	padding: 17px 0 0;
+
+	border-top: 1px solid rgba(57, 120, 92, 0.26);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__features::before {
+	content: "PRIVATE FINANCE SERVICES";
+
+	position: absolute;
+
+	left: 0;
+	top: -6px;
+
+	padding: 0 9px 0 0;
+
+	background: #FFF7E5;
+
+	color: #A43E4C;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+	line-height: 11px;
+
+	letter-spacing: 0.11em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__feature {
+	position: relative;
+
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr);
+	align-items: center;
+
+	column-gap: 7px;
+
+	min-width: 0;
+	min-height: 30px;
+
+	padding: 3px 8px 3px 3px;
+
+	border: 1px solid rgba(57, 120, 92, 0.18);
+	border-left: 2px solid #39785C;
+	border-radius: 1px;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(53, 107, 112, 0.9) 0 3px,
+			transparent 3px 7px
+		),
+		rgba(255, 253, 245, 0.9);
+
+	color: #425D52;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-feature-size);
+	font-weight: 600;
+	line-height: 1.25;
+
+	overflow-wrap: anywhere;
+
+	box-shadow:
+		inset 0 -1px 0 rgba(229, 180, 59, 0.22);
+
+	transition:
+		border-color 150ms ease,
+		transform 150ms ease,
+		background 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__feature::before {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 23px;
+	height: 23px;
+
+	border: 1px solid #39785C;
+	border-radius: 50%;
+
+	background: #FFF9E9;
+
+	color: #A43E4C;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.625rem;
+	font-weight: 400;
+	line-height: 1;
+
+	box-shadow:
+		inset 0 0 0 2px #FFF9E9,
+		inset 0 0 0 3px rgba(229, 180, 59, 0.65);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__feature:nth-child(1)::before {
+	content: "I";
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__feature:nth-child(2)::before {
+	content: "II";
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__feature:nth-child(3)::before {
+	content: "III";
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__feature:nth-child(4)::before {
+	content: "IV";
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__feature:nth-child(4n + 5)::before {
+	content: "◆";
+
+	font-size: 0.4375rem;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__feature:hover {
+	transform: translateY(-1px);
+
+	border-color: #39785C;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(53, 107, 112, 0.035) 0 3px,
+			transparent 3px 7px
+		),
+		#FFFDF5;
+}
+
+
+/* ==========================================================
+   11. MEDIA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__media {
+	position: relative;
+
+	width: 100%;
+
+	padding: 6px;
+
+	border: 1px solid #39785C;
+	border-radius: 2px;
+
+	background:
+		repeating-linear-gradient(
+			45deg,
+			#39785C 0 3px,
+			#FFF7E5 3px 5px,
+			#E5B43B 5px 7px,
+			#FFF7E5 7px 9px,
+			#A43E4C 9px 11px,
+			#FFF7E5 11px 13px
+		);
+
+	box-shadow:
+		4px 4px 0 rgba(53, 107, 112, 0.14),
+		8px 8px 0 rgba(229, 180, 59, 0.12),
+		0 16px 30px rgba(57, 74, 63, 0.15);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__media::before {
+	content: "PRIVATE FINANCE • CERTIFIED EDITION";
+
+	position: absolute;
+	z-index: 2;
+
+	left: 13px;
+	top: 13px;
+
+	padding: 5px 9px;
+
+	border: 1px solid rgba(57, 120, 92, 0.58);
+
+	background:
+		rgba(255, 253, 245, 0.91);
+
+	color: #356B70;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+
+	box-shadow:
+		2px 2px 0 rgba(229, 180, 59, 0.42);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__media::after {
+	content: "PF";
+
+	position: absolute;
+	z-index: 2;
+
+	right: 15px;
+	bottom: 15px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 45px;
+	height: 45px;
+
+	border: 1px solid #39785C;
+	border-radius: 50%;
+
+	background:
+		repeating-radial-gradient(
+			circle,
+			#FFF7E5 0 5px,
+			#F5E4BC 6px 7px,
+			#FFF7E5 8px 10px
+		);
+
+	color: #A43E4C;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.6875rem;
+	font-weight: 700;
+
+	box-shadow:
+		0 0 0 3px rgba(255, 247, 229, 0.80),
+		0 0 0 4px rgba(229, 180, 59, 0.78);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__image {
+	display: block;
+
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+
+	border: 1px solid rgba(255, 253, 245, 0.90);
+	border-radius: 1px;
+
+	filter:
+		saturate(1.04)
+		contrast(1.02);
+}
+
+
+/* ==========================================================
+   12. OFFER
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 10px 8px;
+	border: 1px solid #39785C;
+	border-radius: 2px;
+	background: repeating-linear-gradient(
+			135deg,
+			rgba(57, 120, 92, 0.9) 0 4px,
+			transparent 4px 9px
+		),
+		linear-gradient(
+			100deg,
+			#FFFDF5,
+			#FFF4D9 70%,
+			#F9E7BF
+		);
+	color: #284D3E;
+	box-shadow: inset 0 0 0 3px rgba(255, 253, 245, 0.84),
+		inset 0 0 0 4px rgba(229, 180, 59, 0.28),
+		4px 4px 0 rgba(53, 107, 112, 0.09);
+}
+
+
+/* ==========================================================
+   13. OFFER VALUE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: #315D49;
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.08;
+	letter-spacing: -0.015em;
+	overflow-wrap: normal;
+}
+
+
+/* ==========================================================
+   14. COUPON
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__coupon {
+	position: relative;
+
+	display: flex;
+	align-items: stretch;
+
+	min-height: 39px;
+
+	overflow: hidden;
+
+	border: 1px solid #356B70;
+	border-radius: 1px;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(53, 107, 112, 0.9) 0 3px,
+			transparent 3px 7px
+		),
+		#FFFDF5;
+
+	box-shadow:
+		inset 0 0 0 3px rgba(229, 180, 59, 0.10);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__coupon::before {
+	content: "PF";
+
+	flex: 0 0 49px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 49px;
+
+	border-right: 1px dashed #39785C;
+
+	background:
+		linear-gradient(
+			180deg,
+			#39785C,
+			#2D654C
+		);
+
+	color: #FFF7E5;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.6875rem;
+	font-weight: 400;
+
+	box-shadow:
+		inset -3px 0 0 rgba(229, 180, 59, 0.36);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__coupon::after {
+	content: "LEDGER CODE";
+
+	position: absolute;
+
+	right: 10px;
+	top: 50%;
+
+	transform: translateY(-50%);
+
+	padding-left: 8px;
+
+	border-left: 1px solid rgba(164, 62, 76, 0.30);
+
+	color: #A43E4C;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.4375rem;
+	font-weight: 700;
+
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__coupon-code {
+	display: flex;
+	align-items: center;
+
+	min-width: 0;
+
+	padding: 8px 84px 8px 11px;
+
+	color: #356B70;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: var(--rayslead-theme-coupon-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+
+	overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   15. FORM AREA — STANDARD/EXTENDED FORM CONTRACT v1
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area {
+	display: flex;
+	flex-direction: column;
+
+	gap: 4px;
+
+	width: 100%;
+	min-width: 0;
+
+	padding: 4px 0;
+}
+
+
+/* ---------- Embedded form shells ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area form,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rays-contact-form,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rays-contact-form-form,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rcf-form,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rcf-form-wrapper,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-container,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	border: 0 !important;
+
+	background: transparent !important;
+
+	color: inherit !important;
+
+	box-shadow: none !important;
+}
+
+
+/* ---------- Field wrappers ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-field,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .field,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-group,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rays-form-field,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rcf-field,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rays-contact-form-field {
+	width: 100%;
+	min-width: 0;
+
+	margin: 0 0 5px;
+}
+
+
+/* ---------- Labels ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area label,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-label,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .field-label,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rcf-label {
+	display: block;
+
+	margin: 0 0 3px;
+
+	color: var(--rayslead-form-label-color) !important;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-form-label-size);
+	font-weight: var(--rayslead-form-label-weight);
+	line-height: 1.3;
+
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .required,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .is-required {
+	color: var(--rayslead-form-required-color);
+}
+
+
+/* ---------- Standard controls ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area select,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area textarea {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 35px;
+
+	padding: 6px 10px;
+
+	border: var(--rayslead-form-field-border) !important;
+	border-radius: var(--rayslead-form-field-radius);
+
+	background: var(--rayslead-form-field-bg) !important;
+
+	color: var(--rayslead-form-field-text) !important;
+
+	-webkit-text-fill-color: var(--rayslead-form-field-text);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-theme-field-size);
+	font-weight: 400;
+	line-height: 1.25;
+
+	box-shadow: var(--rayslead-form-field-shadow);
+
+	transition:
+		border-color 150ms ease,
+		box-shadow 150ms ease,
+		background 150ms ease;
+}
+
+
+/* Explicit compatibility for common input types */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="text"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="email"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="tel"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="url"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="search"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="password"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="number"] {
+	font-variant-numeric: lining-nums tabular-nums;
+}
+
+
+/* ---------- Placeholders ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input::placeholder,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area textarea::placeholder {
+	color: var(--rayslead-form-field-placeholder);
+
+	opacity: 0.92;
+}
+
+
+/* ---------- Textarea ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area textarea {
+	min-height: 59px;
+
+	resize: vertical;
+
+	background:
+		linear-gradient(
+			90deg,
+			transparent 0 12px,
+			rgba(164, 62, 76, 0.9) 12px 13px,
+			transparent 13px
+		),
+
+		repeating-linear-gradient(
+			to bottom,
+			transparent 0 20px,
+			rgba(53, 107, 112, 0.9) 20px 21px
+		),
+
+		linear-gradient(
+			180deg,
+			#FFFEF8,
+			#FFF9E9
+		) !important;
+}
+
+
+/* ---------- Select ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area select {
+	appearance: auto;
+	-webkit-appearance: menulist;
+
+	color-scheme: light;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area select option {
+	background: #FFFDF5;
+
+	color: #29463D;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area select[multiple] {
+	min-height: 78px;
+
+	padding: 6px;
+}
+
+
+/* ---------- Hover ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):hover,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area select:hover,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area textarea:hover {
+	border-color: var(--rayslead-form-hover-border) !important;
+
+	box-shadow:
+		inset 3px 0 0 rgba(57, 120, 92, 0.13),
+		inset 0 -1px 0 rgba(229, 180, 59, 0.38);
+}
+
+
+/* ---------- Focus ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):focus,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area select:focus,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area textarea:focus {
+	outline: none;
+
+	border-color: var(--rayslead-form-focus-border) !important;
+
+	background:
+		linear-gradient(
+			180deg,
+			#FFFFFF,
+			#FFF9E8
+		) !important;
+
+	box-shadow:
+		inset 4px 0 0 #A43E4C,
+		inset 7px 0 0 rgba(229, 180, 59, 0.42),
+		var(--rayslead-form-focus-ring) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area :focus-visible {
+	outline: 2px solid #A43E4C;
+	outline-offset: 2px;
+}
+
+
+/* ---------- Checkbox ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	flex: 0 0 16px;
+
+	width: 16px;
+	height: 16px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 1px;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+
+	box-shadow:
+		inset 0 0 0 2px #FFFDF5,
+		inset 0 0 0 3px rgba(229, 180, 59, 0.34);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+	border-color: #39785C;
+
+	background:
+		linear-gradient(
+			145deg,
+			#438866,
+			#39785C
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+	content: "✓";
+
+	position: absolute;
+	inset: 0;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	color: var(--rayslead-form-choice-check);
+
+	font-family: Arial, sans-serif;
+	font-size: 0.5625rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+
+/* ---------- Radio ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	flex: 0 0 16px;
+
+	width: 16px;
+	height: 16px;
+
+	margin: 0;
+
+	border: var(--rayslead-form-choice-border);
+	border-radius: 50%;
+
+	background: var(--rayslead-form-choice-bg);
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+	border-color: #39785C;
+
+	background:
+		radial-gradient(
+			circle,
+			#A43E4C 0 3px,
+			#FFFDF5 3.5px 5px,
+			#E5B43B 5.5px 6.5px,
+			#39785C 7px 100%
+		);
+}
+
+
+/* ---------- Choice rows ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .checkbox-option,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .radio-option,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .choice-option,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .consent-field,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .terms-field {
+	display: flex;
+	align-items: flex-start;
+
+	gap: 7px;
+
+	color: #526A60 !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="checkbox"] + label,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="radio"] + label {
+	display: inline;
+
+	margin: 0;
+
+	color: #526A60 !important;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 400;
+
+	letter-spacing: 0;
+	text-transform: none;
+
+	cursor: pointer;
+}
+
+
+/* ---------- Toggle ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+
+	width: 45px;
+	height: 19px;
+
+	padding: 2px;
+
+	border: 1px solid #39785C;
+	border-radius: 1px;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			#F3E6C8 0 3px,
+			#FFF9E9 3px 6px
+		);
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+	content: "I";
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 13px;
+	height: 13px;
+
+	border: 1px solid #356B70;
+	border-radius: 50%;
+
+	background: #FFFDF5;
+
+	color: #A43E4C;
+
+	font-family: Georgia, serif;
+	font-size: 0.4375rem;
+
+	transition: transform 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+	background:
+		linear-gradient(
+			90deg,
+			#39785C,
+			#356B70
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+	transform: translateX(25px);
+
+	border-color: #E5B43B;
+
+	background: #FFF7E5;
+}
+
+
+/* ---------- File upload ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+
+	padding: 5px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 1px;
+
+	background: var(--rayslead-form-upload-bg);
+
+	color: #607267;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+	margin-right: 8px;
+
+	padding: 5px 10px;
+
+	border: 1px solid #39785C;
+	border-radius: 1px;
+
+	background:
+		linear-gradient(
+			180deg,
+			#FFFDF5,
+			#F3E3BD
+		);
+
+	color: #356B70;
+
+	font: inherit;
+	font-weight: 700;
+
+	cursor: pointer;
+
+	box-shadow:
+		inset 0 -2px 0 rgba(229, 180, 59, 0.30);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button:hover {
+	border-color: #A43E4C;
+
+	color: #A43E4C;
+}
+
+
+/* ---------- Drag-and-drop ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .file-drop-zone {
+	position: relative;
+
+	padding: 9px;
+
+	border: var(--rayslead-form-upload-border);
+	border-radius: 1px;
+
+	background: var(--rayslead-form-upload-bg);
+
+	color: #607267;
+
+	text-align: center;
+
+	transition:
+		border-color 150ms ease,
+		box-shadow 150ms ease,
+		background 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .file-drop-zone::before {
+	content: "⇧";
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 27px;
+	height: 27px;
+
+	margin: 0 auto 5px;
+
+	border: 1px solid #39785C;
+	border-radius: 50%;
+
+	background: #FFFDF5;
+
+	color: #A43E4C;
+
+	font-size: 0.6875rem;
+
+	box-shadow:
+		0 0 0 2px rgba(229, 180, 59, 0.30);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .file-drop-zone:hover,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+	border-color: #A43E4C;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(164, 62, 76, 0.04) 0 5px,
+			rgba(229, 180, 59, 0.07) 5px 10px
+		),
+		#FFFDF5;
+
+	box-shadow:
+		inset 4px 0 0 rgba(164, 62, 76, 0.16);
+}
+
+
+/* ---------- Range ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="range"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 100%;
+	height: 18px;
+
+	margin: 1px 0;
+
+	background: transparent;
+
+	cursor: pointer;
+
+	accent-color: #39785C;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+	height: 4px;
+
+	border: 1px solid rgba(53, 107, 112, 0.30);
+
+	background:
+		linear-gradient(
+			90deg,
+			#A43E4C,
+			#E5B43B 38%,
+			#39785C
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+	appearance: none;
+	-webkit-appearance: none;
+
+	width: 14px;
+	height: 14px;
+
+	margin-top: -6px;
+
+	border: 2px solid #39785C;
+	border-radius: 50%;
+
+	background: #FFF7E5;
+
+	box-shadow:
+		0 0 0 2px #E5B43B;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+	height: 4px;
+
+	border: 1px solid rgba(53, 107, 112, 0.30);
+
+	background:
+		linear-gradient(
+			90deg,
+			#A43E4C,
+			#E5B43B 38%,
+			#39785C
+		);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+	width: 11px;
+	height: 11px;
+
+	border: 2px solid #39785C;
+	border-radius: 50%;
+
+	background: #FFF7E5;
+
+	box-shadow:
+		0 0 0 2px #E5B43B;
+}
+
+
+/* ---------- Color ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="color"] {
+	width: 42px;
+	height: 30px;
+
+	padding: 3px;
+
+	border: 1px double #39785C;
+	border-radius: 1px;
+
+	background: #FFFDF5;
+
+	cursor: pointer;
+}
+
+
+/* ---------- Date / time ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="date"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="time"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="datetime-local"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="month"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="week"] {
+	color-scheme: light;
+}
+
+
+/* ---------- Disabled / readonly ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area :disabled {
+	opacity: 0.66;
+
+	cursor: not-allowed;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]):disabled,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area select:disabled,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area textarea:disabled {
+	background: var(--rayslead-form-disabled-bg) !important;
+
+	color: var(--rayslead-form-disabled-text) !important;
+
+	-webkit-text-fill-color: var(--rayslead-form-disabled-text);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[readonly],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area textarea[readonly] {
+	background:
+		repeating-linear-gradient(
+			135deg,
+			#F5EEDC 0 6px,
+			#ECE2CA 6px 12px
+		) !important;
+
+	border-style: dashed !important;
+}
+
+
+/* ---------- Autofill ---------- *
+
+
+/* ---------- Help text ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .field-description,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .help-text,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-description {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-help-color);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: var(--rayslead-form-help-size);
+	line-height: 1.35;
+}
+
+
+/* ---------- Fieldsets / legends ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area fieldset {
+	min-width: 0;
+
+	margin: 6px 0 0;
+	padding: 10px 0 0;
+
+	border: 0;
+	border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area legend {
+	margin: 0 0 5px;
+	padding: 0 9px 0 0;
+
+	background: #FFF7E5;
+
+	color: #A43E4C;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+
+	letter-spacing: 0.10em;
+	text-transform: uppercase;
+}
+
+
+/* ---------- Form rows ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 5px;
+
+	width: 100%;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-row--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ---------- Input groups ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .input-group {
+	display: flex;
+
+	width: 100%;
+	min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .input-group > input,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .input-group > select {
+	flex: 1 1 auto;
+
+	min-width: 0;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .input-group > * + * {
+	margin-left: -1px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .input-prefix,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .input-suffix {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	flex: 0 0 auto;
+
+	min-width: 35px;
+
+	padding: 0 8px;
+
+	border: 1px solid #39785C;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			#F5E7C7 0 3px,
+			#FFF7E5 3px 6px
+		);
+
+	color: #A43E4C;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5rem;
+	font-weight: 700;
+}
+
+
+/* ---------- OTP ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .otp-fields {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+
+	gap: 4px;
+
+	max-width: 285px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .otp-fields input {
+	min-width: 0;
+
+	padding-right: 3px;
+	padding-left: 3px;
+
+	text-align: center;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-weight: 700;
+}
+
+
+/* ---------- Button / image / icon choices ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .button-choice,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .image-choice,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .icon-choice {
+	display: flex;
+	align-items: center;
+
+	gap: 7px;
+
+	min-height: 30px;
+
+	padding: 5px 8px;
+
+	border: 1px solid rgba(57, 120, 92, 0.25);
+	border-left: 2px solid #39785C;
+	border-radius: 1px;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(57, 120, 92, 0.9) 0 3px,
+			transparent 3px 7px
+		),
+		#FFFDF5;
+
+	color: #4C6559;
+
+	cursor: pointer;
+
+	transition:
+		border-color 150ms ease,
+		box-shadow 150ms ease,
+		transform 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .button-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .image-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .icon-choice:hover,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .button-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .image-choice.is-selected,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .icon-choice.is-selected {
+	border-color: #A43E4C;
+
+	box-shadow:
+		inset 4px 0 0 rgba(229, 180, 59, 0.54),
+		2px 2px 0 rgba(53, 107, 112, 0.08);
+}
+
+
+/* ---------- Validation ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .is-invalid,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area [aria-invalid="true"] {
+	border-color: var(--rayslead-form-error) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--rayslead-form-error),
+		0 0 0 2px var(--rayslead-form-error-bg) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .is-valid {
+	border-color: var(--rayslead-form-success) !important;
+
+	box-shadow:
+		inset 4px 0 0 var(--rayslead-form-success),
+		0 0 0 2px var(--rayslead-form-success-bg) !important;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .field-error,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .error-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-error);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .field-success,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .success-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-success);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .warning-message {
+	margin-top: 3px;
+
+	color: var(--rayslead-form-warning);
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+
+/* ---------- Submit ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area button[type="submit"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="submit"] {
+	appearance: none;
+	-webkit-appearance: none;
+
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto;
+	max-width: 100%;
+	min-height: 36px;
+
+	padding: 7px 20px;
+
+	border: var(--rayslead-form-submit-border) !important;
+	border-radius: var(--rayslead-form-submit-radius);
+
+	background: var(--rayslead-form-submit-bg) !important;
+
+	color: var(--rayslead-form-submit-text) !important;
+
+	-webkit-text-fill-color: var(--rayslead-form-submit-text);
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.10em;
+	text-align: center;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	box-shadow: var(--rayslead-form-submit-shadow);
+
+	transition:
+		transform 150ms ease,
+		box-shadow 150ms ease,
+		background 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area button[type="submit"]:hover,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="submit"]:hover {
+	transform: translate(-1px, -1px);
+
+	background:
+		linear-gradient(
+			180deg,
+			#4A9470,
+			#39785C 58%,
+			#285E47
+		) !important;
+
+	box-shadow:
+		4px 4px 0 #E5B43B,
+		7px 7px 0 rgba(164, 62, 76, 0.19);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area button[type="submit"]:active,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="submit"]:active {
+	transform: translate(3px, 3px);
+
+	box-shadow:
+		1px 1px 0 #E5B43B;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area button[type="submit"]:focus-visible,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="submit"]:focus-visible {
+	outline: 2px solid #A43E4C;
+	outline-offset: 3px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="submit"][aria-busy="true"] {
+	opacity: 0.66;
+
+	pointer-events: none;
+}
+
+
+/* ---------- Secondary / reset ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area button[type="button"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area button[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="button"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area input[type="reset"],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .repeater-add,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .repeater-remove {
+	min-height: 29px;
+
+	padding: 5px 10px;
+
+	border: 1px solid #39785C;
+	border-radius: 1px;
+
+	background:
+		linear-gradient(
+			180deg,
+			#FFFDF5,
+			#F4E6C5
+		);
+
+	color: #356B70;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+
+/* ---------- Repeater ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .repeater-row {
+	margin: 0 0 5px;
+	padding: 7px;
+
+	border: 1px solid rgba(57, 120, 92, 0.24);
+	border-left: 3px solid #39785C;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(53, 107, 112, 0.9) 0 3px,
+			transparent 3px 7px
+		),
+		#FFFDF5;
+}
+
+
+/* ---------- Form-level messages ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-message,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-error,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-success,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-warning {
+	padding: 7px 9px;
+
+	border: 1px solid rgba(57, 120, 92, 0.24);
+	border-left: 3px solid #356B70;
+
+	background: #FFFDF5;
+
+	color: #526A60;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-error {
+	border-left-color: var(--rayslead-form-error);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-success {
+	border-left-color: var(--rayslead-form-success);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .form-warning {
+	border-left-color: var(--rayslead-form-warning);
+}
+
+
+/* ---------- Loading ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .is-loading {
+	position: relative;
+
+	opacity: 0.68;
+
+	pointer-events: none;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .is-loading::after,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area button[type="submit"][aria-busy="true"]::after {
+	content: "";
+
+	position: absolute;
+
+	right: 10px;
+	top: 50%;
+
+	width: 12px;
+	height: 12px;
+
+	margin-top: -6px;
+
+	border: 2px solid rgba(255, 247, 229, 0.35);
+	border-top-color: #E5B43B;
+	border-right-color: #ED6C52;
+	border-radius: 50%;
+
+	animation:
+		rayslead-banknote-finance-spin 720ms linear infinite;
+}
+
+
+@keyframes rayslead-banknote-finance-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+
+/* ---------- Rating aliases ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rating,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rating-stars,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rating-field {
+	display: inline-flex;
+	align-items: center;
+
+	gap: 3px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rating button,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rating-stars button,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rating-field button,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rating-option {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 25px;
+	height: 25px;
+
+	padding: 0;
+
+	border: 1px solid #39785C;
+	border-radius: 50%;
+
+	background: #FFFDF5;
+
+	color: #A43E4C;
+
+	font-size: 0.625rem;
+
+	cursor: pointer;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rating button:hover,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rating-stars button:hover,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rating-field button:hover,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .rating-option.is-active {
+	border-color: #A43E4C;
+
+	background: #39785C;
+
+	color: #FFF7E5;
+
+	box-shadow:
+		0 0 0 2px #E5B43B;
+}
+
+
+/* ---------- Signature ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .signature-pad {
+	min-height: 88px;
+
+	border: 1px solid #39785C;
+	border-radius: 1px;
+
+	background:
+		linear-gradient(
+			to bottom,
+			transparent calc(100% - 22px),
+			#A43E4C calc(100% - 22px),
+			#A43E4C calc(100% - 21px),
+			transparent calc(100% - 21px)
+		),
+
+		repeating-linear-gradient(
+			135deg,
+			rgba(53, 107, 112, 0.9) 0 4px,
+			transparent 4px 9px
+		),
+
+		#FFFDF5;
+}
+
+
+/* ---------- CAPTCHA ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .captcha-wrapper {
+	max-width: 100%;
+
+	padding: 6px;
+
+	overflow: auto;
+
+	border: 1px solid rgba(57, 120, 92, 0.22);
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(57, 120, 92, 0.9) 0 3px,
+			transparent 3px 7px
+		),
+		#FFFDF5;
+}
+
+
+/* ---------- Numeric / Likert ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .numeric-scale,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .likert-scale {
+	display: flex;
+	flex-wrap: wrap;
+
+	gap: 3px;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .numeric-scale label,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .likert-scale label {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-width: 28px;
+	min-height: 26px;
+
+	margin: 0;
+	padding: 4px 6px;
+
+	border: 1px solid #39785C;
+	border-radius: 1px;
+
+	background: #FFFDF5;
+
+	color: #356B70 !important;
+
+	font-family: var(--rayslead-theme-mono-font);
+	font-size: 0.5625rem;
+
+	letter-spacing: 0;
+	text-transform: none;
+
+	cursor: pointer;
+}
+
+
+/* ---------- File info / remove ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .file-info {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+
+	gap: 7px;
+
+	margin-top: 4px;
+	padding: 5px 7px;
+
+	border: 1px solid rgba(57, 120, 92, 0.22);
+
+	background: #FFFDF5;
+
+	color: #607267;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.5625rem;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .file-remove {
+	flex: 0 0 auto;
+
+	border: 0;
+
+	background: transparent;
+
+	color: #A43E4C;
+
+	font-size: 0.5625rem;
+	font-weight: 700;
+
+	cursor: pointer;
+}
+
+
+/* ---------- Conditional hidden ---------- */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area [hidden],
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__form-area .is-conditionally-hidden {
+	display: none !important;
+}
+
+
+/* ==========================================================
+   FORM RESPONSIVE CONTRACT — MAX 560PX
+   ========================================================== */
+
+@media (max-width: 560px) {
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area textarea {
+		width: 100%;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area .form-row,
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area .form-row--3 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area .input-group {
+		flex-wrap: wrap;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area .otp-fields {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+
+		max-width: 175px;
+	}
+}
+
+
+/* ==========================================================
+   16. CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__cta {
+	position: relative;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	min-height: 42px;
+
+	padding: 9px 59px;
+
+	font-family: var(--rayslead-theme-display-font);
+	font-size: var(--rayslead-theme-cta-size);
+	font-weight: 700;
+	line-height: 1.2;
+
+	letter-spacing: 0.11em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	transition:
+		transform 150ms ease,
+		box-shadow 150ms ease,
+		background 150ms ease;
+}
+
+
+/* ==========================================================
+   17. PRIMARY CTA
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__cta--primary {
+	overflow: hidden;
+
+	border: 1px solid #285E47;
+	border-radius: 2px;
+
+	background:
+		linear-gradient(
+			180deg,
+			#438866 0%,
+			#39785C 54%,
+			#2D654C 100%
+		);
+
+	color: #FFFBEF;
+
+	box-shadow:
+		4px 4px 0 #E5B43B,
+		7px 7px 0 rgba(164, 62, 76, 0.16),
+		0 14px 26px rgba(45, 62, 52, 0.18);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__cta--primary::before {
+	content: "¤";
+
+	position: absolute;
+
+	left: 14px;
+	top: 50%;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 27px;
+	height: 27px;
+
+	transform: translateY(-50%);
+
+	border: 1px solid rgba(255, 247, 229, 0.62);
+	border-radius: 50%;
+
+	background:
+		rgba(255, 247, 229, 0.10);
+
+	color: #F5D477;
+
+	font-family: Georgia, serif;
+	font-size: 0.8125rem;
+	font-weight: 400;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__cta--primary::after {
+	content: "›";
+
+	position: absolute;
+
+	right: 17px;
+	top: 50%;
+
+
+	transform: translateY(-54%);
+
+	color: #FFF1B9;
+
+	font-family: Georgia, serif;
+	font-size: 1.125rem;
+	font-weight: 400;
+
+	transition: transform 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__cta--primary:hover {
+	transform: translate(-1px, -1px);
+
+	background:
+		linear-gradient(
+			180deg,
+			#4B9470,
+			#39785C 55%,
+			#285E47
+		);
+
+	box-shadow:
+		5px 5px 0 #E5B43B,
+		9px 9px 0 rgba(164, 62, 76, 0.18),
+		0 17px 30px rgba(45, 62, 52, 0.20);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__cta--primary:hover::after {
+	transform: translate(3px, -54%);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__cta:active {
+	transform: translate(3px, 3px);
+
+	box-shadow:
+		1px 1px 0 #E5B43B,
+		3px 3px 0 rgba(164, 62, 76, 0.12);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__cta:focus-visible {
+	outline: 2px solid #A43E4C;
+	outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   18. FINE PRINT
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__fine-print {
+	position: relative;
+
+	margin: 0;
+	padding: 4px 0 0 17px;
+
+	color: #788477;
+
+	font-family: var(--rayslead-theme-font);
+	font-size: var(--rayslead-theme-fine-print-size);
+	font-weight: 400;
+	line-height: 1.45;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__fine-print::before {
+	content: "§";
+
+	position: absolute;
+
+	left: 2px;
+	top: 3px;
+
+	color: #A43E4C;
+
+	font-family: Georgia, serif;
+	font-size: 0.625rem;
+	line-height: 1;
+}
+
+
+/* ==========================================================
+   19. CLOSE
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__close {
+	position: absolute;
+	z-index: 5;
+
+	top: 10px;
+	right: 12px;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 30px;
+	height: 30px;
+
+	padding: 0;
+
+	border: 1px double #39785C;
+	border-radius: 50%;
+
+	background:
+		radial-gradient(
+			circle,
+			#FFFDF5 0 53%,
+			#F3E2B9 54% 62%,
+			#FFF7E5 63%
+		);
+
+	color: #A43E4C;
+
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: 0.8125rem;
+	font-weight: 400;
+
+	cursor: pointer;
+
+	box-shadow:
+		0 0 0 2px rgba(255, 247, 229, 0.80),
+		0 0 0 3px rgba(229, 180, 59, 0.50),
+		0 5px 12px rgba(52, 72, 61, 0.14);
+
+	transition:
+		transform 150ms ease,
+		color 150ms ease,
+		background 150ms ease;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__close:hover {
+	transform: rotate(90deg);
+
+	background:
+		radial-gradient(
+			circle,
+			#39785C 0 57%,
+			#E5B43B 58% 65%,
+			#39785C 66%
+		);
+
+	color: #FFF7E5;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-campaign__close:focus-visible {
+	outline: 2px solid #A43E4C;
+	outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   20. SUCCESS / ERROR
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-success,
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-error {
+	padding: 7px 9px;
+
+	border: 1px solid rgba(57, 120, 92, 0.25);
+	border-left: 3px solid #356B70;
+
+	background:
+		repeating-linear-gradient(
+			135deg,
+			rgba(53, 107, 112, 0.025) 0 3px,
+			transparent 3px 7px
+		),
+		#FFFDF5;
+
+	color: #526A60;
+
+	font-family: var(--rayslead-theme-ui-font);
+	font-size: 0.625rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-success {
+	border-left-color: var(--rayslead-theme-success);
+}
+
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+.rayslead-error {
+	border-left-color: var(--rayslead-theme-error);
+}
+
+
+/* ==========================================================
+   21. CONTRACT COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+[hidden] {
+	display: none !important;
+}
+
+
+/* ==========================================================
+   22. TABLET — MAX 782PX
+   ========================================================== */
+
+@media (max-width: 782px) {
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] {
+		--rayslead-theme-headline-size:
+			clamp(1.625rem, 5vw, 2.1875rem);
+
+		--rayslead-theme-offer-size:
+			clamp(1.1875rem, 4vw, 1.5rem);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"].rayslead-campaign--popup
+	.rayslead-campaign__inner {
+		width: calc(100vw - 24px);
+		max-height: calc(100vh - 24px);
+
+		margin: 12px auto;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__content {
+		gap: 9px;
+
+		padding: 54px 31px 39px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__content::after {
+		left: 31px;
+		right: 31px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__cta {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================
+   23. MOBILE — MAX 480PX
+   ========================================================== */
+
+@media (max-width: 480px) {
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] {
+		--rayslead-theme-headline-size:
+			clamp(1.4375rem, 7vw, 1.875rem);
+
+		--rayslead-theme-body-size: 0.75em;
+		--rayslead-theme-feature-size: 0.625em;
+
+		--rayslead-theme-offer-size:
+			clamp(1.125rem, 6vw, 1.4375rem);
+
+		--rayslead-theme-coupon-size: 0.625em;
+		--rayslead-theme-field-size: 0.6875em;
+		--rayslead-theme-cta-size: 0.5625em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__inner {
+		border-radius: 2px;
+
+		box-shadow:
+			inset 0 0 0 3px rgba(255, 253, 245, 0.84),
+			inset 0 0 0 4px rgba(57, 120, 92, 0.22),
+			0 18px 35px rgba(45, 62, 52, 0.16);
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__inner::after {
+		left: 13px;
+
+		max-width: calc(100% - 58px);
+
+		padding-left: 9px;
+
+		overflow: hidden;
+
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__content {
+		gap: 8px;
+
+		padding: 47px 16px 30px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__content::before {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__content::after {
+		left: 16px;
+		right: 16px;
+		bottom: 12px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__features {
+		grid-template-columns: 1fr;
+
+		gap: 4px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__feature {
+		grid-template-columns: 25px minmax(0, 1fr);
+
+		column-gap: 6px;
+
+		min-height: 29px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__feature::before {
+		width: 21px;
+		height: 21px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__offer {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 8px;
+}
+
+
+	
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__coupon::after {
+		display: none;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__coupon-code {
+		padding-right: 10px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area select {
+		min-height: 34px;
+
+		padding: 6px 9px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area textarea {
+		min-height: 55px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__cta {
+		width: 100%;
+		min-height: 41px;
+
+		padding: 8px 42px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__close {
+		top: 7px;
+		right: 7px;
+
+		width: 28px;
+		height: 28px;
+	}
+}
+
+
+/* ==========================================================
+   24. VERY SMALL MOBILE — MAX 360PX
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] {
+		--rayslead-theme-headline-size:
+			clamp(1.375rem, 7vw, 1.6875rem);
+
+		--rayslead-theme-offer-size:
+			clamp(1.125rem, 5.8vw, 1.375rem);
+
+		--rayslead-theme-field-size: 0.6875em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__content {
+		padding: 45px 12px 27px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__eyebrow {
+		padding-right: 8px;
+		padding-left: 30px;
+
+		letter-spacing: 0.07em;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__body {
+		padding-left: 39px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__feature {
+		grid-template-columns: 23px minmax(0, 1fr);
+
+		column-gap: 6px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__feature::before {
+		width: 20px;
+		height: 20px;
+
+		font-size: 0.5rem;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__coupon::before {
+		flex-basis: 40px;
+
+		width: 40px;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__cta {
+		min-height: 40px;
+
+		padding: 8px 37px;
+	}
+}
+
+
+/* ==========================================================
+   25. HIGH CONTRAST
+   ========================================================== */
+
+@media (prefers-contrast: more) {
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__inner {
+		border-width: 2px;
+		border-color: #24563F;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__headline {
+		color: #173C2D;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__body,
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__feature,
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__fine-print {
+		color: #273E35;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__feature {
+		border-color: #285E47;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area
+	input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area select,
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area textarea {
+		border-width: 2px !important;
+		border-color: #285E47 !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area input[type="checkbox"],
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area input[type="radio"] {
+		border-width: 2px;
+		border-color: #285E47;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__cta--primary {
+		outline: 2px solid #173C2D;
+		outline-offset: 2px;
+	}
+}
+
+
+/* ==========================================================
+   26. REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] *,
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] *::before,
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__feature:hover,
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__cta:hover,
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__close:hover,
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"]
+	.rayslead-campaign__form-area button:hover {
+		transform: none;
+	}
+}
+
+/* ==========================================================
+   RAYSLEAD FORM STYLING CONTRACT — COMPATIBILITY
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayscontact-form {
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text);
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayscontact-field {
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayscontact-control {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayscontact-control:focus {
+	outline-offset: 2px;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayscontact-control:disabled {
+	cursor: not-allowed;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayscontact-control:read-only {
+	cursor: default;
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayscontact-control::placeholder {
+	font-size: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+}
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="banknote-heritage-private-finance"] .rayslead-campaign__form-area {
+	background-color: rgba(53, 107, 112, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

@@ -1,0 +1,2730 @@
+/* =====================================================================
+   RAYSLEAD THEME 14 — CERULEAN MARITIME LAW
+   Theme slug: cerulean-maritime-law
+   Style: Executive / Cold / Light
+
+   DESIGN DIRECTION
+   International maritime contracts, shipping law, port registries,
+   nautical charts, vessel documentation, bills of lading, maritime
+   arbitration and cross-border trade agreements.
+
+   PRIMARY COLORS
+   Maritime Cerulean  #087DBF
+   Ocean Royal        #1654A3
+   Harbor Azure       #22A8D7
+
+   ACCENT COLORS
+   Navigation Orange  #FF983D
+   Signal Coral       #F56B59
+
+   BACKGROUND
+   Maritime Sky       #EBF8FF
+
+   VISUAL IDENTITY
+   • Executive maritime registry with a contemporary port-office feel
+   • Nautical coordinate lines, compass ticks and navigation bearings
+   • Compact manifest entries instead of conventional feature cards
+   • Paper-white contract surfaces with vivid blue edge treatments
+   • Coral document seals and orange navigation indicators
+   • Narrow technical labels paired with elegant maritime serif type
+   • Slim form controls, cargo-manifest dividers and port-entry buttons
+   • Fully CSS-generated decoration; no images, SVG or external assets
+
+   Extended RAYSLEAD CSS Contract + Full Form Contract V1
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. THEME TOKENS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] {
+	--rayslead-theme-micro-size: 0.5625em;
+
+  --rayslead-theme-font: "Trebuchet MS", "Segoe UI", sans-serif;
+  --rayslead-theme-heading-font: "Baskerville", "Libre Baskerville", Georgia, serif;
+  --rayslead-theme-display-font: "Palatino Linotype", "Book Antiqua", serif;
+  --rayslead-theme-ui-font: "Arial Narrow", "Franklin Gothic Medium", Arial, sans-serif;
+  --rayslead-theme-mono-font: "Lucida Console", "Courier New", monospace;
+
+  --rayslead-theme-font-size: 1rem;
+  --rayslead-theme-eyebrow-size: 0.75em;
+  --rayslead-theme-headline-size: clamp(2.5rem, 4vw, 2.875rem);
+  --rayslead-theme-body-size: 1em;
+  --rayslead-theme-feature-size: 0.8125em;
+  --rayslead-theme-offer-size: clamp(2.625rem, 3.5vw, 3.125rem);
+  --rayslead-theme-coupon-size: 0.875em;
+  --rayslead-theme-field-size: 1em;
+  --rayslead-theme-cta-size: 0.875em;
+  --rayslead-theme-fine-print-size: 0.75em;
+
+  --maritime-cerulean: #087DBF;
+  --maritime-cerulean-light: #1595D6;
+  --maritime-cerulean-deep: #075B92;
+
+  --ocean-royal: #1654A3;
+  --ocean-royal-light: #2870C8;
+  --ocean-royal-deep: #103D7D;
+
+  --harbor-azure: #22A8D7;
+  --harbor-azure-light: #5BCAEC;
+  --harbor-azure-deep: #117FAF;
+
+  --navigation-orange: #FF983D;
+  --navigation-orange-light: #FFB56C;
+  --navigation-orange-deep: #D96B14;
+
+  --signal-coral: #F56B59;
+  --signal-coral-light: #FF9586;
+  --signal-coral-deep: #D9493C;
+
+  --maritime-sky: #EBF8FF;
+  --maritime-white: #FFFFFF;
+  --maritime-frost: #F7FCFF;
+  --maritime-chart: #DFF3FD;
+  --maritime-pale-blue: #CBEAF8;
+  --maritime-ink: #123C60;
+  --maritime-ink-soft: #426780;
+  --maritime-muted: #607F96;
+  --maritime-rule: #A7D6EB;
+
+  --rayslead-theme-bg: var(--maritime-sky);
+  --rayslead-theme-text: var(--maritime-ink);
+  --rayslead-theme-border: rgba(8, 125, 191, .26);
+  --rayslead-theme-primary: var(--maritime-cerulean);
+  --rayslead-theme-accent: var(--navigation-orange);
+  --rayslead-theme-success: #148B79;
+  --rayslead-theme-error: #D9493C;
+
+  /* Chart-paper coordinates and shallow navigation contours. */
+  --rayslead-theme-shell-background:
+    radial-gradient(
+      circle at 88% 17%,
+      transparent 0 43px,
+      rgba(8, 125, 191, .095) 44px 45px,
+      transparent 46px 67px,
+      rgba(8, 125, 191, .075) 68px 69px,
+      transparent 70px 92px,
+      rgba(8, 125, 191, .055) 93px 94px,
+      transparent 95px
+    ),
+    radial-gradient(
+      circle at 88% 17%,
+      rgba(34, 168, 215, .09),
+      transparent 28%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 59px,
+      rgba(8, 125, 191, .055) 59px 60px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 59px,
+      rgba(8, 125, 191, .055) 59px 60px
+    ),
+    linear-gradient(
+      145deg,
+      #F9FDFF 0%,
+      #EBF8FF 51%,
+      #DDF2FF 100%
+    );
+
+  --rayslead-theme-field-background: #FFFFFF;
+  --rayslead-theme-field-border: 1px solid #B2D7E9;
+  --rayslead-theme-field-text: #123C60;
+
+  --rayslead-theme-cta-background:
+    linear-gradient(105deg, #1654A3, #087DBF 58%, #22A8D7);
+  --rayslead-theme-cta-text: #FFFFFF;
+
+  /* Extended form design tokens */
+  --rayslead-form-label-color: #285779;
+  --rayslead-form-label-size: 0.8125em;
+  --rayslead-form-label-weight: 600;
+  --rayslead-form-help-color: #607F96;
+  --rayslead-form-help-size: 0.75em;
+  --rayslead-form-required-color: #D9493C;
+
+  --rayslead-form-field-bg: #FFFFFF;
+  --rayslead-form-field-alt-bg: #F1FAFF;
+  --rayslead-form-field-text: #123C60;
+  --rayslead-form-field-placeholder: #7D9CB0;
+  --rayslead-form-field-border-color: #B2D7E9;
+  --rayslead-form-field-border: 1px solid var(--rayslead-form-field-border-color);
+  --rayslead-form-field-radius: 2px;
+  --rayslead-form-field-height: 39px;
+  --rayslead-form-field-padding-x: 12px;
+  --rayslead-form-field-padding-y: 7px;
+  --rayslead-form-field-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .96),
+    0 2px 5px rgba(22, 84, 163, .045);
+
+  --rayslead-form-hover-border: #22A8D7;
+  --rayslead-form-focus-border: #087DBF;
+  --rayslead-form-focus-ring: 0 0 0 3px rgba(34, 168, 215, .15);
+
+  --rayslead-form-choice-bg: #FFFFFF;
+  --rayslead-form-choice-border: 1px solid #85C6E4;
+  --rayslead-form-choice-active: #087DBF;
+  --rayslead-form-choice-check: #FFFFFF;
+
+  --rayslead-form-disabled-bg: #E4EEF4;
+  --rayslead-form-disabled-text: #8096A6;
+
+  --rayslead-form-error: #D9493C;
+  --rayslead-form-error-bg: #FFF0ED;
+  --rayslead-form-success: #148B79;
+  --rayslead-form-success-bg: #E5F9F3;
+  --rayslead-form-warning: #B86B13;
+  --rayslead-form-warning-bg: #FFF5E4;
+
+  --rayslead-form-submit-bg:
+    linear-gradient(105deg, #1654A3, #087DBF 60%, #22A8D7);
+  --rayslead-form-submit-text: #FFFFFF;
+  --rayslead-form-submit-border: 1px solid #087DBF;
+  --rayslead-form-submit-radius: 2px;
+  --rayslead-form-submit-shadow:
+    0 8px 18px rgba(22, 84, 163, .19),
+    0 3px 0 #075B92;
+
+  --rayslead-form-upload-bg: #F1FAFF;
+  --rayslead-form-upload-border: 1px dashed #69B9DE;
+  --rayslead-form-section-border: #C0DFEF;
+
+  box-sizing: border-box;
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-theme-font-size);
+  color: var(--rayslead-theme-text);
+  color-scheme: light;
+}
+
+
+/* =====================================================================
+   2. UNIVERSAL BOX SIZING
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] *,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] *::before,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] *::after {
+  box-sizing: border-box;
+}
+
+
+/* =====================================================================
+   3. CAMPAIGN SHELL
+   Maritime registry sheet with port-and-starboard registration rails.
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__inner {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(8, 125, 191, .29);
+  border-radius: 2px 14px 2px 14px;
+  background: var(--rayslead-theme-shell-background);
+  color: var(--maritime-ink);
+  box-shadow:
+    inset 0 0 0 6px rgba(255, 255, 255, .66),
+    inset 0 0 0 7px rgba(8, 125, 191, .10),
+    0 22px 55px rgba(13, 83, 131, .16);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__inner::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 12px;
+  border: 1px solid rgba(8, 125, 191, .12);
+  background:
+    linear-gradient(
+      90deg,
+      var(--ocean-royal) 0 37%,
+      var(--harbor-azure) 37% 70%,
+      var(--navigation-orange) 70% 86%,
+      var(--signal-coral) 86%
+    ) left top / 100% 3px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      var(--maritime-cerulean) 0 1px,
+      transparent 1px 10px
+    ) left bottom / 210px 5px no-repeat,
+    repeating-linear-gradient(
+      0deg,
+      rgba(8, 125, 191, .45) 0 1px,
+      transparent 1px 12px
+    ) right center / 4px 100% no-repeat;
+  pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__inner::after {
+  content: "N";
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  left: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(8, 125, 191, .40);
+  border-radius: 50%;
+  background:
+    linear-gradient(0deg, transparent 48%, rgba(8, 125, 191, .17) 49% 51%, transparent 52%),
+    linear-gradient(90deg, transparent 48%, rgba(8, 125, 191, .17) 49% 51%, transparent 52%),
+    radial-gradient(circle, #FFFFFF 0%, #DDF4FF 100%);
+  color: var(--ocean-royal);
+  font-family: var(--rayslead-theme-display-font);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow:
+    0 0 0 4px rgba(34, 168, 215, .09),
+    0 3px 9px rgba(8, 125, 191, .12);
+  pointer-events: none;
+}
+
+
+/* =====================================================================
+   4. POPUP AND INLINE MODIFIERS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"].rayslead-campaign--popup
+.rayslead-campaign__inner {
+  width: min(94vw, 760px);
+  max-height: min(92vh, 960px);
+  margin: 4vh auto;
+  overflow-y: auto;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"].rayslead-campaign--inline
+.rayslead-campaign__inner {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+
+/* =====================================================================
+   5. CONTENT LAYERS
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__content,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__media,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* =====================================================================
+   6. CONTENT
+   Nautical chart registration and coordinate heading.
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 76px 43px 38px;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__content::before {
+  content: "";
+  position: absolute;
+  top: 29px;
+  right: 48px;
+  width: 180px;
+  height: 17px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--maritime-cerulean) 0 1px,
+      transparent 1px 12px
+    ) top / 100% 7px no-repeat,
+    linear-gradient(
+      90deg,
+      var(--ocean-royal) 0 25%,
+      var(--harbor-azure) 25% 68%,
+      var(--navigation-orange) 68% 84%,
+      var(--signal-coral) 84%
+    ) bottom / 100% 3px no-repeat;
+  pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__content::after {
+  content: "PORT REGISTRY / 014 / INTL";
+  position: absolute;
+  top: 53px;
+  right: 48px;
+  color: var(--maritime-cerulean-deep);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: 0.4375rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .08em;
+  pointer-events: none;
+}
+
+
+/* =====================================================================
+   7. EYEBROW
+   Shipping manifest header.
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 26px;
+  margin: 0;
+  padding: 5px 14px 5px 43px;
+  border: 1px solid rgba(8, 125, 191, .25);
+  border-radius: 2px 10px 2px 2px;
+  background:
+    linear-gradient(110deg, #FFFFFF, #DDF4FF);
+  color: var(--ocean-royal);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-theme-eyebrow-size);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  box-shadow: inset 0 -2px 0 rgba(34, 168, 215, .29);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__eyebrow::before {
+  content: "N°";
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  border-right: 1px solid rgba(255, 255, 255, .24);
+  background: var(--ocean-royal);
+  color: #FFFFFF;
+  font-family: var(--rayslead-theme-display-font);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+
+/* =====================================================================
+   8. HEADLINE
+   Maritime legal editorial typography.
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__headline {
+  position: relative;
+  max-width: 16em;
+  margin: 0;
+  padding: 0 0 21px;
+  color: var(--ocean-royal-deep);
+  font-family: var(--rayslead-theme-heading-font);
+  font-size: var(--rayslead-theme-headline-size);
+  font-weight: 400;
+  line-height: 1.09;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__headline::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: min(450px, 96%);
+  height: 10px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--ocean-royal) 0 27%,
+      transparent 27% 30%,
+      var(--maritime-cerulean) 30% 65%,
+      transparent 65% 68%,
+      var(--navigation-orange) 68% 82%,
+      transparent 82% 85%,
+      var(--signal-coral) 85%
+    ) top / 100% 3px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      rgba(8, 125, 191, .55) 0 1px,
+      transparent 1px 10px
+    ) left bottom / 100% 4px no-repeat;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__headline strong {
+  color: var(--maritime-cerulean);
+  font-weight: 500;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__headline em {
+  color: var(--signal-coral-deep);
+  font-style: normal;
+  font-weight: 400;
+}
+
+
+/* =====================================================================
+   9. BODY COPY
+   Port registry note with compass reference.
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__body {
+  position: relative;
+  max-width: 70ch;
+  margin: 0;
+  padding: 11px 13px 11px 54px;
+  border: 1px solid rgba(8, 125, 191, .19);
+  border-radius: 2px 10px 2px 2px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 24px,
+      rgba(8, 125, 191, 0.9) 24px 25px
+    ),
+    linear-gradient(110deg, #FFFFFF, #E8F8FF);
+  color: var(--maritime-ink-soft);
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-theme-body-size);
+  font-weight: 400;
+  line-height: 1.5;
+  box-shadow: inset 3px 0 0 var(--harbor-azure);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__body::before {
+  content: "↗";
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  transform: translateY(-50%);
+  border: 1px solid rgba(8, 125, 191, .35);
+  border-radius: 50%;
+  background: #E3F6FF;
+  color: var(--maritime-cerulean);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__body strong {
+  color: var(--ocean-royal);
+  font-weight: 600;
+}
+
+
+/* =====================================================================
+   10. FEATURES
+   Compact cargo-manifest entries with port identifiers.
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__features {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 8px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid rgba(8, 125, 191, .25);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__features::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 165px;
+  height: 5px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--navigation-orange) 0 3px,
+      transparent 3px 12px
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__feature {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 34px;
+  padding: 3px 10px 3px 4px;
+  border: 1px solid rgba(8, 125, 191, .19);
+  border-radius: 2px 7px 2px 2px;
+  background:
+    linear-gradient(100deg, #FFFFFF, #E7F7FF);
+  color: var(--maritime-ink);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-theme-feature-size);
+  font-weight: 500;
+  line-height: 1.2;
+  box-shadow:
+    inset -2px 0 0 rgba(34, 168, 215, .30),
+    0 2px 4px rgba(8, 125, 191, .045);
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__feature::before {
+  content: "01";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 26px;
+  border-radius: 1px 5px 1px 1px;
+  background: var(--ocean-royal);
+  color: #FFFFFF;
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 -3px 0 var(--navigation-orange);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__feature:nth-child(2)::before {
+  content: "02";
+  background: var(--maritime-cerulean);
+  box-shadow: inset 0 -3px 0 var(--signal-coral);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__feature:nth-child(3)::before {
+  content: "03";
+  background: var(--harbor-azure-deep);
+  box-shadow: inset 0 -3px 0 var(--navigation-orange);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__feature:nth-child(4)::before {
+  content: "04";
+  background: var(--ocean-royal-light);
+  box-shadow: inset 0 -3px 0 var(--signal-coral);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__feature:hover {
+  transform: translateY(-1px);
+  border-color: var(--harbor-azure);
+  background: #FFFFFF;
+}
+
+
+/* =====================================================================
+   11. MEDIA
+   Nautical exhibit and vessel-document viewport.
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 7px;
+  border: 1px solid rgba(8, 125, 191, .32);
+  border-radius: 2px 12px 2px 2px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--ocean-royal) 0 38%,
+      var(--harbor-azure) 38% 75%,
+      var(--navigation-orange) 75% 88%,
+      var(--signal-coral) 88%
+    ) top / 100% 4px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      rgba(8, 125, 191, .55) 0 1px,
+      transparent 1px 10px
+    ) bottom / 100% 5px no-repeat,
+    #FFFFFF;
+  box-shadow:
+    0 11px 23px rgba(8, 85, 141, .13),
+    inset 0 0 0 1px rgba(34, 168, 215, .08);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__media::before {
+  content: "PORT EXHIBIT / INTL 014";
+  position: absolute;
+  z-index: 2;
+  left: 15px;
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 4px 10px 4px 42px;
+  border: 1px solid rgba(8, 125, 191, .26);
+  border-radius: 2px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--navigation-orange) 0 31px,
+      rgba(255, 255, 255, .96) 31px
+    );
+  color: var(--ocean-royal);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: 0.4375rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .07em;
+  pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 1px 6px 1px 1px;
+  filter: saturate(1.05) contrast(1.03);
+}
+
+
+/* =====================================================================
+   12. OFFER
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__offer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0;
+	min-width: 0;
+	padding: 10px 13px;
+	border: 1px solid rgba(8, 125, 191, .23);
+	border-radius: 2px 10px 2px 2px;
+	background: repeating-linear-gradient(
+      90deg,
+      transparent 0 42px,
+      rgba(8, 125, 191, 0.9) 42px 43px
+    ),
+    linear-gradient(110deg, #FFFFFF, #DFF4FF);
+	box-shadow: inset 0 -3px 0 rgba(34, 168, 215, .36),
+    0 5px 12px rgba(8, 125, 191, .07);
+}
+
+
+/* =====================================================================
+   13. OFFER VALUE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__offer-value {
+	min-width: 0;
+	color: var(--ocean-royal-deep);
+	font-family: var(--rayslead-theme-heading-font);
+	font-size: var(--rayslead-theme-offer-size);
+	font-weight: 400;
+	line-height: 1.05;
+	letter-spacing: -.012em;
+	overflow-wrap: normal;
+}
+
+
+/* =====================================================================
+   14. COUPON
+   International port-clearance credential.
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__coupon {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 55px;
+  overflow: hidden;
+  border: 1px solid rgba(8, 125, 191, .29);
+  border-radius: 2px 10px 2px 2px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 18px,
+      rgba(8, 125, 191, 0.9) 18px 19px
+    ),
+    linear-gradient(110deg, #FFFFFF, #E3F6FF);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 7px 17px rgba(8, 125, 191, .10);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__coupon::before {
+  content: "PORT";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 64px;
+  width: 64px;
+  border-right: 1px solid rgba(255, 255, 255, .32);
+  background:
+    linear-gradient(
+      0deg,
+      var(--navigation-orange) 0 4px,
+      transparent 4px
+    ),
+    linear-gradient(135deg, #1654A3, #087DBF);
+  color: #FFFFFF;
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__coupon::after {
+  content: "TRADE REGISTRY / ACCESS";
+  position: absolute;
+  top: 8px;
+  right: 13px;
+  color: var(--maritime-cerulean);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: 0.4375rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .06em;
+  pointer-events: none;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__coupon-code {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 18px 13px 8px 15px;
+  color: var(--ocean-royal-deep);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: var(--rayslead-theme-coupon-size);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+
+/* =====================================================================
+   15. FORM AREA — EXTENDED FORM CONTRACT V1
+   Compact port-registry intake and trade-document controls.
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+
+/* Form shell normalization */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  form,
+  .rays-contact-form,
+  .rays-contact-form-form,
+  .rcf-form,
+  .rcf-form-wrapper,
+  .form-container,
+  .form-wrapper
+) {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+}
+
+
+/* Field wrappers */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .form-field,
+  .field,
+  .form-group,
+  .rays-form-field,
+  .rcf-field,
+  .rays-contact-form-field
+) {
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 5px;
+  padding: 0;
+}
+
+
+/* Labels */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  label,
+  .form-label,
+  .field-label,
+  .rcf-label
+) {
+  display: block;
+  margin: 0 0 3px;
+  color: var(--rayslead-form-label-color);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-form-label-size);
+  font-weight: var(--rayslead-form-label-weight);
+  line-height: 1.15;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(.required, .is-required) {
+  color: var(--rayslead-form-required-color);
+}
+
+
+/* Standard fields — chart-coordinate left edge */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea
+) {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--rayslead-form-field-height);
+  padding: var(--rayslead-form-field-padding-y) var(--rayslead-form-field-padding-x);
+  border: var(--rayslead-form-field-border);
+  border-radius: var(--rayslead-form-field-radius);
+  background:
+    linear-gradient(
+      0deg,
+      var(--harbor-azure) 0 2px,
+      transparent 2px
+    ) left bottom / 23px 3px no-repeat,
+    linear-gradient(
+      90deg,
+      rgba(8, 125, 191, 0.9) 0 2px,
+      transparent 2px
+    ) left center / 2px 65% no-repeat,
+    linear-gradient(
+      90deg,
+      transparent calc(100% - 23px),
+      rgba(34, 168, 215, 0.9) calc(100% - 23px)
+    ),
+    #FFFFFF;
+  color: var(--rayslead-form-field-text);
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-theme-field-size);
+  font-weight: 400;
+  line-height: 1.25;
+  box-shadow: var(--rayslead-form-field-shadow);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+
+
+/* Explicit text input types */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="search"],
+  input[type="password"],
+  input[type="number"]
+) {
+  height: var(--rayslead-form-field-height);
+}
+
+
+/* Placeholder */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(input, textarea)::placeholder {
+  color: var(--rayslead-form-field-placeholder);
+  opacity: 1;
+}
+
+
+/* Textarea */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+
+/* Select */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area select {
+  appearance: auto;
+  -webkit-appearance: menulist;
+  height: var(--rayslead-form-field-height);
+  color-scheme: light;
+  cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area select[multiple] {
+  height: auto;
+  min-height: 82px;
+  padding: 6px 10px;
+}
+
+
+/* Hover */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea
+):hover {
+  border-color: var(--rayslead-form-hover-border);
+}
+
+
+/* Focus — active navigation bearing */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea
+):focus {
+  outline: none;
+  border-color: var(--rayslead-form-focus-border);
+  background:
+    linear-gradient(
+      0deg,
+      var(--navigation-orange) 0 3px,
+      transparent 3px
+    ) left bottom / 36px 4px no-repeat,
+    linear-gradient(
+      90deg,
+      var(--maritime-cerulean) 0 3px,
+      transparent 3px
+    ) left center / 3px 80% no-repeat,
+    linear-gradient(
+      90deg,
+      transparent calc(100% - 23px),
+      rgba(34, 168, 215, .055) calc(100% - 23px)
+    ),
+    #FFFFFF;
+  box-shadow: var(--rayslead-form-focus-ring);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :focus-visible {
+  outline: 2px solid var(--maritime-cerulean);
+  outline-offset: 2px;
+}
+
+
+/* Checkbox */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  border: var(--rayslead-form-choice-border);
+  border-radius: 2px;
+  background: #FFFFFF;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked {
+  border-color: var(--maritime-cerulean);
+  background: var(--maritime-cerulean);
+  box-shadow: inset 0 -3px 0 var(--navigation-orange);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area input[type="checkbox"]:checked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* Radio */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  border: 1px solid #85C6E4;
+  border-radius: 50%;
+  background: #FFFFFF;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area input[type="radio"]:checked {
+  border-color: var(--maritime-cerulean);
+  background: var(--maritime-cerulean);
+  box-shadow:
+    inset 0 0 0 4px #FFFFFF,
+    0 0 0 2px rgba(34, 168, 215, .16);
+}
+
+
+/* Choice rows */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .checkbox-option,
+  .radio-option,
+  .choice-option,
+  .consent-field,
+  .terms-field
+) {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  color: var(--maritime-ink-soft);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.625rem;
+  line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  input[type="checkbox"] + label,
+  input[type="radio"] + label
+) {
+  display: inline;
+  min-width: 0;
+  margin: 0;
+  color: var(--maritime-ink-soft);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+
+/* Authorization toggle — maritime signal switch */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .rayslead-form-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 39px;
+  width: 39px;
+  height: 20px;
+  padding: 2px;
+  border: 1px solid #8BC6E0;
+  border-radius: 10px 2px 2px 10px;
+  background: #D9EDF7;
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px rgba(8, 125, 191, .10);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .rayslead-form-toggle::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow:
+    0 1px 4px rgba(8, 85, 141, .18),
+    inset 0 0 0 1px #9AC6DC;
+  transition: transform 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active {
+  border-color: var(--maritime-cerulean);
+  background: linear-gradient(90deg, #087DBF, #22A8D7);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .rayslead-form-toggle.is-active::after {
+  transform: translateX(18px);
+  background: var(--navigation-orange);
+  box-shadow: 0 1px 4px rgba(8, 85, 141, .20);
+}
+
+
+/* File input */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 5px 7px;
+  border: var(--rayslead-form-upload-border);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(8, 125, 191, 0.9) 0 1px,
+      transparent 1px 12px
+    ),
+    var(--rayslead-form-upload-bg);
+  color: var(--maritime-ink-soft);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area input[type="file"]::file-selector-button {
+  margin-right: 8px;
+  padding: 6px 11px;
+  border: 1px solid var(--maritime-cerulean);
+  border-radius: 2px;
+  background: linear-gradient(105deg, #1654A3, #087DBF);
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+/* File drop zone */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .file-drop-zone {
+  position: relative;
+  padding: 9px 12px 9px 54px;
+  border: var(--rayslead-form-upload-border);
+  border-radius: 2px 9px 2px 2px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 22px,
+      rgba(8, 125, 191, 0.9) 22px 23px
+    ),
+    #F1FAFF;
+  color: var(--maritime-ink-soft);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .file-drop-zone::before {
+  content: "⇧";
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 27px;
+  transform: translateY(-50%);
+  border: 1px solid rgba(8, 125, 191, .29);
+  border-radius: 2px;
+  background: #DFF3FD;
+  color: var(--maritime-cerulean);
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .file-drop-zone.is-drag-active,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .file-drop-zone.is-dragover {
+  border-color: var(--maritime-cerulean);
+  background: #DDF4FF;
+  box-shadow: 0 0 0 3px rgba(34, 168, 215, .13);
+}
+
+
+/* Range — international route scale */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 2px;
+  background:
+    linear-gradient(
+      90deg,
+      #1654A3,
+      #087DBF 37%,
+      #22A8D7 72%,
+      #FF983D 88%,
+      #F56B59
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  margin-top: -5px;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  background: var(--navigation-orange);
+  box-shadow: 0 0 0 1px var(--maritime-cerulean);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-track {
+  height: 5px;
+  border: 0;
+  border-radius: 2px;
+  background:
+    linear-gradient(
+      90deg,
+      #1654A3,
+      #087DBF 37%,
+      #22A8D7 72%,
+      #FF983D 88%,
+      #F56B59
+    );
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area input[type="range"]::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  background: var(--navigation-orange);
+  box-shadow: 0 0 0 1px var(--maritime-cerulean);
+}
+
+
+/* Color input */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area input[type="color"] {
+  width: 43px;
+  height: 31px;
+  padding: 3px;
+  border: 1px solid #8BC6E0;
+  border-radius: 2px;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+
+
+/* Date / time */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="week"]
+) {
+  height: var(--rayslead-form-field-height);
+  color: var(--maritime-ink);
+  color-scheme: light;
+  font-family: var(--rayslead-theme-ui-font);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Readonly and disabled */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  input[readonly],
+  textarea[readonly]
+) {
+  background: #EAF2F7;
+  color: #728CA0;
+  cursor: default;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :disabled {
+  background: var(--rayslead-form-disabled-bg);
+  color: var(--rayslead-form-disabled-text);
+  cursor: not-allowed;
+  opacity: .72;
+}
+
+
+/* Autofill *
+
+
+/* Field descriptions */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .field-description,
+  .help-text,
+  .form-description
+) {
+  margin: 2px 0 0;
+  color: var(--rayslead-form-help-color);
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-form-help-size);
+  line-height: 1.25;
+}
+
+
+/* Prefix / suffix */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .input-prefix,
+  .input-suffix
+) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 36px;
+  padding: 0 8px;
+  border: 1px solid #B2D7E9;
+  background: #DFF3FD;
+  color: var(--ocean-royal);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: 0.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* Fieldset / legend */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area fieldset {
+  min-width: 0;
+  margin: 4px 0 0;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid var(--rayslead-form-section-border);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area legend {
+  margin: 0 0 6px;
+  padding: 0 12px 0 0;
+  color: var(--ocean-royal);
+  font-family: var(--rayslead-theme-heading-font);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+
+/* Form rows */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .form-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* Choice buttons */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .button-choice,
+  .image-choice,
+  .icon-choice
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid #B2D7E9;
+  border-radius: 2px 7px 2px 2px;
+  background: linear-gradient(110deg, #FFFFFF, #EAF8FF);
+  color: var(--ocean-royal);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: .035em;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 rgba(34, 168, 215, .18);
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .button-choice,
+  .image-choice,
+  .icon-choice
+):hover {
+  transform: translateY(-1px);
+  border-color: var(--maritime-cerulean);
+  background: #DFF4FF;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .button-choice,
+  .image-choice,
+  .icon-choice
+).is-selected {
+  border-color: var(--maritime-cerulean);
+  background: linear-gradient(110deg, #1654A3, #087DBF);
+  color: #FFFFFF;
+  box-shadow: inset 0 -3px 0 var(--navigation-orange);
+}
+
+
+/* Submit */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  button[type="submit"],
+  input[type="submit"]
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 7px 24px;
+  border: var(--rayslead-form-submit-border);
+  border-radius: var(--rayslead-form-submit-radius);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 48px,
+      rgba(255, 255, 255, 0.9) 48px 49px
+    ),
+    linear-gradient(
+      0deg,
+      var(--navigation-orange) 0 3px,
+      transparent 3px
+    ),
+    var(--rayslead-form-submit-bg);
+  color: var(--rayslead-form-submit-text);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-theme-cta-size);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--rayslead-form-submit-shadow);
+  transition:
+    transform 140ms ease,
+    filter 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  button[type="submit"],
+  input[type="submit"]
+):hover {
+  transform: translateY(-1px);
+  filter: brightness(1.09);
+  box-shadow:
+    0 12px 23px rgba(22, 84, 163, .22),
+    0 4px 0 #075B92;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  button[type="submit"],
+  input[type="submit"]
+):focus-visible {
+  outline: 2px solid var(--navigation-orange);
+  outline-offset: 3px;
+}
+
+
+/* Secondary controls */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  button[type="button"],
+  button[type="reset"],
+  input[type="button"],
+  input[type="reset"],
+  .repeater-add,
+  .repeater-remove
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid #9ACDE5;
+  border-radius: 2px;
+  background: linear-gradient(110deg, #FFFFFF, #DFF3FD);
+  color: var(--ocean-royal);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  line-height: 1.15;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 rgba(34, 168, 215, .23);
+}
+
+
+/* Validation */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .is-invalid,
+  [aria-invalid="true"]
+) {
+  border-color: var(--rayslead-form-error) !important;
+  box-shadow: 0 0 0 3px rgba(245, 107, 89, .12) !important;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .is-valid {
+  border-color: var(--rayslead-form-success) !important;
+  box-shadow: 0 0 0 3px rgba(20, 139, 121, .11) !important;
+}
+
+
+/* Field feedback */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .field-error,
+  .error-message
+) {
+  margin: 2px 0 0;
+  color: var(--rayslead-form-error);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .field-success,
+  .success-message
+) {
+  margin: 2px 0 0;
+  color: var(--rayslead-form-success);
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+
+/* Form-level messages */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .form-success,
+  .form-error,
+  .form-warning
+) {
+  position: relative;
+  padding: 8px 10px 8px 42px;
+  border-radius: 2px 7px 2px 2px;
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.5625rem;
+  line-height: 1.3;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .form-success {
+  border: 1px solid rgba(20, 139, 121, .35);
+  background: var(--rayslead-form-success-bg);
+  color: #106E60;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .form-error {
+  border: 1px solid rgba(217, 73, 60, .35);
+  background: var(--rayslead-form-error-bg);
+  color: #B63D32;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .form-warning {
+  border: 1px solid rgba(184, 107, 19, .35);
+  background: var(--rayslead-form-warning-bg);
+  color: #92530D;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .form-success::before {
+  content: "✓";
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .form-error::before {
+  content: "!";
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .form-warning::before {
+  content: "!";
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .form-success,
+  .form-error,
+  .form-warning
+)::before {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 21px;
+  transform: translateY(-50%);
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .60);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* Loading */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .is-loading,
+  [aria-busy="true"]
+) {
+  opacity: .58;
+  cursor: wait;
+  pointer-events: none;
+}
+
+
+/* Rating */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .rating,
+  .rating-stars
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--navigation-orange);
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .rating,
+  .rating-stars
+) .is-inactive {
+  color: #B9D7E7;
+}
+
+
+/* Signature pad — contract authorization */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .signature-pad {
+  position: relative;
+  min-height: 80px;
+  border: 1px solid #9CCFE6;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 25px,
+      rgba(8, 125, 191, 0.9) 25px 26px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(8, 125, 191, 0.9) 0 2px,
+      transparent 2px
+    ) left center / 2px 70% no-repeat,
+    #FFFFFF;
+  box-shadow: inset 0 -2px 0 rgba(34, 168, 215, .24);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .signature-pad::after {
+  content: "MARITIME CONTRACT AUTHORIZATION";
+  position: absolute;
+  right: 11px;
+  bottom: 7px;
+  color: var(--maritime-cerulean);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: 0.4375rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  pointer-events: none;
+}
+
+
+/* CAPTCHA */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .captcha-wrapper {
+  max-width: 100%;
+  margin: 4px 0;
+  overflow: hidden;
+}
+
+
+/* Conditional visibility */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  [hidden],
+  .is-conditionally-hidden
+) {
+  display: none !important;
+}
+
+
+/* Repeater rows */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .repeater-row {
+  padding: 8px;
+  border: 1px solid var(--rayslead-form-section-border);
+  border-radius: 2px 8px 2px 2px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 24px,
+      rgba(8, 125, 191, 0.9) 24px 25px
+    ),
+    #F4FBFF;
+  box-shadow: inset 3px 0 0 var(--navigation-orange);
+}
+
+
+/* Numeric and Likert scales */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+
+  .numeric-scale,
+  .likert
+) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+
+/* Upload metadata */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area :is(
+  .file-name,
+  .upload-status
+) {
+  color: var(--rayslead-form-help-color);
+  font-family: var(--rayslead-theme-mono-font);
+  font-size: var(--rayslead-form-help-size);
+  line-height: 1.25;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .file-remove {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid rgba(245, 107, 89, .37);
+  border-radius: 2px;
+  background: #FFF0ED;
+  color: var(--signal-coral-deep);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* Input group */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .input-group {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .input-group > :is(input, select) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+
+/* OTP — numbered port-clearance cells */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .otp-fields {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__form-area .otp-fields input {
+  min-width: 0;
+  padding-right: 3px;
+  padding-left: 3px;
+  border-color: #9CCFE6;
+  border-radius: 2px;
+  background:
+    linear-gradient(
+      0deg,
+      var(--navigation-orange) 0 3px,
+      transparent 3px
+    ),
+    #FFFFFF;
+  text-align: center;
+  font-family: var(--rayslead-theme-mono-font);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =====================================================================
+   FORM RESPONSIVE CONTRACT — MAX 560PX
+   ===================================================================== */
+
+@media (max-width: 560px) {
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+    select,
+    textarea
+  ) {
+    font-size: 1rem;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__form-area :is(
+    .form-row,
+    .form-row--3
+  ) {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__form-area .otp-fields {
+    max-width: 100%;
+    gap: 3px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__form-area :is(
+    button[type="submit"],
+    input[type="submit"]
+  ) {
+    width: 100%;
+  }
+}
+
+
+/* =====================================================================
+   16. CTA BASE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+  padding: 8px 64px;
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: var(--rayslead-theme-cta-size);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: .105em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    filter 140ms ease;
+}
+
+
+/* =====================================================================
+   17. PRIMARY CTA
+   Port authorization button with navigation-orange clearance strip.
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__cta--primary {
+  overflow: hidden;
+  border: 1px solid var(--maritime-cerulean-deep);
+  border-radius: 2px 12px 2px 2px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 48px,
+      rgba(255, 255, 255, 0.9) 48px 49px
+    ),
+    linear-gradient(
+      0deg,
+      var(--navigation-orange) 0 4px,
+      transparent 4px
+    ),
+    linear-gradient(
+      105deg,
+      #1654A3 0%,
+      #087DBF 58%,
+      #22A8D7 100%
+    );
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .19),
+    0 11px 24px rgba(8, 85, 141, .23),
+    0 4px 0 #075B92;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__cta--primary::before {
+  content: "↗";
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 47px;
+  border-right: 1px solid rgba(255, 255, 255, .23);
+  background: rgba(7, 59, 119, .20);
+  color: #FFFFFF;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__cta--primary::after {
+  content: "→";
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  border-left: 1px solid rgba(255, 255, 255, .23);
+  background: rgba(255, 152, 61, .22);
+  color: #FFFFFF;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__cta--primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08) saturate(1.08);
+  box-shadow:
+    0 15px 29px rgba(8, 85, 141, .28),
+    0 5px 0 #075B92;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__cta--primary:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 3px 8px rgba(7, 59, 119, .20),
+    0 4px 12px rgba(8, 85, 141, .15);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__cta--primary:focus-visible {
+  outline: 2px solid var(--navigation-orange);
+  outline-offset: 4px;
+}
+
+
+/* =====================================================================
+   18. FINE PRINT
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__fine-print {
+  position: relative;
+  margin: 0;
+  padding: 8px 0 0 30px;
+  border-top: 1px solid rgba(8, 125, 191, .21);
+  color: var(--maritime-muted);
+  font-family: var(--rayslead-theme-font);
+  font-size: var(--rayslead-theme-fine-print-size);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__fine-print::before {
+  content: "N";
+  position: absolute;
+  top: 5px;
+  left: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid rgba(8, 125, 191, .29);
+  border-radius: 50%;
+  background: #DFF3FD;
+  color: var(--ocean-royal);
+  font-family: var(--rayslead-theme-display-font);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+
+/* =====================================================================
+   19. CLOSE
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__close {
+  position: absolute;
+  z-index: 5;
+  top: 17px;
+  right: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(8, 125, 191, .30);
+  border-radius: 2px 8px 2px 2px;
+  background: linear-gradient(145deg, #FFFFFF, #DDF4FF);
+  color: var(--ocean-royal);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 var(--navigation-orange);
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__close:hover {
+  transform: translateY(-1px);
+  border-color: var(--maritime-cerulean);
+  background: #DDF4FF;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__close:focus-visible {
+  outline: 2px solid var(--maritime-cerulean);
+  outline-offset: 4px;
+}
+
+
+/* =====================================================================
+   20. SUCCESS / ERROR
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+:is(.rayslead-success, .rayslead-error) {
+  position: relative;
+  padding: 8px 11px 8px 42px;
+  border-radius: 2px 7px 2px 2px;
+  font-family: var(--rayslead-theme-font);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-success {
+  border: 1px solid rgba(20, 139, 121, .35);
+  background: #E5F9F3;
+  color: #106E60;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-error {
+  border: 1px solid rgba(217, 73, 60, .35);
+  background: #FFF0ED;
+  color: #B63D32;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+:is(.rayslead-success, .rayslead-error)::before {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 21px;
+  transform: translateY(-50%);
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .65);
+  font-family: var(--rayslead-theme-ui-font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-success::before {
+  content: "✓";
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-error::before {
+  content: "!";
+}
+
+
+/* =====================================================================
+   21. CONTRACT COMPATIBILITY
+   ===================================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__body p {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__body p:first-child {
+  margin-top: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+.rayslead-campaign__body p:last-child {
+  margin-bottom: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+[hidden] {
+  display: none !important;
+}
+
+
+/* =====================================================================
+   22. TABLET — MAX 782PX
+   ===================================================================== */
+
+@media (max-width: 782px) {
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] {
+    --rayslead-theme-headline-size: clamp(1.875rem, 5vw, 2.4375rem);
+    --rayslead-theme-offer-size: clamp(1.625rem, 4vw, 2.125rem);
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__content {
+    gap: 9px;
+    padding: 62px 27px 30px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__content::before,
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__content::after {
+    opacity: .65;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__cta {
+    width: 100%;
+  }
+}
+
+
+/* =====================================================================
+   23. MOBILE — MAX 480PX
+   ===================================================================== */
+
+@media (max-width: 480px) {
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] {
+    --rayslead-theme-headline-size: clamp(1.75rem, 7vw, 2.1875rem);
+    --rayslead-theme-body-size: 0.8125em;
+    --rayslead-theme-offer-size: clamp(1.5rem, 6vw, 1.9375rem);
+    --rayslead-theme-coupon-size: 0.625em;
+    --rayslead-theme-cta-size: 0.625em;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__content {
+    gap: 8px;
+    padding: 55px 14px 22px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__content::before,
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__content::after {
+    display: none;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__features {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__feature {
+    min-height: 32px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__body {
+    padding: 9px 10px 9px 47px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__body::before {
+    left: 8px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__offer {
+	padding: 8px 10px;
+}
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__coupon::before {
+    flex-basis: 50px;
+    width: 50px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__coupon::after {
+    display: none;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__coupon-code {
+    padding: 8px 10px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__cta {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 52px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__close {
+    top: 13px;
+    right: 13px;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+
+/* =====================================================================
+   24. SMALL MOBILE — MAX 360PX
+   ===================================================================== */
+
+@media (max-width: 360px) {
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] {
+    --rayslead-theme-headline-size: clamp(1.625rem, 7vw, 1.9375rem);
+    --rayslead-theme-offer-size: clamp(1.4375rem, 6vw, 1.8125rem);
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__content {
+    padding: 50px 10px 18px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__form-area .otp-fields {
+    gap: 2px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__form-area .otp-fields input {
+    padding-right: 1px;
+    padding-left: 1px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__cta {
+    min-height: 40px;
+    padding: 8px 46px;
+  }
+}
+
+
+/* =====================================================================
+   25. HIGH CONTRAST
+   ===================================================================== */
+
+@media (prefers-contrast: more) {
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__inner {
+    border-width: 2px;
+    border-color: var(--ocean-royal);
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__headline {
+    color: #103D7D;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__body {
+    color: #123C60;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__form-area :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="range"]):not([type="color"]),
+    select,
+    textarea
+  ) {
+    border-width: 2px;
+    border-color: var(--ocean-royal);
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__form-area :is(
+    input[type="checkbox"],
+    input[type="radio"]
+  ) {
+    border-width: 2px;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__cta--primary {
+    border-width: 2px;
+    border-color: var(--ocean-royal-deep);
+  }
+}
+
+
+/* =====================================================================
+   26. REDUCED MOTION
+   ===================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] *,
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] *::before,
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__feature:hover,
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__close:hover,
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__cta--primary:hover,
+  .rayslead-campaign[data-rayslead-style="cerulean-maritime-law"]
+  .rayslead-campaign__form-area :is(
+    .button-choice,
+    .image-choice,
+    .icon-choice,
+    button[type="submit"],
+    input[type="submit"]
+  ):hover {
+    transform: none;
+  }
+}
+
+/* RAYSLEAD FORM STYLING CONTRACT — COMPATIBILITY */
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayscontact-form {
+	font-family: var(--rayslead-theme-font);
+	color: var(--rayslead-theme-text);
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayscontact-field {
+	min-width: 0;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayscontact-control {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayscontact-control:focus {
+	outline-offset: 2px;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayscontact-control:disabled {
+	cursor: not-allowed;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayscontact-control:read-only {
+	cursor: default;
+}
+
+/* ==========================================================
+   RAYSLEAD TYPOGRAPHY CONTRACT v3 — RELATIVE UNITS
+   ========================================================== */
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] {
+	font-size: var(--rayslead-theme-font-size, 1rem);
+	line-height: 1.5;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__eyebrow {
+	font-size: clamp(0.6875em, var(--rayslead-theme-eyebrow-size, 0.75em), 0.875em);
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__headline {
+	font-size: clamp(1.75rem, var(--rayslead-theme-headline-size, 2.625rem), 3.25rem);
+	line-height: 1.1;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__body,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__body p {
+	font-size: clamp(0.9375em, var(--rayslead-theme-body-size, 1em), 1.125em);
+	line-height: 1.55;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__feature {
+	font-size: clamp(0.75em, var(--rayslead-theme-feature-size, 0.8125em), 0.9375em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__offer-value {
+	font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.875rem), 3.625rem);
+	line-height: 1.05;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__coupon-code {
+	font-size: clamp(0.75em, var(--rayslead-theme-coupon-size, 0.875em), 1em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__fine-print {
+	font-size: clamp(0.6875em, var(--rayslead-theme-fine-print-size, 0.75em), 0.8125em);
+	line-height: 1.45;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area label,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area .form-label,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area .field-label,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area legend,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayscontact-field > label,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayscontact-field > legend {
+	font-size: clamp(0.75em, 0.8125em, 0.875em);
+	line-height: 1.35;
+	font-weight: 600;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area select,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area textarea,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayscontact-control {
+	font-size: clamp(0.875em, var(--rayslead-theme-field-size, 1em), 1.0625em);
+	line-height: 1.35;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area input::placeholder,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area textarea::placeholder,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayscontact-control::placeholder {
+	font-size: inherit;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area .field-description,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area .help-text,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area .form-description,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area .field-error,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area .error-message,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area .field-success,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area .success-message,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area .form-error,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area .form-success,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area .form-warning {
+	font-size: clamp(0.75em, 0.75em, 0.875em);
+	line-height: 1.4;
+}
+
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__cta,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area button[type="submit"],
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area input[type="submit"] {
+	font-size: clamp(0.8125em, var(--rayslead-theme-cta-size, 0.875em), 1em);
+	line-height: 1.2;
+	min-height: 42px;
+	font-weight: 650;
+	width: auto;
+	max-width: 100%;
+}
+
+@media (max-width: 782px) {
+	.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__headline {
+		font-size: clamp(2.25rem, var(--rayslead-theme-headline-size, 2.5rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.625rem), 3.25rem);
+	}
+}
+
+@media (max-width: 480px) {
+	.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__headline {
+		font-size: clamp(2rem, var(--rayslead-theme-headline-size, 2.25rem), 2.625rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__offer-value {
+		font-size: clamp(2.25rem, var(--rayslead-theme-offer-size, 2.5rem), 3rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+	.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area select,
+	.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area textarea,
+	.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayscontact-control {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__headline {
+		font-size: clamp(1.875rem, var(--rayslead-theme-headline-size, 2rem), 2.375rem);
+	}
+
+	.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__offer-value {
+		font-size: clamp(1.875rem, var(--rayslead-theme-offer-size, 2.375rem), 2.75rem);
+	}
+}
+
+/* RLC content-container contrast contract: 40% transparency. */
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__headline,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__features,
+.rayslead-campaign[data-rayslead-style="cerulean-maritime-law"] .rayslead-campaign__form-area {
+	background-color: rgba(255, 255, 255, 0.60);
+	border-radius: 12px;
+	padding: 0.5em 0.75em;
+}

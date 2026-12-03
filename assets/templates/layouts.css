@@ -1,0 +1,2081 @@
+/**
+ * RAYSLEAD structural template layouts.
+ *
+ * Theme files own color, typography and decorative styling. This stylesheet
+ * owns layout geometry, component grouping and media positioning.
+ *
+ * @package RaysLead
+ */
+
+.rayslead-layout,
+.rayslead-layout * {
+	box-sizing: border-box;
+}
+
+.rayslead-layout .rayslead-campaign__inner {
+	position: relative;
+	width: min(100%, var(--rayslead-campaign-width, 680px));
+	margin-inline: auto;
+	overflow: hidden;
+}
+
+.rayslead-layout .rayslead-campaign__content,
+.rayslead-layout .rayslead-campaign__media {
+	min-width: 0;
+}
+
+.rayslead-layout .rayslead-campaign__media {
+	overflow: hidden;
+}
+
+.rayslead-layout .rayslead-campaign__image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.rayslead-layout.rayslead-media-position--none .rayslead-campaign__media,
+.rayslead-layout.rayslead-media-position--none [class$="__media"] {
+	display: none !important;
+}
+
+/* =====================================================
+ * Card / Panel
+ * ===================================================== */
+
+.rayslead-layout--card-panel .rayslead-layout-card {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+.rayslead-layout--card-panel .rayslead-layout-card__content {
+	display: flex;
+	flex-direction: column;
+	gap: 1.15em;
+	padding: clamp(1.35rem, 4vw, 2.5rem);
+}
+
+.rayslead-layout--card-panel .rayslead-layout-card__intro {
+	max-width: 54rem;
+}
+
+.rayslead-layout--card-panel .rayslead-campaign__offer-block {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75em;
+}
+
+.rayslead-layout--card-panel .rayslead-campaign__media {
+	width: 100%;
+	height: clamp(190px, 34vw, 300px);
+}
+
+.rayslead-layout--card-panel.rayslead-media-position--bottom .rayslead-campaign__media {
+	order: 2;
+}
+
+.rayslead-layout--card-panel.rayslead-media-position--bottom .rayslead-layout-card__content {
+	order: 1;
+}
+
+.rayslead-layout--card-panel.rayslead-media-position--left .rayslead-layout-card,
+.rayslead-layout--card-panel.rayslead-media-position--right .rayslead-layout-card {
+	display: grid;
+	grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+	align-items: stretch;
+}
+
+.rayslead-layout--card-panel.rayslead-media-position--left .rayslead-campaign__media,
+.rayslead-layout--card-panel.rayslead-media-position--right .rayslead-campaign__media {
+	width: 100%;
+	height: 100%;
+	min-height: 360px;
+}
+
+.rayslead-layout--card-panel.rayslead-media-position--right .rayslead-campaign__media {
+	grid-column: 2;
+	grid-row: 1;
+}
+
+.rayslead-layout--card-panel.rayslead-media-position--right .rayslead-layout-card__content {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+/* =====================================================
+ * Poster / Hero
+ * ===================================================== */
+
+.rayslead-layout--poster-hero .rayslead-layout-hero {
+	position: relative;
+	display: grid;
+	min-height: clamp(440px, 70vh, 720px);
+	isolation: isolate;
+}
+
+.rayslead-layout--poster-hero .rayslead-layout-hero__media,
+.rayslead-layout--poster-hero .rayslead-layout-hero__content {
+	grid-area: 1 / 1;
+}
+
+.rayslead-layout--poster-hero .rayslead-layout-hero__media {
+	z-index: 0;
+}
+
+.rayslead-layout--poster-hero .rayslead-layout-hero__content {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: clamp(1.5rem, 4vw, 3rem);
+	padding: clamp(2rem, 7vw, 4.75rem);
+}
+
+.rayslead-layout--poster-hero .rayslead-layout-hero__message {
+	max-width: 52rem;
+}
+
+.rayslead-layout--poster-hero .rayslead-layout-hero__conversion {
+	display: grid;
+	gap: 1rem;
+	max-width: 34rem;
+}
+
+.rayslead-layout--poster-hero .rayslead-campaign__offer-block {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75em;
+}
+
+.rayslead-layout--poster-hero.rayslead-media-position--background .rayslead-campaign__media,
+.rayslead-layout--poster-hero.rayslead-media-position--full-bleed .rayslead-campaign__media {
+	width: 100%;
+	height: 100%;
+}
+
+.rayslead-layout--poster-hero.rayslead-media-position--background .rayslead-campaign__media {
+	opacity: 0.22;
+}
+
+.rayslead-layout--poster-hero.rayslead-media-position--full-bleed .rayslead-layout-hero__content {
+	justify-content: flex-end;
+}
+
+.rayslead-layout--poster-hero.rayslead-media-position--top .rayslead-layout-hero {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.rayslead-layout--poster-hero.rayslead-media-position--top .rayslead-layout-hero__media {
+	height: clamp(260px, 44vw, 430px);
+}
+
+.rayslead-layout--poster-hero.rayslead-media-position--top .rayslead-layout-hero__content {
+	min-height: 320px;
+	justify-content: center;
+}
+
+/* =====================================================
+ * Split Media / Content
+ * ===================================================== */
+
+.rayslead-layout--split-media-content .rayslead-layout-split {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	min-height: 460px;
+}
+
+.rayslead-layout--split-media-content .rayslead-layout-split__media {
+	min-height: 460px;
+}
+
+.rayslead-layout--split-media-content .rayslead-layout-split__media .rayslead-campaign__media {
+	width: 100%;
+	height: 100%;
+	min-height: inherit;
+}
+
+.rayslead-layout--split-media-content .rayslead-layout-split__content {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 1.1em;
+	padding: clamp(1.75rem, 5vw, 3.5rem);
+}
+
+.rayslead-layout--split-media-content.rayslead-media-position--right .rayslead-layout-split__media {
+	grid-column: 2;
+	grid-row: 1;
+}
+
+.rayslead-layout--split-media-content.rayslead-media-position--right .rayslead-layout-split__content {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+.rayslead-layout--split-media-content .rayslead-campaign__offer-block {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75em;
+}
+
+/* =====================================================
+ * Form / Lead Capture
+ * ===================================================== */
+
+.rayslead-layout--form-lead-capture .rayslead-layout-form {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	isolation: isolate;
+}
+
+.rayslead-layout--form-lead-capture .rayslead-layout-form__media {
+	position: relative;
+	z-index: 0;
+}
+
+.rayslead-layout--form-lead-capture .rayslead-layout-form__content {
+	position: relative;
+	z-index: 2;
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr);
+	gap: clamp(1.5rem, 4vw, 3rem);
+	align-items: center;
+	padding: clamp(1.75rem, 5vw, 3.5rem);
+}
+
+.rayslead-layout--form-lead-capture .rayslead-layout-form__message {
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+}
+
+.rayslead-layout--form-lead-capture .rayslead-layout-form__conversion {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	padding: clamp(1.1rem, 3vw, 1.75rem);
+}
+
+.rayslead-layout--form-lead-capture .rayslead-layout-form__conversion .rayslead-campaign__form-area {
+	width: 100%;
+}
+
+.rayslead-layout--form-lead-capture .rayslead-layout-form__conversion .rayslead-campaign__cta {
+	width: fit-content;
+	max-width: 100%;
+}
+
+.rayslead-layout--form-lead-capture.rayslead-media-position--top .rayslead-layout-form__media {
+	height: clamp(190px, 30vw, 300px);
+}
+
+.rayslead-layout--form-lead-capture.rayslead-media-position--left .rayslead-layout-form,
+.rayslead-layout--form-lead-capture.rayslead-media-position--right .rayslead-layout-form {
+	grid-template-columns: minmax(0, 0.32fr) minmax(0, 0.68fr);
+}
+
+.rayslead-layout--form-lead-capture.rayslead-media-position--left .rayslead-layout-form__media,
+.rayslead-layout--form-lead-capture.rayslead-media-position--right .rayslead-layout-form__media {
+	min-height: 460px;
+}
+
+.rayslead-layout--form-lead-capture.rayslead-media-position--left .rayslead-campaign__media,
+.rayslead-layout--form-lead-capture.rayslead-media-position--right .rayslead-campaign__media {
+	width: 100%;
+	height: 100%;
+}
+
+.rayslead-layout--form-lead-capture.rayslead-media-position--right .rayslead-layout-form__media {
+	grid-column: 2;
+	grid-row: 1;
+}
+
+.rayslead-layout--form-lead-capture.rayslead-media-position--right .rayslead-layout-form__content {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+.rayslead-layout--form-lead-capture.rayslead-media-position--background .rayslead-layout-form__media {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	opacity: 0.16;
+}
+
+.rayslead-layout--form-lead-capture.rayslead-media-position--background .rayslead-campaign__media {
+	width: 100%;
+	height: 100%;
+}
+
+/* =====================================================
+ * Coupon / Offer
+ * ===================================================== */
+
+.rayslead-layout--coupon-offer .rayslead-layout-offer {
+	display: flex;
+	flex-direction: column;
+}
+
+.rayslead-layout--coupon-offer .rayslead-campaign__media {
+	width: 100%;
+	height: clamp(170px, 28vw, 260px);
+}
+
+.rayslead-layout--coupon-offer.rayslead-media-position--bottom .rayslead-campaign__media {
+	order: 2;
+}
+
+.rayslead-layout--coupon-offer.rayslead-media-position--bottom .rayslead-layout-offer__content {
+	order: 1;
+}
+
+.rayslead-layout--coupon-offer.rayslead-media-position--background .rayslead-layout-offer {
+	position: relative;
+	isolation: isolate;
+}
+
+.rayslead-layout.rayslead-layout--coupon-offer.rayslead-media-position--background .rayslead-campaign__media {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0.14;
+}
+
+/*
+ * Theme styles may give the media component position: relative for their
+ * decorative treatment. Background mode is structural, so the layout must
+ * have higher specificity and keep the image behind the content panel.
+ */
+.rayslead-layout.rayslead-layout--coupon-offer.rayslead-media-position--background .rayslead-campaign__image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center center;
+}
+
+.rayslead-layout--coupon-offer .rayslead-layout-offer__content {
+	position: relative;
+	z-index: 2;
+	display: grid;
+	gap: 1.25rem;
+	padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.rayslead-layout--coupon-offer .rayslead-layout-offer__deal {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(180px, 0.72fr);
+	gap: 1rem;
+	align-items: center;
+	padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.rayslead-layout--coupon-offer .rayslead-layout-offer__offer-block {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75em;
+}
+
+.rayslead-layout--coupon-offer .rayslead-layout-offer__deal .rayslead-campaign__form-area {
+	width: 100%;
+}
+
+.rayslead-layout--coupon-offer .rayslead-layout-offer__deal .rayslead-campaign__cta {
+	width: fit-content;
+	max-width: 100%;
+}
+
+/* =====================================================
+ * Checklist / List
+ * ===================================================== */
+
+.rayslead-layout--checklist-list .rayslead-layout-checklist {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.rayslead-layout--checklist-list .rayslead-layout-checklist__content {
+	display: grid;
+	gap: 1.35rem;
+	padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.rayslead-layout--checklist-list .rayslead-layout-checklist__heading {
+	max-width: 48rem;
+}
+
+.rayslead-layout--checklist-list .rayslead-layout-checklist__list .rayslead-campaign__body {
+	display: grid;
+	gap: 0.7rem;
+}
+
+.rayslead-layout--checklist-list .rayslead-layout-checklist__list .rayslead-campaign__body p,
+.rayslead-layout--checklist-list .rayslead-layout-checklist__list .rayslead-campaign__body li {
+	position: relative;
+	margin: 0;
+	padding-left: 2rem;
+}
+
+.rayslead-layout--checklist-list .rayslead-layout-checklist__list .rayslead-campaign__body p::before,
+.rayslead-layout--checklist-list .rayslead-layout-checklist__list .rayslead-campaign__body li::before {
+	content: "✓";
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1.4rem;
+	font-weight: 700;
+	text-align: center;
+}
+
+.rayslead-layout--checklist-list .rayslead-layout-checklist__footer {
+	display: grid;
+	gap: 1rem;
+}
+
+.rayslead-layout--checklist-list .rayslead-campaign__offer-block {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75em;
+}
+
+.rayslead-layout--checklist-list.rayslead-media-position--top .rayslead-layout-checklist__media {
+	height: clamp(180px, 30vw, 280px);
+}
+
+.rayslead-layout--checklist-list.rayslead-media-position--left .rayslead-layout-checklist,
+.rayslead-layout--checklist-list.rayslead-media-position--right .rayslead-layout-checklist {
+	grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+}
+
+.rayslead-layout--checklist-list.rayslead-media-position--left .rayslead-layout-checklist__media,
+.rayslead-layout--checklist-list.rayslead-media-position--right .rayslead-layout-checklist__media {
+	min-height: 430px;
+}
+
+.rayslead-layout--checklist-list.rayslead-media-position--left .rayslead-campaign__media,
+.rayslead-layout--checklist-list.rayslead-media-position--right .rayslead-campaign__media {
+	width: 100%;
+	height: 100%;
+}
+
+.rayslead-layout--checklist-list.rayslead-media-position--right .rayslead-layout-checklist__media {
+	grid-column: 2;
+	grid-row: 1;
+}
+
+.rayslead-layout--checklist-list.rayslead-media-position--right .rayslead-layout-checklist__content {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+/* =====================================================
+ * Product / Listing
+ * ===================================================== */
+
+.rayslead-layout--product-listing .rayslead-layout-product {
+	display: grid;
+	grid-template-columns: minmax(240px, 0.46fr) minmax(0, 0.54fr);
+	align-items: stretch;
+	min-height: 420px;
+}
+
+.rayslead-layout--product-listing .rayslead-layout-product__showcase {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+}
+
+.rayslead-layout--product-listing .rayslead-layout-product__showcase .rayslead-campaign__media {
+	flex: 1 1 auto;
+	width: 100%;
+	min-height: 260px;
+}
+
+.rayslead-layout--product-listing .rayslead-layout-product__deal {
+	position: relative;
+	z-index: 2;
+	padding: 1rem;
+}
+
+.rayslead-layout--product-listing .rayslead-layout-product__deal .rayslead-campaign__offer-block {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75em;
+}
+
+.rayslead-layout--product-listing .rayslead-layout-product__content {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 1.2rem;
+	padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.rayslead-layout--product-listing .rayslead-layout-product__content .rayslead-campaign__form-area {
+	width: 100%;
+}
+
+.rayslead-layout--product-listing .rayslead-layout-product__content .rayslead-campaign__cta {
+	width: fit-content;
+	max-width: 100%;
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--right .rayslead-layout-product__showcase {
+	grid-column: 2;
+	grid-row: 1;
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--right .rayslead-layout-product__content {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--top .rayslead-layout-product {
+	grid-template-columns: 1fr;
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--top .rayslead-layout-product__showcase {
+	min-height: 260px;
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--top .rayslead-layout-product__showcase .rayslead-campaign__media {
+	height: clamp(220px, 36vw, 340px);
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--background .rayslead-layout-product {
+	position: relative;
+	grid-template-columns: 1fr;
+	isolation: isolate;
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--background .rayslead-layout-product__showcase {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--background .rayslead-layout-product__showcase .rayslead-campaign__media {
+	height: 100%;
+	opacity: 0.14;
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--background .rayslead-layout-product__deal {
+	position: absolute;
+	right: 1rem;
+	bottom: 1rem;
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--background .rayslead-layout-product__content {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* =====================================================
+ * Feature Points
+ * ===================================================== */
+
+.rayslead-campaign__features {
+	display: grid;
+	grid-template-columns: repeat( 4, minmax( 0, 1fr ) );
+	gap: 0.65rem;
+	margin-top: 1rem;
+}
+
+.rayslead-campaign__feature {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.4rem;
+	padding: 0.5rem 0.65rem;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	font-size: 0.78rem;
+	font-weight: 600;
+	line-height: 1.15;
+	text-align: center;
+}
+
+.rayslead-campaign__feature[hidden],
+.rayslead-campaign__features[hidden] {
+	display: none;
+}
+
+/* =====================================================
+ * Responsive stacking
+ * ===================================================== */
+
+@media screen and (max-width: 760px) {
+
+	.rayslead-campaign__features {
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	}
+
+	.rayslead-layout--card-panel.rayslead-media-position--left .rayslead-layout-card,
+	.rayslead-layout--card-panel.rayslead-media-position--right .rayslead-layout-card,
+	.rayslead-layout--split-media-content .rayslead-layout-split,
+	.rayslead-layout--form-lead-capture.rayslead-media-position--left .rayslead-layout-form,
+	.rayslead-layout--form-lead-capture.rayslead-media-position--right .rayslead-layout-form,
+	.rayslead-layout--checklist-list.rayslead-media-position--left .rayslead-layout-checklist,
+	.rayslead-layout--checklist-list.rayslead-media-position--right .rayslead-layout-checklist,
+	.rayslead-layout--product-listing .rayslead-layout-product {
+		grid-template-columns: 1fr;
+	}
+
+	.rayslead-layout--card-panel.rayslead-media-position--right .rayslead-campaign__media,
+	.rayslead-layout--split-media-content.rayslead-media-position--right .rayslead-layout-split__media,
+	.rayslead-layout--form-lead-capture.rayslead-media-position--right .rayslead-layout-form__media,
+	.rayslead-layout--checklist-list.rayslead-media-position--right .rayslead-layout-checklist__media,
+	.rayslead-layout--product-listing.rayslead-media-position--right .rayslead-layout-product__showcase {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.rayslead-layout--card-panel.rayslead-media-position--right .rayslead-layout-card__content,
+	.rayslead-layout--split-media-content.rayslead-media-position--right .rayslead-layout-split__content,
+	.rayslead-layout--form-lead-capture.rayslead-media-position--right .rayslead-layout-form__content,
+	.rayslead-layout--checklist-list.rayslead-media-position--right .rayslead-layout-checklist__content,
+	.rayslead-layout--product-listing.rayslead-media-position--right .rayslead-layout-product__content {
+		grid-column: 1;
+		grid-row: 2;
+	}
+
+	.rayslead-layout--form-lead-capture .rayslead-layout-form__content,
+	.rayslead-layout--coupon-offer .rayslead-layout-offer__deal {
+		grid-template-columns: 1fr;
+	}
+
+	.rayslead-layout--poster-hero .rayslead-layout-hero {
+		min-height: 420px;
+	}
+
+	.rayslead-layout--poster-hero .rayslead-layout-hero__content {
+		padding: 1.6rem;
+	}
+}
+
+
+/* =====================================================
+ * Image-less Template Layouts
+ *
+ * Non-graphic templates should not reserve large media regions when no image
+ * has been selected. These rules are also used by Template Library previews,
+ * so the complete campaign remains visible inside the thumbnail viewport.
+ * ===================================================== */
+
+.rayslead-layout--poster-hero.rayslead-media-position--none .rayslead-layout-hero {
+	min-height: 0;
+}
+
+.rayslead-layout--poster-hero.rayslead-media-position--none .rayslead-layout-hero__media {
+	display: none;
+}
+
+.rayslead-layout--poster-hero.rayslead-media-position--none .rayslead-layout-hero__content {
+	justify-content: center;
+	gap: clamp(1rem, 3vw, 1.75rem);
+	padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--none .rayslead-layout-product {
+	grid-template-columns: minmax(0, 1fr);
+	min-height: 0;
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--none .rayslead-layout-product__showcase {
+	min-height: 0;
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--none .rayslead-layout-product__showcase .rayslead-campaign__media {
+	display: none;
+	min-height: 0;
+}
+
+.rayslead-layout--product-listing.rayslead-media-position--none .rayslead-layout-product__deal {
+	padding: clamp(1rem, 3vw, 1.5rem) clamp(1.5rem, 4vw, 3rem) 0;
+}
+
+.rayslead-layout--split-media-content.rayslead-media-position--none .rayslead-layout-split {
+	grid-template-columns: minmax(0, 1fr);
+	min-height: 0;
+}
+
+.rayslead-layout--split-media-content.rayslead-media-position--none .rayslead-layout-split__media {
+	display: none;
+	min-height: 0;
+}
+
+.rayslead-layout--split-media-content.rayslead-media-position--none .rayslead-layout-split__content {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+.rayslead-layout--checklist-list.rayslead-media-position--none .rayslead-layout-checklist__media,
+.rayslead-layout--form-lead-capture.rayslead-media-position--none .rayslead-layout-form__media {
+	display: none;
+}
+
+/* RAYSLEAD EYEBROW / HEADLINE SPACING — START */
+
+/*
+ * Keep a consistent visual break between the eyebrow and headline
+ * across every layout and theme. Theme CSS may style the typography,
+ * but should not collapse this semantic spacing.
+ */
+.rayslead-layout .rayslead-campaign__eyebrow {
+	margin-bottom: 10px !important;
+}
+
+.rayslead-layout .rayslead-campaign__headline {
+	margin-top: 0 !important;
+}
+
+/* RAYSLEAD EYEBROW / HEADLINE SPACING — END */
+
+/* RAYSLEAD MOBILE STRUCTURE — START */
+
+/*
+ * Shared mobile structure for semantic campaign components.
+ *
+ * Theme CSS remains responsible for visual identity. These rules only
+ * prevent structural elements from becoming too narrow on small screens.
+ */
+@media (max-width: 600px) {
+
+	/* ---------- Feature Points ---------- */
+
+	.rayslead-layout .rayslead-campaign__features {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 8px !important;
+		width: 100% !important;
+	}
+
+	.rayslead-layout .rayslead-campaign__feature {
+		display: flex !important;
+		align-items: center !important;
+		justify-content: flex-start !important;
+		min-width: 0 !important;
+		width: auto !important;
+		max-width: 100% !important;
+		padding: 8px 10px !important;
+		font-size: 12px !important;
+		line-height: 1.35 !important;
+		white-space: normal !important;
+		word-break: normal !important;
+		overflow-wrap: normal !important;
+		hyphens: none !important;
+		text-align: left !important;
+	}
+
+	.rayslead-layout .rayslead-campaign__feature-text {
+		display: block !important;
+		flex: 1 1 auto !important;
+		min-width: 0 !important;
+		max-width: 100% !important;
+		white-space: normal !important;
+		word-break: normal !important;
+		overflow-wrap: normal !important;
+		hyphens: none !important;
+	}
+
+	.rayslead-layout .rayslead-campaign__feature::after {
+		display: none !important;
+	}
+
+	/* ---------- Offer / Coupon / CTA ---------- */
+
+	.rayslead-layout--coupon-offer .rayslead-layout-offer__deal {
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 14px !important;
+		width: 100% !important;
+	}
+
+	.rayslead-layout--coupon-offer .rayslead-layout-offer__offer-block {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 10px !important;
+		width: 100% !important;
+		justify-items: start !important;
+	}
+
+	.rayslead-layout .rayslead-campaign__offer,
+	.rayslead-layout .rayslead-campaign__coupon,
+	.rayslead-layout .rayslead-campaign__form-area {
+		min-width: 0 !important;
+		max-width: 100% !important;
+	}
+
+	.rayslead-layout .rayslead-campaign__offer-value {
+		max-width: 100% !important;
+		white-space: normal !important;
+		word-break: normal !important;
+		overflow-wrap: normal !important;
+	}
+
+	.rayslead-layout .rayslead-campaign__coupon {
+		width: fit-content !important;
+		max-width: 100% !important;
+	}
+
+	.rayslead-layout .rayslead-campaign__coupon-code {
+		min-width: 0 !important;
+		max-width: 100% !important;
+		white-space: normal !important;
+		word-break: break-word !important;
+		overflow-wrap: anywhere !important;
+	}
+
+	.rayslead-layout .rayslead-campaign__cta {
+		width: fit-content !important;
+		max-width: 100% !important;
+		min-width: 0 !important;
+		white-space: normal !important;
+		word-break: normal !important;
+		overflow-wrap: normal !important;
+		line-height: 1.25 !important;
+	}
+
+	.rayslead-layout .rayslead-campaign__form-area {
+		width: 100% !important;
+	}
+}
+
+@media (max-width: 360px) {
+	.rayslead-layout .rayslead-campaign__features {
+		grid-template-columns: 1fr !important;
+		gap: 6px !important;
+	}
+
+	.rayslead-layout .rayslead-campaign__feature {
+		padding: 8px 10px !important;
+	}
+}
+
+/* RAYSLEAD MOBILE STRUCTURE — END */
+
+/* RAYSLEAD CAMPAIGN-WIDTH RESPONSIVENESS — START */
+
+/*
+ * Campaign responsiveness follows the campaign's own rendered width.
+ * As Template Width changes, the internal structure adapts progressively.
+ */
+.rayslead-campaign__inner {
+	container-type: inline-size;
+	container-name: rayslead-campaign;
+}
+
+/* Medium campaigns: reduce four-column feature rows to two columns. */
+@container rayslead-campaign (max-width: 700px) {
+	.rayslead-campaign.rayslead-layout:not(.rayslead-layout--form-split)[data-rayslead-style]
+	.rayslead-campaign__features {
+		display: grid !important;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 10px !important;
+		width: 100% !important;
+	}
+
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__feature {
+		display: flex !important;
+		align-items: center !important;
+		justify-content: flex-start !important;
+		min-width: 0 !important;
+		width: auto !important;
+		max-width: 100% !important;
+		padding: 9px 11px !important;
+		white-space: normal !important;
+		word-break: normal !important;
+		overflow-wrap: normal !important;
+		hyphens: none !important;
+		text-align: left !important;
+	}
+
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__feature-text {
+		display: block !important;
+		flex: 1 1 auto !important;
+		min-width: 0 !important;
+		max-width: 100% !important;
+		white-space: normal !important;
+		word-break: normal !important;
+		overflow-wrap: normal !important;
+		hyphens: none !important;
+	}
+
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__feature::after {
+		display: none !important;
+	}
+}
+
+/* Compact campaigns: stack offer/coupon/CTA groups. */
+@container rayslead-campaign (max-width: 560px) {
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-layout-offer__deal {
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 14px !important;
+		width: 100% !important;
+	}
+
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-layout-offer__offer-block {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		gap: 10px !important;
+		width: 100% !important;
+		justify-items: start !important;
+	}
+
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__offer,
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__coupon,
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__form-area {
+		min-width: 0 !important;
+		max-width: 100% !important;
+	}
+
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__offer-value,
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__cta {
+		max-width: 100% !important;
+		white-space: normal !important;
+		word-break: normal !important;
+		overflow-wrap: normal !important;
+	}
+
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__coupon {
+		width: fit-content !important;
+		max-width: 100% !important;
+	}
+
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__coupon-code {
+		min-width: 0 !important;
+		max-width: 100% !important;
+		white-space: normal !important;
+		word-break: break-word !important;
+		overflow-wrap: anywhere !important;
+	}
+
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__cta {
+		width: fit-content !important;
+		min-width: 0 !important;
+		line-height: 1.25 !important;
+	}
+
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__form-area {
+		width: 100% !important;
+	}
+}
+
+/* Narrow campaigns: one feature per row. */
+@container rayslead-campaign (max-width: 420px) {
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__features {
+		grid-template-columns: 1fr !important;
+		gap: 7px !important;
+	}
+
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__feature {
+		padding: 8px 10px !important;
+	}
+}
+
+/* Extra-narrow campaigns: allow action controls to occupy full width. */
+@container rayslead-campaign (max-width: 340px) {
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__coupon,
+	.rayslead-campaign.rayslead-layout[data-rayslead-style]
+	.rayslead-campaign__cta {
+		width: 100% !important;
+	}
+}
+
+/* RAYSLEAD CAMPAIGN-WIDTH RESPONSIVENESS — END */
+
+/* RAYSLEAD EMPTY FEATURE VISIBILITY — START */
+
+/*
+ * Empty feature items and an all-empty feature group are marked with the
+ * HTML hidden attribute by both the PHP renderer and Campaign Builder live
+ * preview JavaScript.
+ *
+ * Some theme styles use later, highly-specific display rules with !important.
+ * These selectors ensure that the semantic hidden state always wins.
+ */
+.rayslead-campaign.rayslead-layout[data-rayslead-style]
+.rayslead-campaign__feature[hidden],
+.rayslead-campaign.rayslead-layout[data-rayslead-style]
+.rayslead-campaign__features[hidden] {
+	display: none !important;
+}
+
+/* RAYSLEAD EMPTY FEATURE VISIBILITY — END */
+
+/* RAYSLEAD 10 CAMPAIGN COMPOSITIONS — START */
+
+/*
+ * Reusable structural compositions.
+ *
+ * These rules intentionally avoid colors, fonts, borders and decorative
+ * styling so the selected theme retains ownership of visual identity.
+ */
+
+.rayslead-composition {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	isolation: isolate;
+}
+
+.rayslead-composition__content {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(14px, 2.4cqw, 24px);
+	padding: clamp(24px, 5cqw, 42px);
+	min-width: 0;
+}
+
+.rayslead-composition__media {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	margin: 0;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+.rayslead-composition__media > .rayslead-campaign__media {
+	width: 100%;
+	height: clamp(180px, 28cqw, 300px);
+	margin: 0;
+}
+
+/*
+ * Top / Bottom media is structural full-bleed media.
+ * Theme-level image frames must not inset it from the campaign shell.
+ */
+.rayslead-layout.rayslead-media-position--top
+.rayslead-composition__media,
+.rayslead-layout.rayslead-media-position--bottom
+.rayslead-composition__media {
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	align-self: stretch;
+}
+
+.rayslead-layout.rayslead-media-position--top
+.rayslead-composition__media > .rayslead-campaign__media,
+.rayslead-layout.rayslead-media-position--bottom
+.rayslead-composition__media > .rayslead-campaign__media {
+	width: 100% !important;
+	max-width: none !important;
+	height: clamp(180px, 28cqw, 300px) !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+.rayslead-layout.rayslead-media-position--top
+.rayslead-composition__media .rayslead-campaign__image,
+.rayslead-layout.rayslead-media-position--bottom
+.rayslead-composition__media .rayslead-campaign__image,
+.rayslead-layout.rayslead-media-position--top
+.rayslead-composition__media img,
+.rayslead-layout.rayslead-media-position--bottom
+.rayslead-composition__media img {
+	display: block;
+	width: 100% !important;
+	max-width: none !important;
+	height: 100% !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	object-fit: cover;
+	object-position: center;
+}
+
+.rayslead-media-position--bottom .rayslead-composition__media {
+	order: 2;
+}
+
+.rayslead-media-position--bottom .rayslead-composition__content {
+	order: 1;
+}
+
+.rayslead-media-position--background .rayslead-composition__media {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	opacity: 1;
+	overflow: hidden;
+}
+
+.rayslead-media-position--background .rayslead-composition__media > .rayslead-campaign__media {
+	position: absolute;
+	inset: 0;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	max-height: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	overflow: hidden;
+}
+
+.rayslead-media-position--background .rayslead-composition__media .rayslead-campaign__image,
+.rayslead-media-position--background .rayslead-composition__media img {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	max-height: none !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	object-fit: cover;
+	object-position: center;
+}
+
+.rayslead-media-position--none .rayslead-composition__media {
+	display: none !important;
+}
+
+.rayslead-composition__message,
+.rayslead-composition__primary,
+.rayslead-composition__secondary,
+.rayslead-composition__conversion,
+.rayslead-composition__features,
+.rayslead-composition__feature-rail,
+.rayslead-composition__form-panel {
+	min-width: 0;
+}
+
+.rayslead-composition__message,
+.rayslead-composition__primary,
+.rayslead-composition__secondary,
+.rayslead-composition__conversion,
+.rayslead-composition__form-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.rayslead-composition__features > .rayslead-campaign__features,
+.rayslead-composition__feature-rail > .rayslead-campaign__features {
+	width: 100%;
+}
+
+.rayslead-composition__conversion .rayslead-campaign__offer-block {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.rayslead-composition__conversion .rayslead-campaign__form-area {
+	width: 100%;
+}
+
+/* 1. Classic Stack */
+
+.rayslead-layout--classic-stack .rayslead-composition__features > .rayslead-campaign__features {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+}
+
+/* 2. Centered Stack */
+
+.rayslead-layout--centered-stack .rayslead-composition__main {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: clamp(14px, 2.4cqw, 24px);
+	text-align: center;
+}
+
+.rayslead-layout--centered-stack .rayslead-composition__message,
+.rayslead-layout--centered-stack .rayslead-composition__conversion {
+	align-items: center;
+	max-width: 54rem;
+}
+
+.rayslead-layout--centered-stack .rayslead-composition__features {
+	width: min(100%, 48rem);
+}
+
+.rayslead-layout--centered-stack .rayslead-composition__features > .rayslead-campaign__features {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+
+/* 3 + 4. Split Left / Split Right */
+
+
+
+.rayslead-layout--split-left .rayslead-composition__features > .rayslead-campaign__features,
+.rayslead-layout--split-right .rayslead-composition__features > .rayslead-campaign__features {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+
+/* 5 + 6. Features Left / Features Right */
+
+.rayslead-layout--features-left .rayslead-composition__split--feature-rail,
+.rayslead-layout--features-right .rayslead-composition__split--feature-rail {
+	display: grid;
+	grid-template-columns: minmax(150px, 0.58fr) minmax(0, 1.72fr);
+	gap: clamp(18px, 4cqw, 36px);
+	align-items: start;
+}
+
+.rayslead-layout--features-right .rayslead-composition__split--feature-rail {
+	grid-template-columns: minmax(0, 1.72fr) minmax(150px, 0.58fr);
+}
+
+.rayslead-layout--features-left .rayslead-composition__feature-rail > .rayslead-campaign__features,
+.rayslead-layout--features-right .rayslead-composition__feature-rail > .rayslead-campaign__features {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 8px;
+}
+
+/* 7. Feature Showcase */
+
+.rayslead-layout--feature-showcase .rayslead-composition__showcase {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+	gap: clamp(22px, 5cqw, 48px);
+	align-items: stretch;
+}
+
+.rayslead-layout--feature-showcase
+.rayslead-composition__features--showcase > .rayslead-campaign__features {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) !important;
+	gap: 10px !important;
+	width: 100% !important;
+}
+
+.rayslead-layout--feature-showcase
+.rayslead-composition__features--showcase .rayslead-campaign__feature {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	gap: 10px !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	padding: 10px 12px !important;
+}
+
+.rayslead-layout--feature-showcase
+.rayslead-composition__showcase-conversion {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+}
+
+.rayslead-layout--feature-showcase
+.rayslead-composition__showcase-conversion .rayslead-composition__conversion {
+	width: 100%;
+	align-items: flex-start;
+}
+
+/* 8. Offer Hero */
+
+.rayslead-layout--offer-hero .rayslead-composition__offer-hero {
+	display: flex !important;
+	justify-content: center;
+	padding-block: clamp(24px, 6cqw, 56px);
+	text-align: center;
+	width: 100%;
+}
+
+.rayslead-layout--offer-hero .rayslead-composition__offer-hero .rayslead-composition__conversion {
+	align-items: center;
+	justify-content: center;
+	gap: clamp(14px, 2.5cqw, 24px);
+	margin-inline: auto;
+	width: min(100%, 52rem);
+}
+
+.rayslead-layout--offer-hero .rayslead-composition__offer-hero .rayslead-campaign__offer {
+	margin-inline: auto;
+	text-align: center;
+}
+
+.rayslead-layout--offer-hero .rayslead-composition__offer-hero .rayslead-campaign__coupon,
+.rayslead-layout--offer-hero .rayslead-composition__offer-hero .rayslead-campaign__cta,
+.rayslead-layout--offer-hero .rayslead-composition__offer-hero .rayslead-campaign__form-area {
+	margin-inline: auto;
+}
+
+.rayslead-layout--offer-hero .rayslead-composition__features {
+	margin-top: clamp(10px, 2.5cqw, 24px);
+	padding-top: clamp(14px, 3cqw, 28px);
+}
+
+.rayslead-layout--offer-hero .rayslead-composition__features > .rayslead-campaign__features {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 8px;
+}
+
+/* 9. Header + Lower Split */
+
+.rayslead-layout--header-lower-split .rayslead-composition__lower-split {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr) !important;
+	gap: clamp(22px, 5cqw, 48px);
+	align-items: start;
+	width: 100%;
+}
+
+.rayslead-layout--header-lower-split .rayslead-composition__features > .rayslead-campaign__features {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+
+/* 10. Form Split */
+
+.rayslead-layout--form-split .rayslead-composition__split--form {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1.08fr) minmax(240px, 0.92fr) !important;
+	gap: clamp(24px, 5cqw, 48px);
+	align-items: start;
+	width: 100%;
+}
+
+.rayslead-layout--form-split .rayslead-composition__primary {
+	min-width: 0;
+}
+
+.rayslead-layout--form-split .rayslead-composition__form-panel {
+	align-self: stretch;
+	min-width: 0;
+	width: 100%;
+}
+
+.rayslead-layout--form-split .rayslead-composition__form-panel > * {
+	width: 100%;
+}
+
+.rayslead-layout--form-split .rayslead-composition__features > .rayslead-campaign__features {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) !important;
+	gap: 10px !important;
+}
+
+.rayslead-layout--form-split .rayslead-composition__form-panel .rayslead-campaign__form-area {
+	width: 100%;
+}
+
+/*
+ * Campaign-width responsiveness for all ten compositions.
+ * These are container queries, so changing Template Width immediately changes
+ * the composition even when the browser itself remains wide.
+ */
+
+@container rayslead-campaign (max-width: 700px) {
+	.rayslead-layout--classic-stack .rayslead-composition__features > .rayslead-campaign__features,
+	.rayslead-layout--offer-hero .rayslead-composition__features > .rayslead-campaign__features {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+
+}
+
+@container rayslead-campaign (max-width: 540px) {
+	.rayslead-layout--features-left .rayslead-composition__split--feature-rail,
+	.rayslead-layout--features-right .rayslead-composition__split--feature-rail {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.rayslead-layout--features-right .rayslead-composition__primary {
+		order: 1;
+	}
+
+	.rayslead-layout--features-right .rayslead-composition__feature-rail {
+		order: 2;
+	}
+}
+
+@container rayslead-campaign (max-width: 560px) {
+	.rayslead-layout--header-lower-split .rayslead-composition__lower-split,
+	.rayslead-layout--form-split .rayslead-composition__split--form {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.rayslead-layout--feature-showcase .rayslead-composition__showcase {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.rayslead-layout--feature-showcase
+	.rayslead-composition__features--showcase > .rayslead-campaign__features {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+}
+
+@container rayslead-campaign (max-width: 480px) {
+	.rayslead-layout--centered-stack .rayslead-composition__features > .rayslead-campaign__features,
+	.rayslead-layout--split-left .rayslead-composition__features > .rayslead-campaign__features,
+	.rayslead-layout--split-right .rayslead-composition__features > .rayslead-campaign__features,
+		.rayslead-layout--header-lower-split .rayslead-composition__features > .rayslead-campaign__features,
+	.rayslead-layout--form-split .rayslead-composition__features > .rayslead-campaign__features {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.rayslead-composition__content {
+		padding: 22px 18px;
+	}
+}
+
+/* RAYSLEAD 10 CAMPAIGN COMPOSITIONS — END */
+
+/* =====================================================
+ * Features Left / Right — Readable Side Rails
+ * ===================================================== */
+
+.rayslead-layout--features-left
+.rayslead-composition__feature-rail > .rayslead-campaign__features,
+.rayslead-layout--features-right
+.rayslead-composition__feature-rail > .rayslead-campaign__features {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) !important;
+	gap: 10px !important;
+	width: 100% !important;
+}
+
+.rayslead-layout--features-left
+.rayslead-composition__feature-rail .rayslead-campaign__feature,
+.rayslead-layout--features-right
+.rayslead-composition__feature-rail .rayslead-campaign__feature {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	gap: 10px !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: 100% !important;
+	padding: 8px 10px !important;
+	text-align: left !important;
+	white-space: normal !important;
+	word-break: normal !important;
+	overflow-wrap: normal !important;
+}
+
+.rayslead-layout--features-left
+.rayslead-composition__feature-rail .rayslead-campaign__feature-text,
+.rayslead-layout--features-right
+.rayslead-composition__feature-rail .rayslead-campaign__feature-text {
+	flex: 1 1 auto !important;
+	min-width: 0 !important;
+	white-space: normal !important;
+	word-break: normal !important;
+	overflow-wrap: normal !important;
+}
+
+.rayslead-layout--features-left
+.rayslead-composition__split--feature-rail {
+	grid-template-columns: minmax(200px, 0.68fr) minmax(0, 1.72fr) !important;
+}
+
+.rayslead-layout--features-right
+.rayslead-composition__split--feature-rail {
+	grid-template-columns: minmax(0, 1.72fr) minmax(200px, 0.68fr) !important;
+}
+
+@container rayslead-campaign (max-width: 560px) {
+	.rayslead-layout--features-left
+	.rayslead-composition__split--feature-rail,
+	.rayslead-layout--features-right
+	.rayslead-composition__split--feature-rail {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.rayslead-layout--features-right
+	.rayslead-composition__primary {
+		order: 1;
+	}
+
+	.rayslead-layout--features-right
+	.rayslead-composition__feature-rail {
+		order: 2;
+	}
+
+	.rayslead-layout--features-left
+	.rayslead-composition__feature-rail > .rayslead-campaign__features,
+	.rayslead-layout--features-right
+	.rayslead-composition__feature-rail > .rayslead-campaign__features {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+}
+
+@container rayslead-campaign (max-width: 420px) {
+	.rayslead-layout--features-left
+	.rayslead-composition__feature-rail > .rayslead-campaign__features,
+	.rayslead-layout--features-right
+	.rayslead-composition__feature-rail > .rayslead-campaign__features {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+}
+
+/* =====================================================
+ * Features Left / Right — Single Column Rail
+ * ===================================================== */
+
+/*
+ * Side-rail layouts should present Featured Points as one clean vertical
+ * list. Keep the rail readable instead of compressing two feature columns
+ * into a narrow sidebar.
+ */
+.rayslead-layout--features-left
+.rayslead-composition__feature-rail > .rayslead-campaign__features,
+.rayslead-layout--features-right
+.rayslead-composition__feature-rail > .rayslead-campaign__features {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) !important;
+	gap: 10px !important;
+	width: 100% !important;
+}
+
+.rayslead-layout--features-left
+.rayslead-composition__feature-rail .rayslead-campaign__feature,
+.rayslead-layout--features-right
+.rayslead-composition__feature-rail .rayslead-campaign__feature {
+	display: grid !important;
+	grid-template-columns: auto minmax(0, 1fr) !important;
+	align-items: center !important;
+	column-gap: 10px !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: 100% !important;
+}
+
+.rayslead-layout--features-left
+.rayslead-composition__feature-rail .rayslead-campaign__feature-text,
+.rayslead-layout--features-right
+.rayslead-composition__feature-rail .rayslead-campaign__feature-text {
+	min-width: 0 !important;
+	width: 100% !important;
+	white-space: normal !important;
+	word-break: normal !important;
+	overflow-wrap: normal !important;
+}
+
+/*
+ * When the campaign becomes too narrow for a side rail, stack the rail below
+ * the main content — but keep the Featured Points themselves in one column.
+ */
+@container rayslead-campaign (max-width: 560px) {
+	.rayslead-layout--features-left
+	.rayslead-composition__feature-rail > .rayslead-campaign__features,
+	.rayslead-layout--features-right
+	.rayslead-composition__feature-rail > .rayslead-campaign__features {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+}
+
+/* =====================================================
+ * Features Left / Right — Force Vertical Feature Stack
+ * ===================================================== */
+
+/*
+ * Some theme styles apply their own grid-template-columns rules to Featured
+ * Points after layouts.css. Use a flex-column rail here so the side-rail
+ * layouts remain a true vertical list regardless of theme grid styling.
+ */
+.rayslead-campaign.rayslead-layout--features-left[data-rayslead-style]
+.rayslead-composition__feature-rail > .rayslead-campaign__features,
+.rayslead-campaign.rayslead-layout--features-right[data-rayslead-style]
+.rayslead-composition__feature-rail > .rayslead-campaign__features {
+	display: flex !important;
+	flex-direction: column !important;
+	flex-wrap: nowrap !important;
+	align-items: stretch !important;
+	justify-content: flex-start !important;
+	gap: 10px !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: 100% !important;
+	grid-template-columns: none !important;
+}
+
+.rayslead-campaign.rayslead-layout--features-left[data-rayslead-style]
+.rayslead-composition__feature-rail .rayslead-campaign__feature,
+.rayslead-campaign.rayslead-layout--features-right[data-rayslead-style]
+.rayslead-composition__feature-rail .rayslead-campaign__feature {
+	display: flex !important;
+	flex: 0 0 auto !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	gap: 10px !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	box-sizing: border-box !important;
+}
+
+.rayslead-campaign.rayslead-layout--features-left[data-rayslead-style]
+.rayslead-composition__feature-rail .rayslead-campaign__feature-text,
+.rayslead-campaign.rayslead-layout--features-right[data-rayslead-style]
+.rayslead-composition__feature-rail .rayslead-campaign__feature-text {
+	display: block !important;
+	flex: 1 1 auto !important;
+	min-width: 0 !important;
+	max-width: 100% !important;
+	width: auto !important;
+	white-space: normal !important;
+	word-break: normal !important;
+	overflow-wrap: normal !important;
+}
+
+/*
+ * Even after the side rail stacks under the main content at narrow widths,
+ * keep the feature items one per row.
+ */
+@container rayslead-campaign (max-width: 560px) {
+	.rayslead-campaign.rayslead-layout--features-left[data-rayslead-style]
+	.rayslead-composition__feature-rail > .rayslead-campaign__features,
+	.rayslead-campaign.rayslead-layout--features-right[data-rayslead-style]
+	.rayslead-composition__feature-rail > .rayslead-campaign__features {
+		display: flex !important;
+		flex-direction: column !important;
+	}
+}
+
+/* =====================================================
+ * Split Left / Split Right — True Two-Column Layouts
+ * ===================================================== */
+
+/*
+ * At normal popup widths these layouts must remain visibly split.
+ * Apply the grid only to the content/conversion split. Media-column splits
+ * keep their separate 50/50 media rules further below.
+ */
+.rayslead-campaign.rayslead-layout--split-left[data-rayslead-style]
+.rayslead-composition__split:not(.rayslead-composition__split--media-column),
+.rayslead-campaign.rayslead-layout--split-right[data-rayslead-style]
+.rayslead-composition__split:not(.rayslead-composition__split--media-column) {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+	gap: clamp(18px, 4cqw, 36px) !important;
+	align-items: start !important;
+	width: 100% !important;
+	min-width: 0 !important;
+}
+
+.rayslead-campaign.rayslead-layout--split-left[data-rayslead-style]
+.rayslead-composition__split:not(.rayslead-composition__split--media-column) >
+.rayslead-composition__primary,
+.rayslead-campaign.rayslead-layout--split-left[data-rayslead-style]
+.rayslead-composition__split:not(.rayslead-composition__split--media-column) >
+.rayslead-composition__secondary,
+.rayslead-campaign.rayslead-layout--split-right[data-rayslead-style]
+.rayslead-composition__split:not(.rayslead-composition__split--media-column) >
+.rayslead-composition__primary,
+.rayslead-campaign.rayslead-layout--split-right[data-rayslead-style]
+.rayslead-composition__split:not(.rayslead-composition__split--media-column) >
+.rayslead-composition__secondary {
+	min-width: 0 !important;
+	width: 100% !important;
+}
+
+
+
+
+/*
+ * Keep the feature group compact inside the copy column.
+ */
+.rayslead-campaign.rayslead-layout--split-left[data-rayslead-style]
+.rayslead-composition__features > .rayslead-campaign__features,
+.rayslead-campaign.rayslead-layout--split-right[data-rayslead-style]
+.rayslead-composition__features > .rayslead-campaign__features {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	gap: 8px !important;
+	width: 100% !important;
+}
+
+/*
+ * Conversion side should not stretch awkwardly across the full campaign.
+ */
+.rayslead-campaign.rayslead-layout--split-left[data-rayslead-style]
+.rayslead-composition__secondary,
+.rayslead-campaign.rayslead-layout--split-right[data-rayslead-style]
+.rayslead-composition__secondary {
+	min-width: 0 !important;
+	width: 100% !important;
+}
+
+.rayslead-campaign.rayslead-layout--split-left[data-rayslead-style]
+.rayslead-composition__conversion,
+.rayslead-campaign.rayslead-layout--split-right[data-rayslead-style]
+.rayslead-composition__conversion {
+	align-items: flex-start !important;
+}
+
+/*
+ * Only stack once the campaign itself is genuinely too narrow for two useful
+ * columns. Split Right becomes main-copy first, conversion second when stacked.
+ */
+@container rayslead-campaign (max-width: 560px) {
+	.rayslead-campaign.rayslead-layout--split-left[data-rayslead-style]
+	.rayslead-composition__split:not(.rayslead-composition__split--media-column),
+	.rayslead-campaign.rayslead-layout--split-right[data-rayslead-style]
+	.rayslead-composition__split:not(.rayslead-composition__split--media-column) {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.rayslead-campaign.rayslead-layout--split-right[data-rayslead-style]
+	.rayslead-composition__primary {
+		order: 1 !important;
+	}
+
+	.rayslead-campaign.rayslead-layout--split-right[data-rayslead-style]
+	.rayslead-composition__secondary {
+		order: 2 !important;
+	}
+}
+
+@container rayslead-campaign (max-width: 420px) {
+	.rayslead-campaign.rayslead-layout--split-left[data-rayslead-style]
+	.rayslead-composition__features > .rayslead-campaign__features,
+	.rayslead-campaign.rayslead-layout--split-right[data-rayslead-style]
+	.rayslead-composition__features > .rayslead-campaign__features {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+}
+
+
+
+/* Layout-aware semantic image positions. */
+.rayslead-composition__message + .rayslead-composition__media,
+.rayslead-composition__primary > .rayslead-composition__media,
+.rayslead-composition__features > .rayslead-composition__media,
+.rayslead-composition__offer-hero > .rayslead-composition__media,
+.rayslead-composition__lower-right > .rayslead-composition__media {
+	border-radius: inherit;
+	margin-bottom: clamp(14px, 2.5cqw, 24px);
+}
+
+.rayslead-media-position--below-offer .rayslead-composition__offer-hero > .rayslead-composition__media,
+.rayslead-media-position--below-features .rayslead-composition__content > .rayslead-composition__media {
+	margin-top: clamp(14px, 2.5cqw, 24px);
+	margin-bottom: 0;
+}
+
+.rayslead-media-position--left-column .rayslead-composition__primary > .rayslead-composition__media,
+.rayslead-media-position--right-column .rayslead-composition__primary > .rayslead-composition__media,
+.rayslead-media-position--right-content .rayslead-composition__primary > .rayslead-composition__media,
+.rayslead-media-position--left-content .rayslead-composition__primary > .rayslead-composition__media,
+.rayslead-media-position--content-side .rayslead-composition__primary > .rayslead-composition__media {
+	height: clamp(180px, 32cqw, 360px);
+}
+
+.rayslead-composition__lower-right {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+
+/*
+ * Preserve only the template's outside breathing room on the text side.
+ * The inner edge beside the image is controlled solely by the 10px grid gap.
+ */
+.rayslead-layout--split-left.rayslead-media-position--left-column
+.rayslead-composition__content-column {
+	padding-right: clamp(20px, 4cqw, 40px) !important;
+}
+
+.rayslead-layout--split-right.rayslead-media-position--right-column
+.rayslead-composition__content-column {
+	padding-left: clamp(20px, 4cqw, 40px) !important;
+}
+
+@container rayslead-campaign (max-width: 560px) {
+	.rayslead-layout--split-left.rayslead-media-position--left-column
+	.rayslead-composition__split--media-column,
+	.rayslead-layout--split-right.rayslead-media-position--right-column
+	.rayslead-composition__split--media-column {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+}
+
+
+/* Critical: do not let either grid child force its column wider. */
+.rayslead-composition__split--media-column > * {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+
+	box-sizing: border-box !important;
+}
+
+/* Constrain images/media. */
+.rayslead-composition__split--media-column img,
+.rayslead-composition__split--media-column video,
+.rayslead-composition__split--media-column picture {
+	display: block;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+}
+
+/* =====================================================
+ * Split Left / Right — Media Column
+ * True 50/50 layout
+ * ===================================================== */
+
+.rayslead-layout--split-left.rayslead-media-position--left-column
+.rayslead-composition__content,
+.rayslead-layout--split-right.rayslead-media-position--right-column
+.rayslead-composition__content {
+	padding: 0 !important;
+}
+
+
+/* ---------- GRID ---------- */
+
+.rayslead-layout--split-left.rayslead-media-position--left-column
+.rayslead-composition__split--media-column,
+.rayslead-layout--split-right.rayslead-media-position--right-column
+.rayslead-composition__split--media-column {
+	display: grid !important;
+
+	grid-template-columns:
+		minmax(0, 1fr)
+		minmax(0, 1fr) !important;
+
+	gap: 10px !important;
+
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+
+	align-items: stretch !important;
+}
+
+
+/* ---------- BOTH COLUMNS ---------- */
+
+.rayslead-composition__split--media-column >
+.rayslead-composition__media-column,
+
+.rayslead-composition__split--media-column >
+.rayslead-composition__content-column {
+	min-width: 0 !important;
+	width: auto !important;
+	max-width: none !important;
+	box-sizing: border-box !important;
+}
+
+
+/* ---------- CONTENT COLUMN ---------- */
+
+.rayslead-layout--split-left.rayslead-media-position--left-column
+.rayslead-composition__content-column,
+.rayslead-layout--split-right.rayslead-media-position--right-column
+.rayslead-composition__content-column {
+	padding-top: clamp(20px, 4cqw, 40px) !important;
+	padding-bottom: clamp(20px, 4cqw, 40px) !important;
+}
+
+.rayslead-layout--split-left.rayslead-media-position--left-column
+.rayslead-composition__content-column {
+	padding-right: clamp(20px, 4cqw, 40px) !important;
+	padding-left: 0 !important;
+}
+
+.rayslead-layout--split-right.rayslead-media-position--right-column
+.rayslead-composition__content-column {
+	padding-left: clamp(20px, 4cqw, 40px) !important;
+	padding-right: 0 !important;
+}
+
+
+/* ---------- IMAGE COLUMN ---------- */
+
+.rayslead-composition__split--media-column >
+.rayslead-composition__media-column {
+	position: relative;
+	align-self: stretch;
+	overflow: hidden;
+}
+
+
+/* ---------- IMAGE WRAPPERS ---------- */
+
+.rayslead-composition__split--media-column
+.rayslead-composition__media-column >
+.rayslead-composition__media {
+	position: absolute;
+	inset: 0;
+
+	width: 100%;
+	height: 100%;
+
+	min-width: 0;
+	min-height: 0;
+
+	margin: 0;
+	overflow: hidden;
+}
+
+
+.rayslead-composition__split--media-column
+.rayslead-composition__media-column
+.rayslead-campaign__media {
+	position: absolute;
+	inset: 0;
+
+	width: 100% !important;
+	height: 100% !important;
+
+	min-width: 0 !important;
+	min-height: 0 !important;
+
+	margin: 0 !important;
+	overflow: hidden;
+}
+
+
+.rayslead-composition__split--media-column
+.rayslead-composition__media-column
+.rayslead-campaign__image,
+
+.rayslead-composition__split--media-column
+.rayslead-composition__media-column
+img {
+	display: block;
+
+	width: 100% !important;
+	height: 100% !important;
+
+	min-width: 0 !important;
+	max-width: 100% !important;
+
+	object-fit: cover;
+	object-position: center;
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+
+@container rayslead-campaign (max-width: 560px) {
+
+	.rayslead-layout--split-left.rayslead-media-position--left-column
+	.rayslead-composition__split--media-column,
+
+	.rayslead-layout--split-right.rayslead-media-position--right-column
+	.rayslead-composition__split--media-column {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.rayslead-composition__split--media-column
+	.rayslead-composition__media-column {
+		min-height: clamp(220px, 62cqw, 360px);
+	}
+
+	.rayslead-composition__split--media-column
+	.rayslead-composition__media-column >
+	.rayslead-composition__media {
+		position: absolute;
+		inset: 0;
+	}
+}
+
+/* =====================================================
+ * Form Field Spacing — Authoritative
+ * 5px between adjacent form fields
+ * ===================================================== */
+
+.rayslead-layout .rayslead-campaign__form-area {
+	gap: 5px !important;
+}
+
+/*
+ * Embedded form containers.
+ *
+ * Ray's Contact Form renders .rayscontact-field elements as direct children
+ * of its form/grid. Keep the form's own grid/flex layout intact and only
+ * standardize the spacing between those grid items.
+ */
+.rayslead-layout .rayslead-campaign__form-area form,
+.rayslead-layout .rayslead-campaign__form-area .rayscontact-form,
+.rayslead-layout .rayslead-campaign__form-area .rayscontact-fields,
+.rayslead-layout .rayslead-campaign__form-area .rays-contact-form,
+.rayslead-layout .rayslead-campaign__form-area .rays-contact-form-form,
+.rayslead-layout .rayslead-campaign__form-area .rcf-form,
+.rayslead-layout .rayslead-campaign__form-area .rcf-form-wrapper,
+.rayslead-layout .rayslead-campaign__form-area .form-container,
+.rayslead-layout .rayslead-campaign__form-area .form-wrapper {
+	gap: 5px !important;
+	row-gap: 5px !important;
+
+	width: 100% !important;
+	min-width: 0 !important;
+}
+
+/*
+ * Remove wrapper spacing supplied by embedded form plugins.
+ * Do not touch the padding inside input/select/textarea controls.
+ */
+.rayslead-layout .rayslead-campaign__form-area .rayscontact-field,
+.rayslead-layout .rayslead-campaign__form-area .form-field,
+.rayslead-layout .rayslead-campaign__form-area .field,
+.rayslead-layout .rayslead-campaign__form-area .form-group,
+.rayslead-layout .rayslead-campaign__form-area .rays-form-field,
+.rayslead-layout .rayslead-campaign__form-area .rcf-field,
+.rayslead-layout .rayslead-campaign__form-area .rays-contact-form-field {
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+.rayslead-layout .rayslead-campaign__form-area .form-row,
+.rayslead-layout .rayslead-campaign__form-area .form-row--3 {
+	gap: 5px !important;
+	row-gap: 5px !important;
+}
